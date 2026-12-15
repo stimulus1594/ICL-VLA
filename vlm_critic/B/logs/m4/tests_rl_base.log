@@ -1,0 +1,133 @@
+2026-12-08 05:46:12 tests rl_base models/rl_base reason fraction 0.5
+{
+ "method": "rl_base",
+ "model_dir": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_base",
+ "mode": "reason",
+ "subset": null,
+ "fraction": 0.5,
+ "limit": null,
+ "gpus": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "worker_rcs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 3419.7,
+ "queries_per_second": 65.828,
+ "vc_code_version": "vc_a_m2",
+ "vcb_version": "vc_b_m1-8-gc74d4e9-dirty",
+ "host": "t-20261203164853-7qgg5-worker-0",
+ "time_utc": "2026-12-08 06:43:19",
+ "files": {
+  "demo_gx_test_seen_done": {
+   "queries": 7610,
+   "scored": 7610,
+   "missing": 0,
+   "status": {
+    "ok": 7609,
+    "truncated": 1
+   }
+  },
+  "demo_gx_test_seen_sub": {
+   "queries": 27803,
+   "scored": 27803,
+   "missing": 0,
+   "status": {
+    "ok": 27798,
+    "truncated": 5
+   }
+  },
+  "demo_gx_test_unseen_done": {
+   "queries": 9370,
+   "scored": 9370,
+   "missing": 0,
+   "status": {
+    "ok": 9370
+   }
+  },
+  "demo_gx_test_unseen_sub": {
+   "queries": 10734,
+   "scored": 10734,
+   "missing": 0,
+   "status": {
+    "ok": 10734
+   }
+  },
+  "branch_test_seen_done": {
+   "queries": 720,
+   "scored": 720,
+   "missing": 0,
+   "status": {
+    "ok": 720
+   }
+  },
+  "branch_test_unseen_done": {
+   "queries": 3600,
+   "scored": 3600,
+   "missing": 0,
+   "status": {
+    "ok": 3600
+   }
+  },
+  "rollout_test_seen_done": {
+   "queries": 16653,
+   "scored": 16653,
+   "missing": 0,
+   "status": {
+    "ok": 16648,
+    "truncated": 5
+   }
+  },
+  "rollout_test_seen_sub": {
+   "queries": 23529,
+   "scored": 23529,
+   "missing": 0,
+   "status": {
+    "ok": 23529
+   }
+  },
+  "rollout_test_unseen_done": {
+   "queries": 58010,
+   "scored": 58010,
+   "missing": 0,
+   "status": {
+    "ok": 58007,
+    "truncated": 3
+   }
+  },
+  "rollout_test_unseen_sub": {
+   "queries": 67086,
+   "scored": 67086,
+   "missing": 0,
+   "status": {
+    "ok": 67078,
+    "truncated": 8
+   }
+  }
+ }
+}
+rl_base -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/metrics/rl_base.json
+  demo_gx val: {"auc_end": 0.8284807764091079, "auc_first": 0.643057110862262, "f1@10": 0.3915574963609898, "f1@5": 0.2183406113537118, "rho": 0.7980678136848274}  theta_sub=0.9999999999294713 theta_done=4.451142431365985e-07
+  demo_gx test_seen: {"auc_end": 0.8130040322580645, "auc_first": 0.624725073313783, "f1@10": 0.34011627906976744, "f1@5": 0.17877906976744187, "rho": 0.7812041851275906}  theta_sub=0.9999999999294713 theta_done=4.451142431365985e-07
+  demo_gx test_unseen: {"auc_end": 0.8159722222222222, "auc_first": 0.6124069643806486, "f1@10": 0.43671766342141866, "f1@5": 0.1835883171070932, "rho": 0.8431529928369597}  theta_sub=0.9999999999294713 theta_done=4.451142431365985e-07
+  rollout val: {"auc_end": 0.8672784623495456, "auc_first": 0.44157410799653296, "f1@10": 0.3944636678200692, "f1@5": 0.23875432525951557, "rho": 0.8195365704119709}  theta_sub=0.9999999999294713 theta_done=7.735503113652129e-08
+  rollout test_seen: {"auc_end": 0.8556573796914575, "auc_first": 0.4998802670964771, "f1@10": 0.32727272727272727, "f1@5": 0.20727272727272728, "rho": 0.7951138006778153}  theta_sub=0.9999999999294713 theta_done=7.735503113652129e-08
+  rollout test_unseen: {"auc_end": 0.7004423827531501, "auc_first": 0.5296234077350311, "f1@10": 0.3157894736842105, "f1@5": 0.18526315789473685, "rho": 0.828350578177058}  theta_sub=0.9999999999294713 theta_done=7.735503113652129e-08
+  branch val: {"auc_end": 0.5880032467532468, "auc_first": 0.4639285714285714, "fork_rank": 0.6090225563909775}  theta_sub=None theta_done=0.9999999634652773
+  branch test_seen: {"auc_end": 0.5182464303926568, "auc_first": 0.46078212646608874, "fork_rank": 0.6041666666666666}  theta_sub=None theta_done=0.9999999634652773
+  branch test_unseen: {"auc_end": 0.5543411330049262, "auc_first": 0.46541689934385033, "fork_rank": 0.5613668061366807}  theta_sub=None theta_done=0.9999999634652773
+2026-12-08 06:43:59 tests done rl_base

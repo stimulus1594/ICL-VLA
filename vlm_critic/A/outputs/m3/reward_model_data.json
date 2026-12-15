@@ -1,0 +1,87 @@
+{
+ "time_utc": "2026-12-07 19:50:24",
+ "mirror": "https://hf-mirror.com",
+ "models": {
+  "zs_roboreward": {
+   "model": "teetone/RoboReward-8B",
+   "revision": "3a185b4fce2b1253643105be1f234ae618b9732f",
+   "model_card_mentions_libero": false,
+   "model_card_lines_with_libero": [],
+   "dataset": {
+    "repo": "teetone/RoboReward",
+    "sha": "469b9af76e8539e8d2ac553b081307738fd92ca5",
+    "files": 54140,
+    "used_storage_bytes": 26984900768,
+    "files_by_extension": {
+     "mp4": 54135,
+     "jsonl": 3,
+     "gitattributes": 1,
+     "md": 1
+    },
+    "file_names_with_libero": [],
+    "description_head": "RoboReward\n\t\n\nLinks: Paper · RoboRewardBench Leaderboard\nRoboReward is a dataset for training and evaluating general-purpose vision-language reward models for robotics. Each example pairs a task instruction with a real-robot rollout video and a discrete end-of-episode progress reward score in {1,…,5}.\nRoboReward is built from large-scale real-robot corpora including Open X-Embodiment (OXE) and RoboArena. Because OXE is success-heavy, we generate additional negatives and near-misses… See the full description on the dataset page: https://huggingface.co/datasets/teetone/RoboReward."
+   }
+  },
+  "zs_sole": {
+   "model": "Philip-MIT/SOLE-R1-8B",
+   "revision": "4b322fbbff3a6b9815fc13b70803cdcb8884616b",
+   "model_card_mentions_libero": false,
+   "model_card_lines_with_libero": [],
+   "dataset": {
+    "repo": "Philip-MIT/sole_training_data",
+    "sha": "ca5c72f36a760cd6d298f39f9114b3a19ed06f25",
+    "files": 3765,
+    "used_storage_bytes": 2164409881237,
+    "files_by_extension": {
+     "arrow": 3759,
+     "json": 2,
+     "gitattributes": 1,
+     "gitignore": 1,
+     "md": 1,
+     "": 1
+    },
+    "file_names_with_libero": [],
+    "description_head": "This is the training dataset for SOLE-R1-8B\n\t\n\nSOLE-R1-8B is a video-language reward reasoning model for robotics. It is designed to estimate task progress from robot video frames and a natural-language task description, producing both per-timestep reasoning traces and scalar progress predictions that can be used as rewards for online robot reinforcement learning.\nThis dataset accompanies the paper “SOLE-R1: Video-Language Reasoning as the Sole Reward for On-Robot RL” by Philip… See the full description on the dataset page: https://huggingface.co/datasets/Philip-MIT/sole_training_data."
+   },
+   "code": {
+    "sole-r1-model": {
+     "commit": "1c4f3f8340b45fbee5bd5c303fc41ed53072fbbf",
+     "files": 162,
+     "files_mentioning_libero": []
+    },
+    "rewardgen": {
+     "commit": "46179e85a229cc0286baa59bebced475a2815b04",
+     "files": 169,
+     "files_mentioning_libero": [],
+     "example_videos": 19,
+     "example_video_prefixes": [
+      "robosuite"
+     ]
+    }
+   }
+  },
+  "zs_robometer": {
+   "model": "robometer/Robometer-4B",
+   "revision": "beef63bc914c5c189329d49c6d712d96d632aa34",
+   "model_card_mentions_libero": false,
+   "model_card_lines_with_libero": [],
+   "training": {
+    "robometer_code": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/A/envs/src/robometer",
+    "robometer_commit": "352d160389daa964788de1ec933d1925f3a6de4f",
+    "config_train_datasets": [
+     "rbm-1m-id"
+    ],
+    "train_sources": 57,
+    "libero_train_sources": [
+     "abraranwar_libero_rfm_libero256_10",
+     "abraranwar_libero_rfm_libero256_object",
+     "abraranwar_libero_rfm_libero256_spatial",
+     "abraranwar_libero_rfm_libero256_goal",
+     "ykorkmaz_libero_failure_rfm_libero_10_failure",
+     "ykorkmaz_libero_failure_rfm_libero_object_failure",
+     "ykorkmaz_libero_failure_rfm_libero_spatial_failure"
+    ]
+   }
+  }
+ }
+}

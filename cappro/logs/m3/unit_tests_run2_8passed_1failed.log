@@ -1,0 +1,430 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/cappro/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 9 items
+
+contextflow/tests/test_cappro.py 
+cappro_l36 vs the release: only ['max_token_len'] differ (LIBERO format); baseline: 2 switches; recipe = b0
+.
+cappro_l36: 51 tensors from pi05_base, 33 new {'PaliGemma/llm (LoRA, VLM)': 10, 'PaliGemma/llm (LoRA, action expert)': 10, 'caption_action_gate': 1, 'caption_query_tokens': 1, 'support_grid_coord_proj': 2, 'support_grid_mlp_in': 2, 'support_grid_mlp_out': 2, 'support_progress_mlp_in': 2, 'support_progress_mlp_out': 2, 'support_role_embeddings': 1}; 64 trainable, 20 frozen
+
+pi05lora_l36: 51 tensors from pi05_base, 20 new {'PaliGemma/llm (LoRA, VLM)': 10, 'PaliGemma/llm (LoRA, action expert)': 10}; 51 trainable, 20 frozen
+.
+36 tasks, 251068 frames, 1516 episodes, 1800 videos; no held-out task or video
+.
+seed 42, first 200 samples identical for cappro_l36, pi05lora_l36 and B0: 36 tasks, 188 distinct videos; first 3 [(109, 33, 104, 'libero_10_task05/demo_29'), (116, 40, 44, 'libero_goal_task07/demo_49'), (121, 37, 86, 'libero_object_task04/demo_43')]
+..
+1881 frames of 9 episodes: caption = the phase of t/(T-1); last frame of 130/0: 'Move the black bowl and place it on the plate'
+.
+masked video: loss 4.472337 identical with other pixels; unmasked: 4.458760 vs 4.459989
+..Step 0: action_loss=2.0397, caption_action_gate=0.0998, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=12.5662, caption_hand_side_token_count=2.0000, caption_loss=12.4725, caption_token_accuracy=0.0000, caption_token_count=28.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2473, grad_norm=34.9059, loss=3.2870, lr=0.001, param_norm=478.3301, step_time=58.9642, peak_mem_gb=0.0000
+Step 1: action_loss=1.8717, caption_action_gate=0.0998, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=0.0000, caption_hand_side_token_count=0.0000, caption_loss=12.4456, caption_token_accuracy=0.0000, caption_token_count=25.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2446, grad_norm=2.9773, loss=3.1163, lr=0.000775, param_norm=478.3749, step_time=43.8592, peak_mem_gb=0.0000
+Step 2: action_loss=2.1533, caption_action_gate=0.0992, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=12.5222, caption_hand_side_token_count=2.0000, caption_loss=12.4280, caption_token_accuracy=0.0000, caption_token_count=26.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2428, grad_norm=2.4407, loss=3.3961, lr=0.000325, param_norm=478.3942, step_time=44.1260, peak_mem_gb=0.0000
+
+debug_cappro: 3 steps, checkpoint 2 reloaded, policy ok; metrics ['action_loss', 'caption_action_gate', 'caption_hand_side_accuracy', 'caption_hand_side_loss', 'caption_hand_side_token_count', 'caption_loss']...
+Step 0: action_loss=2.0399, caption_action_gate=0.0998, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=12.5662, caption_hand_side_token_count=2.0000, caption_loss=12.4725, caption_token_accuracy=0.0000, caption_token_count=28.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2473, grad_norm=34.8232, loss=3.2872, lr=0.001, param_norm=478.3301, step_time=49.7983, peak_mem_gb=0.0000
+Step 1: action_loss=1.8123, caption_action_gate=0.0998, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=0.0000, caption_hand_side_token_count=0.0000, caption_loss=12.4458, caption_token_accuracy=0.0000, caption_token_count=25.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2446, grad_norm=2.5741, loss=3.0569, lr=0.000775, param_norm=478.3836, step_time=45.8774, peak_mem_gb=0.0000
+Step 2: action_loss=2.1144, caption_action_gate=0.1003, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=12.5121, caption_hand_side_token_count=2.0000, caption_loss=12.4281, caption_token_accuracy=0.0000, caption_token_count=26.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2428, grad_norm=2.8270, loss=3.3572, lr=0.000325, param_norm=478.4157, step_time=45.7597, peak_mem_gb=0.0000
+F
+
+=================================== FAILURES ===================================
+___________________ test_debug_train_save_reload_and_policy ____________________
+
+tmp_path = PosixPath('/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1ea45dce50>
+
+    def test_debug_train_save_reload_and_policy(tmp_path, monkeypatch):
+        """debug_cappro trains 3 steps (the gate parameter is float32 and moves), saves, reloads; the evaluation policy
+        gives finite actions with --demo human / human_mismatch / none, with and without the instruction; the baseline
+        policy only takes --demo none."""
+        from contextflow import cappro_policy, cappro_train
+    
+        for name in ("debug_cappro", "debug_pi05lora"):
+            cfg = dataclasses.replace(_config.get_config(name), checkpoint_base_dir=str(tmp_path), exp_name="t",
+                                      num_train_steps=3, save_interval=2, lr_schedule=_config._optimizer.CosineDecaySchedule(
+                                          warmup_steps=0, peak_lr=1e-3, decay_steps=3, decay_lr=1e-4))
+            cappro_train.main(cfg)
+            ckpt = tmp_path / name / "t"
+>           steps = sorted(int(p.name) for p in ckpt.iterdir() if p.name.isdigit())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contextflow/tests/test_cappro.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contextflow/tests/test_cappro.py:361: in <genexpr>
+    steps = sorted(int(p.name) for p in ckpt.iterdir() if p.name.isdigit())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_pi05lora/t')
+
+    def iterdir(self):
+        """Iterate over the files in this directory.  Does not yield any
+        result for the special paths '.' and '..'.
+        """
+>       for name in os.listdir(self):
+                    ^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_pi05lora/t'
+
+../../conda_envs/openpi/lib/python3.11/pathlib.py:931: FileNotFoundError
+------------------------------ Captured log call -------------------------------
+INFO     root:cappro_train.py:192 Running on: t-20261202200040-r5hcz-worker-0, config debug_cappro/t, 1 devices
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:checkpoint_manager.py:620 [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x7f1ea4108350>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1ea41082d0>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1e8451a690>}, handler_registry=None
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x7f1ea4108350>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1ea41082d0>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1e8451a690>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f1e8452acd0>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:502 Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f1ea4108350>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f1ea4108350>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1ea41082d0>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1ea41082d0>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1e8451a690>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1e8451a690>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f1e8452acd0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f1e8452acd0>}).
+INFO     absl:async_checkpointer.py:170 [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x7f203717f920> timeout: 7200 secs and primary_host=0 for async checkpoint writes
+INFO     absl:checkpoint_manager.py:1701 Found 0 checkpoint steps in /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t
+INFO     absl:checkpoint_manager.py:801 [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=None, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x7f1e84587b50>
+INFO     root:cappro_train.py:77 dataset: 74 episodes, 18827 frames, 2 tasks, video True, captions True, seed 42
+INFO     root:cappro_train.py:209 Initialized data loader:
+[0].images['base_0_rgb']: (2, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (2, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (2, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (2,)@bool
+[0].image_masks['left_wrist_0_rgb']: (2,)@bool
+[0].image_masks['right_wrist_0_rgb']: (2,)@bool
+[0].state: (2, 32)@float32
+[0].tokenized_prompt: (2, 64)@int32
+[0].tokenized_prompt_mask: (2, 64)@bool
+[0].support_images: (2, 8, 224, 224, 3)@float32
+[0].support_image_mask: (2, 8)@bool
+[0].support_frame_progress: (2, 8)@float32
+[0].chunk_progress: (2, 1)@float32
+[0].caption_input_tokens: (2, 24)@int32
+[0].caption_input_mask: (2, 24)@bool
+[0].caption_target_tokens: (2, 24)@int32
+[0].caption_loss_mask: (2, 24)@bool
+[0].caption_hand_side_mask: (2, 24)@bool
+[1]: (2, 5, 32)@float32
+INFO     absl:_schedule.py:127 A polynomial schedule was set with a non-positive `transition_steps` value; this results in a constant schedule with value `init_value`.
+INFO     root:cappro_train.py:213 Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (64,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 64)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 64)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (64,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (192,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (64, 192)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (4, 8, 16, 64)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (4, 8, 16, 64)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (4, 2, 1, 64, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (4, 2, 1, 64, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (4, 8, 64, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (4, 8, 64, 16)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (4, 2, 64, 128)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (4, 128, 64)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (4, 2, 64, 128)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (4, 128, 64)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (4, 64)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (4, 192)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (4, 64, 192)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (4, 64)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (4, 192)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (4, 64, 192)@float32
+['action_in_proj']['bias'].value: (64,)@float32
+['action_in_proj']['kernel'].value: (32, 64)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (64, 32)@float32
+['caption_action_gate'].value: ()@float32
+['caption_query_tokens'].value: (4, 64)@float32
+['support_grid_coord_proj']['bias'].value: (64,)@float32
+['support_grid_coord_proj']['kernel'].value: (2, 64)@float32
+['support_grid_mlp_in']['bias'].value: (256,)@float32
+['support_grid_mlp_in']['kernel'].value: (64, 256)@float32
+['support_grid_mlp_out']['bias'].value: (64,)@float32
+['support_grid_mlp_out']['kernel'].value: (256, 64)@float32
+['support_progress_mlp_in']['bias'].value: (64,)@float32
+['support_progress_mlp_in']['kernel'].value: (256, 64)@float32
+['support_progress_mlp_out']['bias'].value: (64,)@float32
+['support_progress_mlp_out']['kernel'].value: (64, 64)@float32
+['support_role_embeddings'].value: (5, 64)@float32
+['time_mlp_in']['bias'].value: (64,)@float32
+['time_mlp_in']['kernel'].value: (64, 64)@float32
+['time_mlp_out']['bias'].value: (64,)@float32
+['time_mlp_out']['kernel'].value: (64, 64)@float32
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: -/3 rate:- remaining:? elapsed:00:00 postfix:-
+INFO     absl:_schedule.py:127 A polynomial schedule was set with a non-positive `transition_steps` value; this results in a constant schedule with value `init_value`.
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: -/3 rate:- remaining:? elapsed:00:58 postfix:-
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: 1.00it/3.00it rate:59.0s/it remaining:01:58 elapsed:01:42 postfix:-
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: 2.00it/3.00it rate:50.3s/it remaining:00:50 elapsed:02:26 postfix:-
+INFO     absl:checkpoint_manager.py:1987 [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning.
+INFO     absl:checkpoint_manager.py:1408 [process=0] Saving checkpoint at step 2
+INFO     absl:async_checkpointer.py:439 [process=0] Started async saving checkpoint to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.
+INFO     root:signaling_client.py:332 Using ThreadSafeKeyValueSignalingClient
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0
+INFO     absl:checkpoint.py:186 Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1796236114068178261, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={"item_handlers": null, "metrics": {}, "performance_metrics": {}, "init_timestamp_nsecs": 1796236114068178261, "commit_timestamp_nsecs": null, "custom_metadata": {}} to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3
+INFO     absl:replica_slices.py:341 Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False
+INFO     absl:replica_slices.py:341 Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 12.3 GiB/s (total bytes: 1.6 GiB) (time elapsed: 130 milliseconds) (per-host)
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 24.6 GiB/s (total bytes: 3.2 GiB) (time elapsed: 129 milliseconds) (per-host)
+INFO     absl:async_checkpointer.py:77 [process=0][thread=async_save] Background save thread started.
+INFO     absl:async_checkpointer.py:548 Finished blocking save in 0.14 seconds. Continuing to save asynchronously to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.
+INFO     absl:checkpoint_manager.py:1453 [process=0][thread=MainThread][step=2] Starting CheckpointManager Save Finalize thread=save_finalize
+INFO     absl:async_checkpointer.py:258 [process=0][thread=save_finalize] Waiting for background save thread=async_save.
+INFO     absl:standard_logger.py:34 {'step': 2, 'event_type': 'save', 'directory': '/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1796236114.0550067, 'wait_for_prev_duration_secs': 0.00011277198791503906, 'checkpointer_blocking_start_time': 1796236114.0554357, 'checkpointer_blocking_duration_secs': 0.14400768280029297, 'get_old_steps_start_time': 1796236114.1994674, 'get_old_steps_duration_secs': 5.0067901611328125e-06, 'checkpoint_manager_blocking_start_time': 1796236114.0548685, 'checkpoint_manager_blocking_duration_secs': 0.14608407020568848}
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: 3.00it/3.00it rate:47.6s/it remaining:00:00 elapsed:02:27 postfix:-
+INFO     root:cappro_train.py:249 Waiting for checkpoint manager to finish
+INFO     absl:checkpoint_manager.py:1998 [process=0][thread=MainThread][step=2][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete.
+INFO     absl:array_metadata_store.py:198 [process=0][thread=array_type_handler] Wrote 64 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0
+INFO     absl:array_metadata_store.py:198 [process=0][thread=array_type_handler] Wrote 131 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/bytes_per_sec: 877.5 MiB/s (total bytes: 1.6 GiB) (time elapsed: a second) (per-host)
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/bytes_per_sec: 1.4 GiB/s (total bytes: 3.2 GiB) (time elapsed: 2 seconds) (per-host)
+INFO     absl:async_checkpointer.py:87 [process=0][thread=async_save] 5 Handler Commit operations completed.
+INFO     absl:checkpoint.py:226 Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1796236114068178261, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/assets
+INFO     absl:checkpoint.py:245 Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1796236114068178261, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA
+INFO     absl:array_metadata_store.py:362 [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0.
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/train_state
+INFO     absl:array_metadata_store.py:362 [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0.
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0/params
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-0 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:atomicity.py:573 [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2`.
+INFO     absl:async_checkpointer.py:412 Finished asynchronous save (blocking + background) in 2.26 seconds to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:async_checkpointer.py:143 [process=0][thread=async_save] Background save thread done.
+INFO     absl:async_checkpointer.py:266 [process=0][thread=save_finalize] Done with waiting for background save thread=async_save.
+INFO     absl:async_checkpointer.py:276 [process=0][thread=save_finalize] No errors found in background save thread=async_save.
+INFO     absl:checkpoint_manager.py:2095 [process=0][thread=save_finalize][step=2] CheckpointManager Save Finalize is syncing with other hosts...
+INFO     absl:checkpoint_manager.py:2110 [process=0][thread=save_finalize][step=2] CheckpointManager Save Finalize is done on all hosts.
+INFO     absl:checkpoint_manager.py:2010 [process=0][thread=MainThread][step=2][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=2.
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:checkpointer.py:298 Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/read/bytes_per_sec: 1.0 GiB/s (total bytes: 1.6 GiB) (time elapsed: a second) (per-host)
+INFO     absl:checkpointer.py:309 Finished restoring checkpoint in 1.53 seconds from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     contextflow.cappro_policy:cappro_policy.py:50 loading /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:checkpointer.py:298 Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/read/bytes_per_sec: 542.0 MiB/s (total bytes: 819.2 MiB) (time elapsed: a second) (per-host)
+INFO     absl:checkpointer.py:309 Finished restoring checkpoint in 1.51 seconds from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     contextflow.cappro_policy:cappro_policy.py:84 task libero_spatial/3: support {'mode': 'human', 'demo_index': 0, 'ego_video': 'libero_spatial/task03/demo_00', 'file': '/high_perf_store3/users/fuhu/zero-wam/cappro/data/support_bank/human/libero_spatial_task03/libero/demo_00/ego/frames.npy', 'frames': 8, 'progress': [0.0, 0.14173229038715363, 0.28740158677101135, 0.4291338622570038, 0.5708661675453186, 0.712598443031311, 0.8582677245140076, 1.0], 'acting_hand': 'right', 'no_prompt': True}
+INFO     contextflow.cappro_policy:cappro_policy.py:50 loading /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:checkpointer.py:298 Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/read/bytes_per_sec: 573.0 MiB/s (total bytes: 819.2 MiB) (time elapsed: a second) (per-host)
+INFO     absl:checkpointer.py:309 Finished restoring checkpoint in 1.43 seconds from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     contextflow.cappro_policy:cappro_policy.py:84 task libero_spatial/3: support {'mode': 'human_mismatch', 'demo_index': 0, 'ego_video': 'libero_spatial/task08/demo_00', 'file': '/high_perf_store3/users/fuhu/zero-wam/cappro/data/support_bank/human/libero_spatial_task08/libero/demo_00/ego/frames.npy', 'frames': 8, 'progress': [0.0, 0.14374999701976776, 0.28437501192092896, 0.4281249940395355, 0.5718749761581421, 0.715624988079071, 0.856249988079071, 1.0], 'acting_hand': 'right', 'no_prompt': True}
+INFO     contextflow.cappro_policy:cappro_policy.py:50 loading /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:checkpointer.py:298 Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/read/bytes_per_sec: 542.2 MiB/s (total bytes: 819.2 MiB) (time elapsed: a second) (per-host)
+INFO     absl:checkpointer.py:309 Finished restoring checkpoint in 1.51 seconds from /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2/params.
+INFO     contextflow.cappro_policy:cappro_policy.py:84 task libero_spatial/3: support {'mode': 'none', 'video': None, 'support': 'make_null_video_support (black frames, mask False)', 'no_prompt': True}
+INFO     root:cappro_train.py:192 Running on: t-20261202200040-r5hcz-worker-0, config debug_cappro/t, 1 devices
+INFO     root:checkpoints.py:29 Wiped checkpoint directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:base_pytree_checkpoint_handler.py:334 Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f2141ea4090>
+INFO     absl:checkpoint_manager.py:620 [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x7f2037204b90>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da45997d0>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da4581a10>}, handler_registry=None
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x7f2037204b90>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da45997d0>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da4581a10>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:234 Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f1ee46d2410>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`.
+INFO     absl:composite_checkpoint_handler.py:502 Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f2037204b90>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f2037204b90>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da45997d0>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da45997d0>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da4581a10>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f1da4581a10>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f1ee46d2410>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f1ee46d2410>}).
+INFO     absl:async_checkpointer.py:170 [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x7f1e644196c0> timeout: 7200 secs and primary_host=0 for async checkpoint writes
+INFO     absl:checkpoint_manager.py:1701 Found 0 checkpoint steps in /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t
+INFO     absl:checkpoint_manager.py:801 [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=None, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x7f1da450c750>
+INFO     root:cappro_train.py:77 dataset: 74 episodes, 18827 frames, 2 tasks, video True, captions True, seed 42
+INFO     root:cappro_train.py:209 Initialized data loader:
+[0].images['base_0_rgb']: (2, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (2, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (2, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (2,)@bool
+[0].image_masks['left_wrist_0_rgb']: (2,)@bool
+[0].image_masks['right_wrist_0_rgb']: (2,)@bool
+[0].state: (2, 32)@float32
+[0].tokenized_prompt: (2, 64)@int32
+[0].tokenized_prompt_mask: (2, 64)@bool
+[0].support_images: (2, 8, 224, 224, 3)@float32
+[0].support_image_mask: (2, 8)@bool
+[0].support_frame_progress: (2, 8)@float32
+[0].chunk_progress: (2, 1)@float32
+[0].caption_input_tokens: (2, 24)@int32
+[0].caption_input_mask: (2, 24)@bool
+[0].caption_target_tokens: (2, 24)@int32
+[0].caption_loss_mask: (2, 24)@bool
+[0].caption_hand_side_mask: (2, 24)@bool
+[1]: (2, 5, 32)@float32
+INFO     absl:_schedule.py:127 A polynomial schedule was set with a non-positive `transition_steps` value; this results in a constant schedule with value `init_value`.
+INFO     root:cappro_train.py:213 Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (64,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 64)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 64)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (64,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (192,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (64, 192)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (4, 8, 16, 64)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (4, 8, 16, 64)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (4, 2, 1, 64, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (4, 2, 1, 64, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (4, 8, 64, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (4, 8, 64, 16)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (4, 2, 64, 128)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (4, 128, 64)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (4, 2, 64, 128)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (4, 128, 64)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (4, 64)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (4, 192)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (4, 64, 192)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (4, 64)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (4, 192)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (4, 64, 192)@float32
+['action_in_proj']['bias'].value: (64,)@float32
+['action_in_proj']['kernel'].value: (32, 64)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (64, 32)@float32
+['caption_action_gate'].value: ()@float32
+['caption_query_tokens'].value: (4, 64)@float32
+['support_grid_coord_proj']['bias'].value: (64,)@float32
+['support_grid_coord_proj']['kernel'].value: (2, 64)@float32
+['support_grid_mlp_in']['bias'].value: (256,)@float32
+['support_grid_mlp_in']['kernel'].value: (64, 256)@float32
+['support_grid_mlp_out']['bias'].value: (64,)@float32
+['support_grid_mlp_out']['kernel'].value: (256, 64)@float32
+['support_progress_mlp_in']['bias'].value: (64,)@float32
+['support_progress_mlp_in']['kernel'].value: (256, 64)@float32
+['support_progress_mlp_out']['bias'].value: (64,)@float32
+['support_progress_mlp_out']['kernel'].value: (64, 64)@float32
+['support_role_embeddings'].value: (5, 64)@float32
+['time_mlp_in']['bias'].value: (64,)@float32
+['time_mlp_in']['kernel'].value: (64, 64)@float32
+['time_mlp_out']['bias'].value: (64,)@float32
+['time_mlp_out']['kernel'].value: (64, 64)@float32
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: -/3 rate:- remaining:? elapsed:00:00 postfix:-
+INFO     absl:_schedule.py:127 A polynomial schedule was set with a non-positive `transition_steps` value; this results in a constant schedule with value `init_value`.
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: -/3 rate:- remaining:? elapsed:00:49 postfix:-
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: 1.00it/3.00it rate:50.2s/it remaining:01:40 elapsed:01:35 postfix:-
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: 2.00it/3.00it rate:48.3s/it remaining:00:48 elapsed:02:21 postfix:-
+INFO     absl:checkpoint_manager.py:1987 [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning.
+INFO     absl:checkpoint_manager.py:1408 [process=0] Saving checkpoint at step 2
+INFO     absl:async_checkpointer.py:439 [process=0] Started async saving checkpoint to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/assets.orbax-checkpoint-tmp-5
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/params.orbax-checkpoint-tmp-6
+INFO     absl:atomicity.py:144 Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/train_state.orbax-checkpoint-tmp-7
+INFO     absl:replica_slices.py:341 Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False
+INFO     absl:replica_slices.py:341 Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 15.6 GiB/s (total bytes: 1.6 GiB) (time elapsed: 102 milliseconds) (per-host)
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 30.3 GiB/s (total bytes: 3.2 GiB) (time elapsed: 105 milliseconds) (per-host)
+INFO     absl:async_checkpointer.py:77 [process=0][thread=async_save] Background save thread started.
+INFO     absl:async_checkpointer.py:548 Finished blocking save in 0.13 seconds. Continuing to save asynchronously to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.
+INFO     absl:checkpoint_manager.py:1453 [process=0][thread=MainThread][step=2] Starting CheckpointManager Save Finalize thread=save_finalize
+INFO     absl:async_checkpointer.py:258 [process=0][thread=save_finalize] Waiting for background save thread=async_save.
+INFO     absl:standard_logger.py:34 {'step': 2, 'event_type': 'save', 'directory': '/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1796236336.7600791, 'wait_for_prev_duration_secs': 0.00013685226440429688, 'checkpointer_blocking_start_time': 1796236336.7605984, 'checkpointer_blocking_duration_secs': 0.12689518928527832, 'get_old_steps_start_time': 1796236336.887527, 'get_old_steps_duration_secs': 8.58306884765625e-06, 'checkpoint_manager_blocking_start_time': 1796236336.7599187, 'checkpoint_manager_blocking_duration_secs': 0.12893199920654297}
+INFO     tqdm_loggable.tqdm_logging:tqdm_logging.py:154 Progress on: 3.00it/3.00it rate:46.8s/it remaining:00:00 elapsed:02:22 postfix:-
+INFO     root:cappro_train.py:249 Waiting for checkpoint manager to finish
+INFO     absl:checkpoint_manager.py:1998 [process=0][thread=MainThread][step=2][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete.
+INFO     absl:array_metadata_store.py:198 [process=0][thread=array_type_handler] Wrote 64 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/params.orbax-checkpoint-tmp-6/array_metadatas/process_0
+INFO     absl:array_metadata_store.py:198 [process=0][thread=array_type_handler] Wrote 131 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/train_state.orbax-checkpoint-tmp-7/array_metadatas/process_0
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/bytes_per_sec: 1.1 GiB/s (total bytes: 1.6 GiB) (time elapsed: a second) (per-host)
+INFO     absl:base_pytree_checkpoint_handler.py:114 [process=0] /jax/checkpoint/write/bytes_per_sec: 1.8 GiB/s (total bytes: 3.2 GiB) (time elapsed: a second) (per-host)
+INFO     absl:async_checkpointer.py:87 [process=0][thread=async_save] 5 Handler Commit operations completed.
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/assets.orbax-checkpoint-tmp-5 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/assets
+INFO     absl:array_metadata_store.py:362 [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0.
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/train_state.orbax-checkpoint-tmp-7 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/train_state
+INFO     absl:array_metadata_store.py:362 [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0.
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/params.orbax-checkpoint-tmp-6 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4/params
+INFO     absl:atomicity.py:289 Renaming /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2.orbax-checkpoint-tmp-4 to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:atomicity.py:573 [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2`.
+INFO     absl:async_checkpointer.py:412 Finished asynchronous save (blocking + background) in 1.86 seconds to /high_perf_store3/users/fuhu/zero-wam/cappro/.cache/tmp/pytest-of-root/pytest-0/test_debug_train_save_reload_a0/debug_cappro/t/2
+INFO     absl:async_checkpointer.py:143 [process=0][thread=async_save] Background save thread done.
+INFO     absl:async_checkpointer.py:266 [process=0][thread=save_finalize] Done with waiting for background save thread=async_save.
+INFO     absl:async_checkpointer.py:276 [process=0][thread=save_finalize] No errors found in background save thread=async_save.
+INFO     absl:checkpoint_manager.py:2095 [process=0][thread=save_finalize][step=2] CheckpointManager Save Finalize is syncing with other hosts...
+INFO     absl:checkpoint_manager.py:2110 [process=0][thread=save_finalize][step=2] CheckpointManager Save Finalize is done on all hosts.
+INFO     absl:checkpoint_manager.py:2010 [process=0][thread=MainThread][step=2][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=2.
+=============================== warnings summary ===============================
+contextflow/tests/test_cappro.py::test_model_config_matches_release
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_cappro.py::test_model_config_matches_release
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_cappro.py: 122 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_cappro.py: 3514 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+============ 1 failed, 8 passed, 3648 warnings in 619.39s (0:10:19) ============
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

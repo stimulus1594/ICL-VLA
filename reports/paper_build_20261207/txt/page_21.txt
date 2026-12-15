@@ -1,0 +1,60 @@
+                                                                Context Is Used Only When It Is Needed
+                       Table 19. Probe: change of the ﬁrst ﬁve predicted actions when parts of the demonstration are replaced (S1 / S2 / O1 / O2).
+        1100
+        1101                                                                     ⋆                             ⋆
+        1102                                Replaced                          CF                            CF +DS
+        1103                                images                .0006 / .0005 / .0004 / .0005   .0056 / .0099 / .0014 / .0017
+        1104                                states                .0241 / .0129 / .0306 / .0258   .0047 / .0291 / .0098 / .0083
+        1105                                actions               .1056 / .1010 / .0255 / .0245   .0941 / .1142 / .0384 / .0397
+        1106                                states + actions      .1142 / .1106 / .0522 / .0460   .1073 / .1172 / .0464 / .0452
+                                            all                   .1142 / .1105 / .0521 / .0460   .1081 / .1163 / .0464 / .0453
+        1107                                nodemonstration       .1191 / .1469 / .0936 / .0968   .1329 / .2058 / .1436 / .1406
+        1108
+        1109 Table20. Probe for the pixel-only models, without instruction, averaged over the four held-out tasks: error with the matching and with
+        1110    the paired task’s video, and change of the prediction when the video is replaced by the paired one, removed, temporally shufﬂed, or
+        1111    replaced by another video of the same task.
+        1112                      Model       Video      Error (match)    Error (paired)    Paired    Removed      Shufﬂed     Sametask
+        1113                      V-Rs42      human          .1283             .1272        .0183       .1994       .0006        .0052
+        1114                      V-Rs43      human          .1144             .1123        .0285       .0883       .0005        .0187
+        1115                      V-R+DS      human          .1165             .1190        .0256       .1477       .0004        .0016
+        1116                      V-R         robot          .1156             .1243        .0317       .1498       .0005        .0050
+        1117                      V-Ps42      human          .1124             .1122        .0015       .0569       .0007        .0015
+        1118                      V-Ps43      human          .1036             .1036        .0010       .0162       .0010        .0010
+        1119                      V-P+DS      human          .1150             .1144        .0241       .0969       .0007        .0132
+        1120                      V-P         robot          .1185             .1185        .0041       .0911       .0007        .0019
+        1121
+        1122    difference.
+        1123
+        1124 Thebasemodeldoesnotexplainthegap: B36andB0differonlyinitandsolve5and4of100Objectepisodes(p = 1.00).
+        1125    Neither does the code: A32 and B32 differ only in it (and in the normalization and image pipeline that come with it)
+                                                                                                                                     −11
+        1126    and solve 38 and 47 (p = 0.20). The training split does: B32 solves 47 and B36 5 (p = 3.1 × 10                           ), although B32
+        1127    trains on four tasks fewer. Neither π0 trained without the held-out tasks reaches the paper’s 63% at step 29,999 (A32: 38,
+        1128 Wilson interval 29–48%; with ContextFlow’s own evaluation client 34), but A32 reaches 71 at step 10,000 and B32 65 at
+        1129    step 20,000: held-out success varies strongly between checkpoints, while A40, which trains on the held-out tasks, stays at
+        1130    96–99. Each model was trained once.
+        1131    None of these policies ﬁnds the object named in the instruction. With “pick up the butter and place it in the basket” (a
+        1132    training task; the butter stands elsewhere in the O1 and O2 scenes), the ﬁrst gripper closure of the four π models is nearest
+        1133                                                                                                                          0
+        1134    the milk in 46–50 of 50 episodes in each scene, and the butter never ends in the basket. In the O1 scene the milk does in
+        1135    28–78%of the episodes; for the three models that never saw O1 this is more often than with the true instruction (A32 28
+        1136    against 14%, B32 76 against 22%, B36 58 against 4%). B0 puts the butter in the basket in 22% and 36% of the episodes.
+        1137 Withoutanyinstruction, B36 and B0 solve O2 in 62% and 86% of the episodes, against 6% and 8% with it.
+        1138
+        1139
+        1140
+        1141
+        1142
+        1143
+        1144
+        1145
+        1146
+        1147
+        1148
+        1149
+        1150
+        1151
+        1152
+        1153
+        1154
+                                                                                    21

@@ -1,0 +1,576 @@
+19:18:39.622 [I] Running on: t-20261129233914-d5f44-worker-0, config vid_b_robot/smoke            (270623:train.py:248)
+19:18:39.626 [I] training lock /high_perf_store3/users/fuhu/zero-wam/video_icl/state/locks/vid_b_robot_smoke.lock (270623:train.py:204)
+INFO:2026-11-29 19:18:40,689:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+19:18:40.689 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (270623:xla_bridge.py:925)
+INFO:2026-11-29 19:18:40,702:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+19:18:40.702 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (270623:xla_bridge.py:925)
+19:18:41.480 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fcca9045090> (270623:base_pytree_checkpoint_handler.py:334)
+19:18:41.480 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fcca9045090> (270623:base_pytree_checkpoint_handler.py:334)
+19:18:41.481 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (270623:multihost.py:390)
+19:18:41.481 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x7fcb44178d10>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcb4417a790>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcbdec4bed0>}, handler_registry=None (270623:checkpoint_manager.py:620)
+19:18:41.481 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x7fcb44178d10>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (270623:composite_checkpoint_handler.py:234)
+19:18:41.481 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcb4417a790>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (270623:composite_checkpoint_handler.py:234)
+19:18:41.481 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcbdec4bed0>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (270623:composite_checkpoint_handler.py:234)
+19:18:41.481 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7fcbdec4bbd0>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (270623:composite_checkpoint_handler.py:234)
+19:18:41.482 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x7fcb44178d10>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x7fcb44178d10>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcb4417a790>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcb4417a790>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcbdec4bed0>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7fcbdec4bed0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7fcbdec4bbd0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7fcbdec4bbd0>}). (270623:composite_checkpoint_handler.py:502)
+19:18:41.482 [I] orbax-checkpoint version: 0.11.13                                                (270623:abstract_checkpointer.py:35)
+19:18:41.482 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x7fcb44123380> timeout: 7200 secs and primary_host=0 for async checkpoint writes (270623:async_checkpointer.py:170)
+19:18:41.483 [I] Found 0 checkpoint steps in /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke (270623:checkpoint_manager.py:1701)
+19:18:41.483 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=10000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x7fcbdec48310> (270623:checkpoint_manager.py:801)
+19:18:41.778 [I] dataset: 74 episodes, 18827 frames, 2 tasks, demo source robot_video, instruction dropout 0.5, seed 42 (270623:train.py:95)
+19:20:17.896 [I] Initialized data loader:
+[0].images['base_0_rgb']: (32, 224, 224, 3)@uint8
+[0].images['left_wrist_0_rgb']: (32, 224, 224, 3)@uint8
+[0].image_masks['base_0_rgb']: (32,)@bool
+[0].image_masks['left_wrist_0_rgb']: (32,)@bool
+[0].tokens: (32, 128)@int32
+[0].token_mask: (32, 128)@bool
+[0].demo_images['video']: (32, 16, 224, 224, 3)@uint8
+[0].demo_mask: (32,)@bool
+[1]: (32, 50, 32)@float32 (270623:train.py:267)
+19:20:19.213 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.213 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.213 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.213 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value of shape (1024, 3072) (6.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_a'].value of shape (18, 8, 256, 32) (4.50 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_b'].value of shape (18, 8, 32, 1024) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value of shape (18, 8, 256, 1024) (72.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_a'].value of shape (18, 2, 1, 1024, 32) (4.50 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value of shape (18, 2, 1, 1024, 256) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_a'].value of shape (18, 8, 1024, 32) (18.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_b'].value of shape (18, 8, 32, 256) (4.50 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value of shape (18, 8, 1024, 256) (72.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.214 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value of shape (18, 2, 1024, 4096) (288.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_a'].value of shape (18, 2, 1024, 32) (4.50 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_b'].value of shape (18, 2, 32, 4096) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['linear'].value of shape (18, 4096, 1024) (144.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_a'].value of shape (18, 4096, 32) (9.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (108.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value of shape (18, 1024, 3072) (108.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['demo_image_comp']['in_proj']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.215 [I] Sharding .params['demo_image_comp']['layers']['l0']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l0']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.216 [I] Sharding .params['demo_image_comp']['layers']['l1']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l1']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l1']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l2']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l3']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.217 [I] Sharding .params['demo_image_comp']['layers']['l3']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['layers']['l3']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['demo_image_comp']['out_proj']['kernel'].value of shape (1024, 2048) (8.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.218 [I] Sharding .params['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_a'].value of shape (18, 8, 256, 32) (4.50 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_b'].value of shape (18, 8, 32, 1024) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_a'].value of shape (18, 2, 1, 1024, 32) (4.50 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_a'].value of shape (18, 8, 1024, 32) (18.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_b'].value of shape (18, 8, 32, 256) (4.50 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.219 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_a'].value of shape (18, 2, 1024, 32) (4.50 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_b'].value of shape (18, 2, 32, 4096) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_a'].value of shape (18, 4096, 32) (9.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['in_proj']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.220 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l0']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l1']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.221 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l2']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.222 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['layers']['l3']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].mu['demo_image_comp']['out_proj']['kernel'].value of shape (1024, 2048) (8.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].mu['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].mu['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value of shape (27, 1152, 4304) (510.68 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value of shape (27, 4304, 1152) (510.68 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value of shape (27, 16, 72, 1152) (136.69 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value of shape (27, 1152, 16, 72) (136.69 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.223 [I] Sharding .opt_state[1][0].nu['PaliGemma']['img']['head']['kernel'].value of shape (1152, 2048) (9.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['embedder']['input_embedding'].value of shape (257152, 2048) (2009.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value of shape (18, 8, 256, 2048) (288.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_a'].value of shape (18, 8, 256, 32) (4.50 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_b'].value of shape (18, 8, 32, 1024) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value of shape (18, 2, 1, 2048, 256) (72.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_a'].value of shape (18, 2, 1, 1024, 32) (4.50 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value of shape (18, 8, 2048, 256) (288.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_a'].value of shape (18, 8, 1024, 32) (18.00 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_b'].value of shape (18, 8, 32, 256) (4.50 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value of shape (18, 2, 2048, 16384) (4608.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp']['linear'].value of shape (18, 16384, 2048) (2304.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_a'].value of shape (18, 2, 1024, 32) (4.50 MiB) along axis 2 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_b'].value of shape (18, 2, 32, 4096) (18.00 MiB) along axis 3 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_a'].value of shape (18, 4096, 32) (9.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.224 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['in_proj']['kernel'].value of shape (2048, 1024) (8.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l0']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.225 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l1']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l2']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['cross']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.226 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['cross']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['cross']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['cross']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['down']['kernel'].value of shape (4096, 1024) (16.00 MiB) along axis 0 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['self_attn']['k']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['self_attn']['o']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['self_attn']['q']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['self_attn']['v']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['layers']['l3']['up']['kernel'].value of shape (1024, 4096) (16.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['demo_image_comp']['out_proj']['kernel'].value of shape (1024, 2048) (8.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['time_mlp_in']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.227 [I] Sharding .opt_state[1][0].nu['time_mlp_out']['kernel'].value of shape (1024, 1024) (4.00 MiB) along axis 1 (270623:sharding.py:89)
+19:20:19.246 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fcca9045090> (270623:base_pytree_checkpoint_handler.py:334)
+19:20:19.310 [I] Restoring checkpoint from /high_perf_store3/users/fuhu/shared/models/pi05_base/params. (270623:checkpointer.py:298)
+19:20:27.115 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 1.6 GiB/s (total bytes: 12.5 GiB) (time elapsed: 7 seconds) (per-host) (270623:base_pytree_checkpoint_handler.py:114)
+19:20:27.115 [I] Finished restoring checkpoint in 7.81 seconds from /high_perf_store3/users/fuhu/shared/models/pi05_base/params. (270623:checkpointer.py:309)
+/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/_src/interpreters/mlir.py:1178: UserWarning: Some donated buffers were not usable: ShapedArray(float32[27,1152,4304]), ShapedArray(float32[27,4304,1152]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[27,16,72,1152]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[27,1152,16,72]), ShapedArray(float32[1152,2048]), ShapedArray(float32[257152,2048]), ShapedArray(float32[3072]), ShapedArray(float32[1024,3072]), ShapedArray(float32[18,8,256,2048]), ShapedArray(float32[18,8,256,1024]), ShapedArray(float32[18,2,1,2048,256]), ShapedArray(float32[18,2,1,1024,256]), ShapedArray(float32[18,8,2048,256]), ShapedArray(float32[18,8,1024,256]), ShapedArray(float32[18,2,2048,16384]), ShapedArray(float32[18,16384,2048]), ShapedArray(float32[18,2,1024,4096]), ShapedArray(float32[18,4096,1024]), ShapedArray(float32[18,3072]), ShapedArray(float32[18,1024,3072]), ShapedArray(float32[18,3072]), ShapedArray(float32[18,1024,3072]).
+See an explanation at https://jax.readthedocs.io/en/latest/faq.html#buffer-donation.
+  warnings.warn("Some donated buffers were not usable:"
+19:20:37.868 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (2048,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@bfloat16
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_a'].value: (18, 8, 256, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_b'].value: (18, 8, 32, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_a'].value: (18, 2, 1, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_b'].value: (18, 2, 1, 32, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_a'].value: (18, 8, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_b'].value: (18, 8, 32, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_a'].value: (18, 2, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_b'].value: (18, 2, 32, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_a'].value: (18, 4096, 32)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_b'].value: (18, 32, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@bfloat16
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['demo_image_comp']['cam'].value: (1, 1024)@float32
+['demo_image_comp']['in_proj']['bias'].value: (1024,)@float32
+['demo_image_comp']['in_proj']['kernel'].value: (2048, 1024)@float32
+['demo_image_comp']['layers']['l0']['cross']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['cross']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['cross']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['cross']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['cross']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['cross']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['cross']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['cross']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['down']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['down']['kernel'].value: (4096, 1024)@float32
+['demo_image_comp']['layers']['l0']['ln_c']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_c']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_m']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_m']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_q']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_s']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['ln_s']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l0']['self_attn']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l0']['up']['bias'].value: (4096,)@float32
+['demo_image_comp']['layers']['l0']['up']['kernel'].value: (1024, 4096)@float32
+['demo_image_comp']['layers']['l1']['cross']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['cross']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['cross']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['cross']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['cross']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['cross']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['cross']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['cross']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['down']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['down']['kernel'].value: (4096, 1024)@float32
+['demo_image_comp']['layers']['l1']['ln_c']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_c']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_m']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_m']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_q']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_s']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['ln_s']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l1']['self_attn']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l1']['up']['bias'].value: (4096,)@float32
+['demo_image_comp']['layers']['l1']['up']['kernel'].value: (1024, 4096)@float32
+['demo_image_comp']['layers']['l2']['cross']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['cross']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['cross']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['cross']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['cross']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['cross']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['cross']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['cross']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['down']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['down']['kernel'].value: (4096, 1024)@float32
+['demo_image_comp']['layers']['l2']['ln_c']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_c']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_m']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_m']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_q']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_s']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['ln_s']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l2']['self_attn']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l2']['up']['bias'].value: (4096,)@float32
+['demo_image_comp']['layers']['l2']['up']['kernel'].value: (1024, 4096)@float32
+['demo_image_comp']['layers']['l3']['cross']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['cross']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['cross']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['cross']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['cross']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['cross']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['cross']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['cross']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['down']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['down']['kernel'].value: (4096, 1024)@float32
+['demo_image_comp']['layers']['l3']['ln_c']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_c']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_m']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_m']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_q']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_s']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['ln_s']['scale'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['k']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['k']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['o']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['o']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['q']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['q']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['v']['bias'].value: (1024,)@float32
+['demo_image_comp']['layers']['l3']['self_attn']['v']['kernel'].value: (1024, 1024)@float32
+['demo_image_comp']['layers']['l3']['up']['bias'].value: (4096,)@float32
+['demo_image_comp']['layers']['l3']['up']['kernel'].value: (1024, 4096)@float32
+['demo_image_comp']['ln_out']['bias'].value: (1024,)@float32
+['demo_image_comp']['ln_out']['scale'].value: (1024,)@float32
+['demo_image_comp']['out_proj']['bias'].value: (2048,)@float32
+['demo_image_comp']['out_proj']['kernel'].value: (1024, 2048)@float32
+['demo_image_comp']['pos'].value: (16, 1024)@float32
+['demo_image_comp']['query'].value: (64, 1024)@float32
+['time_mlp_in']['bias'].value: (1024,)@float32
+['time_mlp_in']['kernel'].value: (1024, 1024)@float32
+['time_mlp_out']['bias'].value: (1024,)@float32
+['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (270623:train.py:271)
+19:20:38.049 [I] Progress on: -/300 rate:- remaining:? elapsed:00:00 postfix:-                    (270623:tqdm_logging.py:154)
+Step 0: grad_norm=157.0691, loss=0.9668, param_norm=1818.5753, step_time=18.1206, peak_mem_gb=22.9739
+19:20:56.170 [I] Progress on: -/300 rate:- remaining:? elapsed:00:18 postfix:-                    (270623:tqdm_logging.py:154)
+19:21:07.642 [I] Progress on: 4.00it/300it rate:6.0s/it remaining:29:21 elapsed:00:29 postfix:-   (270623:tqdm_logging.py:154)
+19:21:20.507 [I] Progress on: 7.00it/300it rate:4.8s/it remaining:23:18 elapsed:00:42 postfix:-   (270623:tqdm_logging.py:154)
+19:21:33.527 [I] Progress on: 10.0it/300it rate:4.5s/it remaining:21:39 elapsed:00:55 postfix:-   (270623:tqdm_logging.py:154)
+19:21:46.546 [I] Progress on: 13.0it/300it rate:4.4s/it remaining:20:59 elapsed:01:08 postfix:-   (270623:tqdm_logging.py:154)
+19:22:02.288 [I] Progress on: 16.0it/300it rate:5.2s/it remaining:24:29 elapsed:01:24 postfix:-   (270623:tqdm_logging.py:154)
+19:22:13.492 [I] Progress on: 19.0it/300it rate:4.4s/it remaining:20:24 elapsed:01:35 postfix:-   (270623:tqdm_logging.py:154)
+19:22:26.508 [I] Progress on: 22.0it/300it rate:4.3s/it remaining:19:59 elapsed:01:48 postfix:-   (270623:tqdm_logging.py:154)
+19:22:39.523 [I] Progress on: 25.0it/300it rate:4.3s/it remaining:19:50 elapsed:02:01 postfix:-   (270623:tqdm_logging.py:154)
+19:22:52.533 [I] Progress on: 28.0it/300it rate:4.3s/it remaining:19:38 elapsed:02:14 postfix:-   (270623:tqdm_logging.py:154)
+19:23:05.546 [I] Progress on: 31.0it/300it rate:4.3s/it remaining:19:26 elapsed:02:27 postfix:-   (270623:tqdm_logging.py:154)
+19:23:19.614 [I] Progress on: 34.0it/300it rate:4.4s/it remaining:19:24 elapsed:02:41 postfix:-   (270623:tqdm_logging.py:154)
+19:23:32.622 [I] Progress on: 37.0it/300it rate:4.3s/it remaining:19:00 elapsed:02:54 postfix:-   (270623:tqdm_logging.py:154)
+19:23:45.641 [I] Progress on: 40.0it/300it rate:4.3s/it remaining:18:47 elapsed:03:07 postfix:-   (270623:tqdm_logging.py:154)
+19:23:58.653 [I] Progress on: 43.0it/300it rate:4.3s/it remaining:18:34 elapsed:03:20 postfix:-   (270623:tqdm_logging.py:154)
+19:24:11.667 [I] Progress on: 46.0it/300it rate:4.3s/it remaining:18:21 elapsed:03:33 postfix:-   (270623:tqdm_logging.py:154)
+19:24:23.034 [I] Progress on: 48.0it/300it rate:5.1s/it remaining:21:36 elapsed:03:44 postfix:-   (270623:tqdm_logging.py:154)
+Step 50: grad_norm=8.0948, loss=0.2597, param_norm=1818.5782, step_time=4.3988, peak_mem_gb=22.9739
+19:24:36.111 [I] Progress on: 50.0it/300it rate:4.4s/it remaining:18:08 elapsed:03:58 postfix:-   (270623:tqdm_logging.py:154)
+19:24:47.317 [I] Progress on: 54.0it/300it rate:4.3s/it remaining:17:27 elapsed:04:09 postfix:-   (270623:tqdm_logging.py:154)
+19:25:00.330 [I] Progress on: 57.0it/300it rate:4.3s/it remaining:17:27 elapsed:04:22 postfix:-   (270623:tqdm_logging.py:154)
+19:25:13.337 [I] Progress on: 60.0it/300it rate:4.3s/it remaining:17:18 elapsed:04:35 postfix:-   (270623:tqdm_logging.py:154)
+19:25:26.348 [I] Progress on: 63.0it/300it rate:4.3s/it remaining:17:07 elapsed:04:48 postfix:-   (270623:tqdm_logging.py:154)
+19:25:40.247 [I] Progress on: 66.0it/300it rate:4.4s/it remaining:16:58 elapsed:05:02 postfix:-   (270623:tqdm_logging.py:154)
+19:25:53.252 [I] Progress on: 69.0it/300it rate:4.3s/it remaining:16:39 elapsed:05:15 postfix:-   (270623:tqdm_logging.py:154)
+19:26:06.263 [I] Progress on: 72.0it/300it rate:4.3s/it remaining:16:27 elapsed:05:28 postfix:-   (270623:tqdm_logging.py:154)
+19:26:19.270 [I] Progress on: 75.0it/300it rate:4.3s/it remaining:16:15 elapsed:05:41 postfix:-   (270623:tqdm_logging.py:154)
+19:26:32.277 [I] Progress on: 78.0it/300it rate:4.3s/it remaining:16:02 elapsed:05:54 postfix:-   (270623:tqdm_logging.py:154)
+19:26:43.680 [I] Progress on: 80.0it/300it rate:5.2s/it remaining:18:53 elapsed:06:05 postfix:-   (270623:tqdm_logging.py:154)
+19:26:54.880 [I] Progress on: 83.0it/300it rate:4.4s/it remaining:15:44 elapsed:06:16 postfix:-   (270623:tqdm_logging.py:154)
+19:27:07.891 [I] Progress on: 86.0it/300it rate:4.3s/it remaining:15:27 elapsed:06:29 postfix:-   (270623:tqdm_logging.py:154)
+19:27:20.900 [I] Progress on: 89.0it/300it rate:4.3s/it remaining:15:14 elapsed:06:42 postfix:-   (270623:tqdm_logging.py:154)
+19:27:33.907 [I] Progress on: 92.0it/300it rate:4.3s/it remaining:15:01 elapsed:06:55 postfix:-   (270623:tqdm_logging.py:154)
+19:27:46.916 [I] Progress on: 95.0it/300it rate:4.3s/it remaining:14:48 elapsed:07:08 postfix:-   (270623:tqdm_logging.py:154)
+19:28:00.920 [I] Progress on: 98.0it/300it rate:4.4s/it remaining:14:42 elapsed:07:22 postfix:-   (270623:tqdm_logging.py:154)
+Step 100: grad_norm=0.4293, loss=0.1084, param_norm=1818.5909, step_time=4.3927, peak_mem_gb=22.9739
+19:28:15.746 [I] Progress on: 100it/300it rate:4.4s/it remaining:14:39 elapsed:07:37 postfix:-    (270623:tqdm_logging.py:154)
+19:28:26.955 [I] Progress on: 104it/300it rate:4.3s/it remaining:13:54 elapsed:07:48 postfix:-    (270623:tqdm_logging.py:154)
+19:28:39.970 [I] Progress on: 107it/300it rate:4.3s/it remaining:13:51 elapsed:08:01 postfix:-    (270623:tqdm_logging.py:154)
+19:28:52.981 [I] Progress on: 110it/300it rate:4.3s/it remaining:13:42 elapsed:08:14 postfix:-    (270623:tqdm_logging.py:154)
+19:29:04.366 [I] Progress on: 112it/300it rate:5.1s/it remaining:16:07 elapsed:08:26 postfix:-    (270623:tqdm_logging.py:154)
+19:29:15.566 [I] Progress on: 115it/300it rate:4.3s/it remaining:13:24 elapsed:08:37 postfix:-    (270623:tqdm_logging.py:154)
+19:29:28.580 [I] Progress on: 118it/300it rate:4.3s/it remaining:13:08 elapsed:08:50 postfix:-    (270623:tqdm_logging.py:154)
+19:29:41.591 [I] Progress on: 121it/300it rate:4.3s/it remaining:12:56 elapsed:09:03 postfix:-    (270623:tqdm_logging.py:154)
+19:29:54.603 [I] Progress on: 124it/300it rate:4.3s/it remaining:12:43 elapsed:09:16 postfix:-    (270623:tqdm_logging.py:154)
+19:30:07.613 [I] Progress on: 127it/300it rate:4.3s/it remaining:12:30 elapsed:09:29 postfix:-    (270623:tqdm_logging.py:154)
+19:30:21.722 [I] Progress on: 130it/300it rate:4.4s/it remaining:12:25 elapsed:09:43 postfix:-    (270623:tqdm_logging.py:154)
+19:30:34.728 [I] Progress on: 133it/300it rate:4.3s/it remaining:12:04 elapsed:09:56 postfix:-    (270623:tqdm_logging.py:154)
+19:30:47.741 [I] Progress on: 136it/300it rate:4.3s/it remaining:11:51 elapsed:10:09 postfix:-    (270623:tqdm_logging.py:154)
+19:31:00.754 [I] Progress on: 139it/300it rate:4.3s/it remaining:11:38 elapsed:10:22 postfix:-    (270623:tqdm_logging.py:154)
+19:31:13.766 [I] Progress on: 142it/300it rate:4.3s/it remaining:11:25 elapsed:10:35 postfix:-    (270623:tqdm_logging.py:154)
+19:31:25.225 [I] Progress on: 144it/300it rate:5.2s/it remaining:13:26 elapsed:10:47 postfix:-    (270623:tqdm_logging.py:154)
+19:31:36.433 [I] Progress on: 147it/300it rate:4.4s/it remaining:11:06 elapsed:10:58 postfix:-    (270623:tqdm_logging.py:154)
+19:31:49.455 [I] Progress on: 150it/300it rate:4.3s/it remaining:10:50 elapsed:11:11 postfix:-    (270623:tqdm_logging.py:154)
+Step 150: grad_norm=0.3098, loss=0.0991, param_norm=1818.5994, step_time=4.3971, peak_mem_gb=22.9739
+19:32:02.484 [I] Progress on: 153it/300it rate:4.2s/it remaining:10:21 elapsed:11:24 postfix:-    (270623:tqdm_logging.py:154)
+19:32:15.494 [I] Progress on: 156it/300it rate:4.3s/it remaining:10:18 elapsed:11:37 postfix:-    (270623:tqdm_logging.py:154)
+19:32:28.508 [I] Progress on: 159it/300it rate:4.3s/it remaining:10:09 elapsed:11:50 postfix:-    (270623:tqdm_logging.py:154)
+19:32:42.521 [I] Progress on: 162it/300it rate:4.4s/it remaining:10:02 elapsed:12:04 postfix:-    (270623:tqdm_logging.py:154)
+19:32:55.523 [I] Progress on: 165it/300it rate:4.3s/it remaining:09:44 elapsed:12:17 postfix:-    (270623:tqdm_logging.py:154)
+19:33:08.535 [I] Progress on: 168it/300it rate:4.3s/it remaining:09:32 elapsed:12:30 postfix:-    (270623:tqdm_logging.py:154)
+19:33:21.544 [I] Progress on: 171it/300it rate:4.3s/it remaining:09:19 elapsed:12:43 postfix:-    (270623:tqdm_logging.py:154)
+19:33:34.554 [I] Progress on: 174it/300it rate:4.3s/it remaining:09:06 elapsed:12:56 postfix:-    (270623:tqdm_logging.py:154)
+19:33:45.967 [I] Progress on: 176it/300it rate:5.2s/it remaining:10:39 elapsed:13:07 postfix:-    (270623:tqdm_logging.py:154)
+19:33:57.167 [I] Progress on: 179it/300it rate:4.4s/it remaining:08:46 elapsed:13:19 postfix:-    (270623:tqdm_logging.py:154)
+19:34:10.177 [I] Progress on: 182it/300it rate:4.3s/it remaining:08:31 elapsed:13:32 postfix:-    (270623:tqdm_logging.py:154)
+19:34:23.189 [I] Progress on: 185it/300it rate:4.3s/it remaining:08:18 elapsed:13:45 postfix:-    (270623:tqdm_logging.py:154)
+19:34:36.199 [I] Progress on: 188it/300it rate:4.3s/it remaining:08:05 elapsed:13:58 postfix:-    (270623:tqdm_logging.py:154)
+19:34:49.209 [I] Progress on: 191it/300it rate:4.3s/it remaining:07:52 elapsed:14:11 postfix:-    (270623:tqdm_logging.py:154)
+19:35:03.278 [I] Progress on: 194it/300it rate:4.4s/it remaining:07:44 elapsed:14:25 postfix:-    (270623:tqdm_logging.py:154)
+19:35:16.283 [I] Progress on: 197it/300it rate:4.3s/it remaining:07:26 elapsed:14:38 postfix:-    (270623:tqdm_logging.py:154)
+19:35:29.297 [I] Progress on: 200it/300it rate:4.3s/it remaining:07:13 elapsed:14:51 postfix:-    (270623:tqdm_logging.py:154)
+Step 200: grad_norm=0.2592, loss=0.0906, param_norm=1818.6040, step_time=4.3969, peak_mem_gb=22.9739
+19:35:42.322 [I] Progress on: 203it/300it rate:4.2s/it remaining:06:49 elapsed:15:04 postfix:-    (270623:tqdm_logging.py:154)
+19:35:55.331 [I] Progress on: 206it/300it rate:4.3s/it remaining:06:44 elapsed:15:17 postfix:-    (270623:tqdm_logging.py:154)
+19:36:06.690 [I] Progress on: 208it/300it rate:5.1s/it remaining:07:51 elapsed:15:28 postfix:-    (270623:tqdm_logging.py:154)
+19:36:17.889 [I] Progress on: 211it/300it rate:4.3s/it remaining:06:26 elapsed:15:39 postfix:-    (270623:tqdm_logging.py:154)
+19:36:30.902 [I] Progress on: 214it/300it rate:4.3s/it remaining:06:12 elapsed:15:52 postfix:-    (270623:tqdm_logging.py:154)
+19:36:43.912 [I] Progress on: 217it/300it rate:4.3s/it remaining:05:59 elapsed:16:05 postfix:-    (270623:tqdm_logging.py:154)
+19:36:56.925 [I] Progress on: 220it/300it rate:4.3s/it remaining:05:46 elapsed:16:18 postfix:-    (270623:tqdm_logging.py:154)
+19:37:09.931 [I] Progress on: 223it/300it rate:4.3s/it remaining:05:33 elapsed:16:31 postfix:-    (270623:tqdm_logging.py:154)
+19:37:23.811 [I] Progress on: 226it/300it rate:4.4s/it remaining:05:21 elapsed:16:45 postfix:-    (270623:tqdm_logging.py:154)
+19:37:36.816 [I] Progress on: 229it/300it rate:4.3s/it remaining:05:07 elapsed:16:58 postfix:-    (270623:tqdm_logging.py:154)
+19:37:49.828 [I] Progress on: 232it/300it rate:4.3s/it remaining:04:54 elapsed:17:11 postfix:-    (270623:tqdm_logging.py:154)
+19:38:02.839 [I] Progress on: 235it/300it rate:4.3s/it remaining:04:41 elapsed:17:24 postfix:-    (270623:tqdm_logging.py:154)
+19:38:15.846 [I] Progress on: 238it/300it rate:4.3s/it remaining:04:28 elapsed:17:37 postfix:-    (270623:tqdm_logging.py:154)
+19:38:27.198 [I] Progress on: 240it/300it rate:5.1s/it remaining:05:08 elapsed:17:49 postfix:-    (270623:tqdm_logging.py:154)
+19:38:38.399 [I] Progress on: 243it/300it rate:4.3s/it remaining:04:07 elapsed:18:00 postfix:-    (270623:tqdm_logging.py:154)
+19:38:51.412 [I] Progress on: 246it/300it rate:4.3s/it remaining:03:53 elapsed:18:13 postfix:-    (270623:tqdm_logging.py:154)
+19:39:04.422 [I] Progress on: 249it/300it rate:4.3s/it remaining:03:41 elapsed:18:26 postfix:-    (270623:tqdm_logging.py:154)
+Step 250: grad_norm=0.2703, loss=0.0887, param_norm=1818.6063, step_time=4.3893, peak_mem_gb=22.9739
+19:39:14.914 [I] Progress on: 250it/300it rate:4.3s/it remaining:03:36 elapsed:18:36 postfix:-    (270623:tqdm_logging.py:154)
+19:39:26.125 [I] Progress on: 254it/300it rate:4.3s/it remaining:03:15 elapsed:18:48 postfix:-    (270623:tqdm_logging.py:154)
+19:39:37.542 [I] Progress on: 256it/300it rate:5.1s/it remaining:03:45 elapsed:18:59 postfix:-    (270623:tqdm_logging.py:154)
+19:39:48.746 [I] Progress on: 259it/300it rate:4.3s/it remaining:02:57 elapsed:19:10 postfix:-    (270623:tqdm_logging.py:154)
+19:40:01.756 [I] Progress on: 262it/300it rate:4.3s/it remaining:02:44 elapsed:19:23 postfix:-    (270623:tqdm_logging.py:154)
+19:40:14.766 [I] Progress on: 265it/300it rate:4.3s/it remaining:02:31 elapsed:19:36 postfix:-    (270623:tqdm_logging.py:154)
+19:40:27.772 [I] Progress on: 268it/300it rate:4.3s/it remaining:02:18 elapsed:19:49 postfix:-    (270623:tqdm_logging.py:154)
+19:40:40.783 [I] Progress on: 271it/300it rate:4.3s/it remaining:02:05 elapsed:20:02 postfix:-    (270623:tqdm_logging.py:154)
+19:40:54.706 [I] Progress on: 274it/300it rate:4.4s/it remaining:01:53 elapsed:20:16 postfix:-    (270623:tqdm_logging.py:154)
+19:41:07.710 [I] Progress on: 277it/300it rate:4.3s/it remaining:01:39 elapsed:20:29 postfix:-    (270623:tqdm_logging.py:154)
+19:41:20.722 [I] Progress on: 280it/300it rate:4.3s/it remaining:01:26 elapsed:20:42 postfix:-    (270623:tqdm_logging.py:154)
+19:41:33.731 [I] Progress on: 283it/300it rate:4.3s/it remaining:01:13 elapsed:20:55 postfix:-    (270623:tqdm_logging.py:154)
+19:41:46.738 [I] Progress on: 286it/300it rate:4.3s/it remaining:01:00 elapsed:21:08 postfix:-    (270623:tqdm_logging.py:154)
+19:41:58.125 [I] Progress on: 288it/300it rate:5.1s/it remaining:01:01 elapsed:21:20 postfix:-    (270623:tqdm_logging.py:154)
+19:42:09.324 [I] Progress on: 291it/300it rate:4.3s/it remaining:00:39 elapsed:21:31 postfix:-    (270623:tqdm_logging.py:154)
+19:42:22.334 [I] Progress on: 294it/300it rate:4.3s/it remaining:00:25 elapsed:21:44 postfix:-    (270623:tqdm_logging.py:154)
+19:42:35.344 [I] Progress on: 297it/300it rate:4.3s/it remaining:00:13 elapsed:21:57 postfix:-    (270623:tqdm_logging.py:154)
+19:42:48.372 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (270623:checkpoint_manager.py:1987)
+19:42:48.373 [I] [process=0] Saving checkpoint at step 299                                        (270623:checkpoint_manager.py:1408)
+19:42:48.373 [I] [process=0] Started async saving checkpoint to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299. (270623:async_checkpointer.py:439)
+19:42:48.374 [I] Using ThreadSafeKeyValueSignalingClient                                          (270623:signaling_client.py:332)
+19:42:48.399 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0 (270623:atomicity.py:144)
+19:42:48.403 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1795981368401179461, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={"item_handlers": null, "metrics": {}, "performance_metrics": {}, "init_timestamp_nsecs": 1795981368401179461, "commit_timestamp_nsecs": null, "custom_metadata": {}} to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (270623:checkpoint.py:186)
+19:42:48.404 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (270623:atomicity.py:144)
+19:42:48.408 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 (270623:atomicity.py:144)
+19:42:48.413 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (270623:atomicity.py:144)
+19:42:48.512 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (270623:replica_slices.py:341)
+19:42:53.647 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (270623:replica_slices.py:341)
+19:42:53.899 [I] [process=0][thread=array_type_handler] Wrote 182 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (270623:array_metadata_store.py:198)
+19:42:59.103 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 1.1 GiB/s (total bytes: 12.0 GiB) (time elapsed: 10 seconds) (per-host) (270623:base_pytree_checkpoint_handler.py:114)
+19:42:59.109 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.1 GiB/s (total bytes: 22.5 GiB) (time elapsed: 10 seconds) (per-host) (270623:base_pytree_checkpoint_handler.py:114)
+19:42:59.142 [I] [process=0][thread=async_save] Background save thread started.                   (270623:async_checkpointer.py:77)
+19:42:59.143 [I] Finished blocking save in 10.77 seconds. Continuing to save asynchronously to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299. (270623:async_checkpointer.py:548)
+19:42:59.144 [I] [process=0][thread=MainThread][step=299] Starting CheckpointManager Save Finalize thread=save_finalize (270623:checkpoint_manager.py:1453)
+19:42:59.145 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (270623:async_checkpointer.py:258)
+19:42:59.147 [I] {'step': 299, 'event_type': 'save', 'directory': '/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1795981368.372842, 'wait_for_prev_duration_secs': 0.00013947486877441406, 'checkpointer_blocking_start_time': 1795981368.3732848, 'checkpointer_blocking_duration_secs': 10.771270990371704, 'get_old_steps_start_time': 1795981379.14459, 'get_old_steps_duration_secs': 6.67572021484375e-06, 'checkpoint_manager_blocking_start_time': 1795981368.37271, 'checkpoint_manager_blocking_duration_secs': 10.77500057220459} (270623:standard_logger.py:34)
+19:42:59.149 [I] Progress on: 300it/300it rate:7.6s/it remaining:00:00 elapsed:22:21 postfix:-    (270623:tqdm_logging.py:154)
+19:42:59.151 [I] Progress on: 300it/300it rate:7.6s/it remaining:00:00 elapsed:22:21 postfix:-    (270623:tqdm_logging.py:154)
+19:42:59.152 [I] Waiting for checkpoint manager to finish                                         (270623:train.py:299)
+19:42:59.152 [I] [process=0][thread=MainThread][step=299][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (270623:checkpoint_manager.py:1998)
+19:42:59.618 [I] [process=0][thread=array_type_handler] Wrote 345 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3/array_metadatas/process_0 (270623:array_metadata_store.py:198)
+19:43:05.430 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 723.1 MiB/s (total bytes: 12.0 GiB) (time elapsed: 17 seconds) (per-host) (270623:base_pytree_checkpoint_handler.py:114)
+19:43:05.837 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 1.3 GiB/s (total bytes: 22.5 GiB) (time elapsed: 17 seconds) (per-host) (270623:base_pytree_checkpoint_handler.py:114)
+19:43:05.838 [I] [process=0][thread=async_save] 5 Handler Commit operations completed.            (270623:async_checkpointer.py:87)
+19:43:05.838 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1795981368401179461, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (270623:checkpoint.py:226)
+19:43:05.839 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/assets (270623:atomicity.py:289)
+19:43:05.841 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler', 'train_state': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1795981368401179461, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (270623:checkpoint.py:245)
+19:43:05.842 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (270623:array_metadata_store.py:362)
+19:43:05.859 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/train_state.orbax-checkpoint-tmp-3 to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/train_state (270623:atomicity.py:289)
+19:43:05.861 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (270623:array_metadata_store.py:362)
+19:43:05.871 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0/params (270623:atomicity.py:289)
+19:43:05.871 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299.orbax-checkpoint-tmp-0 to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299 (270623:atomicity.py:289)
+19:43:05.872 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299`. (270623:atomicity.py:573)
+19:43:05.872 [I] Finished asynchronous save (blocking + background) in 17.50 seconds to /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/smoke/299 (270623:async_checkpointer.py:412)
+19:43:05.872 [I] [process=0][thread=async_save] Background save thread done.                      (270623:async_checkpointer.py:143)
+19:43:05.872 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (270623:async_checkpointer.py:266)
+19:43:05.872 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (270623:async_checkpointer.py:276)
+19:43:05.872 [I] [process=0][thread=save_finalize][step=299] CheckpointManager Save Finalize is syncing with other hosts... (270623:checkpoint_manager.py:2095)
+19:43:05.872 [I] [process=0][thread=save_finalize][step=299] CheckpointManager Save Finalize is done on all hosts. (270623:checkpoint_manager.py:2110)
+19:43:05.872 [I] [process=0][thread=MainThread][step=299][wait_until_finished] Done waiting for Save Finalize thread (save_finalize) running at step=299. (270623:checkpoint_manager.py:2010)

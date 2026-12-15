@@ -1,0 +1,74 @@
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      node distance=7mm and 5mm,
+      box/.style={draw=black!55, rounded corners=2pt, align=center, inner sep=2pt, text width=#1, minimum height=12.5mm},
+      arr/.style={-{Stealth[length=1.6mm]}, semithick, black!70}]
+    \node[box=27mm, fill=blue!6] (demo) {\textbf{Demonstration $D$}\\of a new task: human or\\robot video and wrist\\trajectory};
+    \node[box=33mm, fill=green!8, right=of demo] (seg) {\textbf{Subgoal critic} (\cref{sec:critic})\\$f=\phi(o_t,a_{t:t+H})^{\top}\psi(g)$\\splits $D$ into subgoals\\$g_1,\dots,g_M$};
+    \node[box=41mm, fill=blue!6, right=of seg] (dblock) {\textbf{Demonstration block}, once per task\\8 subgoal keyframes,\\wrist trajectory (128 steps),\\embodiment tag};
+    \node[box=27mm, fill=orange!10, below=of demo] (att) {\textbf{Attempt $k$}\\from the same\\initial state, neutral\\instruction};
+    \node[box=33mm, fill=green!8, below=of seg] (prog) {\textbf{Progress} $p_t$ toward $g_{1:M}$\\ends the attempt on\\success, time limit, or no\\progress for $W$ steps};
+    \node[box=41mm, fill=orange!10, below=of dblock] (hblock) {\textbf{Summary} $\sigma_k$, once per attempt\\outcome, subgoal reached,\\progress curve, 3 keyframes,\\stuck action chunk, EE path};
+    \path (dblock.east) -- (hblock.east) coordinate[midway] (mid);
+    \node[box=37mm, fill=gray!10, right=8mm of mid, anchor=west, minimum height=16mm] (pol) {\textbf{Policy}: \pifive{} + context expert\\block-causal attention over\\$[D]\,[\sigma_1]\cdots[\sigma_{k-1}]\,[o_t,\ell,s_t]$\\flow-matching action expert\\$\Rightarrow a_{t:t+H}$};
+    \draw[arr] (demo) -- (seg);
+    \draw[arr] (seg) -- (dblock);
+    \draw[arr] (att) -- (prog);
+    \draw[arr] (prog) -- (hblock);
+    \draw[arr, dashed] (seg) -- node[right, font=\tiny] {subgoals as goals} (prog);
+    \draw[arr] (dblock.east) -- ++(3mm,0) |- ([yshift=2mm]pol.west);
+    \draw[arr] (hblock.east) -- ++(3mm,0) |- ([yshift=-2mm]pol.west);
+    \draw[arr] (pol.south) |- ([yshift=-3.5mm]att.south) node[pos=0.72, below, font=\tiny] {execute; if the attempt fails, reset to the same initial state and set $k\leftarrow k+1$ (at most $K=4$)} -- (att.south);
+  \end{tikzpicture}
+  \caption{\textbf{Watch once, try again.} The critic segments one demonstration of a new task into subgoals, which give the keyframes of the demonstration block and the goals for tracking progress. Every attempt starts from the same initial state; a failed attempt is summarized into $\sigma_k$ and appended to the history. Context blocks are encoded once and cached, so the cost per action chunk within an attempt is that of ContextFlow.}
+  \label{fig:method}
+\end{figure*}
+
+\Cref{fig:method} shows the test-time loop. The critic (\cref{sec:critic}) splits the demonstration into subgoals, and the policy (\cref{sec:policy}) encodes it once.
+In attempt $k$ the policy acts on the demonstration, the summaries $\sigma_1,\dots,\sigma_{k-1}$ and the current observation, and the critic ends the attempt on success, at the time limit, or when the highest progress so far has not increased for $W$ steps. The scene is then reset to the same initial state, up to $K=4$ attempts.
+What the policy learns to do with these inputs depends on the training data (\cref{sec:data}).
+
+\subsection{Demonstration-subgoal critic}
+\label{sec:critic}
+
+The critic scores a state and an action chunk against a goal image, $f(o_t,a_{t:t+H},g)=\phi(o_t,a_{t:t+H})^{\top}\psi(g)$. $\phi$ reads frozen SigLIP features \citep{zhai2023siglip} of the head-mounted and wrist cameras, the proprioceptive state and the action chunk; $\psi$ reads a goal frame in which the executor is masked out.
+It is trained with (1)~the InfoNCE loss of contrastive RL \citep{eysenbach2022crl}, with positives $\Delta\sim\mathrm{Geom}(1-\gamma)$ steps later in the same trajectory ($\gamma=0.99$, about 10\,s at 10\,Hz) and negatives from other trajectories in the batch; (2)~the next subgoal-boundary frame as an extra positive, so that $\psi$ is trained on the goals used at test time; (3)~an action-contrast term that classifies which of several action chunks executed from the same state reaches the next subgoal, using branched LIBERO rollouts with one original and five perturbed continuations per branch point \citep{minhao2026branch} and our own repeated attempts; (4)~a term that pulls together human and robot frames of the same task and subgoal; and (5)~a success head with the value target $\gamma^{T-t}r_T$, $r_T=\pm1$, of DGAC \citep{chen2026dgac}, trained on successes and failures.
+Robot frames are masked with the simulator's segmentation; for human frames we project the 25 hand joints of LIBERO-Ego with the recorded camera parameters and extend the mask along the forearm.
+
+At the optimum of the InfoNCE loss, $\exp f(s,a,g)$ is proportional to the discounted probability of reaching $g$ after taking $a$ in $s$, divided by the marginal probability of $g$ \citep{eysenbach2022crl}. With the demonstration's subgoal frames as $g$, $f$ therefore estimates how likely the current action chunk leads to the next subgoal, with no task-specific reward, and choosing the candidate with the highest $f$ is a one-step policy improvement toward that subgoal.
+We read out progress as $p_t=(m_t+\varphi_t)/M$, where $m_t$ is the number of subgoals whose score passed a threshold calibrated on training tasks and $\varphi_t\in[0,1)$ is the phase within the current subgoal; an attempt is stuck when $\max_{t'\le t}p_{t'}$ has not increased for $W$ steps.
+Subgoal labels for training come from the simulator: BDDL goal predicates evaluated on the recorded states of all 6,500 LIBERO demonstrations, split at the grasp (1 to 4 subgoals per task; 6,473 demonstrations satisfy the goal at their last step), and thumb--index pinches that align 1,989 of the 2,000 LIBERO-Ego demonstrations with the subgoals of their task (\cref{app:data}).
+Because a critic trained on data in which the demonstrator knows variables the learner cannot see may learn spurious action-outcome associations \citep{huang2026caucrl}, the action-contrast term never uses the expert data of the latent tasks.
+
+\subsection{Policy}
+\label{sec:policy}
+
+We build on our \pifive{} implementation of ContextFlow \citep{ding2026contextflow} in openpi \citep{openpi2025}: a context expert and the \pifive{} action expert share attention in every layer, Perceiver-style compressors \citep{jaegle2021perceiver} turn the demonstration into tokens, and the demonstration block is cached.
+The context expert is initialized randomly as in \cfs{}, because the variant initialized from \pifive{} ignored its demonstration in every setting we tried (\cref{sec:diagnosis}).
+
+\paragraph{Demonstration block.} Eight frames at the subgoal boundaries found by the critic (ContextFlow takes eight uniformly spaced frames), a trajectory stream with the 6-DoF wrist or end-effector pose and the gripper opening in the robot's base frame, resampled to 128 steps, and an embodiment tag. For a human the stream is computed from the LIBERO-Ego hand joints (pinch point, palm orientation, thumb--index distance), for a robot from its end-effector pose and gripper state. Both use the same representation, so the human hand never has to be retargeted to the gripper.
+
+\paragraph{History block.} Each attempt contributes about 60--110 tokens: the outcome, the index of the subgoal at which it stopped, a 16-point progress curve, three keyframes around the stall, the action chunk executed when it got stuck, and 16-point commanded and achieved end-effector paths, from which a rotated action frame can be inferred. At most three attempts are kept. During training the subgoal indices also come from the critic rather than from the simulator, so that training and test inputs match.
+
+\paragraph{Attention and cost.} The token order is $[D]\,[\sigma_1]\cdots[\sigma_{k-1}]\,[o_t,\ell,s_t]\,[\text{actions}]$, with bidirectional attention within a block and causal attention across blocks, so context blocks never see the current block. $D$ is encoded once per task and $\sigma_j$ once per attempt, and within an attempt the cost per action chunk is that of ContextFlow: on one H20 GPU, caching the demonstration takes 103.2\,ms per task and an action chunk takes 122.1\,ms with the cache, 222.1\,ms without it, and 114.4\,ms for \pifive{} without a demonstration. Optionally, the context is dropped with probability 0.2--0.3 during training, which allows classifier-free guidance on the context at test time, $v=v(\varnothing)+w\,(v(C)-v(\varnothing))$.
+
+\subsection{Training data in which the context is necessary}
+\label{sec:data}
+
+\paragraph{Demonstrations (A).}
+Half of the samples replace the instruction by a fixed neutral sentence.
+Batches are grouped by scene into \emph{counterfactual context pairs}, samples with nearly identical observations but different demonstrations and target actions, so that the demonstration must be read to know which object to take and where to put it. Such groups exist among the ten LIBERO-Goal tasks, which share one scene, among LIBERO-90 and LIBERO-10 tasks that share scenes, and in LIBERO-Gen Combination \citep{patel2026bpp}, whose 164 training tasks combine which bowl to pick and where to place it; these sources also provide task diversity.
+The context is a human (LIBERO-Ego) or robot demonstration, and the target is a robot trajectory of the same task from another initial state; 20--30\% of the samples are plain behaviour cloning, which preserves the training tasks.
+Counterfactual pairs make the identity of the target necessary, but not the current object positions when demonstration and test layouts coincide; the layout perturbations of \cref{sec:diagnosis} test for replay.
+
+\paragraph{Histories (B).}
+\emph{LIBERO-Latent} makes the history most clearly necessary. In \textbf{L1 (hidden goal)}, several LIBERO-Goal tasks share the scene and the object but not the goal, e.g.\ the bowl goes to the stove, the top of the cabinet or the plate ($N=3$; \cref{tab:latent_groups}); the instruction is neutral, only the hidden goal counts as success, and the expert is B0, \pifive{} fine-tuned with instructions on the 36 training tasks of \cref{sec:protocol} (all ten LIBERO-Goal tasks among them), given the true instruction. In \textbf{L2 (rotated action frame)}, every scene has a fixed angle $\theta$, the executed translation becomes $R_z(\theta)\Delta p$, and the expert acts with $R_z(-\theta)\,a_{\text{B0}}$; $\theta$ comes from the range in which B0 falls to 30--50\% success, and test angles are unseen. Histories first come from experts that pick a wrong goal or ignore the rotation, later from the policy itself.
+\emph{Own attempts with corrections.} We run $K$ attempts per initial state and store all simulator states. Targets are the actions of a successful attempt of the same scene at the same progress, and corrections in the style of DGAC \citep{chen2026dgac}: where the critic detects a stall, we restore the state, sample 8 action chunks while mixing the velocity fields of the current context and of a retrieved successful context with $w\sim\mathcal{U}(0.1,1)$, execute each and let the policy finish, and keep the best by outcome and progress. The simulator replaces DGAC's learned dynamics model.
+\emph{External failures} \citep{gxllll2026failure}, with initial states recovered from first frames, enter histories as failed attempts. The history is dropped with probability 0.2--0.3, and the data of (A) stay in the mixture.
+
+\paragraph{Training stages.} S0 builds one data format with subgoal boundaries, per-frame progress and attempt, scene and embodiment indices; S1 trains the critic, which must pass the tests of \cref{sec:exp_critic}; S2 trains the policy for (A); S3 adds the history block and the data for (B), starting from S2 or from B0; S4 trains the joint model with a second round of on-policy attempts.

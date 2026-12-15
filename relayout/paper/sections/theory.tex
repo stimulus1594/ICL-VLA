@@ -1,0 +1,60 @@
+\section{Why replay is the optimum: layout necessity}
+\label{sec:theory}
+
+\paragraph{Setting.}
+A training sample consists of a demonstration $C$ of task $m$ recorded in object layout $z_C$, and a target: the current observation $o$, the proprioceptive state $s$ and the expert's action chunk $a$ in layout $z$.
+The policy is trained by flow matching \citep{lipman2023flow}: with noise $\varepsilon$, time $\tau$, noisy chunk $x_\tau$ and target velocity $u$ (a fixed linear combination of $a$ and $\varepsilon$), it minimises $\mathcal{L}(v)=\E\,\|v(x_\tau,\tau,o,s,C)-u\|^2$, whose minimiser is $v^\star=\E[u\mid x_\tau,\tau,o,s,C]$.
+
+\begin{definition}[Layout necessity]
+  The layout necessity of a training distribution is the excess loss of the best predictor that does not see the current observation,
+  \begin{align*}
+    \NL \;&=\; \min_{f(x_\tau,\tau,s,C)}\mathcal{L}(f)-\mathcal{L}(v^\star)\\
+    &=\; \E\bigl\|v^\star-\E[u\mid x_\tau,\tau,s,C]\bigr\|^2 .
+  \end{align*}
+\end{definition}
+The second form is the variance decomposition: for any $f$ that ignores $o$, $\mathcal{L}(f)=\mathcal{L}(v^\star)+\E\|v^\star-f\|^2$.
+$\NL$ is the training signal that rewards looking at the scene; the \emph{context necessity}, the excess loss of the best predictor that ignores $C$, plays the same role for the demonstration.
+We assume that the expert's chunk depends on $(s,z,m)$ and independent noise, and that the observation renders $(s,z)$ with independent noise (App.~\ref{app:proofs}).
+
+\begin{proposition}[Coupled pairs make replay optimal]
+  \label{prop:coupled}
+  If the demonstration determines the task and the target's layout, $m=h(C)$ and $z=g(C)$ almost surely, then $\NL=0$: an image-blind predictor attains the minimum training loss.
+\end{proposition}
+Given $(s,C)$ the observation carries no information about $(u,x_\tau)$, so training cannot distinguish a policy that grounds the demonstrated task in the image from one that replays the demonstration from the proprioceptive state; which minimiser gradient descent finds is a matter of inductive bias \citep{damour2020underspecification,shah2020simplicity}.
+Under a test layout $z'\neq g(C)$ the image-blind minimiser still produces the expert's actions for the demonstrated layout.
+
+\begin{proposition}[Decoupled pairs make the image necessary]
+  \label{prop:decoupled}
+  If $m=h(C)$, the target's layout is independent of the demonstration given the task, $z\perp C\mid m$, and $z$ can be read from $o$, then
+  $\NL=\E\bigl[\operatorname{Var}\bigl(\E[u\mid x_\tau,\tau,s,z,m]\bigm| x_\tau,\tau,s,m\bigr)\bigr]$,
+  which is positive whenever the expert's velocity at visited states depends on the layout; every minimiser of $\mathcal{L}$ then depends on $o$.
+\end{proposition}
+Between the two cases, if $z=g(C)+\delta$ with a small jitter $\delta$ (in LIBERO, the spread of a task's initial states) and the expert's action is Lipschitz in the layout, $\NL=O(\E\|\delta\|^2)$: a policy can replay with a small training loss.
+
+\paragraph{Which input wins.}
+\Cref{prop:coupled} leaves a tie between replay and grounding, broken by how well each input is read.
+In a linear-Gaussian model of one coordinate (\cref{prop:linear}, App.~\ref{app:proofs}), where the demonstration reports the target's position up to the layout jitter $\sigma_\delta$ and the scene up to the error $\sigma_o$ of reading it from the image, the least-squares policy weighs the demonstration against the scene as $\sigma_o^2/\sigma_\delta^2$, and a share $p^\star\approx\sigma_o^2/2$ of decoupled pairs tips the balance.
+While a VLA's visual features are still being learned, reading positions from pixels is the harder problem, and LIBERO's few centimetres of jitter put the optimum on the replay side, where \cfs{} is.
+
+\paragraph{Which task.}
+Decoupling makes the scene necessary for \emph{where}; the demonstration then has to say \emph{what}, unless something else does. Write $\ell$ for the instruction and $\mathcal{N}_C=\min_{f(x_\tau,\tau,o,s,\ell)}\mathcal{L}(f)-\mathcal{L}(v^\star)$ for the context necessity.
+\begin{proposition}[Task-identifying scenes make the demonstration unnecessary]
+  \label{prop:scene}
+  If the target is independent of the demonstration given the task, $(x_\tau,\tau,u,o,s,\ell)\perp C\mid m$ (decoupled pairs), and the task can be read from the current scene or the instruction, $m=k(o,\ell)$, then $\mathcal{N}_C=0$: a predictor that ignores the demonstration attains the minimum training loss.
+\end{proposition}
+Every LIBERO-Object task has its own six objects, so on its pairs $m=k(o)$: a decoupled policy can read the task from the scene, and on a held-out task it will do the training task whose scene the current one resembles. Coupled pairs hide this, because replay is an equally good minimiser. Drawing the other objects of a scene independently of the task leaves $o$ consistent with several tasks and makes the demonstration necessary again when the instruction is withheld.
+
+\paragraph{Which object.}
+\Cref{prop:decoupled} forces every minimiser to locate the target in the image, but not by comparing the scene with the demonstration.
+Write the identity cues of an object (texture, colour, shape, the noun of the instruction) as $\phi$.
+If some cue $\phi_j$ of the target is a fixed function of the task, a policy that reads the task and detects the memorised value of $\phi_j$ in the scene is a minimiser; so is one that matches the demonstrated object against the scene, and only the second finds an object it never saw as a target.
+\begin{proposition}[Identity necessity]
+  \label{prop:identity}
+  Suppose that on a set of training pairs of probability $q>0$ the pairs are decoupled and every identity cue of every object is re-drawn per pair (shared by the pair's demonstration and scene, independent of the task), that the scene contains $n\ge2$ objects one of which is the target, and that acting towards a wrong object raises the loss by at least $c>0$. Then every predictor that locates the target from memorised cue values has excess loss at least $q\,c\,(1-1/n)$, so every minimiser compares the demonstration with the scene on these pairs. If one cue $\phi_j$ is not re-drawn and identifies the task's target, the memorised detector of $\phi_j$ is again a minimiser.
+\end{proposition}
+The proposition says what the data must randomise, not which minimiser gradient descent picks or whether matching learned on re-drawn cues applies to natural ones; the two-dimensional model answers both for its features (\cref{sec:toy}). (A least-squares version is \cref{prop:idlinear} in App.~\ref{app:proofs}.)
+Memorisation also works in the other direction: a cue that training shows only on distractors marks an object as not the target, and a held-out target that was a distractor in every training scene is avoided unless re-drawing lets the distractors' cues be targets' cues on some pairs.
+All of these shortcuts follow one rule: the policy relies on whichever redundant cue is least noisy on its training pairs, and the data remove a shortcut by making that cue noisy on some of them.
+
+\paragraph{How replayable are training pairs?}
+An explicit image-blind predictor, which outputs the paired demonstration's next ten actions after its step nearest the target's end-effector position and gripper opening, has error $0.124$ on ContextFlow's pairs of the 16 LIBERO tasks used below, $0.190$ on our layout-decoupled pairs (\cref{sec:method}) and $0.26$ for the task's mean chunk; in standardised units, which allow other action spaces, its error is 72\% of the mean chunk's on LIBERO (71\% on LIBERO-Plus \citep{fei2025liberoplus}), 108\% on our decoupled pairs and 146--189\% on six RoboTwin~2.0 tasks \citep{chen2025robotwin2} and a real bimanual stacking dataset (App.~\ref{app:replayratio}).

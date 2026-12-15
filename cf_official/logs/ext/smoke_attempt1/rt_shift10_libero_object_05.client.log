@@ -1,0 +1,35 @@
+2026-12-02 18:35:25 t-20261126001512-qkjhj-worker-0 start rt_shift10_libero_object_05 (run1) on GPU 0 port 8300 (perturb shift10, --retarget), EXT c806f20, core official_m1
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+shard 0/1: 1 tasks, 1 to do: [5]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/lib/ext_eval.py", line 227, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/lib/ext_eval.py", line 223, in main
+    official_eval.main(rest, make_policy=make_policy)
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/core/lib/official_eval.py", line 135, in main
+    r = eval_libero.run_task(policy, args, tid, out_path)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/layout_lib/lib/layout_eval.py", line 617, in run_task
+    return orig_run_task(policy, args, task_id, out_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_cf/libero_icl/eval_libero.py", line 121, in run_task
+    policy.set_task(args.suite, task_id)
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/lib/ext_eval.py", line 118, in set_task
+    src = self.sources[key]
+          ~~~~~~~~~~~~^^^^^
+KeyError: 'O2'
+2026-12-02 18:35:55 exit 1

@@ -1,0 +1,115 @@
+%%%%%%%% ICML 2027 SUBMISSION (draft) %%%%%%%%%%%%%%%%%
+% Official ICML 2027 template (copied from paper_icml2027). Sections in sections/, figures in figures/ (made by
+% scripts/make_figures.py from the result files; see README.md). Every number comes from a result file; TBD marks
+% results that are still running. Compile: ../tools/tectonic -X compile main.tex
+
+\documentclass{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Initial blind version for review:
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{enumitem}
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\crefname{proposition}{Proposition}{Propositions}
+
+% ---- draft markers (before submission: make sure no TBD is left) ----
+% primitive input: works inside tabular before \\midrule / \\bottomrule
+\makeatletter\newcommand{\inputtable}[1]{\@@input #1 }\makeatother
+\newcommand{\tbd}{{\color{orange!85!black}\textsf{TBD}}}
+\newcommand{\pending}[1]{{\color{orange!70!black}[\textsf{pending:} #1]}}
+
+% ---- model names ----
+\newcommand{\cfs}{CF$^{\star}$}          % pi0.5 reproduction of ContextFlow (cf_a2)
+\newcommand{\cfsd}{CF$^{\star}$+DS}      % same, separate trainable demonstration SigLIP (cf_a2_demo_siglip)
+\newcommand{\vr}{V-R}                    % pixel-only demonstration (vid_a_robot)
+\newcommand{\ours}{CF$^{\star}$-LD}      % CF* trained with layout-decoupled pairs (rl_dec)
+\newcommand{\coupled}{CF$^{\star}$-LC}   % CF* trained on the same data with layout-coupled pairs (rl_cpl)
+\newcommand{\oursapp}{CF$^{\star}$-LDA}  % decoupled pairs + appearance groups (rl_app)
+\newcommand{\oursshape}{CF$^{\star}$-LDS}  % decoupled pairs + shape-and-appearance groups (rl_shape)
+\newcommand{\ourssame}{CF$^{\star}$-LDU}  % decoupled pairs + same-shape (uniform-shape) groups (rl_same)
+\newcommand{\oursmate}{CF$^{\star}$-LDM}  % decoupled pairs + spot-mate same-shape groups (rl_mate): the shared mesh is another task's target's
+\newcommand{\oursheld}{CF$^{\star}$-LDH}   % lenient spot-mate groups: held-out targets' textures / meshes allowed (rl_mate_held)
+\newcommand{\oursheldshf}{CF$^{\star}$-LDHS}  % + shuffled-scene groups for the other Object-task targets (rl_mate_held_shf)
+\newcommand{\oursmateshf}{CF$^{\star}$-LDMS}  % spot-mate groups + shuffled scenes, no held-out cues (rl_mate_shf)
+\newcommand{\oursproc}{CF$^{\star}$-LDPS}  % identity groups with procedural textures + shuffled scenes (rl_mate_proc_shf, v8)
+\newcommand{\oursnat}{CF$^{\star}$-LDNS}  % lenient spot-mate + natural-look identity groups + shuffled scenes (rl_mate_nat_shf, v9)
+\newcommand{\oursrtx}{CF$^{\star}$-LDRS}  % natural-look + re-textured natural-mesh groups + shuffled scenes (rl_mate_rtx_shf, v10)
+\newcommand{\pifive}{$\pi_{0.5}$}
+\newcommand{\NL}{\mathcal{N}_{L}}
+\newcommand{\E}{\mathbb{E}}
+
+\icmltitlerunning{Replaying Instead of Imitating}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Replaying Instead of Imitating: Layout Coupling Makes\\ In-Context Robot Policies Copy Demonstrated Trajectories}
+
+  \icmlsetsymbol{equal}{*}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@anon.org}
+
+  \icmlkeywords{in-context imitation learning, vision-language-action models, shortcut learning, robot manipulation}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+  In-context imitation policies receive one demonstration of an unseen task and should perform it in the current scene.
+  On the held-out LIBERO tasks used to evaluate ContextFlow, the released weights and our \pifive{} reproduction do no better than executing the demonstrated actions open loop, without a model or a camera (146--159 and 138 against 142 of 200 episodes); when the target moves by 10\,cm their success roughly halves, and when it trades places with another object it drops to zero.
+  We show that a demonstration-conditioned policy reads from its demonstration only what nothing else in its training pairs provides.
+  When demonstration and target share the object layout, replay attains the optimal flow-matching loss: the \emph{layout necessity}, the excess loss of the best image-blind predictor, is zero.
+  Pairing each target with a demonstration from another layout, re-arranged in simulation, makes the image necessary: with the same architecture, steps and data, the policy follows a moved object on training tasks in 96 of 100 episodes, against 40 with layout-matched pairs.
+  This exposes shortcuts that replay had hidden, reading the task from the scene and memorising which objects are targets; a two-dimensional model reproduces each, together with the change of the pairs that removes it.
+  Pairs that remove them make the policy follow held-out targets after a 10\,cm shift (56.0\% and 46.5\% for two seeds, against 34.0\%; never-seen objects: 78 and 88 of 150, against 47), but after a swap it mostly reaches for the demonstrated place: groups in which the held-out objects' natural looks are targets raise the held-out swaps to 22 and 10 of 100 for two seeds, while those of never-seen objects stay at 4 of 150.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/diagnosis}
+\input{sections/theory}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/related}
+\input{sections/conclusion}
+
+\section*{AI Use Statement}
+LLM-based coding assistants were used to implement experiment code, run and monitor experiments, analyse results and draft text. Every number in the paper is recomputed from per-episode result files by scripts in the supplementary material; the authors checked the text and take responsibility for it.
+
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the field of Machine Learning. There are many potential societal consequences of our work, none which we feel must be specifically highlighted here. All experiments are in simulation.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/appendix}
+
+\end{document}

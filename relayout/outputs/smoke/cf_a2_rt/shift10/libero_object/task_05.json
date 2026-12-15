@@ -1,0 +1,89 @@
+{
+ "suite": "libero_object",
+ "task_id": 5,
+ "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+ "prompt": "pick up the tomato sauce and place it in the basket",
+ "num_trials": 2,
+ "num_success": 0,
+ "seconds": 50.6,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": false,
+   "steps": 280,
+   "num_inferences": 56,
+   "seconds": 26.9,
+   "retrieval": [
+    {
+     "t": 0,
+     "d_target_xy": [
+      0.1,
+      -0.0
+     ],
+     "d_place_xy": [
+      0.00594,
+      0.01662
+     ]
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "init_state": 1,
+   "success": false,
+   "steps": 280,
+   "num_inferences": 56,
+   "seconds": 20.0,
+   "retrieval": [
+    {
+     "t": 0,
+     "d_target_xy": [
+      -0.1,
+      -0.0
+     ],
+     "d_place_xy": [
+      -0.00151,
+      0.02441
+     ]
+    }
+   ]
+  }
+ ],
+ "demo": {
+  "mode": "task",
+  "lerobot_episode": 821,
+  "frames": 8,
+  "retarget": true,
+  "hdf5_demo": "demo_11"
+ },
+ "args": {
+  "policy": "retarget",
+  "replay_mode": "state",
+  "config": "cf_a2",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+  "suite": "libero_object",
+  "task_ids": "5",
+  "exclude": "",
+  "num_trials": 2,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "buffer": "task",
+  "buffer_task_ids": null,
+  "buffer_eps": 20,
+  "retrieval": "knn",
+  "interp": "default",
+  "num_retrieved": null,
+  "demo": "task",
+  "no_prompt": 0,
+  "norm": "config",
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/smoke/cf_a2_rt/shift10/libero_object",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0,
+  "perturb": "shift10",
+  "layout_eval": "layout_m1"
+ }
+}

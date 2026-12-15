@@ -1,0 +1,36 @@
+2026-12-02 19:12:48 t-20261126001512-qkjhj-worker-0 start run2_shift10_libero_object_04 on GPU 5 port 8150 (perturb shift10, demo task, render colorspace_linear), CO official_m1-3-g8298f33
+2026-12-02 19:12:48,460 INFO serve_official: [serve_official] start {"checkpoint": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run2/19999", "co_version": "official_m1-3-g8298f33", "config": "ContextFlow", "env": {"CUDA_VISIBLE_DEVICES": "5", "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/hf_datasets", "HF_DATASETS_OFFLINE": "1", "HF_HUB_OFFLINE": "1", "HF_LEROBOT_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/lerobot", "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/jax/t-20261126001512-qkjhj-worker-0", "JAX_DEFAULT_MATMUL_PRECISION": "float32", "JAX_PLATFORMS": null, "LEROBOT_HOME": null, "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/lib:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src", "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/tmp", "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache", "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25", "XLA_PYTHON_CLIENT_PREALLOCATE": "false"}, "host": "t-20261126001512-qkjhj-worker-0", "inference_dtype": "float32", "lerobot": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/lib/python3.11/site-packages/lerobot/__init__.py", "manifest_sha256": "d37baa15e0195b55fc7b61e30fae5a3bde11c666cedc1f816c218d5cf94d1e1b", "mode": "demo_server", "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856", "pid": 429287, "policy_local_files_only": true, "port": 8150, "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python", "run": "run2"}
+2026-12-02 19:12:53,931 INFO datasets: PyTorch version 2.7.1+cu126 available.
+2026-12-02 19:12:53,932 INFO datasets: Polars version 1.41.0 available.
+2026-12-02 19:12:53,932 INFO datasets: JAX version 0.5.3 available.
+2026-12-02 19:12:54,255 INFO root: Loading model with dtype: <class 'jax.numpy.float32'>...
+INFO:2026-12-02 19:12:54,556:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-02 19:12:54,556 INFO jax._src.xla_bridge: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 19:12:54,557:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 19:12:54,557 INFO jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 19:12:54,559 INFO absl: orbax-checkpoint version: 0.11.13
+2026-12-02 19:12:54,559 INFO absl: Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f0eef19b210>
+2026-12-02 19:12:54,604 INFO absl: Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run2/19999/params.
+2026-12-02 19:12:54,629 INFO absl: [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-02 19:12:54,629 INFO absl: [process=0][thread=MainThread] No metadata found for any process_index, checkpoint_dir=/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run2/19999/params. time elapsed=0.0009009838104248047 seconds. If the checkpoint does not contain jax.Array then it is expected. If checkpoint contains jax.Array then it should lead to an error eventually; if no error is raised then it is a bug.
+2026-12-02 19:13:01,573 INFO absl: [process=0] /jax/checkpoint/read/bytes_per_sec: 1.2 GiB/s (total bytes: 8.1 GiB) (time elapsed: 6 seconds) (per-host)
+2026-12-02 19:13:01,574 INFO absl: Finished restoring checkpoint in 6.97 seconds from /high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run2/19999/params.
+asset_id:  physical-intelligence/libero
+assets.asset_id:  None
+repo_id:  physical-intelligence/libero
+2026-12-02 19:13:03,321 INFO root: Norm stats not found in /high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/tmp/srv_8150/assets/ContextFlow/physical-intelligence/libero, skipping.
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+2026-12-02 19:13:03,321 WARNING huggingface_hub._snapshot_download: Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+2026-12-02 19:13:03,324 WARNING huggingface_hub._snapshot_download: Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+2026-12-02 19:13:03,327 WARNING huggingface_hub._snapshot_download: Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+2026-12-02 19:13:06,171 INFO root: Loaded norm stats from /high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run2/19999/assets/physical-intelligence/libero
+2026-12-02 19:13:06,177 INFO serve_official: [serve_official] policy ready after 17.7 s
+2026-12-02 19:13:06,186 INFO serve_official: [serve_official] serving 127.0.0.1:8150 (transforms ['InjectDefaultPrompt', '_InjectHook', 'CustomLeRobotLiberoIncontextInputs', '_PostInputsHook', 'Normalize', 'InjectDefaultPrompt', 'ResizeImages', 'TokenizePrompt'])
+2026-12-02 19:13:06,187 INFO websockets.server: server listening on 127.0.0.1:8150
+2026-12-02 19:13:08,776 INFO websockets.server: connection open
+2026-12-02 19:13:08,776 INFO root: Connection from ('127.0.0.1', 50686) opened
+2026-12-02 19:13:12,991 INFO serve_official: [serve_official] demo for task_index 21 'pick up the ketchup and place it in the basket': {"actions": 808, "images": 808, "official": true, "states": 808, "task_index": 21} (cache key ())
+2026-12-02 19:30:56,508 INFO root: Connection from ('127.0.0.1', 50686) closed
+2026-12-02 19:30:56 exit 0

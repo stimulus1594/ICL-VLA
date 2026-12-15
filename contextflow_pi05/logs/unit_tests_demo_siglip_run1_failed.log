@@ -1,0 +1,181 @@
+.....
+parameter counts (frozen, trainable) per part [dummy Gemma sizes, real SigLIP]:
+  action expert (LoRA)               frozen            0  trainable       32,256
+  action expert (base, frozen)       frozen      284,352  trainable            0
+  action in/out/time projections     frozen            0  trainable       12,512
+  compressors                        frozen            0  trainable       71,968
+  context expert                     frozen            0  trainable   16,630,336
+  siglip                             frozen  412,516,144  trainable            0
+.
+cf: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen     414.8M  trainable       0.0M
+
+b0: parameters (frozen, trainable)
+  action expert (base, frozen)       frozen       0.0M  trainable     427.9M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen       0.0M  trainable     414.8M
+
+cf_a2_demo_siglip: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    1149.6M
+  demo siglip                        frozen       0.0M  trainable     414.8M
+  siglip                             frozen       0.0M  trainable     414.8M
+.
+variant A: context-expert layers equal pi05_base: False | variant B: True
+.Step 0: grad_norm=3.8766, loss=2.2021, param_norm=478.9126
+Step 1: grad_norm=3.9407, loss=2.2149, param_norm=478.9126
+Step 2: grad_norm=4.2246, loss=2.4513, param_norm=478.9126
+...F.
+=================================== FAILURES ===================================
+_______________ test_demo_siglip_separate_pretrained_and_trained _______________
+
+    def test_demo_siglip_separate_pretrained_and_trained():
+        """demo_siglip: the demo frames have their own SigLIP (demo_img) with the shapes of PaliGemma/img; it is initialised
+        from pi05_base's SigLIP, trainable (frozen only with freeze_siglip), and the loss gradient reaches it."""
+        cfg = _cfg(continuous_state=True, freeze_siglip=False, demo_siglip=True, demo_frames=2)
+        m = _randomize_adarms(cfg.create(jax.random.key(0)))
+        fresh = nnx.state(m).to_pure_dict()
+        flat = traverse_util.flatten_dict(fresh, sep="/")
+        img = {k[len("PaliGemma/img/"):]: v for k, v in flat.items() if k.startswith("PaliGemma/img/")}
+        dimg = {k[len("demo_img/"):]: v for k, v in flat.items() if k.startswith("demo_img/")}
+        assert img and {k: v.shape for k, v in dimg.items()} == {k: v.shape for k, v in img.items()}
+    
+        def keys(filt):
+            return {"/".join(map(str, k)) for k in traverse_util.flatten_dict(nnx.state(m, filt).to_pure_dict())}
+    
+        dkeys = {"demo_img/" + k for k in dimg}
+        assert dkeys <= keys(cfg.trainable_filter())
+        assert dkeys <= keys(nnx.All(nnx.Param, dataclasses.replace(cfg, freeze_siglip=True).get_freeze_filter()))
+    
+        # pi05_base stand-in (other seed, no demo_img / LoRA / compressors): both SigLIPs start from its PaliGemma/img
+        base_flat = traverse_util.flatten_dict(nnx.state(_cfg(continuous_state=True).create(jax.random.key(11))).to_pure_dict(),
+                                               sep="/")
+        base = traverse_util.unflatten_dict({k: v for k, v in base_flat.items() if "lora" not in k and "demo_" not in k}, sep="/")
+        merged = traverse_util.flatten_dict(merge_pretrained(cfg, fresh, base), sep="/")
+        for k in img:
+            assert np.array_equal(np.asarray(merged["demo_img/" + k]), np.asarray(base_flat["PaliGemma/img/" + k])), k
+            assert np.array_equal(np.asarray(merged["PaliGemma/img/" + k]), np.asarray(base_flat["PaliGemma/img/" + k])), k
+        assert not np.array_equal(np.asarray(dimg["embedding/kernel"]), np.asarray(base_flat["PaliGemma/img/embedding/kernel"]))
+    
+        # no stop_gradient on the demo path: the demo SigLIP gets a gradient
+        obs = _obs(frames=2)
+>       grads = nnx.grad(lambda mod: jnp.mean(mod.compute_loss(jax.random.key(1), obs, _actions())),
+                         argnums=nnx.DiffState(0, cfg.trainable_filter()))(m)
+
+contextflow/tests/test_contextflow.py:319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../conda_envs/openpi/lib/python3.11/site-packages/flax/nnx/graph.py:1081: in update_context_manager_wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+../../conda_envs/openpi/lib/python3.11/site-packages/flax/nnx/transforms/autodiff.py:164: in grad_wrapper
+    fn_out = gradded_fn(*pure_args)
+             ^^^^^^^^^^^^^^^^^^^^^^
+../../conda_envs/openpi/lib/python3.11/site-packages/flax/nnx/transforms/autodiff.py:86: in __call__
+    out = self.f(*args)
+          ^^^^^^^^^^^^^
+contextflow/tests/test_contextflow.py:319: in <lambda>
+    grads = nnx.grad(lambda mod: jnp.mean(mod.compute_loss(jax.random.key(1), obs, _actions())),
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contextflow/model.py:365: in compute_loss
+    s_tok, s_mask, s_ar, adarms = self._embed_actions(x_t, time, observation.state)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contextflow/model.py:336: in _embed_actions
+    tokens = jnp.concatenate([self.state_proj(state)[:, None, :], tokens], axis=1)
+                              ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Linear(
+  bias=Param(
+    value=Array(shape=(64,), dtype=float32)
+  ),
+  bias_init=<function zeros at 0x7f68466a9da0>,...t at 0x7f6845ecfe20>,
+  out_features=64,
+  param_dtype=<class 'jax.numpy.float32'>,
+  precision=None,
+  use_bias=True
+)
+inputs = None
+
+    def __call__(self, inputs: Array) -> Array:
+      """Applies a linear transformation to the inputs along the last dimension.
+    
+      Args:
+        inputs: The nd-array to be transformed.
+    
+      Returns:
+        The transformed input.
+      """
+      kernel = self.kernel.value
+      bias = self.bias.value
+    
+      inputs, kernel, bias = dtypes.promote_dtype(
+        (inputs, kernel, bias), dtype=self.dtype
+      )
+      y = self.dot_general(
+        inputs,
+        kernel,
+>       (((inputs.ndim - 1,), (0,)), ((), ())),
+           ^^^^^^^^^^^
+        precision=self.precision,
+      )
+E     AttributeError: 'NoneType' object has no attribute 'ndim'
+E     --------------------
+E     For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+
+../../conda_envs/openpi/lib/python3.11/site-packages/flax/nnx/nn/linear.py:370: AttributeError
+=============================== warnings summary ===============================
+contextflow/tests/test_contextflow.py: 159 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_contextflow.py: 4778 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_contextflow.py::test_demo_siglip_separate_pretrained_and_trained
+1 failed, 12 passed, 4947 warnings in 646.17s (0:10:46)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

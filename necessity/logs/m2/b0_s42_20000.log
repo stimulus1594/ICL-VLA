@@ -1,0 +1,36 @@
+
+### 2026-12-02 10:00:07 attempt 1 GPU 5: source /high_perf_store3/users/fuhu/zero-wam/necessity/env_demo_swap_m1.sh && cd /high_perf_store3/users/fuhu/zero-wam/necessity && CUDA_VISIBLE_DEVICES=5 exec python scripts/run_loss.py --run b0_s42 --steps 20000 --batch 2
+INFO:2026-12-02 10:00:16,572:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-02 10:00:16,572 jax._src.xla_bridge Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 10:00:16,573:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 10:00:16,573 jax._src.xla_bridge Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 10:00:21,084 run_loss b0_s42: 400 units (25600 query-key rows) per checkpoint, instr (True,)
+2026-12-02 10:00:21,085 absl orbax-checkpoint version: 0.11.13
+2026-12-02 10:00:21,085 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f6710aeaa10>
+2026-12-02 10:00:21,106 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/20000/params.
+2026-12-02 10:00:21,132 absl [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-02 10:00:27,447 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1008.8 MiB/s (total bytes: 6.2 GiB) (time elapsed: 6 seconds) (per-host)
+2026-12-02 10:00:27,448 absl Finished restoring checkpoint in 6.34 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/20000/params.
+2026-12-02 10:00:28,504 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/20000: 3.353B parameters in 7 s
+2026-12-02 10:01:00,654 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "model", "instr": true}, {"gid": 1, "cond": "model", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.04266693443059921}, "mask_train": {"skipped": "model without demo input"}, "mask_held": {"skipped": "model without demo input"}}
+2026-12-02 10:01:15,351 nec.loss first batch (compile + run) 15 s
+2026-12-02 10:06:08,055 nec.loss batch 21/50: 14.64 s/batch, eta 7.1 min
+2026-12-02 10:09:43,051 nec.loss batch 41/50: 12.69 s/batch, eta 1.9 min
+2026-12-02 10:10:42,995 nec.loss batch 50/50: 11.58 s/batch, eta 0.0 min
+2026-12-02 10:10:42,996 run_loss 100/400 units done
+2026-12-02 10:10:49,748 nec.loss first batch (compile + run) 7 s
+2026-12-02 10:13:02,957 nec.loss batch 21/50: 6.66 s/batch, eta 3.2 min
+2026-12-02 10:15:16,169 nec.loss batch 41/50: 6.66 s/batch, eta 1.0 min
+2026-12-02 10:16:16,113 nec.loss batch 50/50: 6.66 s/batch, eta 0.0 min
+2026-12-02 10:16:16,113 run_loss 200/400 units done
+2026-12-02 10:16:22,865 nec.loss first batch (compile + run) 7 s
+2026-12-02 10:18:36,076 nec.loss batch 21/50: 6.66 s/batch, eta 3.2 min
+2026-12-02 10:20:49,285 nec.loss batch 41/50: 6.66 s/batch, eta 1.0 min
+2026-12-02 10:21:49,230 nec.loss batch 50/50: 6.66 s/batch, eta 0.0 min
+2026-12-02 10:21:49,231 run_loss 300/400 units done
+2026-12-02 10:21:55,979 nec.loss first batch (compile + run) 7 s
+2026-12-02 10:24:09,192 nec.loss batch 21/50: 6.66 s/batch, eta 3.2 min
+2026-12-02 10:26:22,402 nec.loss batch 41/50: 6.66 s/batch, eta 1.0 min
+2026-12-02 10:27:22,345 nec.loss batch 50/50: 6.66 s/batch, eta 0.0 min
+2026-12-02 10:27:22,346 run_loss 400/400 units done
+2026-12-02 10:27:22,401 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/outputs/loss/b0_s42_20000.npz in 27.0 min; train__model__instr 0.0419, held__model__instr 0.1677

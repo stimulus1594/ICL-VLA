@@ -1,0 +1,60 @@
+                                                               Context Is Used Only When It Is Needed
+        440     Table 6. Ablations (pending, one seed). Top: c1 and c1−c3               such negative results by context necessity.
+        441     on the held-out tasks and c1 on LIBERO-Gen. Bottom: success
+        442     withinfourattemptsonL1andL2,andcontexttokensperattempt.                 History as context and self-improvement.               Algorithm
+        443      Variant (A)                                c1    c1−c3     Gen         Distillation and DPT (Laskin et al., 2023; Lee et al., 2023)
+        444      Full model                                TBD TBD          TBD         obtain in-context reinforcement learning from supervised
+        445      Nocounterfactual pairs                    TBD TBD          TBD         pre-training, and DPT relates it to posterior sampling. VL-
+        446      Noneutral instruction                     TBD TBD          TBD         RLA(Shietal., 2026) adapts VLAs with a recurrent mem-
+        447                                 ˆ
+                 Nodemonstration input (Npair)             TBD TBD          TBD         ory of observations, actions, rewards and terminations, Re-
+        448      80instead of 164 LIBERO-Gen tasks          –       –       TBD         ﬂective VLA (Lian et al., 2026) uses action consequences
+        449      Uniform instead of subgoal keyframes TBD         TBD       TBD         within an episode to identify factors such as calibration
+        450      Notrajectory stream                       TBD TBD          TBD         offsets, Zeva (Chen et al., 2026a) feeds remembered ac-
+        451      Noexecutor masking                        TBD TBD           –
+                 History representation (B)                 L1      L2    Tokens        tions and the state changes they caused to a frozen policy,
+        452                                                                             and RoboHarness (Li et al., 2026) wraps a frozen VLA
+        453      Progress summary (ours)                   TBD TBD          TBD         with a memory-augmented harness. DGAC (Chen et al.,
+        454      Rawframesandactions                       TBD TBD          TBD         2026b) corrects failures with models learned from human
+        455      Outcomeonly                               TBD TBD          TBD         videos and updates the weights, and RECAP (Physical In-
+        456      Template language feedback                TBD TBD          TBD
+                 Simulator subgoals instead of critic      TBD TBD          TBD         telligence et al., 2025a) and CFGRL (Frans et al., 2025)
+        457                                                                             condition on advantage indicators. We compare with inde-
+        458                                                                             pendentretries of the same model on the same scenes, sum-
+        459     (Nakamoto et al., 2024; Kwok et al., 2025).                             marize attempts by progress toward the demonstration’s
+        460                                                                             subgoals, and need no reward at test time.
+        461
+        462     4.7. Ablations                                                          Progress, value and selection.         Contrastive RL (Eysen-
+        463     Table 6 removes one component at a time. The model                      bach et al., 2022) learns goal-conditioned values from
+        464     without demonstration input sees the same data and neu-                 future-state prediction, and CauCRL (Huang et al., 2026)
+        465     tral instructions, and its validation loss minus that of the            shows how hidden information of the demonstrator biases
+        466                     ˆ                                                       such critics. VIP, LIV and GVL (Ma et al., 2023b;a; 2025)
+        467     full model is Npair. Raw frames and actions follow AD and               derive progress or rewards from videos, and V-GPS and
+        468     VLRLA (Laskin et al., 2023; Shi et al., 2026), outcome-
+        469     only histories correspond to a reward signal, and the last              RoboMonkey (Nakamoto et al., 2024; Kwok et al., 2025)
+        470     rowmeasures the cost of the critic’s errors.                            select sampled actions with a value function or a veriﬁer.
+        471                                                                             Our critic is action-conditioned, takes the demonstration’s
+        472     5. Related Work                                                         subgoals as goals and is trained across embodiments. Imi-
+        473                                                                             tation learners exploit spurious correlates of the expert ac-
+        474     Demonstrations as context.            ICRT (Fu et al., 2024)            tion (de Haan et al., 2019; Wen et al., 2020), and networks
+        475     prompts a causal transformer with teleoperated trajecto-                prefer the simplest predictive signal (Geirhos et al., 2020);
+        476     ries, RICL (Sridhar et al., 2025) retrains π0-FAST on re-               context necessity states when the context is such a signal.
+        477     trieved demonstration chunks, and Liu et al. (2026) com-
+        478     pare retrieval methods within RICL. ContextFlow (Ding                   6. Conclusion and Limitations
+        479     et al., 2026) compresses one robot demonstrationforaﬂow-
+        480     matching action expert, ICI-VLA (Yang et al., 2026) re-                 Our diagnosis supports a simple rule: a VLA policy reads
+        481     trieves phase-aligned segments and masks target actions                 its context only to the extent that its training data make
+        482     against copying, VICTR (Macesanu et al., 2026) retrieves                the context necessary. We therefore build training data in
+        483     segments by estimated progress, and BPP (Patel et al.,                  which demonstrations and earlier attempts are necessary,
+        484     2026) ﬁnds that task diversity drives behaviour prompting.              fromcounterfactualdemonstrationpairsandlatent-variable
+        485     Video-conditioned policies map demonstration videos to                  tasks, connect both through a critic whose goals are the
+        486     actions (Chane-Sane et al., 2023; Jain et al., 2024); Zero-             demonstration’s subgoals, and evaluate retries against inde-
+        487     WAM(Zhou et al., 2026a) prompts a video-action model                    pendent retries on the same scenes, since a selection effect
+        488     with human videos, and HumanEgo (Wang et al., 2026)                     aloneraisedsuccessfrom33.8%to60.0%inourRoboTwin
+        489     learns from egocentric human data. RoboTTT (Jiang et al.,               study.
+        490     2026) stores long contexts in test-time-trained fast weights
+        491     for one-shot imitation and online improvement, and TTT-                 Limitations.     All experiments are in simulation. The hu-
+        492     in-VLA (Zhou et al., 2026b) reports that VLAs do not                    man demonstrations are VR recordings in the LIBERO
+        493     choosetargets according to human demonstrations. We use                 scenes (LIBERO-Ego)orgeneratedvideos (HumanGenon
+        494     short structured contexts in a standard VLA and explain                 RoboTwin). Our new tasks recombine skills seen in train-
+                                                                                     9

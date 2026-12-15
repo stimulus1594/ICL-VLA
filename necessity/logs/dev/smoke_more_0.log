@@ -1,0 +1,99 @@
+INFO:2026-12-02 09:54:41,360:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-02 09:54:41,360 jax._src.xla_bridge Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 09:54:41,361:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 09:54:41,361 jax._src.xla_bridge Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 09:54:43,962 run_loss cf_a2_s42: 12 units (768 query-key rows) per checkpoint, instr (True,)
+2026-12-02 09:54:43,963 absl orbax-checkpoint version: 0.11.13
+2026-12-02 09:54:43,963 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f0e786d9ad0>
+2026-12-02 09:54:44,049 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/10000/params.
+2026-12-02 09:54:44,235 absl [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-02 09:54:48,115 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1013.2 MiB/s (total bytes: 4.0 GiB) (time elapsed: 4 seconds) (per-host)
+2026-12-02 09:54:48,116 absl Finished restoring checkpoint in 4.07 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/10000/params.
+2026-12-02 09:54:49,280 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/10000: 2.160B parameters in 5 s
+2026-12-02 09:55:26,497 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "correct", "instr": true}, {"gid": 0, "cond": "swap_random", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.0717751681804657}, "mask_train": {"gid": 0, "contents": ["empty_demo", "correct_content", "swap_random_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.13947832584381104, "mean_loss_correct_unmasked": 0.06724227964878082, "contents_differ": true}, "mask_held": {"gid": 360, "contents": ["empty_demo", "correct_content", "swap_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.2283971905708313, "mean_loss_correct_unmasked": 0.1285073608160019, "contents_differ": true}}
+2026-12-02 09:55:29,752 nec.loss first batch (compile + run) 3 s
+2026-12-02 09:55:45,990 nec.loss batch 6/6: 3.25 s/batch, eta 0.0 min
+2026-12-02 09:55:45,990 run_loss 12/12 units done
+/high_perf_store3/users/fuhu/zero-wam/necessity/scripts/run_loss.py:141: RuntimeWarning: Mean of empty slice
+  ", ".join(f"{k} {np.nanmean(v):.4f}" for k, v in res.items()))
+2026-12-02 09:55:46,005 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/cf_a2_s42_10000.npz in 1.0 min; train__correct__instr 0.0719, train__swap_random__instr 0.0858, train__swap_scene__instr nan, train__none__instr 0.1528, held__correct__instr 0.1336, held__swap__instr 0.1765, held__none__instr 0.2283
+2026-12-02 09:55:46,008 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f0e786d9ad0>
+2026-12-02 09:55:46,088 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999/params.
+2026-12-02 09:55:48,952 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1.4 GiB/s (total bytes: 4.0 GiB) (time elapsed: 2 seconds) (per-host)
+2026-12-02 09:55:48,953 absl Finished restoring checkpoint in 2.86 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999/params.
+2026-12-02 09:55:49,535 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999: 2.160B parameters in 4 s
+2026-12-02 09:56:22,040 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "correct", "instr": true}, {"gid": 0, "cond": "swap_random", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.0674954205751419}, "mask_train": {"gid": 0, "contents": ["empty_demo", "correct_content", "swap_random_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.21191933751106262, "mean_loss_correct_unmasked": 0.06159684807062149, "contents_differ": true}, "mask_held": {"gid": 360, "contents": ["empty_demo", "correct_content", "swap_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.2918093800544739, "mean_loss_correct_unmasked": 0.12514381110668182, "contents_differ": true}}
+2026-12-02 09:56:25,293 nec.loss first batch (compile + run) 3 s
+2026-12-02 09:56:41,444 nec.loss batch 6/6: 3.23 s/batch, eta 0.0 min
+2026-12-02 09:56:41,444 run_loss 12/12 units done
+/high_perf_store3/users/fuhu/zero-wam/necessity/scripts/run_loss.py:141: RuntimeWarning: Mean of empty slice
+  ", ".join(f"{k} {np.nanmean(v):.4f}" for k, v in res.items()))
+2026-12-02 09:56:41,454 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/cf_a2_s42_19999.npz in 0.9 min; train__correct__instr 0.0613, train__swap_random__instr 0.0785, train__swap_scene__instr nan, train__none__instr 0.2523, held__correct__instr 0.1348, held__swap__instr 0.1894, held__none__instr 0.3018
+INFO:2026-12-02 09:56:48,522:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-02 09:56:48,522 jax._src.xla_bridge Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 09:56:48,523:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 09:56:48,523 jax._src.xla_bridge Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 09:56:50,986 run_loss b0_s42: 4 units (256 query-key rows) per checkpoint, instr (True,)
+2026-12-02 09:56:50,987 absl orbax-checkpoint version: 0.11.13
+2026-12-02 09:56:50,987 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fab88a030d0>
+2026-12-02 09:56:51,006 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/10000/params.
+2026-12-02 09:56:51,018 absl [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-02 09:56:56,774 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1.1 GiB/s (total bytes: 6.2 GiB) (time elapsed: 5 seconds) (per-host)
+2026-12-02 09:56:56,774 absl Finished restoring checkpoint in 5.77 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/10000/params.
+2026-12-02 09:56:57,869 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/10000: 3.353B parameters in 7 s
+2026-12-02 09:57:13,948 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "model", "instr": true}, {"gid": 1, "cond": "model", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.06293205916881561}, "mask_train": {"skipped": "model without demo input"}, "mask_held": {"skipped": "model without demo input"}}
+2026-12-02 09:57:20,719 nec.loss first batch (compile + run) 7 s
+2026-12-02 09:57:27,438 nec.loss batch 2/2: 6.72 s/batch, eta 0.0 min
+2026-12-02 09:57:27,439 run_loss 4/4 units done
+2026-12-02 09:57:27,450 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/b0_s42_10000.npz in 0.6 min; train__model__instr 0.0629, held__model__instr 0.1330
+2026-12-02 09:57:27,451 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fab88a030d0>
+2026-12-02 09:57:27,469 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/20000/params.
+2026-12-02 09:57:32,355 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1.3 GiB/s (total bytes: 6.2 GiB) (time elapsed: 4 seconds) (per-host)
+2026-12-02 09:57:32,356 absl Finished restoring checkpoint in 4.89 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/20000/params.
+2026-12-02 09:57:33,102 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/20000: 3.353B parameters in 6 s
+2026-12-02 09:57:46,611 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "model", "instr": true}, {"gid": 1, "cond": "model", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.04266693443059921}, "mask_train": {"skipped": "model without demo input"}, "mask_held": {"skipped": "model without demo input"}}
+2026-12-02 09:57:53,327 nec.loss first batch (compile + run) 7 s
+2026-12-02 09:58:00,037 nec.loss batch 2/2: 6.71 s/batch, eta 0.0 min
+2026-12-02 09:58:00,038 run_loss 4/4 units done
+2026-12-02 09:58:00,047 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/b0_s42_20000.npz in 0.5 min; train__model__instr 0.0427, held__model__instr 0.1662
+2026-12-02 09:58:00,048 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fab88a030d0>
+2026-12-02 09:58:00,066 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params.
+2026-12-02 09:58:04,834 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1.3 GiB/s (total bytes: 6.2 GiB) (time elapsed: 4 seconds) (per-host)
+2026-12-02 09:58:04,834 absl Finished restoring checkpoint in 4.77 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params.
+2026-12-02 09:58:05,537 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999: 3.353B parameters in 5 s
+2026-12-02 09:58:18,972 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "model", "instr": true}, {"gid": 1, "cond": "model", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.031687211245298386}, "mask_train": {"skipped": "model without demo input"}, "mask_held": {"skipped": "model without demo input"}}
+2026-12-02 09:58:25,688 nec.loss first batch (compile + run) 7 s
+2026-12-02 09:58:32,398 nec.loss batch 2/2: 6.71 s/batch, eta 0.0 min
+2026-12-02 09:58:32,399 run_loss 4/4 units done
+2026-12-02 09:58:32,408 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/b0_s42_29999.npz in 0.5 min; train__model__instr 0.0317, held__model__instr 0.2236
+INFO:2026-12-02 09:58:39,210:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-02 09:58:39,210 jax._src.xla_bridge Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 09:58:39,211:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 09:58:39,211 jax._src.xla_bridge Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 09:58:41,647 run_loss cf_a2_demo_siglip_s42: 12 units (768 query-key rows) per checkpoint, instr (True,)
+2026-12-02 09:58:41,647 absl orbax-checkpoint version: 0.11.13
+2026-12-02 09:58:41,647 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f539fa4b190>
+2026-12-02 09:58:41,728 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/10000/params.
+2026-12-02 09:58:41,845 absl [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-02 09:58:45,430 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1.3 GiB/s (total bytes: 4.8 GiB) (time elapsed: 3 seconds) (per-host)
+2026-12-02 09:58:45,430 absl Finished restoring checkpoint in 3.70 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/10000/params.
+2026-12-02 09:58:46,688 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/10000: 2.575B parameters in 5 s
+2026-12-02 09:59:23,882 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "correct", "instr": true}, {"gid": 0, "cond": "swap_random", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.07474234700202942}, "mask_train": {"gid": 0, "contents": ["empty_demo", "correct_content", "swap_random_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.8271809816360474, "mean_loss_correct_unmasked": 0.06809283792972565, "contents_differ": true}, "mask_held": {"gid": 360, "contents": ["empty_demo", "correct_content", "swap_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.7248530387878418, "mean_loss_correct_unmasked": 0.12721607089042664, "contents_differ": true}}
+2026-12-02 09:59:27,115 nec.loss first batch (compile + run) 3 s
+2026-12-02 09:59:43,237 nec.loss batch 6/6: 3.22 s/batch, eta 0.0 min
+2026-12-02 09:59:43,238 run_loss 12/12 units done
+/high_perf_store3/users/fuhu/zero-wam/necessity/scripts/run_loss.py:141: RuntimeWarning: Mean of empty slice
+  ", ".join(f"{k} {np.nanmean(v):.4f}" for k, v in res.items()))
+2026-12-02 09:59:43,248 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/cf_a2_demo_siglip_s42_10000.npz in 1.0 min; train__correct__instr 0.0731, train__swap_random__instr 0.0956, train__swap_scene__instr nan, train__none__instr 0.8570, held__correct__instr 0.1280, held__swap__instr 0.1734, held__none__instr 0.7396
+2026-12-02 09:59:43,251 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f539fa4b190>
+2026-12-02 09:59:43,342 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999/params.
+2026-12-02 09:59:46,340 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 1.6 GiB/s (total bytes: 4.8 GiB) (time elapsed: 2 seconds) (per-host)
+2026-12-02 09:59:46,341 absl Finished restoring checkpoint in 3.00 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999/params.
+2026-12-02 09:59:47,200 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999: 2.575B parameters in 4 s
+2026-12-02 10:00:19,532 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "correct", "instr": true}, {"gid": 0, "cond": "swap_random", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.06638817489147186}, "mask_train": {"gid": 0, "contents": ["empty_demo", "correct_content", "swap_random_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 1.0261399745941162, "mean_loss_correct_unmasked": 0.058698154985904694, "contents_differ": true}, "mask_held": {"gid": 360, "contents": ["empty_demo", "correct_content", "swap_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.9741276502609253, "mean_loss_correct_unmasked": 0.12995973229408264, "contents_differ": true}}
+2026-12-02 10:00:22,768 nec.loss first batch (compile + run) 3 s
+2026-12-02 10:00:49,305 nec.loss batch 6/6: 5.31 s/batch, eta 0.0 min
+2026-12-02 10:00:49,305 run_loss 12/12 units done
+/high_perf_store3/users/fuhu/zero-wam/necessity/scripts/run_loss.py:141: RuntimeWarning: Mean of empty slice
+  ", ".join(f"{k} {np.nanmean(v):.4f}" for k, v in res.items()))
+2026-12-02 10:00:49,330 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/.cache/smoke/cf_a2_demo_siglip_s42_19999.npz in 1.1 min; train__correct__instr 0.0589, train__swap_random__instr 0.0883, train__swap_scene__instr nan, train__none__instr 1.0122, held__correct__instr 0.1340, held__swap__instr 0.1825, held__none__instr 1.0345

@@ -1,0 +1,75 @@
+                                                                 Context Is Used Only When It Is Needed
+                Table 2. Do existing in-context policies read their context?              Table 3. Layout tests (E0). Held-out success (%) when the target
+        275      Held-out success with the correct context, a mismatched context          object stays (none), moves by 5 or 10cm, or trades places with
+        276      and no context, and the part of the context the policy relies on         the paired task’s object (swap; O1 and O2), with the unmodiﬁed
+        277      according to swaps and probes. Retrieval: 49 unseen LIBERO-90            demonstration. Old place: share of the episodes (%) whose ﬁrst
+        278      tasks, % of 490 episodes; mismatched is random retrieval, none is        gripper closure is nearer the target’s original place. 200 episodes
+        279      π0.5 without retrieval. Others: S1, S2, O1, O2, successes out of         per cell (swap: 100). Released ContextFlow: mean of its three
+        280      200 (two seeds pooled: out of 400); mismatched is the paired             released training runs (π0). Transfer follows the demonstrated
+        281      task’s demonstration; ContextFlow-style models receive the in-           end-effector path, translated by the true object displacement or by
+        282      struction, pixel-only models do not.                                     one estimated from DINOv2 features, in closed loop and with-
+        283                                                                               out learning; B1 ﬁne-tunes B0 on the demonstration. Colour-
+                 Policy        Context        Correct Mism.      None Relies on           corrected renderer.
+        284      Retrieval v3 retrieved        39.4% 38.0% 36.1% little
+        285      kNNcopy       retrieved       62.0%         –       – actions                                               Success             Old place
+        286      CF-P          robot demo          31       27      43 nothing             Policy                  None 5cm 10cm Swap 10cm Swap
+        287      CF-R          robot demo          34        0       0 state, action       Replay, open loop         71.0 12.5      0.0    0.0     98    100
+                    ⋆
+        288      CF            robot demo         138        0       – actions
+                    ⋆                                                                      ContextFlow, released     76.3 62.7    40.3     0.0     45    100
+        289      CF +DS        robot demo         145        0       7 actions
+                                                                                              ⋆
+                 V-R           robot video         83        2       0 frames              CF                        69.0 55.5    34.0     0.0     48     98
+        290                                                                                   ⋆
+        291      V-R           humanvideo       7/400 18/400     5/400 train. tasks        CF +DS                    68.0 49.5    24.0     0.0     52     97
+                 V-P           humanvideo 64/400 65/400 85/400 scene                       V-R, robot video          41.5 31.0    22.5    14.0     56     82
+        292                                                                                B1(ﬁne-tuned)             80.5 72.5    63.5    14.0       4    54
+        293                                                                                Transfer, DINOv2          44.5 32.0    36.0     0.0     10     14
+                                 ⋆        ⋆
+        294                    CF       CF +DS      completed the paired task instead      Transfer, true poses      95.5 87.5    85.0    50.0       0      0
+        295          200
+        296
+                                 145
+                             138         141
+                     150
+        297                           131                                                 tion 1 predicts, the dependence fades during training: for
+        298                                    97                                         v2, random context raises the action error over nearest-
+                                                   91
+                     100
+        299                                                                               neighbour context by 0.0103 after 1,000 steps (higher on
+                                                            0     0  0     0  0
+        300           50                                                                  39 of 49 tasks) and by 0.0024 after 10,000 (27 of 49,
+        301        out episodes (of 200)                 4                                p = 0.57), against 0.19 for the copy baseline. Dropping the
+        302            0                                                                  instruction made the task identity necessary, and v3 learned
+        303        held-      none    images states actions states +        all           exactly that: without instruction it solves 28.6% by recog-
+                          (own demo)                            actions
+        304                       swapped parts of the demonstration                      nizing the task from the context, but on the 25 tasks that
+        305     Figure 4. The demonstrated actions decide success. Held-out               π0.5 never solves it succeeds in 1 of 250 episodes, against
+        306      successes (of 200, with instruction) when the demonstration’s im-        149of250forcopying.
+        307      ages, states and/or actions come from the paired held-out task’s
+        308      demonstration. Hatched: the robot completed the paired task in-          ContextFlow replays the demonstrated actions.                   Fol-
+        309      stead.                                                                   lowing ContextFlow closely (random-initialized context
+        310                                                                               expert, trainable SigLIP, continuous state token) gives
+        311                                                                                                                      ⋆
+                 (Appendix B). For a ﬁxed checkpoint, evaluation is deter-                138/200 held-out successes (CF ), and 145/200 with a
+        312      ministic.                                                                separate demonstration encoder (CF⋆+DS). Swapping the
+        313                                                                               demonstration’s images for those of the paired task has no
+        314      4.2. Diagnosis: policies read only what their training                   signiﬁcant effect (Figure 4; p = 0.44 and 0.65), while
+        315           madenecessary(E0)                                                   swappingonlyitsactionsremovesnearlyallsuccess(4/200
+        316                                                                               and 0/200).      The robot then executes the other demon-
+        317      Beforedesigningourmethodwetrainedseveralkindsofin-                       stration’s motion in the current scene: in the O1 scene
+        318      context policies; Table 2 summarizes them and Appendix F                 with O2’s actions it lifts the cream cheese in 43 and 45
+        319      gives the details.                                                       of 50 episodes, an object that stands 0.1cm from where
+        320                                                                               O2’s tomato sauce stands. A demonstration of the same
+        321      Retrieval-based policies ignore their context.           π     poli-     LIBERO task is recorded in nearly the same layout, so its
+        322                                                                 0.5           actions are the most direct predictor of the target actions,
+        323      cies that receive four retrieved pairs of observation and ac-
+                 tion chunk in the preﬁx (v1), also as clean action tokens of             and the images add nothing.
+        324      the action expert (v2), or also without instruction in half of
+        325      the samples (v3) perform the same with random retrieval,                 Moving the target exposes the replay.              Table 3 keeps
+        326      andaRICLreproductiononπ -FAST(Sridharetal.,2025)                         the demonstration and changes the scene. Executing the
+        327                                        0
+        328      falls below its base policy (16.3% against 24.9%), although              demonstration’s actions open loop, with no model and no
+                                                                                                                                                          ⋆
+        329      copying the retrieved actions solves 62.0%. As Proposi-                  camera, solves 71.0% of the unperturbed episodes. CF is
+                                                                                       6

@@ -1,0 +1,126 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0 -- /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python
+rootdir: /high_perf_store3/users/fuhu/zero-wam/pi0_check/C/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collecting ... collected 5 items
+
+contextflow/tests/test_pi0_check_c.py::test_config_differs_only_in_training_tasks 
+config diff pc_b0_32 vs b0: TrainConfig 25 fields, different: name: 'b0' -> 'pc_b0_32'; split: 'text' -> 'official32'; splits_path: '/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/splits.json' -> '/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/data/splits.json'; equal: ['model', 'init_params', 'data_dir', 'norm_stats_dir', 'asset_id', 'exp_name', 'checkpoint_base_dir', 'batch_size', 'num_train_steps', 'lr_schedule', 'optimizer', 'ema_decay', 'fsdp_devices', 'seed', 'num_workers', 'log_interval', 'save_interval', 'keep_period', 'overwrite', 'resume', 'task_limit', 'b1_task']; ContextFlowConfig 24 fields, different: {}
+PASSED
+contextflow/tests/test_pi0_check_c.py::test_training_data_is_official32 
+training datasets (tasks, demonstrations, frames): {'pc_b0_32': (32, 1350, 223060), 'pc_b32': (32, 1350, 223060), 'b0': (36, 1516, 251068)}
+dropped from b0's 36: [(1, 'put the white mug on the plate and put the chocolate pudding to the right of the plate'), (5, 'put both the alphabet soup and the tomato sauce in the basket'), (10, 'put the bowl on the plate'), (17, 'put the bowl on the stove')]
+norm stats /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/norm_stats.json sha256 f5ef7c63eadb3271e152789aa51bf8aad4700049380658086cd60530e39fd735
+PASSED
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss FAILED
+contextflow/tests/test_pi0_check_c.py::test_policy_inputs_equal_training_inputs_pc_b0_32 
+policy inputs of pc_b0_32 = training samples for frames of tasks [100, 112, 127, 131]
+PASSED
+contextflow/tests/test_pi0_check_c.py::test_checkpoint_loads_with_pc_b0_32 
+checkpoint /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999 with --config pc_b0_32: 51 arrays restored; actions (50, 7), |a| max 1.0252, bitwise equal to --config b0: True
+PASSED
+
+=================================== FAILURES ===================================
+_____________________________ test_step0_same_loss _____________________________
+
+train_loaders = {'b0': (<contextflow.train.CFDataLoader object at 0x7fe0ac06f510>, <contextflow.data.CFDataset object at 0x7fe0ab243f9...2': (<contextflow.train.CFDataLoader object at 0x7fe24cae5190>, <contextflow.data.CFDataset object at 0x7fe0ac012790>)}
+
+    def test_step0_same_loss(train_loaders):
+        """b0 and pc_b0_32 (dummy sizes, the same fixed random parameters from the training init with seed 42) on the same batch
+        of training frames: train.train_step gives bitwise the same loss, gradient norm and updated parameters / optimizer
+        state (the noise and the time come from the same rng)."""
+        ds32, ds36 = train_loaders["pc_b0_32"][1], train_loaders["b0"][1]
+        pos36 = {tuple(x): i for i, x in enumerate(ds36.index.tolist())}
+        picks = [0, 5000, 100_000, len(ds32) - 1]
+        items32 = [ds32[i] for i in picks]
+        items36 = [ds36[pos36[tuple(ds32.index[i].tolist())]] for i in picks]
+        batches = [jax.tree.map(lambda *xs: jnp.asarray(np.stack(xs)), *it) for it in (items32, items36)]
+        for x, y in zip(jax.tree.leaves(batches[0]), jax.tree.leaves(batches[1])):
+            _same(x, y, "batch")
+        mesh = sharding.make_mesh(1)
+        res = {}
+        for name, batch in zip(("pc_b0_32", "b0"), batches):
+            cfg = _dummy(_config.get_config(name))
+            train_rng, init_rng = jax.random.split(jax.random.key(cfg.seed))
+            state, _ = _train.init_train_state(cfg, init_rng, mesh, resume=False)
+            params0 = _flat(state.params.to_pure_dict())
+            with sharding.set_mesh(mesh):
+                new_state, info = jax.jit(functools.partial(_train.train_step, cfg))(
+                    train_rng, state, (CFObservation.from_dict(batch), batch["actions"]))
+            res[name] = (params0, jax.device_get(info), _flat(new_state.params.to_pure_dict()),
+                         jax.tree.leaves(new_state.opt_state))
+        (p0a, ia, pa, oa), (p0b, ib, pb, ob) = res["pc_b0_32"], res["b0"]
+        assert p0a.keys() == p0b.keys()
+        for k in p0a:
+            _same(p0a[k], p0b[k], f"initial parameter {k}")
+        for k in ("loss", "grad_norm", "param_norm"):
+>           _same(ia[k], ib[k], k)
+
+contextflow/tests/test_pi0_check_c.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = array(2.1376448, dtype=float32), b = array(2.1899645, dtype=float32)
+what = 'loss'
+
+    def _same(a, b, what):
+        a, b = np.asarray(a), np.asarray(b)
+>       assert a.dtype == b.dtype and a.shape == b.shape and np.array_equal(a, b), what
+E       AssertionError: loss
+E       assert (dtype('float32') == dtype('float32') and () == ()
+E        +  where dtype('float32') = array(2.1376448, dtype=float32).dtype
+E        +  and   dtype('float32') = array(2.1899645, dtype=float32).dtype
+E         )
+E         Full diff:
+E           () and False
+E        +  and   False = <function array_equal at 0x7fe2631ab830>(array(2.1376448, dtype=float32), array(2.1899645, dtype=float32))
+E        +    where <function array_equal at 0x7fe2631ab830> = np.array_equal
+
+contextflow/tests/test_pi0_check_c.py:52: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_pi0_check_c.py: 24 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_pi0_check_c.py: 482 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_pi0_check_c.py::test_step0_same_loss - Assertio...
+============ 1 failed, 4 passed, 518 warnings in 113.10s (0:01:53) =============

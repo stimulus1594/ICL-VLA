@@ -1,0 +1,1224 @@
+{
+ "time_utc": "2026-12-03 19:28:41",
+ "code": "e51_m1-2-g1c4479d",
+ "doc": "E5.1 index and counts (latent_e51/GOAL.md sections 1.4 and 1.6).\n\n  python -m e51_index    -> outputs/report/e51_index.json (one entry per scene) and outputs/report/e51_counts.json\n\nSplits by init state, L1 and L2 alike (split_of): train 0-29, val 30-34 (offline probes later), test 35-49. Only the\ne51_l1 and e51_l2 cells (init states 0-34) are indexed. A scene with an init state >= 35 is never put in the index (it\nis only listed in \"excluded_test_scenes\"; with the real cells there is none). The e51_curve and e51_repro cells (K = 1)\nare not indexed: they decide the angles and check the reproduction; at a training angle their attempt 1 would be the\ne51_l2 cell's attempt 1 again (same scene, same random stream), and their init states 35-49 are test scenes.\n\nL1 scene (group, init state i): the attempts of the group's expert cells (one cell per candidate, the candidate's\ninstruction, judge instructed, K = 2). Role of an attempt under hidden goal g (l1_role), from its goal records\n(l1.goal_first_step: first policy step at which each candidate's goal held, None if never):\n  target    an attempt of g's expert that succeeded, and no other candidate's goal held during it;\n  failure   g's goal never held during the attempt:\n              wrong_goal  another candidate's goal held (\"completed, but the wrong one\"): mostly an expert attempt of\n                          c != g that succeeded; `completed` = the first candidate whose goal held (ties: candidate\n                          order, as the hidden judge does);\n              none        no candidate's goal held;\n            every failure has end_step: the policy step at which the hidden judge (first goal that holds ends the\n            attempt) would have ended it, i.e. goal_first_step of `completed`, None for none (the attempt ran to the\n            maximum); an instructed attempt that went on after another candidate's goal held can be cut there;\n  other     neither (g's goal held during another expert's attempt, or g's expert succeeded after another candidate's\n            goal had held): not used under g.\nL2 scene (task, init state i, theta with its sign: + for even, - for odd init states): target = a successful attempt\nof the compensated expert (l2_t<theta>c, K = 2), failure = a failed attempt of B0 without compensation (l2_t<theta>,\nK = 3), other = B0's successes and the expert's failures.\nEvery attempt: cell, attempt number, success, steps (eval_libero's: index of the last step of a success),\npolicy_steps (actions in the npz), npz path (relative to the repository) and array prefix a<k> (a<k>_states: the\nflattened simulation state before every policy step and after the last, a<k>_actions_policy, a<k>_actions_executed);\nL1: selected, outcome, goal_first_step, first goal; L2: signed theta_deg and compensate.\nActions: aK_actions_policy is the policy's output (before compensation), aK_actions_executed what LIBERO got (after\nthe rotation). Compensated expert: compensated action before the rotation = R_z(-theta) applied to the policy's\ntranslation (rotation and gripper unchanged), executed = R_z(theta) compensated = policy (to 1e-16). B0 without\ncompensation: executed = R_z(theta) policy translation. theta_deg in the index is the signed angle of the scene.\n",
+ "splits": {
+  "train": [
+   0,
+   29
+  ],
+  "val": [
+   30,
+   34
+  ],
+  "test": [
+   35,
+   49
+  ]
+ },
+ "l1": {
+  "train": {
+   "bowl": {
+    "stove": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 30,
+     "with_both": 30,
+     "target_attempts": 60,
+     "failure_attempts": 120,
+     "other_attempts": 0,
+     "target_policy_steps": 5164,
+     "failure_policy_steps": 9976,
+     "target_steps": 5104,
+     "failure_steps": 9857,
+     "targets_per_scene": {
+      "2": 30
+     },
+     "failures_per_scene": {
+      "4": 30
+     },
+     "failure_wrong_goal": 119,
+     "failure_none": 1,
+     "with_2_wrong_goals": 30
+    },
+    "cabinet": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 30,
+     "with_both": 30,
+     "target_attempts": 59,
+     "failure_attempts": 121,
+     "other_attempts": 0,
+     "target_policy_steps": 5138,
+     "failure_policy_steps": 10002,
+     "target_steps": 5079,
+     "failure_steps": 9882,
+     "targets_per_scene": {
+      "1": 1,
+      "2": 29
+     },
+     "failures_per_scene": {
+      "4": 29,
+      "5": 1
+     },
+     "failure_wrong_goal": 120,
+     "failure_none": 1,
+     "with_2_wrong_goals": 30
+    },
+    "plate": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 30,
+     "with_both": 30,
+     "target_attempts": 60,
+     "failure_attempts": 120,
+     "other_attempts": 0,
+     "target_policy_steps": 4538,
+     "failure_policy_steps": 10602,
+     "target_steps": 4478,
+     "failure_steps": 10483,
+     "targets_per_scene": {
+      "2": 30
+     },
+     "failures_per_scene": {
+      "4": 30
+     },
+     "failure_wrong_goal": 119,
+     "failure_none": 1,
+     "with_2_wrong_goals": 30
+    }
+   },
+   "switch": {
+    "stove": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 30,
+     "with_both": 30,
+     "target_attempts": 59,
+     "failure_attempts": 61,
+     "other_attempts": 0,
+     "target_policy_steps": 4551,
+     "failure_policy_steps": 8335,
+     "target_steps": 4492,
+     "failure_steps": 8275,
+     "targets_per_scene": {
+      "1": 1,
+      "2": 29
+     },
+     "failures_per_scene": {
+      "2": 29,
+      "3": 1
+     },
+     "failure_wrong_goal": 60,
+     "failure_none": 1,
+     "with_2_wrong_goals": 0
+    },
+    "drawer": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 30,
+     "with_both": 30,
+     "target_attempts": 60,
+     "failure_attempts": 60,
+     "other_attempts": 0,
+     "target_policy_steps": 8035,
+     "failure_policy_steps": 4851,
+     "target_steps": 7975,
+     "failure_steps": 4792,
+     "targets_per_scene": {
+      "2": 30
+     },
+     "failures_per_scene": {
+      "2": 30
+     },
+     "failure_wrong_goal": 59,
+     "failure_none": 1,
+     "with_2_wrong_goals": 0
+    }
+   }
+  },
+  "val": {
+   "bowl": {
+    "stove": {
+     "scenes": 5,
+     "with_target": 5,
+     "with_failure": 5,
+     "with_both": 5,
+     "target_attempts": 10,
+     "failure_attempts": 20,
+     "other_attempts": 0,
+     "target_policy_steps": 867,
+     "failure_policy_steps": 1655,
+     "target_steps": 857,
+     "failure_steps": 1635,
+     "targets_per_scene": {
+      "2": 5
+     },
+     "failures_per_scene": {
+      "4": 5
+     },
+     "failure_wrong_goal": 20,
+     "failure_none": 0,
+     "with_2_wrong_goals": 5
+    },
+    "cabinet": {
+     "scenes": 5,
+     "with_target": 5,
+     "with_failure": 5,
+     "with_both": 5,
+     "target_attempts": 10,
+     "failure_attempts": 20,
+     "other_attempts": 0,
+     "target_policy_steps": 874,
+     "failure_policy_steps": 1648,
+     "target_steps": 864,
+     "failure_steps": 1628,
+     "targets_per_scene": {
+      "2": 5
+     },
+     "failures_per_scene": {
+      "4": 5
+     },
+     "failure_wrong_goal": 20,
+     "failure_none": 0,
+     "with_2_wrong_goals": 5
+    },
+    "plate": {
+     "scenes": 5,
+     "with_target": 5,
+     "with_failure": 5,
+     "with_both": 5,
+     "target_attempts": 10,
+     "failure_attempts": 20,
+     "other_attempts": 0,
+     "target_policy_steps": 781,
+     "failure_policy_steps": 1741,
+     "target_steps": 771,
+     "failure_steps": 1721,
+     "targets_per_scene": {
+      "2": 5
+     },
+     "failures_per_scene": {
+      "4": 5
+     },
+     "failure_wrong_goal": 20,
+     "failure_none": 0,
+     "with_2_wrong_goals": 5
+    }
+   },
+   "switch": {
+    "stove": {
+     "scenes": 5,
+     "with_target": 5,
+     "with_failure": 5,
+     "with_both": 5,
+     "target_attempts": 10,
+     "failure_attempts": 10,
+     "other_attempts": 0,
+     "target_policy_steps": 766,
+     "failure_policy_steps": 1315,
+     "target_steps": 756,
+     "failure_steps": 1305,
+     "targets_per_scene": {
+      "2": 5
+     },
+     "failures_per_scene": {
+      "2": 5
+     },
+     "failure_wrong_goal": 10,
+     "failure_none": 0,
+     "with_2_wrong_goals": 0
+    },
+    "drawer": {
+     "scenes": 5,
+     "with_target": 5,
+     "with_failure": 5,
+     "with_both": 5,
+     "target_attempts": 10,
+     "failure_attempts": 10,
+     "other_attempts": 0,
+     "target_policy_steps": 1315,
+     "failure_policy_steps": 766,
+     "target_steps": 1305,
+     "failure_steps": 756,
+     "targets_per_scene": {
+      "2": 5
+     },
+     "failures_per_scene": {
+      "2": 5
+     },
+     "failure_wrong_goal": 10,
+     "failure_none": 0,
+     "with_2_wrong_goals": 0
+    }
+   }
+  }
+ },
+ "l2": {
+  "train": {
+   "25": {
+    "pooled": {
+     "scenes": 180,
+     "with_target": 180,
+     "with_failure": 132,
+     "with_both": 132,
+     "target_attempts": 354,
+     "failure_attempts": 287,
+     "other_attempts": 259,
+     "target_policy_steps": 38909,
+     "failure_policy_steps": 75760,
+     "target_steps": 38555,
+     "failure_steps": 75760,
+     "targets_per_scene": {
+      "1": 6,
+      "2": 174
+     },
+     "failures_per_scene": {
+      "0": 48,
+      "1": 36,
+      "2": 37,
+      "3": 59
+     }
+    },
+    "tasks": {
+     "TS1": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 14,
+      "with_both": 14,
+      "target_attempts": 60,
+      "failure_attempts": 23,
+      "other_attempts": 67,
+      "target_policy_steps": 6326,
+      "failure_policy_steps": 5060,
+      "target_steps": 6266,
+      "failure_steps": 5060,
+      "targets_per_scene": {
+       "2": 30
+      },
+      "failures_per_scene": {
+       "0": 16,
+       "1": 7,
+       "2": 5,
+       "3": 2
+      }
+     },
+     "TS2": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 29,
+      "with_both": 29,
+      "target_attempts": 58,
+      "failure_attempts": 68,
+      "other_attempts": 24,
+      "target_policy_steps": 7755,
+      "failure_policy_steps": 14960,
+      "target_steps": 7697,
+      "failure_steps": 14960,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "0": 1,
+       "1": 5,
+       "2": 9,
+       "3": 15
+      }
+     },
+     "TO1": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 29,
+      "with_both": 29,
+      "target_attempts": 58,
+      "failure_attempts": 69,
+      "other_attempts": 23,
+      "target_policy_steps": 7153,
+      "failure_policy_steps": 19320,
+      "target_steps": 7095,
+      "failure_steps": 19320,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "0": 1,
+       "1": 4,
+       "2": 10,
+       "3": 15
+      }
+     },
+     "TO2": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 60,
+      "failure_attempts": 84,
+      "other_attempts": 6,
+      "target_policy_steps": 8678,
+      "failure_policy_steps": 23520,
+      "target_steps": 8618,
+      "failure_steps": 23520,
+      "targets_per_scene": {
+       "2": 30
+      },
+      "failures_per_scene": {
+       "2": 6,
+       "3": 24
+      }
+     },
+     "put the bowl on the plate": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 9,
+      "with_both": 9,
+      "target_attempts": 59,
+      "failure_attempts": 10,
+      "other_attempts": 81,
+      "target_policy_steps": 4446,
+      "failure_policy_steps": 3000,
+      "target_steps": 4387,
+      "failure_steps": 3000,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 29
+      },
+      "failures_per_scene": {
+       "0": 21,
+       "1": 8,
+       "2": 1
+      }
+     },
+     "turn on the stove": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 21,
+      "with_both": 21,
+      "target_attempts": 59,
+      "failure_attempts": 33,
+      "other_attempts": 58,
+      "target_policy_steps": 4551,
+      "failure_policy_steps": 9900,
+      "target_steps": 4492,
+      "failure_steps": 9900,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 29
+      },
+      "failures_per_scene": {
+       "0": 9,
+       "1": 12,
+       "2": 6,
+       "3": 3
+      }
+     }
+    }
+   },
+   "28": {
+    "pooled": {
+     "scenes": 180,
+     "with_target": 180,
+     "with_failure": 143,
+     "with_both": 143,
+     "target_attempts": 352,
+     "failure_attempts": 331,
+     "other_attempts": 217,
+     "target_policy_steps": 38614,
+     "failure_policy_steps": 86880,
+     "target_steps": 38262,
+     "failure_steps": 86880,
+     "targets_per_scene": {
+      "1": 8,
+      "2": 172
+     },
+     "failures_per_scene": {
+      "0": 37,
+      "1": 32,
+      "2": 34,
+      "3": 77
+     }
+    },
+    "tasks": {
+     "TS1": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 19,
+      "with_both": 19,
+      "target_attempts": 60,
+      "failure_attempts": 40,
+      "other_attempts": 50,
+      "target_policy_steps": 6337,
+      "failure_policy_steps": 8800,
+      "target_steps": 6277,
+      "failure_steps": 8800,
+      "targets_per_scene": {
+       "2": 30
+      },
+      "failures_per_scene": {
+       "0": 11,
+       "1": 7,
+       "2": 3,
+       "3": 9
+      }
+     },
+     "TS2": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 58,
+      "failure_attempts": 76,
+      "other_attempts": 16,
+      "target_policy_steps": 7741,
+      "failure_policy_steps": 16720,
+      "target_steps": 7683,
+      "failure_steps": 16720,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "1": 4,
+       "2": 6,
+       "3": 20
+      }
+     },
+     "TO1": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 29,
+      "with_both": 29,
+      "target_attempts": 58,
+      "failure_attempts": 69,
+      "other_attempts": 23,
+      "target_policy_steps": 7136,
+      "failure_policy_steps": 19320,
+      "target_steps": 7078,
+      "failure_steps": 19320,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "0": 1,
+       "1": 4,
+       "2": 10,
+       "3": 15
+      }
+     },
+     "TO2": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 58,
+      "failure_attempts": 88,
+      "other_attempts": 4,
+      "target_policy_steps": 8403,
+      "failure_policy_steps": 24640,
+      "target_steps": 8345,
+      "failure_steps": 24640,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "2": 2,
+       "3": 28
+      }
+     },
+     "put the bowl on the plate": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 11,
+      "with_both": 11,
+      "target_attempts": 59,
+      "failure_attempts": 17,
+      "other_attempts": 74,
+      "target_policy_steps": 4446,
+      "failure_policy_steps": 5100,
+      "target_steps": 4387,
+      "failure_steps": 5100,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 29
+      },
+      "failures_per_scene": {
+       "0": 19,
+       "1": 6,
+       "2": 4,
+       "3": 1
+      }
+     },
+     "turn on the stove": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 24,
+      "with_both": 24,
+      "target_attempts": 59,
+      "failure_attempts": 41,
+      "other_attempts": 50,
+      "target_policy_steps": 4551,
+      "failure_policy_steps": 12300,
+      "target_steps": 4492,
+      "failure_steps": 12300,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 29
+      },
+      "failures_per_scene": {
+       "0": 6,
+       "1": 11,
+       "2": 9,
+       "3": 4
+      }
+     }
+    }
+   },
+   "31": {
+    "pooled": {
+     "scenes": 180,
+     "with_target": 180,
+     "with_failure": 165,
+     "with_both": 165,
+     "target_attempts": 354,
+     "failure_attempts": 386,
+     "other_attempts": 160,
+     "target_policy_steps": 38916,
+     "failure_policy_steps": 102060,
+     "target_steps": 38562,
+     "failure_steps": 102060,
+     "targets_per_scene": {
+      "1": 6,
+      "2": 174
+     },
+     "failures_per_scene": {
+      "0": 15,
+      "1": 34,
+      "2": 41,
+      "3": 90
+     }
+    },
+    "tasks": {
+     "TS1": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 24,
+      "with_both": 24,
+      "target_attempts": 60,
+      "failure_attempts": 48,
+      "other_attempts": 42,
+      "target_policy_steps": 6335,
+      "failure_policy_steps": 10560,
+      "target_steps": 6275,
+      "failure_steps": 10560,
+      "targets_per_scene": {
+       "2": 30
+      },
+      "failures_per_scene": {
+       "0": 6,
+       "1": 9,
+       "2": 6,
+       "3": 9
+      }
+     },
+     "TS2": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 58,
+      "failure_attempts": 84,
+      "other_attempts": 8,
+      "target_policy_steps": 7756,
+      "failure_policy_steps": 18480,
+      "target_steps": 7698,
+      "failure_steps": 18480,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "2": 6,
+       "3": 24
+      }
+     },
+     "TO1": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 58,
+      "failure_attempts": 70,
+      "other_attempts": 22,
+      "target_policy_steps": 7155,
+      "failure_policy_steps": 19600,
+      "target_steps": 7097,
+      "failure_steps": 19600,
+      "targets_per_scene": {
+       "1": 2,
+       "2": 28
+      },
+      "failures_per_scene": {
+       "1": 5,
+       "2": 10,
+       "3": 15
+      }
+     },
+     "TO2": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 60,
+      "failure_attempts": 89,
+      "other_attempts": 1,
+      "target_policy_steps": 8673,
+      "failure_policy_steps": 24920,
+      "target_steps": 8613,
+      "failure_steps": 24920,
+      "targets_per_scene": {
+       "2": 30
+      },
+      "failures_per_scene": {
+       "2": 1,
+       "3": 29
+      }
+     },
+     "put the bowl on the plate": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 21,
+      "with_both": 21,
+      "target_attempts": 59,
+      "failure_attempts": 34,
+      "other_attempts": 57,
+      "target_policy_steps": 4446,
+      "failure_policy_steps": 10200,
+      "target_steps": 4387,
+      "failure_steps": 10200,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 29
+      },
+      "failures_per_scene": {
+       "0": 9,
+       "1": 12,
+       "2": 5,
+       "3": 4
+      }
+     },
+     "turn on the stove": {
+      "scenes": 30,
+      "with_target": 30,
+      "with_failure": 30,
+      "with_both": 30,
+      "target_attempts": 59,
+      "failure_attempts": 61,
+      "other_attempts": 30,
+      "target_policy_steps": 4551,
+      "failure_policy_steps": 18300,
+      "target_steps": 4492,
+      "failure_steps": 18300,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 29
+      },
+      "failures_per_scene": {
+       "1": 8,
+       "2": 13,
+       "3": 9
+      }
+     }
+    }
+   }
+  },
+  "val": {
+   "25": {
+    "pooled": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 24,
+     "with_both": 24,
+     "target_attempts": 59,
+     "failure_attempts": 50,
+     "other_attempts": 41,
+     "target_policy_steps": 6534,
+     "failure_policy_steps": 13020,
+     "target_steps": 6475,
+     "failure_steps": 13020,
+     "targets_per_scene": {
+      "1": 1,
+      "2": 29
+     },
+     "failures_per_scene": {
+      "0": 6,
+      "1": 9,
+      "2": 4,
+      "3": 11
+     }
+    },
+    "tasks": {
+     "TS1": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 4,
+      "with_both": 4,
+      "target_attempts": 9,
+      "failure_attempts": 6,
+      "other_attempts": 10,
+      "target_policy_steps": 963,
+      "failure_policy_steps": 1320,
+      "target_steps": 954,
+      "failure_steps": 1320,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 4
+      },
+      "failures_per_scene": {
+       "0": 1,
+       "1": 3,
+       "3": 1
+      }
+     },
+     "TS2": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 13,
+      "other_attempts": 2,
+      "target_policy_steps": 1359,
+      "failure_policy_steps": 2860,
+      "target_steps": 1349,
+      "failure_steps": 2860,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "1": 1,
+       "3": 4
+      }
+     },
+     "TO1": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 4,
+      "with_both": 4,
+      "target_attempts": 10,
+      "failure_attempts": 9,
+      "other_attempts": 6,
+      "target_policy_steps": 1222,
+      "failure_policy_steps": 2520,
+      "target_steps": 1212,
+      "failure_steps": 2520,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "0": 1,
+       "1": 1,
+       "2": 1,
+       "3": 2
+      }
+     },
+     "TO2": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 14,
+      "other_attempts": 1,
+      "target_policy_steps": 1471,
+      "failure_policy_steps": 3920,
+      "target_steps": 1461,
+      "failure_steps": 3920,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "2": 1,
+       "3": 4
+      }
+     },
+     "put the bowl on the plate": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 1,
+      "with_both": 1,
+      "target_attempts": 10,
+      "failure_attempts": 1,
+      "other_attempts": 14,
+      "target_policy_steps": 753,
+      "failure_policy_steps": 300,
+      "target_steps": 743,
+      "failure_steps": 300,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "0": 4,
+       "1": 1
+      }
+     },
+     "turn on the stove": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 7,
+      "other_attempts": 8,
+      "target_policy_steps": 766,
+      "failure_policy_steps": 2100,
+      "target_steps": 756,
+      "failure_steps": 2100,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "1": 3,
+       "2": 2
+      }
+     }
+    }
+   },
+   "28": {
+    "pooled": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 25,
+     "with_both": 25,
+     "target_attempts": 59,
+     "failure_attempts": 58,
+     "other_attempts": 33,
+     "target_policy_steps": 6532,
+     "failure_policy_steps": 15540,
+     "target_steps": 6473,
+     "failure_steps": 15540,
+     "targets_per_scene": {
+      "1": 1,
+      "2": 29
+     },
+     "failures_per_scene": {
+      "0": 5,
+      "1": 5,
+      "2": 7,
+      "3": 13
+     }
+    },
+    "tasks": {
+     "TS1": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 2,
+      "with_both": 2,
+      "target_attempts": 9,
+      "failure_attempts": 5,
+      "other_attempts": 11,
+      "target_policy_steps": 963,
+      "failure_policy_steps": 1100,
+      "target_steps": 954,
+      "failure_steps": 1100,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 4
+      },
+      "failures_per_scene": {
+       "0": 3,
+       "2": 1,
+       "3": 1
+      }
+     },
+     "TS2": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 12,
+      "other_attempts": 3,
+      "target_policy_steps": 1334,
+      "failure_policy_steps": 2640,
+      "target_steps": 1324,
+      "failure_steps": 2640,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "1": 1,
+       "2": 1,
+       "3": 3
+      }
+     },
+     "TO1": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 12,
+      "other_attempts": 3,
+      "target_policy_steps": 1218,
+      "failure_policy_steps": 3360,
+      "target_steps": 1208,
+      "failure_steps": 3360,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "1": 1,
+       "2": 1,
+       "3": 3
+      }
+     },
+     "TO2": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 13,
+      "other_attempts": 2,
+      "target_policy_steps": 1498,
+      "failure_policy_steps": 3640,
+      "target_steps": 1488,
+      "failure_steps": 3640,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "2": 2,
+       "3": 3
+      }
+     },
+     "put the bowl on the plate": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 3,
+      "with_both": 3,
+      "target_attempts": 10,
+      "failure_attempts": 4,
+      "other_attempts": 11,
+      "target_policy_steps": 753,
+      "failure_policy_steps": 1200,
+      "target_steps": 743,
+      "failure_steps": 1200,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "0": 2,
+       "1": 2,
+       "2": 1
+      }
+     },
+     "turn on the stove": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 12,
+      "other_attempts": 3,
+      "target_policy_steps": 766,
+      "failure_policy_steps": 3600,
+      "target_steps": 756,
+      "failure_steps": 3600,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "1": 1,
+       "2": 1,
+       "3": 3
+      }
+     }
+    }
+   },
+   "31": {
+    "pooled": {
+     "scenes": 30,
+     "with_target": 30,
+     "with_failure": 27,
+     "with_both": 27,
+     "target_attempts": 59,
+     "failure_attempts": 64,
+     "other_attempts": 27,
+     "target_policy_steps": 6504,
+     "failure_policy_steps": 17040,
+     "target_steps": 6445,
+     "failure_steps": 17040,
+     "targets_per_scene": {
+      "1": 1,
+      "2": 29
+     },
+     "failures_per_scene": {
+      "0": 3,
+      "1": 3,
+      "2": 11,
+      "3": 13
+     }
+    },
+    "tasks": {
+     "TS1": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 3,
+      "with_both": 3,
+      "target_attempts": 9,
+      "failure_attempts": 8,
+      "other_attempts": 8,
+      "target_policy_steps": 963,
+      "failure_policy_steps": 1760,
+      "target_steps": 954,
+      "failure_steps": 1760,
+      "targets_per_scene": {
+       "1": 1,
+       "2": 4
+      },
+      "failures_per_scene": {
+       "0": 2,
+       "2": 1,
+       "3": 2
+      }
+     },
+     "TS2": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 12,
+      "other_attempts": 3,
+      "target_policy_steps": 1333,
+      "failure_policy_steps": 2640,
+      "target_steps": 1323,
+      "failure_steps": 2640,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "2": 3,
+       "3": 2
+      }
+     },
+     "TO1": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 13,
+      "other_attempts": 2,
+      "target_policy_steps": 1221,
+      "failure_policy_steps": 3640,
+      "target_steps": 1211,
+      "failure_steps": 3640,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "2": 2,
+       "3": 3
+      }
+     },
+     "TO2": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 15,
+      "other_attempts": 0,
+      "target_policy_steps": 1468,
+      "failure_policy_steps": 4200,
+      "target_steps": 1458,
+      "failure_steps": 4200,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "3": 5
+      }
+     },
+     "put the bowl on the plate": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 4,
+      "with_both": 4,
+      "target_attempts": 10,
+      "failure_attempts": 5,
+      "other_attempts": 10,
+      "target_policy_steps": 753,
+      "failure_policy_steps": 1500,
+      "target_steps": 743,
+      "failure_steps": 1500,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "0": 1,
+       "1": 3,
+       "2": 1
+      }
+     },
+     "turn on the stove": {
+      "scenes": 5,
+      "with_target": 5,
+      "with_failure": 5,
+      "with_both": 5,
+      "target_attempts": 10,
+      "failure_attempts": 11,
+      "other_attempts": 4,
+      "target_policy_steps": 766,
+      "failure_policy_steps": 3300,
+      "target_steps": 756,
+      "failure_steps": 3300,
+      "targets_per_scene": {
+       "2": 5
+      },
+      "failures_per_scene": {
+       "2": 4,
+       "3": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "attempts": {
+  "train": {
+   "l1": 300,
+   "l2": 2700,
+   "l1_policy_steps": 28026,
+   "l2_policy_steps": 466253
+  },
+  "val": {
+   "l1": 50,
+   "l2": 450,
+   "l1_policy_steps": 4603,
+   "l2_policy_steps": 78871
+  }
+ },
+ "states_bytes": {
+  "by_group": {
+   "e51_curve": 160608045,
+   "e51_repro": 8595841,
+   "e51_l1": 17832328,
+   "e51_l2": 320768286
+  },
+  "indexed_by_split": {
+   "train": 289605669,
+   "val": 48994945,
+   "test": 0
+  },
+  "files": 2695,
+  "total": 507804500,
+  "indexed_total": 338600614
+ }
+}

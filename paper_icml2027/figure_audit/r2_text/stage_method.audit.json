@@ -1,0 +1,165 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "stage_method",
+  "render_revision": "r2_text",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/stage_method.png",
+  "image_sha256": "c8dc21fca6f85048c568018d7c64855fbb9bb5d4d97949f209a0ea824d5188c4",
+  "spec_sha256": "6a23a52350685fdee00bab5324271e8cfa10d0c27c5575814d24a162187efeb2",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened the exact final PNG at original resolution using view_image. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+  },
+  "nodes": [
+    {
+      "id": "library",
+      "status": "pass",
+      "evidence": "Inspected Subtask segment library in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "observation",
+      "status": "pass",
+      "evidence": "Inspected Current observation and simulator stage in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "retriever",
+      "status": "pass",
+      "evidence": "Inspected Frozen RD-Encoder in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "selection",
+      "status": "pass",
+      "evidence": "Inspected Same-stage candidates in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "segments",
+      "status": "pass",
+      "evidence": "Inspected Three retrieved micro-demonstrations in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "compression",
+      "status": "pass",
+      "evidence": "Inspected 128 context tokens in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "action_policy",
+      "status": "pass",
+      "evidence": "Inspected π₀.₅ + context expert in the original-resolution diagram; matches the declared semantic unit. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    }
+  ],
+  "edges": [
+    {
+      "id": "observation_to_retriever",
+      "from": "observation",
+      "to": "retriever",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from observation to retriever; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "retriever_to_selection",
+      "from": "retriever",
+      "to": "selection",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from retriever to selection; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "library_to_selection",
+      "from": "library",
+      "to": "selection",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from library to selection; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "selection_to_segments",
+      "from": "selection",
+      "to": "segments",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from selection to segments; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "segments_to_compression",
+      "from": "segments",
+      "to": "compression",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from segments to compression; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "compression_to_action_policy",
+      "from": "compression",
+      "to": "action_policy",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from compression to action_policy; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    },
+    {
+      "id": "action_policy_to_observation",
+      "from": "action_policy",
+      "to": "observation",
+      "kind": "feedback",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "execute 5 steps; observe again",
+      "status": "pass",
+      "evidence": "Traced the dashed route from action_policy to observation; arrowhead enters the declared target. Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "Real library/query/top-three frames appear in separate zones. Library candidates and encoded current observations feed selection, which reaches compression and the action expert. The dashed execute/observe route returns to current input without crossing text. Scanned for additional arrowheads and forbidden oracle/future-data shortcuts; none observed."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Compared the full declared text inventory against the original PNG and its live-text SVG; labels, symbols, numbers, and planned/measured wording match. No missing or malformed glyphs observed."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "Final cleaned PNG decodes normally with opaque white outer canvas and white inter-panel space. Metadata cleaned before binding its SHA256."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Inspected all panels at original resolution and at 6.9-inch print width. Primary labels remain readable, text stays inside the canvas, and arrowheads do not cover labels."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "User-selected technical vector style is retained: thin semantic borders, aligned panels, upright sans-serif text, light fills, no shadows, and explicit directed routes."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "Color roles are reinforced by component names, solid/dashed route styles, and distinct image/marker shapes; all scientific conclusions remain textual."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": [
+    "Camera thumbnails intentionally simplify fine visual details at final publication width; original camera data remain the scientific source."
+  ]
+}

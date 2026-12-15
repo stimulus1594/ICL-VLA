@@ -1,0 +1,136 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "history_protocol_method",
+  "render_revision": "r2",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/history_protocol_method.png",
+  "image_sha256": "3d1764e7758182b44e1ffca42015e858fff550f6264848f441d9f6f5a8520e15",
+  "spec_sha256": "7321c0d6a1b5859744973b2c6365976c8fab739d26d2e6d4d7a4877bccec085f",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened the exact final PNG at original resolution using view_image. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+  },
+  "nodes": [
+    {
+      "id": "scene",
+      "status": "pass",
+      "evidence": "Inspected One initial state in the original-resolution diagram; matches the declared semantic unit. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "first_failure",
+      "status": "pass",
+      "evidence": "Inspected First failure in the original-resolution diagram; matches the declared semantic unit. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "history",
+      "status": "pass",
+      "evidence": "Inspected H: read the latest failure in the original-resolution diagram; matches the declared semantic unit. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "independent",
+      "status": "pass",
+      "evidence": "Inspected R: empty history in the original-resolution diagram; matches the declared semantic unit. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "controls",
+      "status": "pass",
+      "evidence": "Inspected Controls: other scene / own success in the original-resolution diagram; matches the declared semantic unit. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "success",
+      "status": "pass",
+      "evidence": "Inspected Success within k in the original-resolution diagram; matches the declared semantic unit. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    }
+  ],
+  "edges": [
+    {
+      "id": "scene_to_first_failure",
+      "from": "scene",
+      "to": "first_failure",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from scene to first_failure; arrowhead enters the declared target. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "first_failure_to_history",
+      "from": "first_failure",
+      "to": "history",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from first_failure to history; arrowhead enters the declared target. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "first_failure_to_independent",
+      "from": "first_failure",
+      "to": "independent",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from first_failure to independent; arrowhead enters the declared target. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "history_to_success",
+      "from": "history",
+      "to": "success",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from history to success; arrowhead enters the declared target. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    },
+    {
+      "id": "independent_to_success",
+      "from": "independent",
+      "to": "success",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from independent to success; arrowhead enters the declared target. One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "One initial state leads to one shared failure, then H/latest-failure and R/empty-history branches reach the paired cumulative-success panel. Control context and full-trajectory history are explicitly labeled. Scanned for additional arrowheads and forbidden oracle/future-data shortcuts; none observed."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Compared the full declared text inventory against the original PNG and its live-text SVG; labels, symbols, numbers, and planned/measured wording match. No missing or malformed glyphs observed."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "Final cleaned PNG decodes normally with opaque white outer canvas and white inter-panel space. Metadata cleaned before binding its SHA256."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Inspected all panels at original resolution and at 6.9-inch print width. Primary labels remain readable, text stays inside the canvas, and arrowheads do not cover labels."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "User-selected technical vector style is retained: thin semantic borders, aligned panels, upright sans-serif text, light fills, no shadows, and explicit directed routes."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "Color roles are reinforced by component names, solid/dashed route styles, and distinct image/marker shapes; all scientific conclusions remain textual."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": []
+}

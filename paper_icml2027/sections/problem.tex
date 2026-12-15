@@ -1,0 +1,77 @@
+\section{Problem Setting and the Necessity Principle}
+\label{sec:problem}
+
+\paragraph{Setting.}
+A task is executed from an initial scene $s$. A latent variable $z$ collects what the scene does not show but success depends on, such as a hidden goal or a calibration error.
+The policy $\pi_\theta(a_{t:t+H}\mid o_t,\ell,C)$ predicts an action chunk of length $H$ from the current observation $o_t$ (camera images and proprioception), the instruction $\ell$ and a context $C$.
+The context is a demonstration $D$ (a human or robot video with the wrist or end-effector trajectory) or the history $H_k=(\sigma_1,\dots,\sigma_{k-1})$ of summaries of the earlier attempts in the same scene.
+Goal~A is first-attempt success on tasks not seen in training, with $\ell$ replaced by a neutral sentence (``do the task shown in the demonstration'').
+Goal~B is success within $K$ attempts, and success at attempt $k$ after $k-1$ failures, compared on the same scenes with independent retries of the same model.
+
+\paragraph{Context necessity.}
+The policy is trained by flow matching \citep{lipman2023flow}. With target chunk $a$, Gaussian noise $\epsilon$, $\tau\sim\mathcal{U}[0,1]$, $x_\tau=\tau a+(1-\tau)\epsilon$ and $u=a-\epsilon$, it minimizes $\mathcal{L}(v)=\mathbb{E}\lVert v(x_\tau,\tau,o,\ell,C)-u\rVert^2$, whose minimizer is $v^\star_C=\mathbb{E}[u\mid x_\tau,\tau,o,\ell,C]$. Let $v^\star_\varnothing=\mathbb{E}[u\mid x_\tau,\tau,o,\ell]$.
+
+\begin{proposition}[Context necessity]\label{prop:necessity}
+(i)~The lowest loss of a predictor that does not read $C$ exceeds the lowest loss of a predictor that does by
+\begin{equation}\label{eq:necessity}
+  \nec=\mathbb{E}\,\lVert v^\star_C-v^\star_\varnothing\rVert^2 .
+\end{equation}
+(ii)~If $A\perp C\mid(O,\ell)$ in the training distribution, then $\nec=0$, and every predictor satisfies $\mathcal{L}(v)=\mathcal{L}(\bar v)+\mathbb{E}\lVert v-\bar v\rVert^2$ with $\bar v=\mathbb{E}[v\mid x_\tau,\tau,o,\ell]$: any dependence on $C$ only adds loss.
+\end{proposition}
+
+The proof is a variance decomposition (\cref{app:proofs}); the point is that $\nec$ can be estimated and can be designed.
+When $\nec\approx0$, minimizing the loss removes any dependence on the context that is present at initialization or arises early in training (\cref{sec:diagnosis} shows this for a retrieval-augmented policy).
+We use two estimators. $\hat\nec_{\text{pair}}$ trains the same architecture with and without context on the same data and compares validation losses at fixed $(\epsilon,\tau)$; it measures the necessity of the data. $\hat\nec_{\text{swap}}$ evaluates one context-conditioned model with the correct context and with that of another task or scene; it measures the dependence the model has learned.
+The context becomes necessary when the instruction is removed, when nearly identical observations come with different contexts and different target actions, and when the target depends on a latent variable that only the context reveals. \Cref{sec:data} builds training data of all three kinds.
+
+\paragraph{Independent retries and the selection effect.}
+Let $p_s$ be the single-attempt success probability of a policy in scene $s$, with scenes drawn from the test distribution and attempts independent given the scene.
+
+\begin{proposition}[Independent retries]\label{prop:retries}
+Success within $K$ attempts is $1-\mathbb{E}[(1-p)^K]$, and success at attempt $k$ given that attempts $1,\dots,k-1$ failed is
+\begin{equation}\label{eq:conditional}
+  c_k=\frac{\mathbb{E}[p\,(1-p)^{k-1}]}{\mathbb{E}[(1-p)^{k-1}]}.
+\end{equation}
+$c_k$ is non-increasing in $k$, and decreasing whenever $p$ takes more than one value below 1. For $p\sim\mathrm{Beta}(\alpha,\beta)$, $c_k=\alpha/(\alpha+\beta+k-1)$.
+\end{proposition}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/retry_selection.pdf}
+  \caption{\textbf{Independent retries raise success through a selection effect.} Zero-WAM \citep{zhou2026zerowam} on eight RoboTwin tasks, 80 scenes, four independent attempts each. Left: success within $K$ attempts (scene bootstrap 95\% intervals). Right: success at attempt $k$ among scenes whose earlier attempts all failed (Wilson intervals). The Beta-binomial fit (dashed) explains both curves; equal success probabilities for all scenes (dotted) do not.}
+  \label{fig:retry}
+\end{figure}
+
+\Cref{fig:retry} shows the effect for the official Zero-WAM checkpoint on eight RoboTwin tasks \citep{chen2025robotwin2}.
+Success per attempt stays between 25.0\% and 33.8\%, yet success within four attempts rises to 60.0\% (48/80), while among scenes that failed so far it drops from 22.6\% (12/53) at the second attempt to 5.9\% (2/34) at the fourth.
+The fit $p\sim\mathrm{Beta}(0.72,1.62)$ predicts 60.8\% within four attempts, whereas the same success probability for all scenes (30.9\%) would give 77.3\%; 32 of the 80 scenes never succeed and 5 always do.
+A rising cumulative curve therefore says nothing about the use of history, and a falling conditional curve says nothing about the policy getting worse.
+Our protocol follows: the first attempt of every scene is run once and shared by the branches with and without history, whose histories are both empty at that point; success within $K$ attempts is compared with an exact McNemar test paired by scene; and curves get scene-bootstrap intervals and the Beta-binomial reference of the branch without history.
+Failures of a scene carry information: in seven of the eight tasks, failed end-effector paths in the same scene are 0.35--0.70 times as far apart as failed paths in different scenes (\cref{app:retry}).
+
+\paragraph{Latent tasks and a Bayes-optimal reference.}
+If the training target is the action of an expert that knows $z$, the loss-minimizing history-conditioned policy predicts the expert's action under the posterior of $z$ given the history, and acting on it amounts to posterior sampling \citep{lee2023dpt}.
+In our hidden-goal tasks (L1, \cref{sec:data}), $N$ candidate goals look the same and only one counts as success. An attempt executes its chosen goal with probability $q$, and an executed wrong goal is ruled out.
+
+\begin{proposition}[Hidden-goal reference]\label{prop:latent}
+In L1, posterior sampling chooses uniformly among the goals not yet ruled out, and independent retries choose uniformly among all $N$ goals, with success $1-(1-q/N)^K$ within $K$ attempts. For $N=2$, posterior sampling succeeds within two attempts with probability $q$.
+\end{proposition}
+
+\begin{table}[t]
+  \caption{\textbf{Reference values for L1} (\cref{prop:latent}): success within $k$ attempts (\%) of posterior sampling and of independent retries, for $N$ candidate goals and execution success $q$ (\texttt{scripts/latent\_reference.py}).}
+  \label{tab:latent_ref}
+  \centering\small
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lcccc|cccc@{}}
+    \toprule
+    & \multicolumn{4}{c|}{Posterior sampling} & \multicolumn{4}{c}{Independent retries} \\
+    $N$, $q$ & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 \\
+    \midrule
+    2, 0.9 & 45.0 & 90.0 & 98.5 & 99.8 & 45.0 & 69.8 & 83.4 & 90.8 \\
+    3, 0.9 & 30.0 & 60.0 & 90.0 & 98.1 & 30.0 & 51.0 & 65.7 & 76.0 \\
+    3, 0.8 & 26.7 & 53.3 & 80.0 & 93.0 & 26.7 & 46.2 & 60.6 & 71.1 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:latent_ref} gives the references. With $N=2$ the gap appears at the second attempt (90.0\% against 69.8\% for $q=0.9$); with $N=3$ it is largest at the third, which tests whether the policy remembers two failures. A model's curve should lie between the two references. For the rotated action frame (L2) there is no closed form, and the expert that knows the rotation and independent retries serve as upper and lower references.

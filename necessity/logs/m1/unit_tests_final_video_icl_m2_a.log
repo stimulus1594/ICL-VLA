@@ -1,0 +1,30 @@
+.....query 0 key 0: direct 0.219803 vmapped 0.219482 relative difference 1.46e-03; direct with key 1: 0.184293 (1.60e-01)
+query 0 key 7: direct 0.106267 vmapped 0.106245 relative difference 2.11e-04; direct with key 0: 0.219803 (1.07e+00)
+query 5 key 0: direct 0.174421 vmapped 0.174550 relative difference 7.39e-04; direct with key 1: 0.110450 (3.68e-01)
+query 5 key 7: direct 0.161180 vmapped 0.161310 relative difference 8.07e-04; direct with key 0: 0.174421 (8.13e-02)
+.....query 0 key 0: direct 0.209155 vmapped 0.209239 relative difference 4.02e-04; direct with key 1: 0.101129 (5.17e-01)
+query 0 key 7: direct 0.087331 vmapped 0.087393 relative difference 7.09e-04; direct with key 0: 0.209155 (1.39e+00)
+query 5 key 0: direct 0.236162 vmapped 0.236067 relative difference 4.00e-04; direct with key 1: 0.103719 (5.60e-01)
+query 5 key 7: direct 0.163461 vmapped 0.163449 relative difference 7.62e-05; direct with key 0: 0.236162 (4.45e-01)
+.....query 0 key 0: direct 0.134266 vmapped 0.134151 relative difference 8.52e-04; direct with key 1: 0.094553 (2.95e-01)
+query 0 key 7: direct 0.052875 vmapped 0.052751 relative difference 2.34e-03; direct with key 0: 0.134266 (1.54e+00)
+query 5 key 0: direct 0.177847 vmapped 0.177691 relative difference 8.75e-04; direct with key 1: 0.119748 (3.26e-01)
+query 5 key 7: direct 0.165046 vmapped 0.164898 relative difference 8.96e-04; direct with key 0: 0.177847 (7.85e-02)
+.
+=============================== warnings summary ===============================
+tests/test_loss.py: 42 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+tests/test_loss.py: 1617 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+tests/test_loss.py::test_repeat_bitwise[vid_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_loss.py::test_repeat_bitwise[vid_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1661 warnings in 169.93s (0:02:49)

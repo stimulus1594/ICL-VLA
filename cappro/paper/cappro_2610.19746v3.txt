@@ -1,0 +1,559 @@
+                                         One-Shot Human Video-Guided Adaptation for Vision-Language-Action Models
+
+                                                               Qi Chen1,2 , Yuwei Wu1,2 , Quan Chen1,2,3 , Kunpeng Gao1 , Siyuan Ke1 ,
+                                                                             Jin Chen3 , Che Sun2 , Zhi Gao1,2 , Yunde Jia2 *†‡§
+
+
+                                                                     Abstract                                    1. Introduction
+
+
+
+
+arXiv:2610.19746v3 [cs.RO] 29 Nov 2026
+                                                                                                                 Vision-language-action (VLA) models [3, 4, 17, 38] have
+                                         Vision-language-action (VLA) models have recently made                  emerged as a promising paradigm for developing general-
+                                         substantial progress in general-purpose robot manipula-                 purpose robot manipulation systems by integrating visual
+                                         tion. However, rapid adaptation to manipulation tasks be-               perception, language understanding, and action generation.
+                                         yond the training distribution remains challenging, often               Leveraging large-scale robot datasets [15, 26] and foun-
+                                         requiring target-task robot demonstrations and fine-tuning,             dation models, recent VLA approaches have demonstrated
+                                         which leads to high data and computational costs. In this               strong capabilities across diverse manipulation tasks [5, 9].
+                                         paper, we propose CapPro, a framework that combines                     Despite these advances, pretrained VLA policies do not
+                                         a phase-aware human video representation module and a                   readily acquire the task-specific knowledge needed to per-
+                                         video guidance action head with a pretrained VLA policy,                form unseen manipulation tasks. Adapting them often re-
+                                         enabling the VLA policy to adapt to unseen manipulation                 quires additional robot demonstrations or policy fine-tuning
+                                         tasks given a single human demonstration video at infer-                [11, 16, 19, 25, 30], increasing data collection and compu-
+                                         ence. The phase-aware human video representation mod-                   tational costs.
+                                         ule encodes the demonstration video with temporal progress                  By comparison, humans can often infer how to perform
+                                         and extracts execution-context features conditioned on the              a new manipulation task from a single video demonstration.
+                                         current robot observation. Phase caption supervision is                 Such videos reveal object interactions and execution pro-
+                                         used during training to encourage the execution-context                 cedures that may not be fully specified by language instruc-
+                                         features to capture task stages. The video guidance action              tions or apparent from the robot’s current observation alone.
+                                         head integrates these features to condition action genera-              Prior work has incorporated this information at different
+                                         tion, allowing the human video to provide task-level exe-               stages of robot learning. During training, human videos
+                                         cution guidance without explicit human-to-robot trajectory              have been used to learn latent plans or video-conditioned
+                                         conversion, strict temporal or action-level alignment, or               policies, with robot demonstrations or trajectories provid-
+                                         target-task robot demonstrations and fine-tuning. Experi-               ing complementary supervision [1, 12, 33]. At inference, a
+                                         ments on 26 unseen RoboTwin tasks show that CapPro out-                 single human video can be used to construct object-centric
+                                         performs the Source-trained π0.5 baseline and evaluated                 task plans or functional representations, or to provide di-
+                                         video-guided baselines, improving target-task average suc-              rect execution guidance [6, 31, 37]. Building on these ef-
+                                         cess rate from 10.5% to 29.5% while maintaining strong                  forts, we study how a single human demonstration video
+                                         performance on seen tasks. Real-world experiments further               can serve as task-specific context to directly condition a pre-
+                                         validate its ability to guide execution on unseen tasks from            trained VLA policy at inference, without target-task robot
+                                         a single human demonstration video.                                     demonstrations or fine-tuning.
+                                                                                                                     In doing so, we need to address two challenges. First,
+                                                                                                                 human videos contain substantial visual redundancy, with
+                                                                                                                 task-relevant cues shifting across execution stages. Coarse
+                                                                                                                 task-level representations can lose fine-grained temporal
+                                            * 1 Beijing Key Laboratory of Intelligent Information Technology,
+                                                                                                                 dynamics, making it challenging to extract and represent
+                                         School of Computer Science and Technology, Beijing Institute of Tech-   stage-dependent cues for effective robot guidance. Second,
+                                         nology.                                                                 differences in embodiment, observation perspective, and ac-
+                                            †2 Guangdong Laboratory of Machine Perception and Intelligent Com-
+                                                                                                                 tion space create a gap between human demonstrations and
+                                         puting, Shenzhen MSU-BIT University.                                    robot execution, making it difficult to translate human inter-
+                                            ‡3 AInnovation Technology Group Co., Ltd.
+                                            § Project homepage: https://chenqi20020226.github.io/                actions into executable robot actions.
+                                         cappro-project/                                                             In this paper, we propose CapPro, a framework for one-
+                                                                       dardized evaluation protocol for one-shot human-video-
+                                                                       guided adaptation.
+                                                                     • We conduct extensive simulation and real-world exper-
+                                                                       iments to evaluate CapPro. On 26 unseen RoboTwin
+                                                                       tasks, CapPro improves the target-task average success
+                                                                       rate from 10.5% to 29.5% over the Source-trained π0.5
+                                                                       baseline, while real-world experiments further demon-
+                                                                       strate its applicability to unseen manipulation tasks.
+
+                                                                     2. Related Work
+                                                                     2.1. Vision-Language-Action Models
+                                                                     Vision-language-action (VLA) models formulate robot ma-
+                                                                     nipulation as a unified mapping from multimodal observa-
+                                                                     tions and language instructions to robot actions. Large-
+                                                                     scale pretraining across diverse tasks and robot embodi-
+                                                                     ments enables these models to acquire reusable manipula-
+                                                                     tion capabilities [9, 15, 26, 32]. Meanwhile, VLA architec-
+                                                                     tures employ different action modeling paradigms, ranging
+Figure 1. One-shot human-video-guided VLA adaptation. Un-            from discrete action-token prediction [5, 17, 38] to contin-
+like conventional adaptation requiring target-task robot demon-      uous action-chunk generation with diffusion- or flow-based
+strations and fine-tuning (top), CapPro uses a single egocentric     objectives [3, 4, 21]. Building on pretrained VLA policies,
+human video as task-specific execution guidance rather than a tra-
+                                                                     our work investigates how execution context extracted from
+jectory to imitate, enabling unseen-task execution without addi-
+tional robot demonstrations or fine-tuning.
+                                                                     human demonstrations can provide task-specific guidance
+                                                                     during deployment.
+shot adaptation of pretrained VLA policies to unseen ma-
+nipulation tasks using a single human demonstration video,           2.2. Robot Adaptation
+as illustrated in Fig. 1. CapPro consists of two complemen-          Adapting pretrained robot policies to unseen tasks re-
+tary components: a phase-aware human video representa-               quires task-specific information beyond that acquired dur-
+tion module and a video guidance action head. The former             ing pretraining. Existing approaches update policy param-
+extracts a compact video representation and an execution-            eters using task-specific robot demonstrations through full
+context representation conditioned on the current robot ob-          or parameter-efficient fine-tuning [16, 19, 24, 25], condi-
+servation. During training, phase caption supervision en-            tion policies on robot demonstrations or retrieved trajecto-
+courages the execution-context representation to capture             ries [13, 27, 30], or reuse structured skill representations
+task-stage information relevant to robot execution. The              and specialized modules [11, 18, 36]. Test-time adapta-
+video guidance action head integrates these representations          tion further explores policy refinement through online in-
+with the robot observation and task context to condition the         teraction and optimization at deployment [20]. These ap-
+pretrained VLA policy for action generation without ex-              proaches generally rely on robot-side experience, existing
+plicit human-to-robot trajectory conversion.                         skill or trajectory resources, or target-time optimization. In
+    To systematically evaluate one-shot human-video-                 contrast, CapPro leverages human demonstration videos as
+guided adaptation, we establish a benchmark based on                 an alternative source of task-specific information without
+RoboTwin 2.0 [7], comprising 39 tasks organized into 13              target-task robot demonstrations or additional policy opti-
+source tasks and 26 held-out target tasks across three levels        mization.
+of task shift. The benchmark includes human demonstration
+videos and a standardized evaluation protocol under clean            2.3. Learning from Human Videos
+and randomized scene configurations, enabling systematic             Human videos have been explored as a source of transfer-
+assessment of adaptation to unseen manipulation tasks.               able task knowledge for robot manipulation. Existing ap-
+    Our main contributions are summarized as follows:                proaches transfer such knowledge through motion corre-
+• We propose CapPro, a framework that enables one-shot               spondence between human and robot trajectories [22, 28,
+   adaptation of pretrained VLA policies to unseen manip-            35], intermediate representations of object interactions and
+   ulation tasks using a single human demonstration video,           task structures [2, 14, 34], or video-conditioned robot poli-
+   without target-task robot demonstrations or fine-tuning.          cies [12, 33]. Recent studies further investigate one-shot
+• We establish a RoboTwin-based benchmark and stan-                  skill acquisition from a single human demonstration [6, 23,
+Figure 2. Overview of CapPro. The Phase-Aware Human Video Representation module encodes a single human demonstration into
+compact video features ZH and extracts execution context SH  t conditioned on the current robot observation. The Video Guidance Action
+Head integrates both representations into the pretrained π0.5 policy for action generation. Phase caption supervision is used only during
+training.
+
+
+31, 37]. Rather than explicitly converting human motion                of the video and N is the total number of frames. The video
+into robot actions or learning a separate task-specific policy,        provides information about task execution, but is not ac-
+CapPro uses a single human video as task-specific context              companied by robot actions or trajectories directly aligned
+to condition an existing pretrained VLA policy at inference,           with the robot embodiment.
+without requiring explicit trajectory conversion, strict tem-              Conditioning the policy on the human demonstration, the
+poral or action-level alignment, or target-task robot demon-           resulting action generation can be formulated as
+strations and fine-tuning.
+                                                                                         At ∼ πθ (At | ot , ℓt , V H ).              (2)
+3. Method
+                                                                       3.2. Framework Overview
+3.1. Problem Formulation
+                                                                       We instantiate CapPro on top of a pretrained π0.5 policy. As
+Let πθ denote a pretrained vision-language-action (VLA)
+                                                                       illustrated in Fig. 2, CapPro consists of two components: a
+policy. At each execution step t, the policy receives
+                                                                       Phase-Aware Human Video Representation module and a
+the current robot visual observation ot and a prompt ℓt
+                                                                       Video Guidance Action Head.
+that combines the language instruction with the discretized
+current robot state, and predicts an action chunk At =                     The Phase-Aware Human Video Representation module
+(at , at+1 , . . . , at+H−1 ):                                         extracts task information from a single human demonstra-
+                                                                       tion while accounting for the temporal progression of the
+                    At ∼ πθ (At | ot , ℓt ),                  (1)      demonstrated procedure. It further relates the demonstrated
+                                                                       task to the current robot observation, allowing the represen-
+where H denotes the action horizon.                                    tation to emphasize information relevant to the current stage
+    We study one-shot adaptation from source manipulation              of execution. Together, these representations provide com-
+tasks to target tasks that are held out during source-task             plementary task-level and state-conditioned guidance.
+training. During training, the policy is trained using robot               The Video Guidance Action Head uses the resulting hu-
+demonstrations and task-associated human videos from the               man video guidance to condition the action generation pro-
+source tasks. Although the two modalities share task-level             cess of the pretrained VLA policy. Rather than directly
+semantics, they do not require temporal or action-level                transferring human motion to the robot, it integrates task
+alignment. At deployment, the policy is provided with a sin-           information from the demonstration with the robot’s own
+gle human demonstration video V H = (I1H , I2H , . . . , IN
+                                                          H
+                                                            )          observation and instruction context to guide action predic-
+                                  H
+depicting the target task, where Ii denotes the i-th frame             tion.
+   During training, phase captions supervise the execution         The visual features of the current robot observation are
+context to capture task-stage information. At inference,       spatially pooled to obtain a compact robot representation
+one-shot adaptation is achieved by conditioning the trained    ZR,cap
+                                                                 t     . The extractor introduces M learnable latent slots
+policy on the current robot observation, prompt ℓt , and a     Q = (q1 , . . . , qM ), which are jointly processed with the hu-
+single human video, without parameter updates or target-       man video representation ZH and the robot representation
+task robot demonstrations. Phase captions and robot execu-     ZR,cap
+                                                                 t      through the pretrained VLM backbone. The con-
+tion progress are used only during training.                   textualized features at these latent slots form the execution
+                                                               context representation SH   t .
+3.3. Phase-Aware Human Video Representation                        The resulting execution context representation SH      t is
+The Phase-Aware Human Video Representation module ex-          conditioned on the human demonstration and the current
+tracts task information from a single human demonstration.     robot observation, providing guidance relevant to the ongo-
+A compact representation captures visual content and tem-      ing execution. During training, the latent slots serve as the
+poral progression across the demonstration, while an execu-    visual information bottleneck for phase caption prediction,
+tion context representation identifies the information most    encouraging SH    t to capture execution stage information, as
+relevant to the current robot observation. These two repre-    described in Sec. 3.5. At inference time, SH      t is obtained
+sentations provide complementary guidance for subsequent       directly from the human demonstration, the current robot
+action generation.                                             observation, and the learned latent slots.
+                                                               3.4. Video Guidance Action Head
+Compact Human Video Representation. Given a hu-
+man demonstration V H = (I1H , . . . , INH
+                                            ), we uniformly    The Video Guidance Action Head incorporates the repre-
+sample Ns frames and encode them using the visual en-          sentations obtained in Sec. 3.3 into the action context of
+coder shared with the pretrained VLA policy. Since the         the pretrained VLA policy. The compact human video rep-
+resulting visual features contain substantial spatial redun-   resentation ZH provides visual and temporal information
+dancy, we adopt the differentiable spatial sampling strategy   from the demonstration, while the execution context repre-
+of GridS [8] to obtain a compact representation. Specif-       sentation SHt provides guidance conditioned on the current
+ically, we predict S spatial sampling coordinates from         robot observation.
+each frame’s visual features and extract the correspond-          To regulate the contribution of the execution context rep-
+ing tokens through bilinear interpolation, yielding GH         resentation, we introduce a learnable gate:
+                                                        i =
+   H             H
+(gi,1 , . . . , gi,S ).                                                             e H = tanh(γ)SH ,
+                                                                                    S                                      (5)
+                                                                                      t           t
+   In addition to visual content, the temporal position of
+each frame is important for understanding the progression      where γ is a learnable scalar. The gate allows the policy to
+of the demonstrated task. For the i-th sampled frame, let      adjust the strength of the execution context guidance during
+ji denote the zero-based index of the original frame nearest   training.
+to its uniform sampling position, where the first frame is         Let ZRt denote the robot observation representation used
+indexed as 0. We define its normalized video progress as       for action generation in the pretrained VLA policy, and let
+                                                               ZLt denote the task and state representation encoded from
+                              ji                               the prompt ℓt . We construct the action prefix as
+                      pH
+                       i =        .                      (3)
+                             N −1                                                      h                  i
+The progress value is encoded using a sinusoidal positional                     Pt = ZR   t ; ZH eH
+                                                                                                ; St ; ZL
+                                                                                                        t .             (6)
+encoding followed by an MLP, producing a progress em-             The augmented action prefix Pt is provided to the action
+bedding eHi . This embedding is added to the selected visual   generation pathway of the pretrained VLA policy. In this
+features from the corresponding frame, yielding the com-       way, CapPro incorporates human video guidance through
+pact human video representation                                the conditioning context while retaining the original action
+          h           S                           i
+                                                H S            generation formulation of the base policy.
+   ZH = g1,s  H
+                 + eH1 s=1 ; . . . ; g H
+                                      Ns ,s + e Ns s=1 . (4)
+                                                               3.5. Training Objective
+Execution Context Representation. The compact hu-              CapPro is trained with two complementary objectives: the
+man video representation contains task information across      action generation objective of the base VLA policy and
+the demonstration, while only part of this information may     an auxiliary phase caption supervision objective. The for-
+be relevant to the robot at a particular execution step. We    mer supervises robot action generation under human-video
+therefore introduce an execution context extractor that re-    guidance, while the latter encourages the execution context
+lates the human demonstration to the current robot observa-    representation to capture information associated with differ-
+tion.                                                          ent stages of task execution.
+                                                                     task at different rates, we determine episode-specific phase
+                                                                     boundaries offline using task-specific kinematic rules ap-
+                                                                     plied to robot joint trajectories. For episode e of task T ,
+                                                                     the normalized boundaries are denoted as
+
+                                                                                  0 = bT0 ,e < bT1 ,e < · · · < bTK,e
+                                                                                                                   T
+                                                                                                                      = 1.           (8)
+
+                                                                         For a training sample at step t, its normalized robot
+                                                                     progress pR e,t determines the current phase k such that pe,t ∈
+                                                                                                                                    R
+                                                                       T ,e   T ,e
+                                                                     [bk−1 , bk ), with the final interval including the endpoint at
+                                                                     1. The corresponding caption cH       T ,k from the human demon-
+                                                                     stration associated with the current robot training sample
+                                                                     is then used as auxiliary supervision. In this way, phase
+                                                                     supervision is established through the shared task structure
+                                                                     without requiring temporal alignment between human and
+                                                                     robot demonstrations. Robot progress is used only to select
+                                                                     the training caption and is not provided as an input to the
+Figure 3. Training-time phase caption supervision. (a) Robot ex-     policy.
+ecution progress selects a phase caption from the associated hu-         During training, the selected phase description is tok-
+man demonstration using episode-specific phase boundaries. (b)       enized to construct an input sequence CTF      t   for teacher forc-
+A structured attention mask restricts caption prediction to visual   ing. The human video representation ZH , the compact
+information accessed through the latent context slots, while pre-    robot representation ZR,cap   t    , the latent slots Q, and CTF t
+venting caption information from influencing these slots. The cap-   are jointly processed by the VLM backbone.
+tion and action generation objectives are jointly optimized.             We employ a structured attention mask to establish an
+                                                                     information bottleneck for phase caption prediction. The
+                                                                     visual tokens and latent slots can attend to each other, but
+Action Generation Objective. We retain the flow match-               neither can attend to the caption tokens. Conversely, the
+ing objective of the base VLA policy. Given a ground                 caption tokens can attend to the latent slots and preceding
+truth action chunk AGT t , Gaussian noise ϵ, and flow time           caption tokens, but cannot directly access the visual tokens.
+τ ∈ [0, 1], the noisy action state is Aτt = (1 − τ )AGT
+                                                     t   + τ ϵ.      This design ensures that phase caption prediction obtains
+Conditioned on the video augmented action prefix Pt de-              visual information through the execution context represen-
+fined in Sec. 3.4, the action loss is                                tation SHt , while preventing the ground-truth caption from
+                 h                                  2i              influencing this representation.
+   Lact = Eτ,ϵ vθ (Aτt , τ | Pt ) − ϵ − AGT    t        . (7)
+                                                     2                   Let (y1 , . . . , yL , yL+1 ) denote the target token sequence
+                                                                     of the selected phase description, where yL+1 = yEOS is
+Here, vθ denotes the velocity field predicted by the action
+                                                                     the end-of-sequence token. For a single caption, the autore-
+expert.
+                                                                     gressive language modeling loss is defined as
+
+Phase Caption Supervision. For each source task T , we                                 L+1
+                                                                                 1 X                                        
+manually divide the manipulation procedure into KT se-               Lcap = −               log pθ ym | y<m , ZR,cap
+                                                                                                               t     , ZH , Q .
+                                                                               L + 1 m=1
+mantically meaningful phases. Each human demonstration
+                                                                                                                             (9)
+of task T is associated with a set of phase descriptions
+                                                                        The overall training objective is
+CTH = {cH                  H
+           T ,1 , . . . , cT ,KT }, which describe the correspond-
+ing stages of execution in that video. For notational sim-                               L = Lact + λcap Lcap ,                     (10)
+plicity, the human demonstration index is omitted from the
+phase caption notation. For example, the place fan task con-         where λcap controls the contribution of the auxiliary phase
+sists of three phases: “Approach and grasp the fan”, “Move           supervision.
+and rotate the fan”, and “Place the fan”. While the phase
+structure is shared within a task, the descriptions reflect the      4. Experiments
+specific human demonstration, such as the hand used for
+manipulation.
+                                                                     4.1. Benchmark
+    As illustrated in Fig. 3, the phase caption used for train-      Task Splits. We instantiate our source-to-target adapta-
+ing is selected according to the current progress of the robot       tion setting on RoboTwin 2.0 [7]. As summarized in Ta-
+episode. Since different episodes may execute the same               ble 1, we organize 39 manipulation tasks into four splits: 13
+Table 1. RoboTwin task splits and human video distribution. C/R    Table 2. Key hyperparameters. LoRA values are listed as VLM /
+denotes clean/randomized videos per task.                          action expert.
+
+Split     # Tasks Train C/R Eval C/R Task Shift                    Parameter             Value     Parameter              Value
+Source       13      5/5     10/10 Training tasks                  Video frames Ns         8       Action horizon H        50
+Target-A1     6       –      10/10 Near-task variations            Tokens/frame S         32       Batch size              128
+                                                                   Context slots M         4       Peak LR             2.5 × 10−5
+Target-A2    10       –      10/10 Object/interaction/affordance
+                                                                   Caption weight λcap    0.1      LoRA rank              16/32
+Target-B     10       –      10/10 Compositional tasks
+                                                                   Gate init.             0.1      LoRA alpha             16/32
+
+
+Source, 6 Target-A1, 10 Target-A2, and 10 Target-B tasks.          traces and in-frame validity. All methods share the training
+The Source tasks are used for training and seen-task evalu-        budget and applicable robot and human video data. A fully
+ation, while the 26 Target tasks are held out during training      supervised π0.5 trained on all 39 tasks serves as a reference.
+to evaluate adaptation to unseen tasks. Target-A1 involves         Evaluation Protocol. All methods are evaluated in ten
+relatively small changes from the Source tasks, Target-A2          batches of 100 rollouts per task and scene configuration,
+introduces larger changes in objects, interactions, or affor-      using the same rollout seeds across batches. For video-
+dances, and Target-B involves compositional manipulation           guided methods, each batch uses a fixed pair of held-out
+tasks.                                                             videos, one per configuration, with one video per rollout.
+Scene Configurations. RoboTwin provides two scene con-             The Source-trained and fully supervised π0.5 policies are
+figurations: clean and randomized. The clean configuration         evaluated without human video input. Evaluation uses a
+uses a fixed background, lighting, and tabletop setup with-        separate random seed range from training. Within each
+out distractors, while the randomized configuration varies         batch, clean and randomized success rates are averaged per
+background textures, distractor objects, table height, and         task before computing split-level and overall results. We
+lighting. Object initializations are randomized in both con-       report the mean and standard deviation (SD) of these batch-
+figurations.                                                       level results across ten batches. No additional test-time fine-
+Human Demonstration Videos. We record egocentric                   tuning or policy updates are performed.
+demonstrations with physical objects resembling RoboTwin
+assets from the simulated head-camera viewpoint. Paired            4.3. Simulation Results
+clean/randomized videos share core object instances and            Table 3 summarizes the results across RoboTwin task splits.
+initial poses but differ in environmental conditions. The          Using the same Source robot demonstrations, CapPro sub-
+demonstrations match simulation task objectives without            stantially outperforms the Source-trained π0.5 on unseen
+temporal or action-level alignment. Table 1 summarizes             tasks, demonstrating the benefit of human-video-guided
+the 130 Source training and 780 evaluation videos across           adaptation. It also achieves the highest target average
+39 tasks, with no overlap. Each rollout uses one human             among video-guided baselines. CapPro performs compa-
+demonstration video.                                               rably to Vid2Robot-style on Target-A1, while achieving
+                                                                   larger gains on Target-A2 and Target-B, indicating stronger
+4.2. Experimental Setup
+                                                                   adaptation under larger task shifts. Notably, Direct Video
+Training Configuration. CapPro is initialized from a pre-          Prefix performs worse than the Source-trained π0.5 , sug-
+trained π0.5 policy and trained on 7,150 robot trajectories        gesting that simply concatenating human video tokens is
+from the 13 Source tasks (50 clean and 500 randomized per          insufficient for effective adaptation.
+task). We apply LoRA to the VLM backbone and action                   For reference, we additionally evaluate a fully super-
+expert, training for 100K steps with AdamW and a cosine            vised π0.5 policy trained with robot demonstrations from all
+learning rate schedule. Key hyperparameters are listed in          39 tasks, including the held-out target tasks. As shown in
+Table 2.                                                           Table 3, CapPro achieves a target average of 29.5%, com-
+Baselines. We compare CapPro with six baselines. Four              pared with 48.7% for the fully supervised reference. The
+use the pretrained π0.5 backbone: a Source-trained π0.5            gap is relatively small on Target-A1 but becomes larger on
+without video guidance, Direct Video Prefix, which con-            Target-A2 and Target-B, highlighting the remaining chal-
+catenates human video tokens, Vid2Robot-style [12], which          lenges in adapting to substantial task shifts without target-
+uses paired human–robot streams with cross-attention and           task robot demonstrations.
+temporal alignment, and OSVI-WM-style [10], which re-              Failure Analysis. We analyze 2,600 failed CapPro roll-
+cursively predicts future robot latents. We also include           outs from the 26 unseen target tasks, sampling 50 failures
+HOST [6], which aligns human–robot progress and predicts           per task under each scene configuration (clean and random-
+future observations, and SeeTraceAct [29], which uses a            ized). Failures are categorized into five types based on their
+video-derived latent plan supervised by future end-effector        primary execution errors, as shown in Table 4. The most fre-
+     Table 3. Success rates (%) on RoboTwin 2.0 (mean ± SD). The last row uses robot demonstrations from all 39 tasks for training.
+
+Method                          Source          Target-A1           Target-A2          Target-B          Target Avg.         Overall
+π0.5 (Source-trained)         64.2 ± 0.6        34.6 ± 1.3           2.4 ± 0.3         4.0 ± 0.3         10.5 ± 0.4         28.4 ± 0.2
+Direct Video Prefix           43.7 ± 3.1        25.3 ± 2.3           1.5 ± 1.4         1.4 ± 1.2          6.9 ± 1.0         19.2 ± 1.1
+Vid2Robot-style               65.7 ± 7.2        45.7 ± 8.4          10.7 ± 2.2         4.1 ± 1.9         16.2 ± 2.0         32.7 ± 2.6
+OSVI-WM-style                 63.3 ± 3.1        43.9 ± 1.7           9.3 ± 1.9         5.5 ± 1.4         15.8 ± 0.8         31.7 ± 1.4
+HOST                          63.9 ± 5.2        42.6 ± 3.5          16.8 ± 3.6        11.5 ± 2.2         20.7 ± 1.7         35.1 ± 1.9
+SeeTraceAct                   64.8 ± 5.1        43.2 ± 3.6          17.1 ± 2.2         9.4 ± 1.9         20.2 ± 1.5         35.0 ± 2.3
+CapPro                        68.6 ± 4.1        45.0 ± 4.5          29.0 ± 2.3        20.7 ± 2.9         29.5 ± 2.0         42.5 ± 1.8
+π0.5 (Full Supervision)       63.7 ± 0.9        52.9 ± 1.7          49.6 ± 0.2        45.4 ± 0.2         48.7 ± 0.3         53.7 ± 0.4
+
+
+Table 4. Failure types across 2,600 sampled failed rollouts from       frames and their temporal positions. The separately re-
+26 unseen tasks, reported as count (percentage).                       trained model without explicit video progress scores 11.2%,
+                                                                       suggesting that temporal position encoding provides com-
+Failure Type            Clean        Randomized         Overall
+E1: Grounding         274 (21.1)      300 (23.1)       574 (22.1)      plementary information beyond visual content and frame
+E2: Grasp             174 (13.4)      170 (13.1)       344 (13.2)      ordering.
+E3: Motion            184 (14.2)      131 (10.1)       315 (12.1)      Phase-Aware Supervision and Execution Guidance. A
+E4: Sequencing        260 (20.0)      227 (17.5)       487 (18.7)
+E5: Final-state       408 (31.4)      472 (36.3)       880 (33.8)
+                                                                       single caption describing the entire demonstration achieves
+Total                 1300 (100)      1300 (100)       2600 (100)      only 14.0%, compared with 29.5% under phase-wise cap-
+                                                                       tion selection, suggesting that global task descriptions are
+                                                                       insufficient to capture execution-stage-specific information.
+quent failure type is final-state and goal completion failure          The results without caption loss (16.5%) and execution con-
+(E5, 33.8%), where the preceding execution generally fol-              text guidance (15.1%) further distinguish the roles of the
+lows the task requirements but the final state does not satisfy        two components: caption supervision shapes the execution
+the success criteria. Grounding (E1) and sequencing (E4)               context, while its integration into action generation makes
+errors account for 22.1% and 18.7%, respectively. These                the learned context available for robot control. Notably, the
+results highlight remaining challenges in target grounding,            former retains Source performance but degrades target-task
+action organization, and satisfying task-specific final-state          adaptation.
+constraints, beyond low-level grasping and motion execu-
+tion.                                                                  4.5. Real-World Experiments
+                                                                       Experimental Setup. We evaluate CapPro on an ARX
+4.4. Ablation Studies                                                  AC one dual-arm robotic platform equipped with two X5
+We investigate three aspects of CapPro: human video uti-               robotic arms, their native grippers, and three RealSense 435
+lization, temporal information, and phase-aware supervi-               cameras providing overhead, left-wrist, and right-wrist ob-
+sion and execution guidance. Mismatched Video, First                   servations. The policy retains the same architecture, multi-
+& Last Frames, and Shuffled Frames modify only the                     view observation structure, and action interface as in simu-
+inference-time video input, while all other variants are re-           lation.
+trained with the corresponding changes. All variants use the               We consider ten real-world tasks, comprising three
+same Source robot training data and follow the evaluation              Source, three Target-A, and four Target-B tasks (Table 6),
+protocol in Sec. 4.2. Results are summarized in Table 5.               covering object substitution, garment folding, and more
+Human Video Utilization. The substantial drop with mis-                complex manipulation procedures. Both CapPro and the
+matched videos (8.0%) shows that the effectiveness of video            Source-trained π0.5 baseline are trained on real-world robot
+guidance relies on task-level correspondence between hu-               demonstrations from the three Source tasks and evaluated
+man demonstrations and robot execution. Notably, VLM-                  over 20 trials per task. CapPro uses four human demonstra-
+generated textual descriptions achieve only 11.0%, even                tion videos per task, each fixed for five rollouts, while the
+though the original phase caption supervision is retained.             baseline operates without video input. Neither policy uses
+This suggests that describing the demonstrated procedure               target-task robot demonstrations or additional fine-tuning.
+in language does not fully preserve the visual cues needed                 Objects are randomly initialized within the workspace,
+for robot execution.                                                   and garments are laid flat with randomized orientations.
+Temporal Information. The comparable performance of                    The long-sleeve sweatshirt follows the short-sleeve folding
+First & Last Frames and Shuffled Frames (both 16.4%)                   criterion, while towel folding requires three folds along its
+reflects two distinct limitations: the loss of intermediate            longer dimension and one along its shorter dimension. Suc-
+manipulation content and the mismatch between shuffled                 cess requires completion of the full task objective.
+                 Table 5. Ablation results on RoboTwin (mean ± SD, %). Target Avg. is averaged over 26 unseen tasks.
+
+Configuration                            Source        Target-A1       Target-A2         Target-B        Target Avg.        Overall
+Full CapPro                            68.6 ± 4.1      45.0 ± 4.5      29.0 ± 2.3       20.7 ± 2.9       29.5 ± 2.0        42.5 ± 1.8
+ Human Video Utilization
+Mismatched Video                       51.1 ± 3.1       24.9 ± 2.7      3.1 ± 1.4        2.7 ± 1.3        8.0 ± 1.2        22.4 ± 1.5
+VLM-Generated Text Guidance            55.8 ± 5.6       34.1 ± 5.2      4.1 ± 1.3        4.0 ± 1.6        11.0 ± 1.5       25.9 ± 2.5
+ Temporal Information
+First & Last Frames                    61.4 ± 2.1       37.7 ± 2.3     10.1 ± 1.2       10.0 ± 1.6        16.4 ± 1.1       31.4 ± 1.2
+Shuffled Frames                        58.9 ± 3.5       36.9 ± 3.2     11.9 ± 2.1        8.7 ± 1.3        16.4 ± 1.3       30.6 ± 1.5
+w/o Human Video Progress               62.4 ± 3.4       36.3 ± 4.2      4.7 ± 1.7        2.5 ± 1.1        11.2 ± 1.3       28.2 ± 1.1
+ Phase-Aware Supervision and Execution Guidance
+w/o Phase-wise Caption Selection       63.7 ± 3.6       38.8 ± 2.3      6.1 ± 1.3        6.9 ± 1.5        14.0 ± 1.0       30.5 ± 1.1
+w/o Caption Loss                      69.5 ± 2.9        40.9 ± 2.5      8.6 ± 1.8        9.8 ± 1.6        16.5 ± 0.9       34.2 ± 1.0
+w/o Execution Context Guidance         63.7 ± 4.2       39.9 ± 4.7      7.1 ± 2.6        8.1 ± 1.9        15.1 ± 1.3       31.3 ± 1.9
+
+
+
+
+Figure 4. Qualitative results on unseen tasks in simulation and the real world. Each row shows a single human demonstration (left) and
+CapPro execution (right), without temporal alignment.
+
+  Table 6. Real-world success rates (%) over 20 trials per task.      and Target-A. Notably, CapPro achieves 35.0% on Target-
+                                                                      B, where the baseline fails all four tasks. Figure 4 illustrates
+                                     Source-trained
+Split     Task                             π0.5       CapPro          representative executions on unseen tasks in simulation and
+Source    Coke → Box                   80 (16/20)    90 (18/20)       the real world.
+Source    Marker → Holder              100 (20/20)  100 (20/20)
+Source    Fold Short-Sleeve Garment     85 (17/20)   90 (18/20)
+ Source Avg.                               88.3         93.3
+                                                                      5. Conclusion
+Target-A Vita → Box                    70 (14/20)   100 (20/20)       We presented CapPro, a framework for one-shot adaptation
+Target-A Sprite → Box                  80 (16/20)    95 (19/20)
+Target-A Cable Coil → Holder            85 (17/20)   85 (17/20)       of pretrained VLA policies to unseen manipulation tasks us-
+ Target-A Avg.                             78.3         93.3          ing a single egocentric human demonstration video. By
+Target-B Fold Pants                      0 (0/20)    65 (13/20)       extracting phase-aware visual representations and execu-
+Target-B Fold Long-Sleeve Sweatshirt     0 (0/20)     20 (4/20)
+                                                                      tion context from human demonstrations, CapPro provides
+Target-B Fold Towel                      0 (0/20)     30 (6/20)
+Target-B Workpiece Sorting               0 (0/20)     25 (5/20)       task-specific guidance for robot action generation with-
+ Target-B Avg.                              0.0         35.0          out requiring target-task robot demonstrations or additional
+ Target Avg. (7 tasks)                     33.6         60.0          fine-tuning. Experiments in simulation and the real world
+ Overall Avg. (10 tasks)                   50.0         70.0
+                                                                      demonstrate its effectiveness in adapting to unseen tasks,
+                                                                      while ablation studies reveal the importance of preserving
+Results. As shown in Table 6, CapPro improves the average             task-relevant visual and temporal information and connect-
+success rate on unseen tasks from 33.6% to 60.0%, while               ing phase caption supervision to action generation. Despite
+outperforming the Source-trained π0.5 baseline on Source              these advances, a gap remains compared with full robot su-
+pervision, particularly under substantial task shifts. Future              tation for unseen tasks using world-model-guided trajectory
+work will explore more effective representations and execu-                generation. In Adv. Neural Inform. Process. Syst., 2025. 6
+tion guidance for complex manipulation tasks.                         [11] Sibo He, Weiying Xie, Daixun Li, et al. Motion dynam-
+                                                                           ics learning for few-shot embodied adaptation. In Proc. Int.
+LLM Usage Statement                                                        Conf. Mach. Learn., pages 42022–42046, 2026. 1, 2
+                                                                      [12] Vidhi Jain, Maria Attarian, Nikhil J. Joshi, et al. Vid2Robot:
+OpenAI ChatGPT was used to assist with manuscript writ-                    End-to-end video-conditioned policy learning with cross-
+ing and revision, provide feedback on figure design and pre-               attention transformers. In Proc. Robot. Sci. Syst., 2024. 1, 2,
+sentation, and verify numerical calculations. All figures                  6
+were created by the authors using Adobe Illustrator, with             [13] Sanghwan Jang, Minjin Jeon, Minsoo Kim, Seong Jin
+original images obtained from author-recorded demonstra-                   Choi, Dongha Kim, and Hwanjo Yu. RA-VLA: Retrieval-
+tions or photographs. No AI-generated visual content was                   augmented VLA for test-time adaptation. In Proc. Int. Conf.
+used. All experimental data were collected and statistically               Mach. Learn., pages 50644–50661, 2026. 2
+reported by the authors. All AI-assisted suggestions and              [14] Justin Kerr, Chung Min Kim, Mingxuan Wu, et al. Robot
+calculation checks were reviewed by the authors, who take                  see robot do: Imitating articulated object manipulation with
+                                                                           monocular 4d reconstruction. In Proc. Conf. Robot Learn.,
+full responsibility for the final manuscript and its scientific
+                                                                           pages 587–603, 2025. 2
+claims.
+                                                                      [15] Alexander Khazatsky, Karl Pertsch, Suraj Nair, et al.
+                                                                           DROID: A large-scale in-the-wild robot manipulation
+References                                                                 dataset. In Proc. Robot. Sci. Syst., 2024. 1, 2
+ [1] Homanga Bharadhwaj, Abhinav Gupta, Vikash Kumar, and             [16] Moo Jin Kim, Chelsea Finn, and Percy Liang. Fine-tuning
+     Shubham Tulsiani. Towards generalizable zero-shot manip-              vision-language-action models: Optimizing speed and suc-
+     ulation via translating human interaction plans. In 2024              cess. In Proc. Robot. Sci. Syst., 2025. 1, 2
+     IEEE International Conference on Robotics and Automation         [17] Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, et al.
+     (ICRA), pages 6904–6911, 2024. 1                                      OpenVLA: An open-source vision-language-action model.
+ [2] Homanga Bharadhwaj, Roozbeh Mottaghi, Abhinav Gupta,                  In Proc. Conf. Robot Learn., pages 2679–2713, 2025. 1,
+     et al. Track2Act: Predicting point tracks from internet videos        2
+     enables generalizable robot manipulation. In Proc. Eur.          [18] Dmytro Kuzmenko and Nadiya Shvai. MoIRA: Modular in-
+     Conf. Comput. Vis., pages 306–324, 2024. 2                            struction routing architecture for multi-task robotics. Neuro-
+ [3] Kevin Black, Noah Brown, James Darpinian, et al. π0.5 :               computing, 674, 2026. Art. no. 132962. 2
+     a vision-language-action model with open-world generaliza-       [19] Puhao Li, Yingying Wu, Ziheng Xi, et al. ControlVLA:
+     tion. In Proc. Conf. Robot Learn., pages 17–40, 2025. 1,              Few-shot object-centric adaptation for pre-trained vision-
+     2                                                                     language-action models. In Proc. Conf. Robot Learn., pages
+ [4] Kevin Black, Noah Brown, Danny Driess, et al. π0 : A                  1898–1913, 2025. 1, 2
+     vision-language-action flow model for general robot control.     [20] Changyu Liu, Yiyang Liu, Taowen Wang, et al. On-the-
+     In Proc. Robot. Sci. Syst., 2025. 1, 2                                fly VLA adaptation via test-time reinforcement learning.
+ [5] Anthony Brohan, Noah Brown, Justice Carbajal, et al. RT-1:            In Proc. Annu. Meeting Assoc. Comput. Linguist., pages
+     Robotics transformer for real-world control at scale. In Proc.        40107–40125, 2026. 2
+     Robot. Sci. Syst., 2023. 1, 2                                    [21] Songming Liu, Lingxuan Wu, Bangguo Li, et al. RDT-1B:
+ [6] Guangyan Chen, Meiling Wang, Te Cui, et al. HOST: Robots              A diffusion foundation model for bimanual manipulation. In
+     acquire manipulation skills in seconds from a single human            Proc. Int. Conf. Learn. Represent., 2025. 2
+     video. arXiv preprint arXiv:2607.20033, 2026. 1, 2, 6            [22] Yangcen Liu, Woo Chul Shin, Yunhai Han, et al. Immimic:
+ [7] Tianxing Chen, Zanxin Chen, Baijun Chen, et al. RoboTwin              Cross-domain imitation from human videos via mapping and
+     2.0: A scalable data generator and benchmark with strong              interpolation. In Proc. Conf. Robot Learn., pages 834–858,
+     domain randomization for robust bimanual robotic manipu-              2025. 2
+     lation. In Proc. Int. Conf. Mach. Learn., pages 13673–13699,     [23] Tyler Ga Wei Lum, Olivia Y. Lee, Karen Liu, and Jeannette
+     2026. 2, 5                                                            Bohg. Crossing the human-robot embodiment gap with sim-
+ [8] Yixu Feng, Zinan Zhao, Yanxiang Ma, et al. See what mat-              to-real rl using one human demonstration. In Proc. Conf.
+     ters: Differentiable grid sample pruning for generalizable            Robot Learn., pages 4418–4441, 2025. 2
+     vision-language-action model. In Proc. Int. Conf. Mach.          [24] Yuankai Luo, Woping Chen, Tong Liang, et al. CORAL:
+     Learn., pages 30552–30578, 2026. 4                                    Scalable multi-task robot learning via LoRA experts. arXiv
+ [9] Dibya Ghosh, Homer Rich Walke, Karl Pertsch, et al. Octo:             preprint arXiv:2603.09298, 2026. 2
+     An open-source generalist robot policy. In Proc. Robot. Sci.     [25] Minh Duc Nguyen, Nghiem Tuong Diep, Nguyen Gia Binh,
+     Syst., 2024. 1, 2                                                     et al. FOCA: Future-oriented conditioning for data-efficient
+[10] Raktim Goswami, Prashanth Krishnamurthy, Yann LeCun,                  vision-language-action adaptation. In Proc. Int. Conf. Mach.
+     and Farshad Khorrami. OSVI-WM: One-shot visual imi-                   Learn., pages 92316–92349, 2026. 1, 2
+[26] Open X-Embodiment Collaboration. Open x-embodiment:
+     Robotic learning datasets and RT-X models. In Proc. IEEE
+     Int. Conf. Robot. Autom., pages 6892–6903, 2024. 1, 2
+[27] Jeongeun Park, Juhan Park, Taekyung Kim, et al. Retrieve,
+     don’t retrain: Extending vision language action models to
+     new tasks at test time. arXiv preprint arXiv:2606.15631,
+     2026. 2
+[28] Yuzhe Qin, Yueh-Hua Wu, Shaowei Liu, et al. DexMV:
+     Imitation learning for dexterous manipulation from human
+     videos. In Proc. Eur. Conf. Comput. Vis., pages 570–587,
+     2022. 2
+[29] Jaehyeon Son, Junhyun Kim, Kyle Kam, Jeremiah Coholich,
+     Seok Joon Kim, Jinhoo Kim, Chris Dongjoo Kim, Jaemin
+     Cho, Dieter Fox, and Zsolt Kira. SeeTraceAct: Visibility-
+     aware latent planning from cross-embodiment demonstration
+     videos. arXiv preprint arXiv:2606.02745, 2026. 6
+[30] Kaustubh Sridhar, Souradeep Dutta, Dinesh Jayaraman, et al.
+     RICL: Adding in-context adaptability to pre-trained vision-
+     language-action models. In Proc. Conf. Robot Learn., pages
+     5022–5038, 2025. 1, 2
+[31] Chao Tang, Anxing Xiao, Yuhong Deng, et al. Mimicfunc:
+     Imitating tool manipulation from a single human video via
+     functional correspondence. In Proc. Conf. Robot Learn.,
+     pages 4473–4492, 2025. 1, 3
+[32] Homer Rich Walke, Kevin Black, Tony Z. Zhao, et al.
+     BridgeData V2: A dataset for robot learning at scale. In
+     Proc. Conf. Robot Learn., pages 1723–1736, 2023. 2
+[33] Chen Wang, Linxi Fan, Jiankai Sun, et al. Mimicplay: Long-
+     horizon imitation learning by watching human play. In Proc.
+     Conf. Robot Learn., pages 201–221, 2023. 1, 2
+[34] Mengda Xu, Zhenjia Xu, Yinghao Xu, et al. Flow as the
+     cross-domain manipulation interface. In Proc. Conf. Robot
+     Learn., pages 2475–2499, 2025. 2
+[35] Ruihan Yang, Qinxi Yu, Yecheng Wu, et al. EgoVLA: Learn-
+     ing vision-language-action models from egocentric human
+     videos. arXiv preprint arXiv:2507.12440, 2025. 2
+[36] Ruihan Zhao, Tyler Ingebrand, Sandeep Chinchali, et al.
+     MoS-VLA: A vision-language-action model with one-shot
+     skill adaptation. arXiv preprint arXiv:2510.16617, 2025. 2
+[37] Yifeng Zhu, Arisrei Lim, Peter Stone, et al. Vision-based
+     manipulation from single human video with open-world ob-
+     ject graphs. Auton. Robots, 50, 2026. Art. no. 27. 1, 3
+[38] Brianna Zitkovich, Tianhe Yu, Sichun Xu, et al. RT-2:
+     Vision-language-action models transfer web knowledge to
+     robotic control. In Proc. Conf. Robot Learn., pages 2165–
+     2183, 2023. 1, 2
+

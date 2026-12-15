@@ -1,0 +1,25 @@
+{
+  "checked_utc": "2026-12-13T17:32:13.401922+00:00",
+  "status": "blocked",
+  "objective": "使用academic-figure-skills重新生成背景、动机、方法和实验结果四部分中文科研图",
+  "blocking_condition": "新技能要求在渲染前选择风格；尚未收到风格编号、参考图或明确代选指令。",
+  "recurrence_evidence": [
+    "原始重新生成请求：已读取新技能并展示全部六种预览，style_selection设为pending。",
+    "第一次目标续行：完成246来源核对、科学架构和四图计划，并询问风格及SVG绘制方式；未收到选择。",
+    "第二次目标续行：重新检查文件与会话，style_selection仍为pending，新图未生成。"
+  ],
+  "safe_independent_work_complete": [
+    "246个来源文件哈希复核",
+    "19个科学组件和25条有据连接",
+    "四部分FigurePlan",
+    "渲染能力检查",
+    "六种风格预览"
+  ],
+  "rule": {
+    "source": "/root/.codex/skills/fig-draw/SKILL.md:65",
+    "quote": "未点名风格且无参考图：读取 references/style-catalog.md，向用户展示 references/previews/ 下全部 6 张预览图与一行特征后立即停止，不调用生图工具。"
+  },
+  "style_selection": "pending",
+  "render_attempted": false,
+  "next_user_reply_example": "1，用SVG绘制；或指定其他编号和绘制方式。"
+}

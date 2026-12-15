@@ -1,0 +1,77 @@
+1 0 /pause
+99 0 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '
+  set -euo pipefail
+  
+  ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline
+  LOG_DIR="$
+118 99 /ml_platform/bin/busybox tee -a /root/logs/syslog//stderr.log
+119 99 /ml_platform/bin/busybox tee -a /root/logs/syslog//stdout.log
+131 0 bash /root/entrypoint.sh
+736 99 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/start_sshd
+737 99 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/start_dns_cache
+738 99 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '
+  set -euo pipefail
+  
+  ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline
+  LOG_DIR="$
+740 99 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '
+  set -euo pipefail
+  
+  ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline
+  LOG_DIR="$
+741 99 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/debug_server/daemon
+743 99 python scripts/keep_gpu_alive_8gpu.py --gpus all --require-gpus 8 --util 50 --interval 1.0 --memory-gb 2.0 --mat-size 4096 --auto-pause --process-scope nvml --poll-interval 2 --resume-delay 30
+744 736 sshd: /ml_platform/bin/sshd -D -f /root/.ssh/sshd_config -E /root/logs/syslog//sshd.log [listener] 0 of 10-100 startups
+745 737 /ml_platform/bin/coredns --conf /root/.volc/dns_cache_config --quiet
+875 131 /root/stack_trace_client auto_py_spy_dump
+892 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.resource_tracker import main;main(57)
+158741 0 bash
+158859 158741 python /high_perf_store3/users/fuhu/codex-proxy.py
+158860 158859 ssh -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -p 22 -D 127.0.0.1:1080 mi@10.62.16.61
+159410 0 bash
+159527 S tmux new -s icl
+159529 S tmux new -s icl
+640167 0 bash
+640246 S tmux attach -t icl
+1230934 0 bash
+1230998 S tmux attach -t icl
+1413778 0 bash
+1414224 S tmux attach -t icl
+2039519 0 bash
+2040284 S tmux attach -t icl
+2272329 0 bash
+2272919 S tmux attach -t icl
+2974770 0 bash
+2974825 S tmux attach -t icl
+3305884 0 bash
+3306303 S tmux attach -t icl
+3347162 0 bash
+3347750 S tmux attach -t icl
+3398169 0 bash
+3754048 0 bash
+3799415 S tmux new -s icl
+3799416 159529 -bash
+3800073 3799416 /high_perf_store3/users/fuhu/.local/bin/kiro-cli
+3800448 3800073 /high_perf_store3/users/fuhu/.local/share/kiro-cli/bun --no-env-file --config=/high_perf_store3/users/fuhu/.local/share/kiro-cli/bunfig.toml /high_perf_store3/users/fuhu/.local/share/kiro-cli/tui.js
+3800682 3800448 /high_perf_store3/users/fuhu/.local/share/kiro-cli/node --experimental-wasm-modules /high_perf_store3/users/fuhu/.local/share/kiro-cli/kas/3.8.1-5e7d04f5c7beeb5f502178c1636d5a8e4264963fcdf00560281e300
+3840042 1 /bin/bash -c R=/high_perf_store3/users/fuhu/zero-wam/latent_e51/ll; mkdir -p $R/logs/m1 $R/logs/m0; cd $R && setsid nohup bash $R/scripts/unit_tests.sh >> $R/logs/m1/unit_tests_move.log 2>&1 < /dev/nu
+3840043 3840042 bash /high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/scripts/unit_tests.sh
+3840057 3840043 python -m pytest -s -p no:cacheprovider -q .
+3840967 738 /ml_platform/bin/busybox sleep 5s
+3841333 740 /ml_platform/bin/busybox sleep 10
+3841427 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=60) --multiprocessing-fork
+3841428 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=62) --multiprocessing-fork
+3841429 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=64) --multiprocessing-fork
+3841430 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=66) --multiprocessing-fork
+3841431 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=68) --multiprocessing-fork
+3841432 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=70) --multiprocessing-fork
+3841433 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=72) --multiprocessing-fork
+3841434 743 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=58, pipe_handle=74) --multiprocessing-fork
+3841435 741 sleep 5
+3842124 131 sleep 1
+3842126 3800682 /bin/bash -c L=/high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/logs/m0; python3 - <<'EOF' | tee $L/proc_list_before.txt
+import os, time
+rows = []
+for p in sorted(os.listdir('/proc'), key=lambda x:
+3842127 3842126 python3 -
+3842128 3842126 tee /high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/logs/m0/proc_list_before.txt

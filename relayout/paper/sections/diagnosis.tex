@@ -1,0 +1,43 @@
+\section{The replay test}
+\label{sec:diagnosis}
+
+\paragraph{Policies and protocol.}
+All demonstration-conditioned policies are \pifive{} models in openpi \citep{openpi2025} trained on the 36 training tasks of the ContextFlow split of LIBERO \citep{liu2023libero,ding2026contextflow} and evaluated on its four held-out tasks: S1 and S2 (put a black bowl on the plate, LIBERO-Spatial 3 and 8), O1 (milk into the basket, LIBERO-Object 7) and O2 (tomato sauce into the basket, LIBERO-Object 5).
+\cfs{} follows ContextFlow: a randomly initialized context expert shares attention with the action expert in every layer, Perceiver compressors \citep{jaegle2021perceiver} turn the demonstration (8 frames from two cameras, 128 states and 128 actions) into tokens, and the instruction is given; each training sample pairs a frame of one demonstration with another demonstration of the same task.
+\cfsd{} encodes the demonstration frames with a separate trainable SigLIP \citep{zhai2023siglip}, and \vr{} receives only the demonstration's top-camera video and no instruction.
+B1 is the instruction-conditioned \pifive{} of the same split fine-tuned for 100 steps on the test demonstration, and B0 the same model without fine-tuning; neither receives a demonstration at test time.
+We also test the weights released with ContextFlow (three training runs, the authors' code and policy server: 153, 159 and 146 of the 200 held-out episodes with our client, 149, 159 and 150 with the official one, 147 reported).
+Each held-out task has one fixed demonstration and runs from its 50 LIBERO initial states; the scene is changed after the initial state is set, before 10 settle steps, and the demonstration stays the same.
+\emph{shift5} and \emph{shift10} move the target 5 or 10\,cm (on Spatial tasks, together with the object its description refers to, so that the instruction stays true), keeping every object at least 8\,cm from the others and passing a settle check; \emph{swap} exchanges the target and another object (O1 and O2 only).
+For each episode we record the object nearest the end-effector at the first gripper closure and whether that position is nearer the target's unperturbed or its actual place (App.~\ref{app:protocol}).
+As a model-free reference, \emph{replay} executes the demonstration's actions open loop.
+
+\begin{table}[t]
+  \caption{\textbf{Held-out LIBERO tasks under layout perturbations.} Success (\%) over S1, S2, O1, O2 (200 episodes; swap: O1 and O2, 100 episodes). \emph{Lost}: of the episodes that succeed unperturbed, the share that fail after the 10\,cm shift with the first grasp nearer the demonstrated location. Replay executes the demonstration's actions open loop. ContextFlow, released: the published weights, mean of three training runs. The last two rows translate the demonstrated end-effector path by the objects' displacements and follow it in closed loop, with displacements from the simulator or from DINOv2 feature matching.}
+  \label{tab:replay}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc|cc}
+    \toprule
+    & none & shift5 & shift10 & swap & none$^{\text{O}}$ & lost \\
+    \midrule
+    \inputtable{generated/replay_table.tex}
+    \bottomrule
+  \end{tabular}}
+  \vskip -0.1in
+\end{table}
+
+\paragraph{Replay explains the held-out success.}
+Open-loop replay of the demonstration solves 142 of 200 episodes; \cfs{} solves 138 and \cfsd{} 136, and neither differs from replay (paired McNemar, 38 against 42 and 34 against 40 discordant episodes, $p = 0.74$ and $0.56$). Nor do two of the three released ContextFlow runs (153 and 146 of 200; 40 against 29 and 39 against 35 discordant episodes, $p = 0.23$ and $0.73$); the third solves 159 (41 against 24, $p = 0.046$).
+The benchmark is solvable without perceiving the scene because the 50 initial states of a LIBERO task differ by a few centimetres and the demonstration starts from the same robot pose; copying retrieved actions does as well on LIBERO-90 (App.~\ref{app:retrieval}).
+Replacing parts of the demonstration shows what the policies read: with the paired task's actions \cfs{} keeps 4 of 200 successes and with its images 131 (138 with the task's own demonstration); the released model, with the paired task's states, keeps 4, with its actions 154 and with its images 151, and goes where that demonstration went (App.~\ref{app:swaps}).
+Translating the demonstrated end-effector path by the objects' true displacements and following it in closed loop, with no learning, solves 85.0\% after the 10\,cm shift; with displacements from DINOv2 feature matching \citep{oquab2024dinov2} it solves 36.0\%. Locating the demonstrated object in the current scene is the hard part.
+
+\paragraph{Moving the object exposes replay.}
+The demonstration-conditioned policies lose a third to two thirds of their successes when the target moves 10\,cm, and all of them when it swaps place with another object (\cref{tab:replay}); the released ContextFlow fails all 100 swaps in each of its three runs, with every first grasp nearer the old location.
+After the swap the first grasp of \cfs{} is nearer the demonstrated location in 98 of 100 episodes; on O1 it puts the tomato sauce, now standing where the milk was, into the basket in 42 of 50 episodes and never lifts the milk.
+The last column separates replay from a harder scene: of the episodes that \cfs{} solves unperturbed, 43\% fail after the 10\,cm shift with the grasp at the old location (released ContextFlow: 35--39\% per run, 56--60\% on the Object tasks), against 4\% for B1, which was fine-tuned on the same demonstration and follows the object in 191 of 199 episodes.
+Swaps are hard for every policy (B1 also falls to 14\%) because the target's place in training is occupied by another object; the shifts separate replay from that.
+Translating the test demonstration's trajectory with the objects (images unchanged) moves \cfs{} with it: 49.5\% instead of 34.0\% after the 10\,cm shift (App.~\ref{app:retarget}).

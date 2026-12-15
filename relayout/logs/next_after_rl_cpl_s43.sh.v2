@@ -1,0 +1,12 @@
+#!/bin/bash
+# GPUs 4-7 after the rl_cpl seed-43 evaluation (run by the scripts/after_final.sh waiter of rl_cpl s43).
+# Revised 2026-12-04 10:50 (PROGRESS.md 2026-12-04 10:50; the 2026-12-02 21:55 version, which chose rl_same_ds or
+# rl_dec_ds, is .v1): the v7 dose of swap pairs. rl_mate_held_shf (39% of the Object-task pairs of its groups involve a
+# swap layout) -> rl_mate_held_shf_sw (66-68%, GPUs 0-3) -> rl_mate_held_shf_swo (96-97%, here), each with the 10k checks
+# of scripts/chain_v7.sh; then rl_dec_ds (CF*+DS architecture with decoupled pairs, PLAN.md R6).
+RL=/high_perf_store3/users/fuhu/zero-wam/relayout
+ts() { date -u '+%F %T'; }
+bash $RL/scripts/reports_r8r9.sh "reports regenerated after the rl_cpl seed-43 evaluation (auto: logs/next_after_rl_cpl_s43.sh, $(hostname))"
+echo "- $(ts) GPUs 4-7 (logs/next_after_rl_cpl_s43.sh, revised 2026-12-04 10:50): rl_mate_held_shf_swo (v7, swap-only groups) next, then rl_dec_ds" >> $RL/PROGRESS.md
+bash $RL/scripts/chain_v7.sh rl_mate_held_shf_swo "4 5 6 7" "v7: swap-only groups only" >> $RL/logs/chain_v7_rl_mate_held_shf_swo.log 2>&1
+bash $RL/scripts/train_eval.sh rl_dec_ds run - "4 5 6 7" >> $RL/logs/train_eval_rl_dec_ds.log 2>&1

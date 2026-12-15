@@ -1,0 +1,118 @@
+{
+ "total_params": {
+  "B": 2159577872,
+  "G": 2159813392,
+  "R": 2159577872,
+  "K": 2159577872
+ },
+ "per_module": {
+  "PaliGemma": {
+   "B": 2014431984,
+   "G": 2014431984,
+   "R": 2014431984,
+   "K": 2014431984
+  },
+  "action_in_proj": {
+   "B": 33792,
+   "G": 33792,
+   "R": 33792,
+   "K": 33792
+  },
+  "action_out_proj": {
+   "B": 32800,
+   "G": 32800,
+   "R": 32800,
+   "K": 32800
+  },
+  "demo_action_comp": {
+   "B": 35769344,
+   "G": 35871744,
+   "R": 35769344,
+   "K": 35769344
+  },
+  "demo_image_comp": {
+   "B": 71432192,
+   "G": 71437312,
+   "R": 71432192,
+   "K": 71432192
+  },
+  "demo_state_comp": {
+   "B": 35744768,
+   "G": 35872768,
+   "R": 35744768,
+   "K": 35744768
+  },
+  "state_proj": {
+   "B": 33792,
+   "G": 33792,
+   "R": 33792,
+   "K": 33792
+  },
+  "time_mlp_in": {
+   "B": 1049600,
+   "G": 1049600,
+   "R": 1049600,
+   "K": 1049600
+  },
+  "time_mlp_out": {
+   "B": 1049600,
+   "G": 1049600,
+   "R": 1049600,
+   "K": 1049600
+  }
+ },
+ "r_k_b_identical_shapes": true,
+ "only_in_G": {
+  "demo_action_comp/pos": [
+   128,
+   1024
+  ],
+  "demo_image_comp/pos": [
+   8,
+   1024
+  ],
+  "demo_state_comp/pos": [
+   128,
+   1024
+  ]
+ },
+ "only_in_micro": {
+  "demo_action_comp/seg": [
+   3,
+   1024
+  ],
+  "demo_action_comp/step": [
+   25,
+   1024
+  ],
+  "demo_image_comp/seg": [
+   3,
+   1024
+  ],
+  "demo_state_comp/seg": [
+   3,
+   1024
+  ]
+ },
+ "same_path_different_shape": {},
+ "demo_inputs": {
+  "G": {
+   "demo_images": "cam -> [b, 8, 224, 224, 3] uint8",
+   "demo_state": "[b, 128, 8]",
+   "demo_actions": "[b, 128, 7]",
+   "demo_mask": "[b] (False = no demonstration: L0, all 128 tokens masked)"
+  },
+  "B/R/K": {
+   "demo_images": "cam -> [b, 3, 224, 224, 3] uint8 (start frames)",
+   "demo_state": "[b, 3, 8] (start states)",
+   "demo_actions": "[b, 3, 25, 7]",
+   "demo_slot_mask": "[b, 3] (False = empty slot, masked in every compressor cross-attention)",
+   "demo_mask": "[b] = any(slot mask) (B: always False)"
+  },
+  "tokens": "both: 2 x 32 image + 32 state + 32 action = 128 demonstration tokens"
+ },
+ "position_codes": {
+  "G": "Perceiver.pos: images 8 frame positions, state / actions 128 step positions (one time axis each)",
+  "micro": "MicroPerceiver.seg: slot id 0-2 for images, states and actions; MicroPerceiver.step: step 0-24 inside a slot for the actions only (states have one position per slot); camera embedding as in CF*"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "suite": "libero_spatial",
+ "task_id": 3,
+ "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+ "prompt": "pick up the black bowl on the cookie box and place it on the plate",
+ "num_trials": 2,
+ "num_success": 2,
+ "seconds": 20.3,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": true,
+   "steps": 79,
+   "num_inferences": 16,
+   "seconds": 9.6,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.06366,
+   "max_lift_other": 0.0,
+   "max_lift_objects": {
+    "akita_black_bowl_1": 0.06366,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 1e-05,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.0
+   }
+  },
+  {
+   "trial": 1,
+   "init_state": 1,
+   "success": true,
+   "steps": 89,
+   "num_inferences": 18,
+   "seconds": 8.2,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.10109,
+   "max_lift_other": 0.0,
+   "max_lift_objects": {
+    "akita_black_bowl_1": 0.10109,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.00178,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.00235
+   }
+  }
+ ],
+ "demo": {
+  "mode": "official_server",
+  "task_key": "S1",
+  "task_index": 35,
+  "lerobot_episode": 1278,
+  "condition": "task",
+  "demo_parts": null,
+  "expected_part_episodes": {
+   "images": 1278,
+   "states": 1278,
+   "actions": 1278
+  },
+  "part_episodes": {
+   "images": 1278,
+   "states": 1278,
+   "actions": 1278
+  },
+  "server_sources": {
+   "{\"actions\": 1278, \"images\": 1278, \"official\": true, \"states\": 1278, \"task_index\": 35}": 34
+  },
+  "num_inferences": 34,
+  "port": 8102,
+  "server": {
+   "mode": "demo_server",
+   "run": "run1",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run1/19999",
+   "manifest_sha256": "15a3f781802880a6463ad65ab802637ee4329a9c4c6bdb71a10960cd1a3c206a",
+   "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+   "co_version": "unknown",
+   "host": "t-20261126001512-qkjhj-worker-0",
+   "port": 8102,
+   "pid": 3980046,
+   "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python",
+   "lerobot": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/lib/python3.11/site-packages/lerobot/__init__.py",
+   "config": "ContextFlow",
+   "policy_local_files_only": true,
+   "inference_dtype": "float32",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "JAX_DEFAULT_MATMUL_PRECISION": "float32",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "JAX_PLATFORMS": null,
+    "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/jax/t-20261126001512-qkjhj-worker-0",
+    "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/lib:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src",
+    "HF_LEROBOT_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/lerobot",
+    "LEROBOT_HOME": null,
+    "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/hf_datasets",
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi",
+    "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache",
+    "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "ext_fields": [
+    "demo_parts"
+   ],
+   "transforms": [
+    "InjectDefaultPrompt",
+    "_InjectHook",
+    "CustomLeRobotLiberoIncontextInputs",
+    "_PostInputsHook",
+    "Normalize",
+    "InjectDefaultPrompt",
+    "ResizeImages",
+    "TokenizePrompt"
+   ]
+  }
+ },
+ "other_task": {
+  "goal": [
+   "on",
+   "akita_black_bowl_2",
+   "plate_1"
+  ],
+  "target": "akita_black_bowl_1",
+  "other": "akita_black_bowl_2"
+ },
+ "render": "colorspace_linear",
+ "code_version": "demo_swap_m1",
+ "args": {
+  "suite": "libero_spatial",
+  "task_ids": "3",
+  "exclude": "",
+  "num_trials": 2,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/cf_official/outputs/smoke/official/none/libero_spatial",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0,
+  "demo_parts": "task",
+  "render": "colorspace_linear",
+  "port": 8102,
+  "run": "run1",
+  "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run1/19999",
+  "checkpoint_manifest_sha256": "15a3f781802880a6463ad65ab802637ee4329a9c4c6bdb71a10960cd1a3c206a",
+  "server_co_version": "unknown",
+  "co_version": "unknown",
+  "layout_lib_version": "layout_m1",
+  "client": "official_eval (OfficialPolicy)",
+  "state_dtype": "float64 (obs_to_state_f64)",
+  "perturb": "none",
+  "layout_eval": "layout_m1"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "suite": "libero_object",
+ "task_id": 7,
+ "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+ "prompt": "pick up the milk and place it in the basket",
+ "num_trials": 1,
+ "num_success": 1,
+ "seconds": 14.7,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": true,
+   "steps": 119,
+   "num_inferences": 24,
+   "seconds": 12.2,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.19039,
+   "max_lift_other": 0.0,
+   "max_lift_objects": {
+    "milk_1": 0.19039,
+    "basket_1": 0.00915,
+    "cream_cheese_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0
+   }
+  }
+ ],
+ "demo": {
+  "mode": "task",
+  "lerobot_episode": 814,
+  "frames": 8,
+  "parts": {
+   "images": "task",
+   "state": "task",
+   "actions": "task"
+  },
+  "part_episodes": {
+   "images": 814,
+   "state": 814,
+   "actions": 814
+  }
+ },
+ "other_task": {
+  "goal": [
+   "in",
+   "tomato_sauce_1",
+   "basket_1_contain_region"
+  ],
+  "target": "milk_1",
+  "other": "tomato_sauce_1"
+ },
+ "render": "colorspace_linear",
+ "code_version": "808064f",
+ "args": {
+  "policy": "contextflow",
+  "config": "cf_a2_demo_siglip",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+  "suite": "libero_object",
+  "task_ids": "7",
+  "exclude": "",
+  "num_trials": 1,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "buffer": "task",
+  "buffer_task_ids": null,
+  "buffer_eps": 20,
+  "retrieval": "knn",
+  "interp": "default",
+  "num_retrieved": null,
+  "demo": "task",
+  "demo_images": "task",
+  "demo_state": "task",
+  "demo_actions": "task",
+  "no_prompt": 0,
+  "norm": "config",
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/smoke/cf_a2_demo_siglip/all_task/libero_object",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0
+ }
+}

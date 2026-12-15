@@ -1,0 +1,22 @@
+#!/bin/bash
+# GPUs 4-7 after the rl_cpl seed-43 evaluation. Rewritten 2026-12-02 21:55 (PLAN.md 8.2): rl_app8's seed 43 carries no
+# information any more. The architecture check of PLAN.md R6: the pairing with CF*+DS's separate demonstration SigLIP;
+# rl_same_ds if the same-shape groups transfer (rl_same or rl_same_np: O1+O2 unperturbed >= 25/100), else rl_dec_ds.
+RL=/high_perf_store3/users/fuhu/zero-wam/relayout
+ts() { date -u '+%F %T'; }
+bash $RL/scripts/reports_r8r9.sh "reports regenerated before the GPU 4-7 decision (auto: logs/next_after_rl_cpl_s43.sh, $(hostname))"
+source $RL/env.sh
+SA=$(python - <<PY
+import json
+t = json.load(open("$RL/outputs/report/layout_tables.json"))["tables"]
+b = 0
+for m in ("rl_same", "rl_same_np"):
+    a = t.get(f"{m}|held|none")
+    if a:
+        b = max(b, a["per_task"].get("O1", 0) + a["per_task"].get("O2", 0))
+print(b)
+PY
+)
+if [ "$SA" -ge 25 ]; then CHOICE=rl_same_ds; else CHOICE=rl_dec_ds; fi
+echo "- $(ts) decision on GPUs 4-7 (logs/next_after_rl_cpl_s43.sh): rl_same O1+O2 unperturbed best $SA/100 -> $CHOICE (CF*+DS architecture)" >> $RL/PROGRESS.md
+bash $RL/scripts/train_eval.sh $CHOICE run - "4 5 6 7" >> $RL/logs/train_eval_$CHOICE.log 2>&1

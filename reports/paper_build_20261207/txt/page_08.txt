@@ -1,0 +1,77 @@
+                                                                Context Is Used Only When It Is Needed
+                    )
+        385                                                                                                ∘
+                    %         L1, trained groups (75)        L2, training angles (270)              L2, 45  (90)                   Ordinary (200)
+                    (
+        386          
+                    k 100
+                     
+                    n
+        387         i
+                    h
+                    t
+                    i
+        388            50
+                    w
+                     
+        389         s
+                    s
+                    e
+                         0
+        390         c
+                    c
+                             1        2        3        4    1        2        3        4    1        2        3        4    1        2        3        4
+        391         u
+                    s
+        392                          attempts k                      attempts k                      attempts k                      attempts k
+        393
+                                           H          R          NH           R0          Bayes, all failures        Bayes, last failure
+        394
+        395     Figure 5. Success within k attempts for H, R, NH and R0 on the same scenes (E5.1, E7.1), with the Bayes references on L1. The
+        396     history helps on L2, and on L1 less than the references allow; on ordinary tasks it does not help.
+        397
+        398     Table 5. Learning from earlier attempts (B). Success within k
+        399     attempts (%). L1: trained groups (bowl, switch; 75 scenes) and           30 ﬁrst attempts on the trained L1 groups (one per initial
+        400     the group not seen in training (wine; 100); L2: training angles          state; the hidden goal is not an input), so R’s ﬁrst attempt
+        401                                              ◦        ◦                      succeeds in 20.0% of the scenes, against 40.0% for a uni-
+                (270 scenes) and the unseen angles 15 and 45 (90 each); ordi-            formchoice. WiththeemptyinstructionofL1itoftendoes
+        402     nary: ten LIBERO-90 tasks with mixed outcomes (E7.1, 200 test
+        403     scenes). H and R share the ﬁrst attempt; H’s history is the scene’s      the other group’s task: in 146 of the 157 bowl-group at-
+        404     most recent failure. Oracle: one attempt with z given. Bayes:            tempts of H that completed no candidate goal, it turned on
+        405     posterior sampling at the measured q, remembering all failures or        the stove or opened the drawer.
+        406     only the last (Proposition 3). Per block and attempt: Table 10.
+        407                                   L1               L2, k=4        Ord.       Hiddengoalsandrotatedactions(E5.1).                Onthetrained
+        408      Branch               k=1 k=4 new train           15◦    45◦ k=4         L1groups,Hsucceedswithinfourattemptsin64.0%ofthe
+        409      H(history)           20.0   64.0     0.0 97.8   98.9   62.2 88.5        scenes and R in 45.3% (p = 0.0043); NH, trained on the
+        410      R(nohistory)         20.0   45.3     0.0 81.5   94.4   28.9 92.0        samedatawithouthistory,reaches52.0%(p = 0.15against
+        411      NH(samedata)         18.7   52.0     0.0 84.1   95.6   30.0 88.5        H) and B0 20.0%. The gain meets the plan’s ﬁrst criterion
+        412      R0(B0)               18.7   20.0   13.0 61.5    87.8   30.0 74.0        (at least 15 points) but not the second: H stays 36.0 points
+        413      Oracle              100.0 100.0    94.0 99.6 100.0 100.0         –      below posterior sampling and 31.0 below the best use of
+        414      Bayes, all failures  40.0 100.0 100.0        –      –      –     –      the last failure alone. Nor does the gain require the scene’s
+        415      Bayes, last failure  40.0   95.0   99.7      –      –      –     –      own failure. After a failed ﬁrst attempt, a second attempt
+        416                                                                              conditioned on another scene’s attempt succeeds in 25.0%
+        417     4.5. Learning from earlier attempts (B)                                  of 60 scenes, as often as with the scene’s own failure (H:
+        418                                                                              28.3%, p = 0.79), and conditioning on the scene’s success-
+        419     LIBERO-Latent is valid only if the expert succeeds in at                 ful expert attempt lowers it to 5.0% (R: 16.7%, p = 0.016;
+        420     least 85% of the episodes for every candidate goal and the               Table11). Thegaincomesfromtheswitchgroup(H90.0%,
+        421     policy without history chooses the correct goal with a fre-              R53.3%,p = 0.0034; bowl: 46.7% and 40.0%, p = 0.51).
+        422     quency close to 1/N. Table 5 and Figure 5 then compare                   Onthewinegroup,whichtrainingnevershowed,nobranch
+        423     HwithRonthesamescenes. Thecontrolsseparatetheuse                         succeeds (B0’s independent retries: 13.0%). On L2 the his-
+        424     of the history from the effect of extra training data: the his-          tory helps more, and the scene’s own failure matters: H
+        425     tory of another scene and the scene’s own successful expert              reaches 97.8% on the training angles against 81.5% for
+        426     attempt should remove the gain, and a model trained on the               R (p = 1.3 × 10−10) and 62.2% against 28.9% at 45◦
+        427                                                                                               −8
+        428     same data without history (NH) isolates the contribution                 (p = 1.5 × 10       ); with another scene’s failure the second
+                of the history. In E5.1 and E7.1 the history is the scene’s              attempt succeeds in 41.2% of 119 scenes, with its own in
+        429     most recent failure in ContextFlow’s demonstration format                80.7% (p = 4.3 × 10−10). Ofﬂine, the scene’s own failure
+        430     (eight frames per camera, states and actions resampled to                gives the lowest action loss on both levels; another scene’s
+        431     128steps), not the history block of Section 3.2; the training            attemptraisesitby+0.0111onL1and+0.0475onL2(95%
+        432     targets are the actions of the expert that knows z (E5.1) or             intervals [+0.0087, +0.0137] and [+0.0435, +0.0516]).
+        433     B0’s own successful attempts (E7.1).
+        434                                                                              Ordinary tasks (E7.1).         On the ten LIBERO-90 tasks,
+        435     Validity (E5.0).      The expert that knows z succeeds in at             training on B0’s own successes raises success within four
+        436     least 94.0% of the episodes of every block, above the 85%                attempts from 74.0% (R0) to 88.5% (NH; p = 3.4×10−4),
+        437     required. The second condition fails: without history the                but the previous failure adds nothing: H 88.5%, R 92.0%
+        438     policy completes none of the candidate goals in 15 of its                (p = 0.092). Ofﬂine, the scene’s own failure and another
+        439
+                                                                                      8

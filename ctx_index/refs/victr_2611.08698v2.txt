@@ -1,0 +1,1102 @@
+Fetched content from: https://arxiv.org/html/2611.08698v2
+Size: 56133 bytes
+
+Content:
+---
+VICTR: Value-Informed In-Context Learning for Vision-Language-Action Models
+
+
+
+
+
+  
+Tianluo Zhang
+
+Affiliation: New York University, New York, NY, USA.
+
+  
+Aditya Patil
+
+Affiliation: New York University, New York, NY, USA.
+
+  
+Archit Sharma
+
+Affiliation: New York University, New York, NY, USA.
+
+  
+Kevin Angers
+
+Affiliation: New York University, New York, NY, USA.
+
+  
+Christopher M. Clark
+
+Affiliation: New York University, New York, NY, USA.
+
+  
+Chen Feng
+
+Affiliation: New York University, New York, NY, USA.
+
+  
+Juexiao Zhang
+††thanks: †Co-first authors. ‡Co-advising. Correspondence: {juexiao.zhang, luca.m}@nyu.edu.
+Affiliation: New York University, New York, NY, USA.
+
+
+Abstract
+    
+Recent advances in robot foundation models have highlighted the potential of in-context learning (ICL) for adapting robot behavior from demonstrations without further fine-tuning.
+Previous work has used retrieval-based post-training to equip pretrained vision-language-action (VLA) models with the capability for ICL by teaching them to condition action predictions on retrieved visually-relevant demonstration chunks. However, the effectiveness of retrieval hinges on selecting context relevant to the current execution stage, which visual similarity alone may not capture.
+We introduce VICTR, a framework enabling in-context learning in VLAs via progress-informed context retrieval built around an In-Context Value Function Estimator (IC-VFE). IC-VFE conditions on a reference demonstration video, a language instruction and the current observation to estimate task-relative progress.
+By conditioning progress estimation on a reference demonstration, IC-VFE can align the current state with a demonstrated execution even for tasks unseen during training.
+VICTR uses the estimated progress to select demonstration chunks at corresponding stages of execution and supplies them to a π0.5\pi_{0.5} policy post-trained for in-context action generation.
+On unseen out-of-domain real-world manipulation tasks, VICTR raises the success rate from 6.2% for a fine-tuned π0.5\pi_{0.5} baseline to 23.8% and more than doubles the task progress rate, from 28.9% to 55.5%.
+Project page with code, data and videos: https://ai4ce.github.io/VICTR/
+  
+
+
+I Introduction
+
+In-context learning (ICL) enables robot policies to adapt their behavior from demonstrations supplied as context, without repeatedly fine-tuning parameters for new tasks at deployment – mirroring large language models, which can infer new tasks from examples in their context without updating model parameters [1]. The emergence of this capability in large pretrained models motivates an analogous question for robotics: whether generalist policies can similarly adapt their behavior from demonstrations supplied at inference time.
+This form of adaptation can potentially address a persistent challenge for robotics foundation models. Despite substantial progress through training on diverse datasets [2] and reinforcement learning [3], reliable out-of-the-box performance across diverse tasks and environments remains challenging [4, 5].
+Adapting a policy to a new domain often requires additional demonstration collection and fine-tuning, leading to a recurring cost as deployment requirements change.
+Recent industry systems have begun to demonstrate the promise of ICL, either as an emergent capability of large-scale pretraining [6] or through pretraining objectives that explicitly use demonstration videos to specify tasks [7].
+Alongside these advances, RICL [8] demonstrates that pretrained VLAs can acquire ICL capabilities through retrieval-based post-training without retraining from scratch with extensive resources, learning to generate actions in-context conditioned on selected demonstration chunks.
+
+Fig. 1: Value-informed context retrieval for in-context robot learning. Given a reference demonstration, IC-VFE estimates task-relative progress, which VICTR uses to retrieve progress-aligned context for action generation. On out-of-domain tasks, VICTR improves the task progress rate from 26.8% with π0.5\pi_{0.5} and 43.0% with visual-similarity-based RICL to 58.2%, without task-specific fine-tuning at deployment.
+
+Retrieval-based ICL relies on selecting demonstration chunks that provide useful guidance for the robot’s next action. Existing retrieval methods rely on visual similarity [8, 9], but visually similar observations often occur at different execution stages, making appearance an ambiguous selection signal.
+We argue that task-relative progress provides an important retrieval signal beyond visual similarity, aligning the current observation with demonstration chunks at corresponding stages of execution.
+A related notion appears in RECAP [3], whose value function estimator (VFE) predicts the negative number of steps remaining until success as a distribution over discretised bins, and forms advantages from it for reinforcement learning. Normalised by the episode horizon, that value runs from −1-1 at the start of an episode to 00 at success—the scale on which we define task-relative progress, a unitless quantity in [0,1][0,1] comparable across tasks of different lengths. We keep RECAP’s formulation and this support, but supervise it with semantic progress annotations rather than elapsed time, and use the estimate to retrieve demonstration chunks at inference rather than to optimise the policy.
+However, RECAP is conditioned on the current observation and language instruction without a reference demonstration, meaning that adaptation to new tasks depends on the VFE’s prior knowledge of the new language instruction.
+We seek a progress estimator that can directly use demonstration context to interpret task-specific execution progress, without requiring task-specific fine-tuning.
+To this end, we make progress estimation itself an in-context learning problem. We introduce an In-Context Value Function Estimator (IC-VFE) that jointly conditions on the current observation, a language instruction, and a reference demonstration video. The demonstration provides a task-specific reference in-context for the task goal and how it unfolds, supplying execution information beyond the language instruction. IC-VFE uses this reference to assess the current state’s progress relative to a demonstrated execution, enabling adaptation through context without task-specific fine-tuning. This estimator forms the core of VICTR, our Value-Informed Context Retrieval framework for in-context VLA policies.
+In VICTR, we instantiate IC-VFE with a Gemma-based [10] vision-language architecture to predict task-relative progress, and post-train a π0.5\pi_{0.5} policy to generate actions conditioned on demonstration chunks retrieved by progress alignment. Both models’ weights remain fixed at deployment. In real-world evaluations, IC-VFE agrees with human progress
+annotations more closely than existing online value estimators on both seen and unseen tasks, and this advantage carries through to control: on unseen out-of-domain tasks, VICTR raises the success rate of a fine-tuned
+π0.5\pi_{0.5} baseline from 6.2% to 23.8% and more than doubles
+the task progress rate, from 28.9% to 55.5% (Figure 1).
+
+In summary, this work makes three primary contributions:
+
+1. 
+An In-Context Value Function Estimator (IC-VFE) that uses a reference demonstration video to estimate task-relative progress without task-specific fine-tuning.
+2. 
+VICTR, a π0.5\pi_{0.5}-based ICL framework that retrieves demonstration chunks by progress alignment to guide action generation.
+3. 
+Real-world evaluations on 8 in-domain and 8 out-of-domain tasks, where progress-informed retrieval raises out-of-domain success from 2.7% for a fine-tuned π0.5\pi_{0.5} and 15.0% for a visual-similarity retrieval baseline to 25.0%.
+
+
+
+
+II Related Work
+
+In-context learning for embodied agents. Prior work has explored injecting in-context adaptability into VLAs by retrieving and placing demonstration segments directly in a policy’s context window [8, 11], learning single-demonstration ICL for non-VLA policies via next-token prediction [12], and performing in-context imitation learning with explicit visual reasoning [13].
+Other work approaches ICL from unstructured human play data [9], studies how retrieved action consequences improve VLA generalization [14], or replaces sequence-conditioned retrieval with explicit correspondence matching between a single demonstration and the current scene [15].
+A parallel line of work scales context implicitly by compressing long interaction histories into online-updated fast weights via test-time training [16]; VICTR instead keeps policy weights fixed at test time and relies entirely on what is retrieved into the context window.
+VICTR builds most directly on the retrieval-augmented formulation of RICL [8], extending its visual-similarity-only retrieval with an in-context value estimate.
+Value and reward modeling for VLAs. A growing body of work trains
+general-purpose value/reward models for robot manipulation, including
+stage-aware reward modeling [17] and other value estimators
+built on VLM backbones [18, 19]. RECAP [3] shows that a
+distributional value function trained on episode-level success labels can
+drive advantage-conditioned policy improvement at scale; our IC-VFE adopts a
+similar distributional value-bin formulation
+(Section III-C) but conditions the prediction on a
+reference demonstration rather than the query observation alone. Closest in
+spirit is VITA [20], which also targets out-of-domain value
+calibration but does so by taking online gradient steps on a
+self-supervised loss at test time; the IC-VFE instead conditions its progress
+prediction on a reference demonstration, requiring no test-time parameter
+updates. IC-VFE’s targets are annotation-derived progress proxies rather than
+discounted returns, and our evaluation measures prediction error rather
+than probabilistic calibration.
+Advantage-Weighted Flow Matching [21] similarly uses value annotations
+to bias flow-matching-based policy training toward high-reward behavior.
+Retrieval in robot learning. Beyond ICL specifically, retrieval
+has been used to augment behavior-cloning policies with relevant offline data [22], and dedicated retrieval-augmented VLA
+architectures have been proposed for general manipulation [23].
+LEACL [24] explores LLM-enhanced automatic curriculum construction for robot
+learning. VICTR differs from this line of work in retrieving
+based on a learned, task-progress-aware signal rather than similarity alone.
+
+
+III Methodology
+
+
+Fig. 2: VICTR method overview. The IC-VFE (ϕ\phi) conditions on the reference demonstration τctx\tau_{\text{ctx}},
+the shortest in the pool 𝒟ℓ\mathcal{D}_{\ell}, to produce a progress estimate v^t\hat{v}_{t} for the current
+observation oto_{t}. This is then optionally fused with visual similarity, driving
+retrieval of a context chunk ctc_{t} from the demonstration pool. The IC-VLA
+(θ\theta) conditions on ctc_{t} to predict the next action chunk,
+closing the loop without any parameter updates.
+
+
+III-A VICTR Overview
+
+
+We consider a multi-task vision-language-action setting. A task is specified by a
+language instruction ℓ∈ℒ\ell\in\mathcal{L}, and an observation
+ot=[Xt1,…,Xtn,qt]o_{t}=[X_{t}^{1},\dots,X_{t}^{n},q_{t}] consists of nn camera images and proprioceptive
+state qtq_{t}. A VLA policy predicts action chunks at:t+Ha_{t:t+H} conditioned on the instruction and observations.
+
+
+
+
+at:t+H=πθ(ot,ℓ)a_{t:t+H}=\pi_{\theta}(o_{t},\ell)
+
+(1)
+
+In the following paragraphs we explain how πθ\pi_{\theta} is adapted for retrieval-based in-context learning.
+
+
+Demonstration Pool.
+At deployment, each task is provided with a pool of 10 context demonstrations 𝒟ℓ\mathcal{D}_{\ell}, each split into chunks aligned with the VLA action chunks. All demonstrations supply candidate chunks; the shortest demonstration additionally serves as the reference τctx\tau_{\text{ctx}} for IC-VFE, detailed in Section III-C.
+Among successful demonstrations, shorter trajectories tend to contain fewer retries and corrective motions, making duration a simple proxy for demonstration quality and favoring a clean expert execution as the progress reference.
+Let c1,…,cMc_{1},\dots,c_{M} denote all the candidate chunks across all demonstrations in the pool, and let oio_{i} denote the observation at the start of chunk cic_{i}. Conditioned on the task instruction and the shared reference demonstration, IC-VFE fϕf_{\phi} assigns each chunk a progress estimate:
+
+
+
+
+v^i=fϕ​(oi,ℓ,τctx),\hat{v}_{i}=f_{\phi}(o_{i},\ell,\tau_{\text{ctx}}),
+
+(2)
+
+where v^i∈[0,1]\hat{v}_{i}\in[0,1] is the predicted progress.
+For retrieval, the demonstration pool is indexed at the chunk level as a key-value store. Each chunk cic_{i} has a key consisting of its estimated progress v^i\hat{v}_{i} and DINOv2 visual embedding hih_{i}.
+Its associated content consists of the three camera images and proprioceptive state at the start of the chunk, together with the FAST-tokenized [25] action sequence.
+See Figure 2 for an overview of VICTR.
+
+
+
+III-B Context Construction and Retrieval
+
+
+Context Retrieval.
+At each inference step, we estimate the progress of the current observation oto_{t} using IC-VFE:
+
+
+
+
+v^t=fϕ​(ot,ℓ,τctx),\hat{v}_{t}=f_{\phi}(o_{t},\ell,\tau_{\text{ctx}}),
+
+(3)
+
+where τctx\tau_{\text{ctx}} is the same reference demonstration used to compute progress for the demonstration pool. Our main method, VICTR, ranks the candidate chunks c1,…,cMc_{1},\dots,c_{M} by their progress distance to the current observation:
+
+
+
+
+dval,i=|v^t−v^|.d_{\mathrm{val},i}=\left|\hat{v}_{t}-\hat{v}\right|.
+
+(4)
+
+At each step we retrieve the single chunk with the smallest distance,
+
+
+
+
+it⋆=arg⁡mini∈{1,…,M}⁡dval,i,ct=cit⋆,i_{t}^{\star}=\arg\min_{i\in\{1,\dots,M\}}d_{\mathrm{val},i},\qquad c_{t}=c_{i_{t}^{\star}},
+
+(5)
+
+and supply its observation and action sequence as context to the IC-VLA policy. We call the selected chunk a context chunk when emphasising this role, and use the two terms interchangeably. Together with the current observation oto_{t} and instruction ℓ\ell, this context conditions the policy’s next action-chunk prediction.
+
+
+We also evaluate two alternative retrieval strategies using the same demonstration pool. Vision-only retrieval, following the RICL recipe [8], ranks chunks by the distance between the current DINOv2 embedding ht=ΦDINOv2​(ot)h_{t}=\Phi_{\mathrm{DINOv2}}(o_{t}) and each chunk’s stored embedding hih_{i}:
+
+
+
+
+dvis,i=‖ht−hi‖2.d_{\mathrm{vis},i}=\left\|h_{t}-h_{i}\right\|_{2}.
+
+(6)
+
+Vision+value retrieval combines the two distances after normalizing each across the candidate chunks:
+
+
+
+
+gi=z⁡(dvis,i)+z⁡(dval,i),g_{i}=z(d_{\mathrm{vis},i})+z(d_{\mathrm{val},i}),
+
+(7)
+
+where
+
+
+
+
+z⁡(di)=di−μdσd+10−8.z(d_{i})=\frac{d_{i}-\mu_{d}}{\sigma_{d}+10^{-8}}.
+
+(8)
+
+where μd\mu_{d} and σd\sigma_{d} are computed over the candidate pool separately for each distance. These variants replace dval,id_{\mathrm{val},i} in Equation 5 with dvis,id_{\mathrm{vis},i} or gig_{i}, respectively.
+
+
+In-Context Conditioning of the VLA.
+We use π0.5\pi_{0.5} as our base VLA policy and prepend the tokenized representation of the retrieved demonstration chunk ctc_{t} to the current query. The resulting input sequence has the form [ct,ot,ℓ][c_{t},o_{t},\ell], and is used to train the in-context policy πθICL\pi_{\theta}^{\mathrm{ICL}} which predicts the next action chunk as
+
+
+
+
+at:t+H=πθICL(ct,ot,ℓ).a_{t:t+H}=\pi_{\theta}^{\mathrm{ICL}}\big(c_{t},o_{t},\ell\big).
+
+(9)
+
+The demonstration block begins with visual tokens from three camera views—the head camera and the left and right wrist cameras—followed by proprioceptive state tokens. We encode and tokenize these observations using the same procedures as the original π0.5\pi_{0.5} policy. These observation tokens are followed by FAST tokens representing the retrieved action chunk. To reduce context length, we retain only the lowest 20 of 30 discrete cosine transform frequency bins of the action chunk before FAST tokenization. The resulting action tokens are remapped to reserved vocabulary IDs.
+The subsequent query block contains the current camera images, proprioceptive state, and language instruction. Block-causal attention allows query tokens to attend to the demonstration block while preventing demonstration tokens from attending to the query, enabling the policy to use the retrieved observation–action example when predicting at+Ha_{t+H}.
+
+
+
+III-C In-Context Value Function Estimator
+
+IC-VFE estimates task-relative progress by conditioning on a reference demonstration. Given the current observation oto_{t}, task instruction ℓ\ell, and reference demonstration τctx\tau_{\text{ctx}}, the model outputs v^t=fϕ​(ot,ℓ,τctx)∈[0,1]\hat{v}_{t}=f_{\phi}(o_{t},\ell,\tau_{\text{ctx}})\in[0,1].
+Here, we use value to denote a task-relative progress signal rather than the conventional expected-return value VπV^{\pi}; IC-VFE is supervised using frame-level progress targets generated by Robo-Dopamine.
+The reference demonstration is provided before execution; during rollout, IC-VFE has no access to future query observations or the terminal state.
+
+Context and Query Representation.
+We use the frozen vision encoder from Gemma 3 4B to process both current and reference observations. Each camera image is resized to 896×896896\times 896 and encoded into 256 visual tokens after spatial pooling. To reduce the token and memory cost of encoding a full demonstration, we compress each reference view into 16 summary tokens using two successive 2×22\times 2 patch-merging layers [26]. For the current observation, we retain all 256 detail tokens per view and additionally compute 16 summary tokens using the same patch-merging layers. This preserves fine visual information in the current observation while providing a shared representation for comparison with reference observations.
+Both visual representations are mapped to the Gemma 3 270M decoder’s 640-dimensional embedding space. A separate MLP projects each proprioceptive state into a single token.
+Let 𝐂i\mathbf{C}_{i} denote the context block for the ii-th sampled reference observation, containing summary tokens from all three camera views and the corresponding proprioceptive token. The current-observation block 𝐎t\mathbf{O}_{t} contains both detail and summary visual tokens, together with its proprioceptive token. With instruction embeddings 𝐄ℓ\mathbf{E}_{\ell} and a learnable value-query token 𝐫\mathbf{r}, the decoder input is
+
+
+
+
+𝐇(0)=[𝐂1;…;𝐂K;𝐎t;𝐄ℓ;𝐫],\mathbf{H}^{(0)}=[\mathbf{C}_{1};\ldots;\mathbf{C}_{K};\mathbf{O}_{t};\mathbf{E}_{\ell};\mathbf{r}],
+
+(10)
+
+where the KK sampled reference observations are ordered chronologically.
+
+Decoding with Hybrid Attention.
+An 18-layer Gemma 3 270M decoder processes this sequence using the two attention patterns illustrated in Figure 3. In most layers, within-block attention is bidirectional within each timestep’s context block and does not cross block boundaries. At layers h∈{6,12,18}h\in\{6,12,18\}, block-causal attention additionally allows each context block to attend to preceding blocks, enabling temporal aggregation across the demonstration. A learned block-index embedding is added to the tokens in each context block to encode its position within the reference sequence.
+In every layer, the current-observation and instruction tokens attend bidirectionally within their shared block and to all valid context blocks. The value-query token attends to the entire valid sequence, while other tokens cannot attend to it. Context blocks cannot attend to the current query, and padding tokens are masked. An MLP head followed by softmax maps the final hidden state of the value-query token to a probability distribution over B=201B=201 discrete bins.
+
+Fig. 3: IC-VFE attention patterns. Context blocks attend independently at most layers and communicate through block-causal attention at layers h∈{6,12,18}h\in\{6,12,18\}. The current-observation/instruction block and value-query token attend to the preceding context.
+
+
+Progress prediction.
+We convert the predicted distribution over discrete bins into a continuous progress estimate for retrieval. The bins have uniformly spaced support values νb=−1+b/(B−1)\nu_{b}=-1+b/(B-1), where b∈{0,…,B−1}b\in\{0,\ldots,B-1\}. Let pϕ,b​(ot,ℓ,τctx)p_{\phi,b}(o_{t},\ell,\tau_{\text{ctx}}) denote the probability assigned to bin bb after the softmax. The scalar is:
+
+
+
+
+v^t\displaystyle\hat{v}_{t}
+=fϕ​(ot,ℓ,τctx)\displaystyle=f_{\phi}(o_{t},\ell,\tau_{\text{ctx}})
+
+(11)
+
+
+
+=1+∑b=0B−1νb⋅pϕ,b​(ot,ℓ,τctx).\displaystyle=1+\sum_{b=0}^{B-1}\nu_{b}\cdot p_{\phi,b}(o_{t},\ell,\tau_{\text{ctx}}).
+
+
+When normalized by the episode horizon, this value ranges from -1 at the start of an episode to 0 at success. We use the corresponding shifted scale, [0,1][0,1], to define task-relative progress.
+
+Offline Progress Supervision.
+Elapsed time is an imperfect proxy for task progress, while manual progress annotations are costly to obtain at scale. We therefore use pseudo-labels generated by the pretrained General Reward Model of Robo-Dopamine [27], which is trained on large-scale data spanning real-world robotics, simulation, and human videos. The model processes the completed episodes, using each episode’s final frame as a goal image to produce frame-aligned progress estimates. This configuration accesses future information unavailable during the corresponding rollout and therefore cannot be used directly for online observation scoring, but it makes it a privileged teacher to train IC-VFE.
+We train IC-VFE to predict these teacher-generated targets from the current observation, instruction, and a reference demonstration available before execution. This provides progress supervision without requiring additional manual progress labels for our training data. Under Q4 we assess the quality of these pseudo-labels by measuring their agreement with independent human progress annotations on our dataset.
+
+Training objective.
+
+Let rtr_{t} denote the teacher-generated progress annotation expressed as a percentage. We normalize it to vt∈[0,1]v_{t}\in[0,1] and assign the nearest output bin:
+
+
+
+
+vt\displaystyle v_{t}
+=clip⁡(rt,0,100)100,bt\displaystyle=\frac{\operatorname{clip}(r_{t},0,100)}{100},\ b_{t}
+=round⁡((B−1)​vt).\displaystyle=\operatorname{round}\big((B-1)v_{t}\big).
+
+(12)
+
+For a minibatch of NN examples, we minimize categorical cross-entropy:
+
+
+
+
+ℒVFE(ϕ)=−1N∑j=1Nlogpϕ,bj(oj,ℓj,τctx(j)).\mathcal{L}_{\mathrm{VFE}}(\phi)=-\frac{1}{N}\sum_{j=1}^{N}\log p_{\phi,b_{j}}\big(o_{j},\ell_{j},\tau_{\text{ctx}}^{(j)}\big).
+
+(13)
+
+For each query frame, we sample a reference demonstration from a different episode of the same task. We jointly optimize the visual adapters, proprioceptive encoder, learned embeddings, decoder, and value head using AdamW, while keeping the vision encoder frozen.
+
+
+
+III-D IC-VLA Training Objective
+
+The IC-VLA is fine-tuned from the released π0.5\pi_{0.5} official checkpoint following the official recipe, except that context is added. The action expert predicts
+the continuous action chunk at:t+Ha_{t:t+H} with the flow-matching loss.
+During training, the context chunk ctc_{t} is sampled using oracle progress values vtv_{t} from
+𝒟ℓctx\mathcal{D}_{\ell}^{\text{ctx}}, which is held out from the training set and has zero overlap with the demonstration pool at evaluation time. At
+deployment the query progress is estimated by the IC-VFE.
+Errors in this estimate can affect retrieval, and their downstream impact is measured and discussed in the experiment section and in Figure 6.
+
+
+
+IV Experiments and Results
+
+Evaluation protocol and dataset.
+Our central claim concerns in-context adaptation to unseen tasks,
+which places two requirements on the evaluation protocol. First, the
+relationship between each evaluation task and the meta-training tasks must
+be explicitly controlled, so that generalization can be attributed to a
+specific factor – novel objects, skill composition, or semantic
+transfer – rather than conflated with memorization. Second, the evaluation trajectories and task configurations must be absent from our post-training data: public benchmarks
+such as LIBERO [28] and DROID [29] offer broad task
+coverage, but DROID is part of the pretraining corpus of
+π0.5\pi_{0.5}-style models, and neither benchmark is organized around a
+controlled seen/unseen factorization. We therefore collect our own
+real-robot dataset, which additionally lets us control scene clutter and
+object placement, and provides the freshly collected per-task
+demonstration pools that our in-context protocol requires at evaluation
+time.
+The dataset consists of 28 tasks with 1,180 episodes totaling 7.5
+hours: 7 hours for training, and 30 minutes of demonstrations that
+form the demonstration pools for the 16 evaluation tasks. The
+evaluation suite comprises 8 in-domain tasks (seen during training)
+and 8 out-of-domain tasks constructed along the three factors above:
+substituting novel objects into existing tasks, composing multiple learned skills, and introducing semantically similar but unseen tasks. For an OOD task, neither the IC-VLA nor IC-VFE is trained on that task; adaptation occurs solely through the task-specific demonstration pool provided at inference time.
+All data collection and test rollouts use the real-robot setup described below. The supplementary video provides the task list; Appendix -A reports LIBERO-100 results.
+Robot setup.
+We use a YOR bimanual robot [30] in a stationary configuration, with a head-mounted ZED camera and a fisheye wrist camera on each of two
+7-DoF AgileX Piper arms. The proprioceptive state qtq_{t} is 18-dimensional,
+comprising the 3D end-effector position and a 6D rotation
+representation [31] per arm, the latter chosen to avoid the
+antipodal ambiguity of quaternions. The action space is 20-dimensional:
+delta end-effector position, absolute 6D rotation, and a gripper command
+for each arm. We use action chunks at:t+Ha_{t:t+H} with H=30H=30, so that each chunk spans one second at the 30 Hz control rate used during data collection.
+Our analysis is organized around six questions: the main result
+(Q1), the VFE that produces the retrieval signal
+(Q2–Q4), and two ablations on the retrieval setup itself
+(Q5, Q6).
+The three ablations that require them (Q3, Q5 and Q6) use a fixed subset of 4 in-domain and 4 out-of-domain tasks drawn from the 16 evaluation tasks. The OOD subset includes both novel-object tasks and tasks requiring unseen skill compositions, preserving multiple forms of distribution shift represented in the full evaluation suite. All other results use the full suite.
+
+
+Q1: Is value a good retrieval signal for in-context learning?
+
+
+
+Fig. 4: Main result: success and task progress rates for π0.5\pi_{0.5} and three retrieval-based variants on in-domain (InD) and out-of-domain (OOD) tasks. Each bar’s solid segment denotes binary success rate; the lighter segment adds partial credit for annotated milestones.
+
+
+Fig. 5: Examples of retrieved context across retrieval signals. The leftmost column on both sides “source” represents the query for the retrieval signal (and only the top camera is used during retrieval). For the circle-on-peg task, DINOv2 retrieves a suboptimal chunk, likely due to over-reliance on scene geometry. On the “wipe the plate” task, IC-VFE retrieves a context chunk at a nearly identical stage of execution.
+
+We first fine-tune a base π0.5\pi_{0.5} model for 40k steps on our training data to adapt it to our robot and environment, similar to prior work that uses π0.5\pi_{0.5}-DROID [32] for the Franka setup. From this base checkpoint, all methods are allocated an additional 10k training steps.
+As a non-ICL baseline, we continue fine-tuning π0.5\pi_{0.5} without context. We additionally train two ICL baselines: RICL-π0.5\pi_{0.5}, which ports RICL’s [8] implementation to π0.5\pi_{0.5}, and RICL-π0.5,nointerp\pi_{0.5,\mathrm{nointerp}}, which removes its action interpolation from the original RICL.
+RICL was developed on π0\pi_{0}-FAST [25], not the more recent π0.5\pi_{0.5}.
+Its interpolation layer blends the policy-predicted action with the action from the retrieved demonstration chunk, which can be unreliable when the retrieved demonstration state differs spatially from the current state, for example due to differences in object placement. Consistent with this, the interpolation layer did not transfer well to our setting: RICL-π0.5\pi_{0.5} reaches only 0.5% success, so we report the no-interpolation variant as the RICL baseline throughout. An ablation of this choice is conducted on LIBERO in Appendix -A.
+During training, the RICL variants retrieve context using DINOv2 visual similarity. VICTR uses offline progress annotations from Robo-Dopamine [27] to supervise the IC-VFE and provide stable retrieval signal when training the IC-VLA. At deployment, VICTR retrieves with IC-VFE’s estimated progress. Besides our main method VICTR, we additionally evaluate a variant VICTR+vision that adds visual similarity to the retrieval signal.
+All methods are evaluated over 10 rollouts per task on all 16 tasks.
+Figure 4 reports task success rate and task progress rate.
+Task progress is defined using a task-specific sequence of nn predefined milestones, with completion of milestone kk corresponding to progress k/nk/n; the full annotation protocol is described under Q4. We report both throughout: binary success is the primary metric, while progress rate additionally credits partial completion, especially on out-of-domain tasks where success rates are generally lower.
+Retrieval-based methods provide their largest gains on out-of-domain tasks. The fine-tuned π0.5\pi_{0.5} baseline achieves 6.2% binary success and 28.9% progress on OOD tasks. RICL-π0.5,nointerp\pi_{0.5,\mathrm{nointerp}}, which retrieves context using visual similarity, improves performance to 15.0% success and 42.1% progress, demonstrating the benefit of retrieval-based in-context conditioning over the non-ICL baseline.
+VICTR retrieves with task progress instead of visual similarity and yields a further improvement, to 23.8% success and 55.5% progress; the wider margin in progress rate indicates that stage-aligned context carries the policy further through a task even when it does not finish it.
+Finally, VICTR+vision, which fuses the two signals, reaches 21.2% success and 47.8% progress and therefore does not improve upon VICTR.
+We hypothesize that equal weighting of the two normalized distances allows noisy visual similarity to override otherwise informative progress alignment.
+A potentially beneficial combination of both is left to future exploration.
+On in-domain tasks, the distinction is less pronounced. All retrieval-based methods achieve high progress rates of 87.5%-90%, compared with 82.2% for π0.5\pi_{0.5}. And all of them achieve high task success rates.
+The gains that do arise for VICTR over the baselines tend to occur on underrepresented semi-dexterous tasks, such as passing an object from one arm to the other or precisely placing a circle on a peg.
+These results suggest that the choice of retrieval signal becomes particularly important when the policy must generalize beyond its training distribution, which is exactly where in-context-learning is meant to help. Visual similarity presents two challenges for retrieval. First, visually similar observations may correspond to different stages of execution and therefore different actions, as observed in Figure 5. Second, visual similarity can be sensitive to task-irrelevant changes in the environment. This is particularly relevant in our evaluation, where we deliberately alter distractor objects and local background appearance between data collection and evaluation, thereby changing the visual features used for retrieval. Progress provides a more task-centric notion of relevance, selecting examples according to where the robot is in the demonstrated task rather than appearance alone.
+
+
+Q2: Does context improve online value estimation?
+
+
+
+TABLE I: VFE quality: agreement with human-annotated progress curves, on the 16 evaluation tasks.
+
+
+Adding a full demonstration into the context is our design choice in IC-VFE. Does it help?
+Table I scores each model against manually annotated
+progress curves by Pearson correlation rr and Kendall’s τb\tau_{b}; the
+annotation protocol is described under Q4. We compare our
+IC-VFE (Section III-C) against RECAP [3] and
+Robometer [18]. Both have previously been used to provide reward signals for
+real-world RL. We evaluate
+Robometer both zero-shot and after fine-tuning on the training set’s
+sparse reward annotations. IC-VFE achieves
+the best Kendall τb\tau_{b} and Pearson rr among all online candidates
+on both in-domain and out-of-domain tasks.
+The ablations also confirm that IC-VFE uses the reference context: removing context substantially reduces both correlation metrics in Table I. The block-index embedding introduced in Section III-C provides an additional improvement.
+
+Fig. 6: VFE at deployment: task progress rate by value estimation method. All methods are evaluated using the same IC-VLA backbone using Robo-Dopamine annotations at training time. IC-VFE yields substantially higher OOD progress than the alternative online estimators, indicating that retrieval quality is sensitive to the value estimator used at deployment.
+
+
+
+Q3: How does VFE quality affect task performance?
+
+
+Table I identifies IC-VFE as the best performing online
+VFE by offline agreement with human annotations. To test whether improved value estimation translates to a better policy, we evaluate VICTR on the ablation task set with IC-VFE,
+Robometer, Robometer (FT) and π0.6\pi_{0.6} RECAP each supplying the retrieval
+signal, with the IC-VLA backbone fixed (Figure 6).
+Deploying VICTR with IC-VFE reaches 62.7% out-of-domain progress rate, against 29.2% for the best alternative, consistent with the offline evaluation in Table I. Interestingly, fine-tuning Robometer on our data degraded its out-of-domain performance, despite the expected benefit of adapting it to our embodiment and environment.
+Together, Q2 and Q3 show that improved progress estimation translates to improved retrieval-conditioned control. Figure 5 shows qualitative examples of retrieved context under each retrieval signal.
+
+
+Q4: Which offline value model should supervise VFE training?
+
+
+
+TABLE II: Reward model quality: agreement with human-annotated progress curves for offline value models used to produce VFE training signal, on the 16 evaluation tasks. 
+FT: fine-tuned in-domain.
+
+
+Among the offline**
+            *
+            
+            
+            
+          Offline value models require information from
+beyond the current timestep – e.g. Robo-Dopamine takes the episode’s final
+frame as a goal image – and cannot run during a real-world rollout.
+value models (Table II), Robo-Dopamine
+(zero-shot) achieves the strongest agreement with the manual annotations, and thus we adopt it as the training signal for IC-VFE, Robometer and RECAP.
+We score every candidate
+value model against manually annotated progress curves. For each task, a task-specific list of nn subtask milestones is
+defined in advance; marking
+the kk-th milestone assigns it a progress value of k/nk/n on a 0–1 scale,
+so that the value awarded for a given point in a task follows a fixed per-task rubric rather than ad hoc annotator judgment. Milestones correspond to discrete, semantically meaningful stages of task completion and are defined from the task specification before evaluating any policy rollouts. Failures are
+annotated by marking progress back down to whichever milestone is still
+satisfied. Each value is eased in over a smoothstep function, with an
+empirically chosen 2.5s lead-in window, to avoid discontinuities in the
+value function.
+Candidate models are scored against the reference progress curve with two
+complementary statistics: Pearson correlation
+rr, and Kendall’s τb\tau_{b} [19].
+
+Fig. 7: Retrieval ablation: success rate vs. number of context demonstrations. We evaluate VICTR with a variable number of demonstrations in its demonstration pool. Performance generally improves as the demonstration pool grows, saturating around five demonstrations.
+
+
+
+Q5: How many context demonstrations are needed?
+
+
+Using VICTR, we vary the number
+of demonstrations in the pool over {1,3,5,10}\{1,3,5,10\}. For a pool of size kk, we select the kk shortest demonstrations (Figure 7).
+Performance generally improves with pool size, consistent with larger pools providing more candidate chunks from which to retrieve relevant context.
+
+Fig. 8: Retrieval ablation: retrieval signal at training vs. deployment. Labels at the bottom represents: the method at training “+” the retrieval signal at deployment. While policies evaluated with the same retrieval signal they were trained with perform better across the board, it is not enough to overcome a poor retrieval signal at deployment time.
+
+
+
+Q6: Must training and deployment use the same retrieval signal?
+
+
+We take VICTR and RICL-π0.5,nointerp\pi_{0.5,\mathrm{nointerp}} and test each with both retrieval signals, IC-VFE value and DINOv2 visual similarity (Figure 8). Results indicate that each policy performs best with the retrieval signal it was trained with, but that both still exhibit meaningful performance when swapped.
+We hypothesize that RICL-π0.5,nointerp\pi_{0.5,\mathrm{nointerp}} degrades under IC-VFE retrieval because it was trained on the distribution of chunks produced by DINOv2 retrieval, which may shape how the policy interprets its context.
+
+
+V Limitations and Future Work
+
+VICTR has three main limitations. First, although absolute performance on
+unseen tasks improves substantially over the baselines, it remains low
+(25.0% success), leaving considerable room before in-context adaptation is
+practically reliable. Second, all data collection and evaluation take place
+in a single physical environment: while we vary objects and their placement, these local appearance changes do not constitute evaluation in a genuinely novel environment. Third, the context length of the IC-VFE is a
+bottleneck when encoding the reference demonstration: the aggressive spatial
+pooling required to fit a full demonstration video into context sacrifices
+spatial resolution, which may limit progress estimation on tasks where
+fine-grained visual detail matters.
+Future work could relax the IC-VFE context budget through efficient attention or test-time-training techniques [16], extend reference conditioning to human demonstration videos [34], and evaluate progress-informed retrieval across more diverse environments.
+A related question is whether VICTR remains relevant as the VLA formulation itself evolves.
+Recent systems depart from it in different directions: world action models such as DreamZero [35]
+fine-tune a video diffusion backbone rather than a VLM,
+and general-purpose multimodal models such as Astra [36] are beginning to be applied to
+embodied control.
+We are also very intrigued by Astra’s potential and conducted a pilot study of it
+under our evaluation setting.
+Our results and discussion are presented in Appendix -B.
+While these advances are exciting and encouraging,
+we believe robotics remains a physically grounded domain,
+in which adapting in-context to the given environment will
+remain an important capability regardless of how the underlying models and architectures evolve.
+We build on π0.5\pi_{0.5} because it remains the most widely used open base policy, but VICTR’s contribution – using estimated task-relative progress to select which demonstration belongs in context – is not tied to it.
+Any policy that adapts in-context from demonstrations placed in its input faces the same selection problem, arguably more acutely once context is shared between language and action tokens. Porting progress-informed retrieval to these backbones is a
+natural next step.
+
+
+VI Conclusion
+
+This work introduces the In-Context Value Function Estimator (IC-VFE) and VICTR, a framework that retrieves demonstration context for VLA policies by estimated task-relative progress rather than visual similarity. Conditioning
+progress estimation on a reference demonstration allows a single fixed
+estimator to interpret execution progress on tasks unseen during training, without task-specific fine-tuning. On real-robot out-of-domain tasks,
+VICTR substantially outperforms both a fine-tuned non-ICL baseline and visual-similarity retrieval, and IC-VFE tracks human-annotated progress more closely than existing online value estimators – an advantage that carries through to deployment, where policies driven by IC-VFE retrieval achieve the highest out-of-domain progress among all estimators tested.
+These results establish task-relative progress as an effective retrieval signal for in-context VLA adaptation, with the remaining gaps discussed in
+Section V.
+
+
+Acknowledgment
+
+We thank Qinxi Yu, Kamil Imam and Greta Perez-Haiek for helpful discussions. The work was supported in part through NSF grants 2238968, and by NYU IT High Performance
+Computing resources, services, and staff expertise. This research was also supported by the NVIDIA RTX 6000 Ada GPUs awarded to the AI4CE lab via the NVIDIA Academic Grant Program.
+
+
+References
+
+
+[1]
+T. B. Brown et al. (2020)
+
+Language models are few-shot learners.
+
+In Advances in Neural Information Processing Systems,
+
+Vol. 33, pp. 1877–1901.
+
+Cited by: §I.
+
+[2]
+Physical Intelligence (2025)
+
+π0.5\pi_{0.5}: A vision-language-action model with open-world generalization.
+
+Note: arXiv preprint arXiv:2504.16054
+
+External Links: 2504.16054
+
+Cited by: §I.
+
+[3]
+Physical Intelligence et al. (2025)
+
+π0.6∗\pi^{*}_{0.6}: A vla that learns from experience.
+
+arXiv preprint arXiv:2511.14759.
+
+Cited by: §I,
+§I,
+§II,
+TABLE I,
+§IV.
+
+[4]
+P. Atreya et al. (2025)
+
+RoboArena: distributed real-world evaluation of generalist robot policies.
+
+Note: arXiv preprint arXiv:2506.18123
+
+External Links: 2506.18123
+
+Cited by: §I.
+
+[5]
+I. Fang, J. Zhang, S. Tong, and C. Feng (2025)
+
+From intention to execution: probing the generalization boundaries of vision-language-action models.
+
+arXiv preprint arXiv:2506.09930.
+
+Cited by: §I.
+
+[6]
+G. Team (2026)
+
+GEN-1.5: embodied foundation models are one-shot learners.
+
+Generalist AI Blog.
+
+Note: https://generalistai.com/blog/gen-1.5
+
+Cited by: §I.
+
+[7]
+S. AI (2026)
+
+Introducing s1: in-context learning for robotics.
+
+External Links: Link
+
+Cited by: §I.
+
+[8]
+K. Sridhar, S. Dutta, D. Jayaraman, and I. Lee (2025)
+
+RICL: adding in-context adaptability to pre-trained vision-language-action models.
+
+Note: arXiv preprint arXiv:2508.02062
+
+External Links: 2508.02062
+
+Cited by: §I,
+§I,
+§II,
+§III-B,
+§IV.
+
+[9]
+R. Shah et al. (2025)
+
+MimicDroid: in-context learning for humanoid robot manipulation from human play videos.
+
+Note: arXiv preprint arXiv:2509.09769
+
+External Links: 2509.09769
+
+Cited by: §I,
+§II.
+
+[10]
+G. Team et al. (2025)
+
+Gemma 3 technical report.
+
+arXiv preprint arXiv:2503.19786.
+
+Cited by: §I.
+
+[11]
+S. Jang, M. Jeon, M. Kim, S. Choi, D. Kim, and H. Yu (2026)
+
+RA-vla: retrieval-augmented vla for test-time adaptation.
+
+arXiv preprint arXiv:2608.25585.
+
+Cited by: §II.
+
+[12]
+L. Fu et al. (2024)
+
+In-context imitation learning via next-token prediction.
+
+Note: arXiv preprint arXiv:2408.15980
+
+External Links: 2408.15980
+
+Cited by: §II.
+
+[13]
+T. Nguyen, W. Yuan, S. Wei, H. Li, D. Seita, and Y. Wang (2026)
+
+ICLR: in-context imitation learning with visual reasoning.
+
+Note: arXiv preprint arXiv:2603.07530
+
+External Links: 2603.07530
+
+Cited by: §II.
+
+[14]
+Q. Lian, K. Yu, and L. Zhang (2026)
+
+Reflective vla: in-context action consequences make vlas generalize.
+
+Note: arXiv preprint arXiv:2606.25215
+
+External Links: 2606.25215
+
+Cited by: §II.
+
+[15]
+Q. She, H. Yu, Z. Li, and P. Tan (2026)
+
+MatchingPolicy: correspondence-aware policy for cross-object in-context learning.
+
+External Links: Link
+
+Cited by: §II.
+
+[16]
+Y. Jiang et al. (2026)
+
+RoboTTT: context scaling for robot policies.
+
+arXiv preprint arXiv:2607.15275.
+
+Cited by: §II,
+§V.
+
+[17]
+Q. Chen, J. Yu, M. Schwager, P. Abbeel, Y. Shentu, and P. Wu (2026)
+
+SARM: stage-aware reward modeling for long horizon robot manipulation.
+
+Note: arXiv preprint arXiv:2509.25358
+
+External Links: 2509.25358
+
+Cited by: §II.
+
+[18]
+A. Liang et al. (2026)
+
+Robometer: scaling general-purpose robotic reward models via trajectory comparisons.
+
+In Proceedings of Robotics: Science and Systems,
+
+External Links: Document
+
+Cited by: §II,
+TABLE I,
+TABLE II,
+§IV.
+
+[19]
+S. Chen et al. (2026)
+
+TOPReward: token probabilities as hidden zero-shot rewards for robotics.
+
+Note: arXiv preprint arXiv:2602.19313
+
+External Links: 2602.19313
+
+Cited by: §II,
+TABLE II,
+§IV.
+
+[20]
+C. Ziakas and A. Russo (2026)
+
+VITA: zero-shot value functions via test-time adaptation of vision–language models.
+
+In International Conference on Learning Representations,
+
+Cited by: §II.
+
+[21]
+S. Xue, C. Ge, S. Zhang, Y. Li, and Z. Ma (2025)
+
+Advantage weighted matching: aligning rl with pretraining in diffusion models.
+
+Note: arXiv preprint arXiv:2509.25050
+
+External Links: 2509.25050
+
+Cited by: §II.
+
+[22]
+A. Mandlekar et al. (2023)
+
+MimicGen: a data generation system for scalable robot learning using human demonstrations.
+
+In 7th Annual Conference on Robot Learning,
+
+Cited by: §II.
+
+[23]
+Y. Zhang et al. (2026)
+
+Retrieval-vla: training-free in-context adaptation for vision-language-action models.
+
+In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR),
+
+Cited by: §II.
+
+[24]
+F. Heravi, J. Ouyang, Z. Xu, A. Kumar, Y. Sung, and P. Stone (2026)
+
+LEACL: llm-enhanced automatic curriculum learning for reinforcement learning in long-horizon manipulation tasks.
+
+Note: arXiv preprint arXiv:2607.23515
+
+External Links: 2607.23515
+
+Cited by: §II.
+
+[25]
+K. Pertsch et al. (2025)
+
+Fast: efficient action tokenization for vision-language-action models.
+
+arXiv preprint arXiv:2501.09747.
+
+Cited by: §III-A,
+§IV.
+
+[26]
+S. Bai et al. (2025)
+
+Qwen3-vl technical report.
+
+arXiv preprint arXiv:2511.21631.
+
+Cited by: §III-C.
+
+[27]
+H. Tan et al. (2025)
+
+Robo-dopamine: general process reward modeling for high-precision robotic manipulation.
+
+arXiv preprint arXiv:2512.23703.
+
+Cited by: §III-C,
+TABLE II,
+§IV.
+
+[28]
+B. Liu et al. (2023)
+
+LIBERO: benchmarking knowledge transfer for lifelong robot learning.
+
+Note: arXiv preprint arXiv:2306.03310
+
+External Links: 2306.03310
+
+Cited by: §-A,
+§IV.
+
+[29]
+A. Khazatsky et al. (2024)
+
+DROID: a large-scale in-the-wild robot manipulation dataset.
+
+arXiv preprint arXiv:2403.12945.
+
+Cited by: §IV.
+
+[30]
+M. H. Anjaria et al. (2026)
+
+YOR: your own mobile manipulator for generalizable robotics.
+
+Note: arXiv preprint arXiv:2602.11150
+
+External Links: 2602.11150
+
+Cited by: §IV.
+
+[31]
+Y. Zhou, C. Barnes, J. Lu, J. Yang, and H. Li (2019)
+
+On the continuity of rotation representations in neural networks.
+
+In IEEE Conference on Computer Vision and Pattern Recognition (CVPR),
+
+Cited by: §IV.
+
+[32]
+Physical Intelligence (2024)
+
+Openpi.
+
+Note: https://github.com/Physical-Intelligence/openpi
+
+Cited by: §IV.
+
+[33]
+Y. J. Ma et al. (2025)
+
+Vision language models are in-context value learners.
+
+In International Conference on Learning Representations,
+
+Cited by: TABLE II.
+
+[34]
+B. Wang, J. Zhang, S. Dong, I. Fang, and C. Feng (2025)
+
+VLM see, robot do: human demo video to robot action plan via vision language model.
+
+In 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS),
+
+pp. 17215–17222.
+
+Cited by: §V.
+
+[35]
+S. Ye et al. (2026)
+
+World action models are zero-shot policies.
+
+Note: arXiv preprint arXiv:2602.15922
+
+External Links: 2602.15922
+
+Cited by: §V.
+
+[36]
+OpenAI (2026)
+
+GPT-6 Astra: a new generation of intelligence.
+
+Note: https://openai.com/index/gpt-6-astra/
+
+Cited by: §-B,
+§V.
+
+
+
+
+
+-A IC-VLA Experiments on LIBERO-100
+
+Our main experiments and results focus on real-world robot data and rollout,
+and we also release our data for public use.
+But here we also evaluate on 30 unseen LIBERO-100 tasks [28],
+as a supplementary on a popular and accessible benchmark.
+We compare non-ICL baselines, RICL with and without action interpolation,
+and VICTR (Table III). The π0\pi_{0}-FAST runs
+use a 70/30 seen/unseen split with seed 123. All π0.5\pi_{0.5} models
+are trained for 10k steps with batch size 32, with retrieval top-kk variants
+using k∈{1,4}k\in\{1,4\} context chunks.
+
+TABLE III: IC-VLA success rates on 30 unseen LIBERO-100 tasks.
+Bold denotes the best result within each backbone.
+
+
+
+Method
+Top-kk
+Action interp.
+Success (%)
+
+π0\pi_{0}-FAST backbone
+
+Non-ICL baseline
+–
+–
+21.467
+
+RICL
+–
+Yes
+32.600
+
+RICL
+–
+No
+32.067
+
+π0.5\pi_{0.5} backbone
+
+Non-ICL baseline
+–
+–
+37.800
+
+RICL
+1
+Yes
+26.200
+
+RICL
+4
+Yes
+26.600
+
+RICL
+1
+No
+41.200
+
+RICL
+4
+No
+37.270
+
+VICTR
+1
+No
+45.870
+
+VICTR
+4
+No
+39.730
+
+
+
+Effect of action interpolation.
+Both RICL variants improve over the π0\pi_{0}-FAST baseline,
+and action interpolation produces a slightly better success rate.
+This observation is consistent with their original paper.
+However, with π0.5\pi_{0.5} as backbone, removing
+interpolation improves RICL from 26.200% to 41.200% at k=1k=1 and
+from 26.600% to 37.270% at k=4k=4, consistent with our observations on the real-robot
+results in Section IV. Therefore,
+action interpolation is not used in our main experiments.
+Retrieval strategy and context count.
+VICTR has the best performance among all methods evaluated.
+VICTR achieves the best success rate of 45.870% at k=1k=1,
+exceeding the π0.5\pi_{0.5} baseline by 8.07 percentage points and RICL
+without interpolation by 4.67 points. It also outperforms RICL without
+interpolation at k=4k=4. Both methods perform better with one retrieved
+chunk than with four.
+
+
+-B Pilot Study: GPT-6 Astra as an In-Context Policy
+
+As this work was being finalized,
+GPT-6 Astra [36] was released and has shown strong generalization on robotic tasks.
+Therefore, we ran a pilot study replacing the VICTR policy with Astra under our evaluation setting:
+Astra receives the language instruction, live images from the head and both wrist cameras,
+and the measured arm states, and controls the arms directly through delta end-effector poses.
+Accessed through the Codex CLI, Astra first writes its own executor, a long-running process that
+connects to the robot over the same command channel as the VICTR inference pipeline,
+streams end-effector targets at 30 Hz and enforces safety stops; this harness is then frozen
+for all attempts. At run time, Astra reasons about the scene and the task phase,
+and submits a short (1–3 s) action chunk, which the executor runs,
+then Astra collects new observations and plans for the next action chunk.
+Directly replaying demonstrations is prohibited. We compare two conditions: ICL,
+in which Astra is given the same 10 demonstrations of the task that VICTR retrieves from
+and must cite the demonstration segments that informed each chunk, and zero-shot,
+with no demonstrations. We evaluate the simplest and the hardest task in our suite,
+putting the square on the peg and sorting the items into their containers;
+since Astra is not trained on our data, both are out-of-domain for it.
+We run 5 attempts per task and condition, each in a fresh session.
+Scoring follows our protocol; for sorting without demonstrations, an item counts as sorted if it ends up in any container.
+On putting square on peg, Astra reaches 20% success and 50% progress with ICL,
+versus 20% and 40% zero-shot; on sorting, it reaches 0% success and 4.4% progress in both conditions.
+Qualitatively, Astra shows strong visual and spatial generalization:
+it always correctly identifies the task-relevant objects and their roles,
+understands arm motion and spatial directions on an embodiment it was never trained on,
+and, even without demonstrations, makes purposeful progress toward the goal.
+It also recovers from disturbances:
+when contact with the square pushed the peg away from its original position,
+Astra noticed the displacement and immediately reached further to resume the insertion.
+Its weaknesses are physical. Inference through the API is slow,
+and fine-grained control remains limited, e.g.,
+choosing grasp and placement poses suited to an object’s shape,
+or adjusting heights and distances to avoid collisions.
+Notably, we observe that demonstrations help Astra less than they help π0.5\pi_{0.5} in VICTR.
+We hypothesize that in-context demonstrations mainly help π0.5\pi_{0.5} generalize to unseen tasks,
+whereas Astra already plans what an unseen task requires from the current observation and
+instruction alone.
+Our demonstrations are also all successful,
+with object placements that differ from the test scene.
+More useful context for a model like Astra may be its own attempts
+in the same environment with success or failure feedback.
+So we believe recursive self-improvement from in-context experience as a promising direction,
+alongside improving physical perception and distilling frontier models into
+smaller LLMs for local, low-latency deployment.
+Overall, Astra is already a capable high-level reasoner and planner for manipulation,
+while physical execution remains the bottleneck where robot-specific policies currently hold the advantage.
+
+
+-C Evaluation Task Suite
+
+We evaluate on 16 real-world bimanual tasks, summarized in
+Table IV. The 8 in-domain tasks are seen during
+training. The 8 out-of-domain tasks are unseen during training, and
+each departs from the training distribution in one controlled way:
+novel object tasks reuse a trained skill on an object or goal never
+paired with it in training; skill composition tasks chain two trained
+skills into a single instruction; the similar unseen task requires an
+extension of a trained skill; and the long-horizon task requires
+completing a multi-step sequence.
+\tl_set:Ne\tasktagtasktag
+
+
+TABLE IV: Evaluation tasks. In-domain tasks are seen during training;
+out-of-domain tasks are unseen and tagged by how they differ from the
+training distribution.
+
+
+
+
+-D Author Contributions
+
+All authors made essential contributions to the work. Below is a detailed description of author contributions.
+Luca Macesanu led the project; proposed and implemented the VICTR architecture; developed and trained the IC-VLA and baselines on real-world data; designed the data distribution and experiments; and created most of the figures.
+Tianluo Zhang led the design and development of IC-VFE, including its dual-resolution inputs and its block embedding; designed and conducted its ablations; trained and evaluated VICTR and RICL on LIBERO.
+Aditya Patil collected and annotated a large portion of the data, ran the real robot rollouts for all methods and GPT6 Astra, and developed a majority part of the deployment infrastructure.
+Archit Sharma set up and managed the evaluations of the value function estimators and managed the generation of the value annotations used to train the final IC-VFE. Designed and implemented the project page.
+Kevin Angers contributed significantly to the training and deployment infrastructure. Diagnosed and fixed critical failures that blocked policy training and real-world deployment. Contributed to writing the paper.
+Christopher Clark advised the project, providing feedback on the approach and raising questions that helped guide the work.
+Chen Feng advised the project, his guidance in framing the work and identifying contributions was essential.
+Juexiao Zhang served as the project’s main advisor, meeting with the team weekly to guide its direction and methodology development, led the writing of the manuscript.
+
+

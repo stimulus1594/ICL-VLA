@@ -1,0 +1,462 @@
++ umask 007
++ NGPU=8
++ PYTHON_BIN=python
++ MASTER_PORT=29501
++ PORT=1106
++ LOG_RANK=0
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ CONFIG_NAME=robotwin_train
++ DATASETS=robotwin:1.0
++ : /high_perf_store3/users/fuhu/zero-wam/Zero-WAM/checkpoints/zero-wam-pretrain
++ export MODEL_PATH
++ overrides=
++ '[' 6 -ne 0 ']'
++ overrides='--init-worker 1 --num-steps 10 --save-interval 10'
++ num_gpu=8
++ master_port=29501
++ log_rank=0
++ torchft_lighthouse=http://localhost:29510
++ config_name=robotwin_train
++ datasets=robotwin:1.0
++ export TOKENIZERS_PARALLELISM=false
++ TOKENIZERS_PARALLELISM=false
++ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
++ TORCHFT_LIGHTHOUSE=http://localhost:29510
++ python -m torch.distributed.run --nproc_per_node=8 --local-ranks-filter=0 --master_port 29501 --tee 3 -m wan_va.train --config-name robotwin_train --datasets robotwin:1.0 --init-worker 1 --num-steps 10 --save-interval 10
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[default0]:2026-11-18 21:44:42,506 - root - INFO - Using config: robotwin_train
+[default0]:2026-11-18 21:44:42,507 - root - INFO - Using DATASETS: robotwin:1.0
+[default0]:2026-11-18 21:44:42,507 - root - INFO - World size: 8, Local rank: 0
+[default0]:2026-11-18 21:44:42,507 - root - INFO - Loading models...
+[default0]:2026-11-18 21:44:42,507 - root - INFO - Loading transformer...
+[default0]:
+[default0]:Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s][default0]:
+[default0]:Loading checkpoint shards:  12%|█▎        | 1/8 [00:04<00:28,  4.13s/it][default0]:
+[default0]:Loading checkpoint shards:  25%|██▌       | 2/8 [00:08<00:25,  4.20s/it][default0]:
+[default0]:Loading checkpoint shards:  38%|███▊      | 3/8 [00:12<00:21,  4.21s/it][default0]:
+[default0]:Loading checkpoint shards:  50%|█████     | 4/8 [00:16<00:16,  4.17s/it][default0]:
+[default0]:Loading checkpoint shards:  62%|██████▎   | 5/8 [00:20<00:12,  4.15s/it][default0]:
+[default0]:Loading checkpoint shards:  75%|███████▌  | 6/8 [00:24<00:08,  4.07s/it][default0]:
+[default0]:Loading checkpoint shards:  88%|████████▊ | 7/8 [00:28<00:04,  4.09s/it][default0]:
+[default0]:Loading checkpoint shards: 100%|██████████| 8/8 [00:31<00:00,  3.63s/it]
+[default0]:Loading checkpoint shards: 100%|██████████| 8/8 [00:31<00:00,  3.94s/it]
+[default0]:2026-11-18 21:45:14,459 - root - INFO - MCP architecture: 4 modules x 1 block, hidden layers=[3, 11, 19, 29]
+[default0]:2026-11-18 21:45:14,463 - root - INFO - Setting up activation checkpointing ...
+[default0]:2026-11-18 21:45:14,464 - root - INFO - Setting up FSDP...
+[default0]:2026-11-18 21:45:23,966 - root - INFO - Setting up datasets...
+[default0]:
+[default0]:Loading ICL dataset indexes:   0%|          | 0/43 [00:00<?, ?it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 331827.85files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 7177 examples [00:00, 116202.17 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:   2%|▏         | 1/43 [00:00<00:28,  1.50it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 225986.21files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 5689 examples [00:00, 81914.88 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:   5%|▍         | 2/43 [00:01<00:19,  2.07it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 319201.22files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 23089 examples [00:00, 361704.07 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:   7%|▋         | 3/43 [00:01<00:20,  1.93it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 231985.84files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 23070 examples [00:00, 364862.36 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:   9%|▉         | 4/43 [00:02<00:21,  1.84it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 299593.14files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 4198 examples [00:00, 75044.81 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  12%|█▏        | 5/43 [00:02<00:17,  2.12it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 87636.94files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 3832 examples [00:00, 69481.08 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  14%|█▍        | 6/43 [00:03<00:18,  1.98it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 332881.27files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 11584 examples [00:00, 195279.93 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  16%|█▋        | 7/43 [00:03<00:16,  2.21it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 256375.55files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 4723 examples [00:00, 83917.35 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  19%|█▊        | 8/43 [00:04<00:17,  2.01it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 88712.01files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 14187 examples [00:00, 233903.53 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  21%|██        | 9/43 [00:04<00:17,  1.90it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 348943.76files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 11053 examples [00:00, 187398.76 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  23%|██▎       | 10/43 [00:04<00:15,  2.12it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 319201.22files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 16710 examples [00:00, 275815.09 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  26%|██▌       | 11/43 [00:05<00:16,  1.96it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 181728.94files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 5612 examples [00:00, 98904.72 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  28%|██▊       | 12/43 [00:06<00:16,  1.86it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 338250.32files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 7568 examples [00:00, 131993.10 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  30%|███       | 13/43 [00:06<00:14,  2.08it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 114286.21files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 7452 examples [00:00, 130478.87 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  33%|███▎      | 14/43 [00:07<00:15,  1.92it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 123798.82files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 5848 examples [00:00, 105327.23 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  35%|███▍      | 15/43 [00:07<00:13,  2.14it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 296626.87files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 11203 examples [00:00, 189881.31 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  37%|███▋      | 16/43 [00:08<00:13,  1.96it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 341000.33files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 6029 examples [00:00, 107267.06 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  40%|███▉      | 17/43 [00:08<00:14,  1.84it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 319687.80files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 6043 examples [00:00, 108229.59 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  42%|████▏     | 18/43 [00:09<00:12,  2.06it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 291676.22files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 7434 examples [00:00, 131702.03 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  44%|████▍     | 19/43 [00:09<00:12,  1.90it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 354248.65files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 7465 examples [00:00, 121536.04 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  47%|████▋     | 20/43 [00:10<00:10,  2.11it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 134605.39files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 8243 examples [00:00, 144349.78 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  49%|████▉     | 21/43 [00:10<00:11,  1.91it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 122856.00files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 12062 examples [00:00, 204312.65 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  51%|█████     | 22/43 [00:11<00:10,  2.10it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 86516.17files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 12507 examples [00:00, 212767.99 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  53%|█████▎    | 23/43 [00:11<00:10,  1.90it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 346064.69files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 14332 examples [00:00, 221810.95 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  56%|█████▌    | 24/43 [00:12<00:09,  2.11it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 313944.91files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 7903 examples [00:00, 136273.54 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  58%|█████▊    | 25/43 [00:12<00:09,  1.90it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 304818.60files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 11435 examples [00:00, 195009.74 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  60%|██████    | 26/43 [00:13<00:09,  1.76it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 332881.27files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 7453 examples [00:00, 131783.14 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  63%|██████▎   | 27/43 [00:13<00:08,  1.99it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 179550.68files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 7542 examples [00:00, 132515.51 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  65%|██████▌   | 28/43 [00:14<00:08,  1.80it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 141317.52files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 12347 examples [00:00, 206847.94 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  67%|██████▋   | 29/43 [00:14<00:06,  2.01it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/49 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 49/49 [00:00<00:00, 155344.59files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 6871 examples [00:00, 123093.16 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  70%|██████▉   | 30/43 [00:15<00:07,  1.77it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 138061.36files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 6371 examples [00:00, 112813.03 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  72%|███████▏  | 31/43 [00:15<00:06,  2.00it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 341000.33files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 8896 examples [00:00, 152421.70 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  74%|███████▍  | 32/43 [00:16<00:06,  1.75it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 327680.00files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 5945 examples [00:00, 105261.29 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  77%|███████▋  | 33/43 [00:16<00:05,  1.98it/s]
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 147065.36files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 31231 examples [00:00, 460133.93 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  79%|███████▉  | 34/43 [00:17<00:03,  2.45it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 327680.00files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 13379 examples [00:00, 223815.99 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  81%|████████▏ | 35/43 [00:17<00:03,  2.02it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 332353.72files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 7743 examples [00:00, 135141.36 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  84%|████████▎ | 36/43 [00:18<00:03,  2.21it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 308858.91files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 8466 examples [00:00, 149461.14 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  86%|████████▌ | 37/43 [00:18<00:03,  1.90it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 90472.48files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 12392 examples [00:00, 210200.33 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  88%|████████▊ | 38/43 [00:19<00:02,  2.09it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 91259.88files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 13834 examples [00:00, 233180.76 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  91%|█████████ | 39/43 [00:19<00:02,  1.83it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 91140.90files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 15583 examples [00:00, 253032.60 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  93%|█████████▎| 40/43 [00:20<00:01,  2.05it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 298739.60files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A
+[default0]:Generating train split: 23719 examples [00:00, 376082.38 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  95%|█████████▌| 41/43 [00:20<00:01,  1.80it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 325139.84files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 15420 examples [00:00, 255876.72 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes:  98%|█████████▊| 42/43 [00:21<00:00,  2.01it/s][default0]:
+[default0]:
+[default0]:Downloading data:   0%|          | 0/50 [00:00<?, ?files/s][A
+[default0]:Downloading data: 100%|██████████| 50/50 [00:00<00:00, 299593.14files/s]
+[default0]:
+[default0]:
+[default0]:Generating train split: 0 examples [00:00, ? examples/s][A[default0]:
+[default0]:Generating train split: 4807 examples [00:00, 85116.34 examples/s]
+[default0]:
+[default0]:Loading ICL dataset indexes: 100%|██████████| 43/43 [00:22<00:00,  1.77it/s]
+[default0]:Loading ICL dataset indexes: 100%|██████████| 43/43 [00:22<00:00,  1.95it/s]
+[default0]:2026-11-18 21:46:06,148 - root - INFO - Dataset ready: 2149 samples from 43 datasets (0 index cache hits, 0 direct Arrow loads, 43 rebuilt)
+[default0]:2026-11-18 21:46:06,148 - root - INFO - Dataset sampling probabilities: robotwin=1.0000
+[default0]:2026-11-18 21:46:06,191 - root - INFO - Starting training for 10 steps...
+[default0]:
+[default0]:Training:   0%|          | 0/10 [00:00<?, ?it/s][default0]:
+[default0]:Training:  10%|█         | 1/10 [01:46<15:58, 106.47s/it, latent_loss=0.2387, action_loss=0.0028, step=0, grad_norm=0.18, lr=5.00e-07, mcp_loss=0.2843][default0]:
+[default0]:Training:  20%|██        | 2/10 [02:04<08:18, 62.37s/it, latent_loss=0.1914, action_loss=0.0043, step=1, grad_norm=0.22, lr=1.00e-06, mcp_loss=0.2935] [default0]:
+[default0]:Training:  30%|███       | 3/10 [02:17<05:21, 45.88s/it, latent_loss=0.2166, action_loss=0.0073, step=2, grad_norm=0.15, lr=1.50e-06, mcp_loss=0.2721][default0]:
+[default0]:Training:  40%|████      | 4/10 [02:24<03:36, 36.02s/it, latent_loss=0.2078, action_loss=0.0041, step=3, grad_norm=0.23, lr=2.00e-06, mcp_loss=0.2430][default0]:
+[default0]:Training:  50%|█████     | 5/10 [02:30<02:30, 30.02s/it, latent_loss=0.2180, action_loss=0.0062, step=4, grad_norm=0.21, lr=2.50e-06, mcp_loss=0.2747][default0]:
+[default0]:Training:  60%|██████    | 6/10 [02:39<01:46, 26.52s/it, latent_loss=0.2340, action_loss=0.0062, step=5, grad_norm=0.20, lr=3.00e-06, mcp_loss=0.2666][default0]:
+[default0]:Training:  70%|███████   | 7/10 [02:48<01:12, 24.05s/it, latent_loss=0.2290, action_loss=0.0064, step=6, grad_norm=0.13, lr=3.50e-06, mcp_loss=0.3381][default0]:
+[default0]:Training:  80%|████████  | 8/10 [02:56<00:44, 22.03s/it, latent_loss=0.2327, action_loss=0.0050, step=7, grad_norm=0.15, lr=4.00e-06, mcp_loss=0.3631][default0]:
+[default0]:Training:  90%|█████████ | 9/10 [03:02<00:20, 20.33s/it, latent_loss=0.2299, action_loss=0.0046, step=8, grad_norm=0.17, lr=4.50e-06, mcp_loss=0.2361][default0]:
+[default0]:Training: 100%|██████████| 10/10 [03:11<00:00, 19.19s/it, latent_loss=0.2313, action_loss=0.0047, step=9, grad_norm=0.20, lr=5.00e-06, mcp_loss=0.3045]2026-11-18 21:49:18,071 - root - INFO - Starting save model at step 10
+[default0]:2026-11-18 21:49:53,342 - root - INFO - Saving transformer to /high_perf_store3/users/fuhu/zero-wam/outputs/smoke_train/20261118_214429/checkpoints/checkpoint_step_10/transformer
+[default0]:2026-11-18 21:49:58,583 - root - INFO - Checkpoint saved successfully at step 10
+[default0]:
+[default0]:Training: 100%|██████████| 10/10 [03:54<00:00, 23.47s/it, latent_loss=0.2313, action_loss=0.0047, step=9, grad_norm=0.20, lr=5.00e-06, mcp_loss=0.3045]
+[default0]:2026-11-18 21:50:00,914 - root - INFO - Training completed!
+[default0]:[W1118 21:50:04.653550325 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+[default0]:Excluded held-out task datasets: move_stapler_pad-demo_clean_collect_200-1000, open_microwave-demo_clean_collect_200-1000, place_bread_basket-demo_clean_collect_200-1000, place_empty_cup-demo_clean_collect_200-1000, place_object_scale-demo_clean_collect_200-1000, stack_blocks_three-demo_clean_collect_200-1000, stamp_seal-demo_clean_collect_200-1000
+[W1118 21:50:06.208764995 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

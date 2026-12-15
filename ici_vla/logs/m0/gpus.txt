@@ -1,0 +1,61 @@
+Tue Dec  8 08:26:20 UTC 2026
+t-20261202200040-r5hcz-worker-0
+Tue Dec  8 08:26:20 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.261.03             Driver Version: 535.261.03   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA H20                     On  | 00000000:65:02.0 Off |                    0 |
+| N/A   27C    P0              73W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA H20                     On  | 00000000:65:03.0 Off |                    0 |
+| N/A   29C    P0              74W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA H20                     On  | 00000000:67:02.0 Off |                    0 |
+| N/A   29C    P0              75W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA H20                     On  | 00000000:67:03.0 Off |                    0 |
+| N/A   27C    P0              73W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   4  NVIDIA H20                     On  | 00000000:69:02.0 Off |                    0 |
+| N/A   27C    P0              74W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   5  NVIDIA H20                     On  | 00000000:69:03.0 Off |                    0 |
+| N/A   29C    P0              74W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   6  NVIDIA H20                     On  | 00000000:6B:02.0 Off |                    0 |
+| N/A   28C    P0              72W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   7  NVIDIA H20                     On  | 00000000:6B:03.0 Off |                    0 |
+| N/A   26C    P0              72W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+pid, used_gpu_memory [MiB]
+CPU(s):                          180
+Model name:                      Intel(R) Xeon(R) Platinum 8457C
+              total        used        free      shared  buff/cache   available
+Mem:           1882           0        1882           0           0        1882
+Swap:             0           0           0
+PRETTY_NAME="Ubuntu 20.04.5 LTS"
+5.4.250-9-velinux1u2-amd64
+keep_gpu_alive: python scripts/keep_gpu_alive_8gpu.py --gpus all --require-gpus 8 --util 50 --interval 1.0 --memory-gb 2.0 --mat-size 4096 --auto-pause --process-scope nvml --poll-interval 2 --resume-delay 30 
+tmux: icl: 1 windows (created Wed Dec  2 16:25:38 2026) (attached)
+icl pane child 1935434: /high_perf_store3/users/fuhu/.local/bin/kiro-cli --resume-id sess_4db9ffcf-4acc-44c0-bdb1-0d541e5b14cf 

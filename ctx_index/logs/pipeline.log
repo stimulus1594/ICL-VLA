@@ -1,0 +1,89 @@
+2026-12-08 17:37:00 t-20261203020019-p5wsv-worker-0 pipeline start, code ci_m1, 8.89 h since M0 start
+2026-12-08 17:37:00 train ci_l attempt 1 on GPUs 0 1 2 3
+2026-12-08 17:37:00 train ci_gl attempt 1 on GPUs 4 5 6 7
+2026-12-09 03:47:24 train ci_l attempt 1 exit 0
+2026-12-09 05:38:46 train ci_gl attempt 1 exit 0
+2026-12-09 05:40:23 stage r1_train done: trained ci_l/run and ci_gl/run
+2026-12-09 07:26:29 stage r1_eval done: 92 cells
+2026-12-09 07:26:29 train ci_k attempt 1 on GPUs 0 1 2 3
+2026-12-09 07:26:29 train ci_u_s43 attempt 1 on GPUs 4 5 6 7
+2026-12-09 17:29:09 train ci_k attempt 1 exit 0
+2026-12-09 17:29:37 train ci_u_s43 attempt 1 exit 0
+2026-12-09 17:30:37 stage r2_train done: trained ci_k/run and ci_u/s43
+2026-12-09 17:59:46 stage r2_eval done: 44 cells
+{
+ "rule": "max held-out none + shift10 successes (400 trials); ties: shift10; then K, L, GL order",
+ "candidates": [
+  {
+   "index": "K",
+   "model": "ci_k",
+   "none": 130,
+   "shift10": 63,
+   "sum": 193,
+   "order": 0,
+   "files": [
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/none/libero_spatial/task_03.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/none/libero_spatial/task_08.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/none/libero_object/task_07.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/none/libero_object/task_05.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/shift10/libero_spatial/task_03.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/shift10/libero_spatial/task_08.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/shift10/libero_object/task_07.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_k/shift10/libero_object/task_05.json"
+   ]
+  },
+  {
+   "index": "L",
+   "model": "ci_l",
+   "none": 100,
+   "shift10": 44,
+   "sum": 144,
+   "order": 1,
+   "files": [
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/none/libero_spatial/task_03.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/none/libero_spatial/task_08.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/none/libero_object/task_07.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/none/libero_object/task_05.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/shift10/libero_spatial/task_03.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/shift10/libero_spatial/task_08.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/shift10/libero_object/task_07.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_l/shift10/libero_object/task_05.json"
+   ]
+  },
+  {
+   "index": "GL",
+   "model": "ci_gl",
+   "none": 133,
+   "shift10": 50,
+   "sum": 183,
+   "order": 2,
+   "files": [
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/none/libero_spatial/task_03.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/none/libero_spatial/task_08.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/none/libero_object/task_07.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/none/libero_object/task_05.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/shift10/libero_spatial/task_03.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/shift10/libero_spatial/task_08.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/shift10/libero_object/task_07.json",
+    "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/eval/ci_gl/shift10/libero_object/task_05.json"
+   ]
+  }
+ ],
+ "best": {
+  "index": "K",
+  "model": "ci_k",
+  "none": 130,
+  "shift10": 63,
+  "sum": 193
+ },
+ "time_utc": "2026-12-09 17:59:46"
+}
+2026-12-09 17:59:46 stage r2_best done: {'index': 'K', 'model': 'ci_k', 'none': 130, 'shift10': 63, 'sum': 193}
+2026-12-09 18:13:20 stage r2_d done: 16 cells
+2026-12-09 18:13:20 train ci_k_s43 attempt 1 on GPUs 0 1 2 3
+2026-12-09 18:13:20 train ci_v9_k attempt 1 on GPUs 4 5 6 7
+2026-12-10 04:14:06 train ci_k_s43 attempt 1 exit 0
+2026-12-10 04:17:04 train ci_v9_k attempt 1 exit 0
+2026-12-10 04:18:27 stage r3_train done: trained ci_k/s43 and ci_v9_k/run
+2026-12-10 04:46:36 stage r3_eval done: 44 cells
+2026-12-10 04:46:36 pipeline done, 44.05 h since M0 start

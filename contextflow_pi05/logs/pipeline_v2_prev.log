@@ -1,0 +1,24 @@
+2026-11-26 06:00:49 pipeline start on t-20261126001552-4l4g9-worker-0
+2026-11-26 06:00:49 train b0: adopted running pid 668835
+2026-11-26 14:27:49 train b0: done
+2026-11-26 14:27:49 PROGRESS: M4: B0 training done: loss 0.3163 (step 0) -> 0.0255 (step 29950); median 1.00 s/step; log logs/train_b0.log | checkpoint /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999
+2026-11-26 14:27:49 train b1_S1: started pid 1060722 on GPUs [0, 1] (attempt 1): contextflow.train --config b1 --exp_name S1 --b1_task S1 --init_params /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params --fsdp_devices 2 --resume
+2026-11-26 14:27:49 train b1_S2: started pid 1060723 on GPUs [2, 3] (attempt 1): contextflow.train --config b1 --exp_name S2 --b1_task S2 --init_params /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params --fsdp_devices 2 --resume
+2026-11-26 14:27:49 train b1_O1: started pid 1060724 on GPUs [4, 5] (attempt 1): contextflow.train --config b1 --exp_name O1 --b1_task O1 --init_params /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params --fsdp_devices 2 --resume
+2026-11-26 14:27:49 train b1_O2: started pid 1060725 on GPUs [6, 7] (attempt 1): contextflow.train --config b1 --exp_name O2 --b1_task O2 --init_params /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params --fsdp_devices 2 --resume
+2026-11-26 14:27:49 b0/TS1 started on GPU 0 (pid 1060726)
+2026-11-26 14:27:49 b0/TS2 started on GPU 1 (pid 1060727)
+2026-11-26 14:27:49 b0/TO1 started on GPU 2 (pid 1060728)
+2026-11-26 14:27:49 b0/TO2 started on GPU 3 (pid 1060729)
+2026-11-26 14:29:49 train b1_O1: done
+2026-11-26 14:29:49 train b1_O2: done
+2026-11-26 14:30:49 train b1_S1: done
+2026-11-26 14:30:49 train b1_S2: done
+2026-11-26 14:30:49 PROGRESS: B1 x4 trained (100 steps each on the A8 demo): b1_S1: loss 0.1493 (step 0) -> 0.0686 (step 90); median 3.30 s/step; log logs/train_b1_S1.log | b1_S2: loss 0.3530 (step 0) -> 0.0609 (step 90); median 3.50 s/step; log logs/train_b1_S2.log | b1_O1: loss 0.0502 (step 0) -> 0.0418 (step 90); median 2.90 s/step; log logs/train_b1_O1.log | b1_O2: loss 0.2773 (step 0) -> 0.0779 (step 90); median 3.10 s/step; log logs/train_b1_O2.log
+2026-11-26 14:30:49 train cf_a: started pid 1079016 on GPUs [0, 1, 2, 3] (attempt 1): contextflow.train --config cf_a --exp_name run --fsdp_devices 4 --resume
+2026-11-26 14:30:49 train cf_b: started pid 1079017 on GPUs [4, 5, 6, 7] (attempt 1): contextflow.train --config cf_b --exp_name run --fsdp_devices 4 --resume
+2026-11-26 14:34:49 b0/TO1 done on GPU 2: 48/50 (386s)
+2026-11-26 14:35:49 b0/TS1 done on GPU 0: 50/50 (399s)
+2026-11-26 14:36:49 b0/TO2 done on GPU 3: 46/50 (476s)
+2026-11-26 14:37:49 b0/TS2 done on GPU 1: 47/50 (537s)
+2026-11-26 14:37:49 PROGRESS: M4: B0 on the 4 training tasks 191/200 = 95.5% (pass, gate 70%): TS1 50/50, TS2 47/50, TO1 48/50, TO2 46/50

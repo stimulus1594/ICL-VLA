@@ -1,0 +1,69 @@
+                                                              Context Is Used Only When It Is Needed
+                Table 13. Diagnostic models. All share the π0.5 action expert with LoRA and the training recipe above. †Encoded by a separate SigLIP.
+        935
+        936                               Model       Context expert        Demonstration                 Instruction dropped
+        937
+        938                               CF-R        random, MLP16k        images + states + actions     no
+        939                               CF-P        π0.5                  images + states + actions     no
+                                             ⋆
+        940                               CF          random, MLP4k         images + states + actions     no
+                                             ⋆                                     †
+        941                               CF +DS      random, MLP4k         images +states + actions      no
+        942                               V-R         random, MLP4k         16-frame video                50%
+                                          V-P         π0.5                  16-frame video                50%
+        943
+        944
+        945     Table 14. Held-out LIBERO tasks. Success in % (50 episodes per task; totals as successes out of 200, with instruction). Paper rows
+        946     are copied from Ding et al. (2026) and use π0. “Train”: four training tasks, 200 episodes.
+        947                                Model                                  S1    S2     O1    O2      Total     Train
+        948
+        949                                Paper (π0)
+        950                                π0, instruction                        52     0     46     80     44.5%         –
+        951                                π0 ﬁne-tuned on the demonstration      94    32     80     84     72.5%         –
+                                           ContextFlow                            86    42     76     90     73.5%         –
+        952                                Ours(π     )
+        953                                        0.5
+                                           B0, instruction                        18    18      0     4     20/200       191
+        954                                B1, lr 2.5 × 10−5                      74    64     28     68    117/200        –
+        955                                B1, lr 2.5 × 10−6                      42    100    98     90    165/200        –
+        956                                CF-R                                   0      0     26     42    34/200       167
+        957                                CF-P                                   48    14      0     0     31/200       193
+                                              ⋆
+        958                                CF                                     70    60     50     96    138/200        –
+                                              ⋆
+        959                                CF +DS                                 38    82     74     96    145/200        –
+        960
+        961
+        962     Determinismandstatistics.          With the same code, checkpoint and protocol, re-running CF⋆ and CF⋆+DS with their own
+        963     demonstrations reproduced all 200 episode outcomes of each. Intervals are Wilson 95% intervals (Wilson, 1927); tests are
+        964     two-sided exact McNemar tests (McNemar, 1947) on episodes paired by task and initial state (200 pairs per model, 400
+        965     whentwoseedsarepooled).
+        966
+        967     F.5. Run-to-run variation
+        968
+        969     Twotrainings of CF-P with the same conﬁguration and seed (one of them additionally kept an EMA of the weights, which
+        970     does not change the updates of the raw weights we evaluate) reached 17/200 and 31/200 on the held-out tasks (S1: 5/50
+        971     against 24/50; p = 0.029), presumably because GPU non-determinism makes the runs diverge. The two seeds of V-P differ
+        972     by 20/200 in the main condition (22 against 42), and the two seeds of V-R by 97/200 in training-task success without any
+        973     cue (0 against 97). Differences of this size between single runs should not be interpreted.
+        974
+        975     F.6. Component swaps
+        976                                                                          ⋆                                               −5
+        977     Paired tests against the own demonstration (200 pairs): CF images p = 0.44, states p = 4.6 × 10                         , actions p =
+                          −41                                           −42      ⋆                                                 −10
+        978     9.2 × 10      , states + actions and all p = 5.7 × 10        ; CF +DS images p = 0.65, states p = 1.8 × 10             , actions, states
+                                                   −44                                                                                 ⋆
+        979     + actions and all p = 4.5 × 10         . Swapping only the states has a partial and task-dependent effect: CF +DS drops to
+                91/200, and CF⋆ drops on the Object tasks while it improves on the Spatial tasks.
+        980
+        981
+        982                                                                                                                                           ⋆
+        983     Whatis grasped with swapped actions.             Objects lifted by at least 5cm in the 50 episodes with swapped actions: CF :
+                                                                                                                               ⋆
+        984     S1 ramekin 35; S2 cookie box 38; O1 cream cheese 43, butter 7; O2 milk 38, tomato sauce 4. CF +DS: S1 target bowl
+        985     10; S2 cookie box 20; O1 cream cheese 45, butter 5; O2 milk 48. Averaged over the 50 initial states, the position of S1’s
+        986     bowl in the S1 scene is 0.1cm from the cookie box in the S2 scene, the position of O2’s tomato sauce in the O2 scene is
+        987     0.1cm from the cream cheese in the O1 scene, and O1’s milk stands at the same position (0.1cm) in both Object scenes,
+        988     so following O1’s actions in the O2 scene puts the milk into the basket and completes the paired task. S2’s bowl has no
+        989     counterpart in the S1 scene; the nearest object there, the plate, is 13.2cm away.
+                                                                                  18

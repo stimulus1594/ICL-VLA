@@ -1,0 +1,172 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "stage_method",
+  "render_revision": "r2",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figure_audit/r2/stage_method.png",
+  "image_sha256": "81cbf0d886ce8705f6e240d4a671c219034ffc914c92366cd3453cd1aa55c664",
+  "spec_sha256": "6a23a52350685fdee00bab5324271e8cfa10d0c27c5575814d24a162187efeb2",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Inspected the original-resolution snapshot before its documented correction. The execute/observe label sat on the dashed feedback route."
+  },
+  "nodes": [
+    {
+      "id": "library",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "observation",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "retriever",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "selection",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "segments",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "compression",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "action_policy",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    }
+  ],
+  "edges": [
+    {
+      "id": "observation_to_retriever",
+      "from": "observation",
+      "to": "retriever",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "retriever_to_selection",
+      "from": "retriever",
+      "to": "selection",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "library_to_selection",
+      "from": "library",
+      "to": "selection",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "selection_to_segments",
+      "from": "selection",
+      "to": "segments",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "segments_to_compression",
+      "from": "segments",
+      "to": "compression",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "compression_to_action_policy",
+      "from": "compression",
+      "to": "action_policy",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "action_policy_to_observation",
+      "from": "action_policy",
+      "to": "observation",
+      "kind": "feedback",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "execute 5 steps; observe again",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "visible_text": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "background": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "layout": {
+      "status": "fail",
+      "evidence": "The execute/observe label sat on the dashed feedback route."
+    },
+    "style_fidelity": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "accessibility": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    }
+  },
+  "pass": false,
+  "defects": [
+    {
+      "check": "layout",
+      "severity": "major",
+      "observed": "The execute/observe label sat on the dashed feedback route.",
+      "expected": "Evidence-grounded labels and clear text/route separation.",
+      "evidence": "Original-resolution view_image review recorded during the current update.",
+      "edit_instruction": "Shorten the surrounding panels and move the feedback label above the route without changing any node or edge."
+    }
+  ],
+  "targeted_edit": "Shorten the surrounding panels and move the feedback label above the route without changing any node or edge.",
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": []
+}

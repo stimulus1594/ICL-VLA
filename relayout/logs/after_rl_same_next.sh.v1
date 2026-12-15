@@ -1,0 +1,35 @@
+#!/bin/bash
+# GPUs 4-7 after rl_same's evaluation (scripts/chain_after_rl_same.sh). Decision rule written 2026-12-02 21:40 (PLAN.md 8.2):
+# if rl_same transfers to the held-out Object tasks (O1+O2 unperturbed >= 25/100 with or without instruction; the earlier
+# decoupled variants got 0-5/100), train its second seed now (rl_same s43, evaluated with and without instruction by an
+# after_final.sh watcher) and then the rl_cpl seed-43 run; otherwise (22:55 revision) train rl_same_ds first, the same
+# data with CF*+DS's separate demonstration SigLIP (a demonstration encoder that may keep more of the object's look),
+# evaluated by scripts/train_eval.sh, and then the rl_cpl seed-43 run.
+RL=/high_perf_store3/users/fuhu/zero-wam/relayout
+ts() { date -u '+%F %T'; }
+bash $RL/scripts/reports_r8r9.sh "rl_same: reports regenerated before the decision (auto: logs/after_rl_same_next.sh, $(hostname))"
+source $RL/env.sh
+OK=$(python - <<PY
+import json
+t = json.load(open("$RL/outputs/report/layout_tables.json"))["tables"]
+best = 0
+for m in ("rl_same", "rl_same_np"):
+    a = t.get(f"{m}|held|none")
+    if a:
+        best = max(best, a["per_task"].get("O1", 0) + a["per_task"].get("O2", 0))
+print(1 if best >= 25 else 0, best)
+PY
+)
+echo "$(ts) rl_same O1+O2 unperturbed (best of with / without instruction): ${OK#* }/100 -> transfer=${OK%% *}"
+echo "- $(ts) decision after rl_same (logs/after_rl_same_next.sh): O1+O2 unperturbed best ${OK#* }/100 -> $([ "${OK%% *}" = 1 ] && echo 'rl_same seed 43 next, then rl_cpl seed 43' || echo 'rl_same_ds next, then rl_cpl seed 43')" >> $RL/PROGRESS.md
+if [ "${OK%% *}" = 1 ]; then
+  cells22() { M=$1; C=""; for P in none shift10 shift5; do for T in libero_spatial:3 libero_spatial:8 libero_object:7 libero_object:5; do C="$C $M:$P:$T"; done; [ $P = shift10 ] && C="$C $M:swap:libero_object:7 $M:swap:libero_object:5"; done; for T in libero_object:9 libero_object:4; do for P in none shift5 shift10 swap; do C="$C $M:$P:$T"; done; done; echo $C; }
+  GPUS=4,5,6,7 bash $RL/logs/launch_rl_same_s43.sh
+  sleep 120
+  ALL=$(grep -m1 '^ALL=' $RL/scripts/reports_r8r9.sh | cut -d= -f2)
+  REPORT_MODELS=$ALL EXP=s43 PIDF=$RL/logs/train_rl_same_s43.pid PER_GPU=4 bash $RL/scripts/after_final.sh rl_same "4 5 6 7" \
+    "$(cells22 rl_same_s43_np) $(cells22 rl_same_s43)" "final (rl_same seed 43, with and without instruction)" \
+    $RL/logs/launch_rl_cpl_s43_train.sh >> $RL/logs/after_rl_same_s43.log 2>&1
+else
+  bash $RL/scripts/train_eval.sh rl_same_ds run - "4 5 6 7" $RL/logs/launch_rl_cpl_s43_train.sh >> $RL/logs/train_eval_rl_same_ds.log 2>&1
+fi

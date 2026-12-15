@@ -1,0 +1,148 @@
+{
+ "host": "t-20261129233922-d9r42-worker-0",
+ "time_utc": "2026-12-02 09:38:01",
+ "code": "/high_perf_store3/users/fuhu/zero-wam/necessity/code_demo_swap_m1",
+ "doc": "M1: loss of each checkpoint on batches of its own training data pipeline vs the training log (GOAL.md 4).\n\nThe batches come from the model code's own contextflow.train.CFDataLoader (same dataset class, demo source,\ninstruction dropout, seed and normalisation as in training; num_workers lowered to 4, which only changes how many\nprocesses load the data). The loss is the model's compute_loss averaged over the batch, as train.py's loss_fn, with\ntrain=True (the training augmentation) and with train=False (no augmentation, the setting of the M2 computation).\nThe log value is the mean of the logged training losses (\"Step N: ... loss=...\", each the mean over 50 steps) with\n|N - step| <= 500. Passes if the ratio is within [0.1, 10] (same order of magnitude).\n\n  source necessity/env_<tag>.sh; CUDA_VISIBLE_DEVICES=0 python necessity/scripts/check_train_loss.py --runs cf_a_s42 --name x\n",
+ "results": [
+  {
+   "run": "cf_a2_s42",
+   "config": "cf_a2",
+   "step": 10000,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/logs/train_cf_a2.log",
+   "log_window": [
+    9500,
+    10500
+   ],
+   "log_points": 21,
+   "log_mean": 0.0824904761904762,
+   "log_min": 0.0804,
+   "log_max": 0.0852,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.08124411478638649,
+   "loss_train_aug_per_batch": [
+    0.08370788395404816,
+    0.09614331275224686,
+    0.0751294419169426,
+    0.06999582052230835
+   ],
+   "loss_no_aug": 0.08117477968335152,
+   "loss_no_aug_per_batch": [
+    0.08467898517847061,
+    0.09544990211725235,
+    0.07571392506361008,
+    0.06885630637407303
+   ],
+   "demo_source": "robot",
+   "prompt_dropout": 0.0,
+   "ratio_aug": 0.9848908448387209,
+   "ratio_no_aug": 0.984050322317371,
+   "pass": true
+  },
+  {
+   "run": "cf_a2_s42",
+   "config": "cf_a2",
+   "step": 19999,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/logs/train_cf_a2.log",
+   "log_window": [
+    19500,
+    19950
+   ],
+   "log_points": 10,
+   "log_mean": 0.06338,
+   "log_min": 0.0607,
+   "log_max": 0.065,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.06577537395060062,
+   "loss_train_aug_per_batch": [
+    0.05105448514223099,
+    0.07513835281133652,
+    0.06587401032447815,
+    0.07103464752435684
+   ],
+   "loss_no_aug": 0.06620048359036446,
+   "loss_no_aug_per_batch": [
+    0.05037226527929306,
+    0.07565194368362427,
+    0.06691816449165344,
+    0.07185956090688705
+   ],
+   "demo_source": "robot",
+   "prompt_dropout": 0.0,
+   "ratio_aug": 1.0377938458599025,
+   "ratio_no_aug": 1.0445011610975774,
+   "pass": true
+  },
+  {
+   "run": "cf_a2_demo_siglip_s42",
+   "config": "cf_a2_demo_siglip",
+   "step": 10000,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/logs/train_cf_a2_demo_siglip.log",
+   "log_window": [
+    9500,
+    10500
+   ],
+   "log_points": 21,
+   "log_mean": 0.0840142857142857,
+   "log_min": 0.0815,
+   "log_max": 0.0866,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.08405899256467819,
+   "loss_train_aug_per_batch": [
+    0.08776799589395523,
+    0.09705047309398651,
+    0.082255057990551,
+    0.06916244328022003
+   ],
+   "loss_no_aug": 0.08426958881318569,
+   "loss_no_aug_per_batch": [
+    0.0876409113407135,
+    0.09647593647241592,
+    0.08363945782184601,
+    0.06932204961776733
+   ],
+   "demo_source": "robot",
+   "prompt_dropout": 0.0,
+   "ratio_aug": 1.0005321339104702,
+   "ratio_no_aug": 1.0030388058022446,
+   "pass": true
+  },
+  {
+   "run": "cf_a2_demo_siglip_s42",
+   "config": "cf_a2_demo_siglip",
+   "step": 19999,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/logs/train_cf_a2_demo_siglip.log",
+   "log_window": [
+    19500,
+    19950
+   ],
+   "log_points": 10,
+   "log_mean": 0.06515,
+   "log_min": 0.0628,
+   "log_max": 0.0664,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.06794124748557806,
+   "loss_train_aug_per_batch": [
+    0.05456235632300377,
+    0.07694191485643387,
+    0.06721244007349014,
+    0.07304827868938446
+   ],
+   "loss_no_aug": 0.06786154489964247,
+   "loss_no_aug_per_batch": [
+    0.053840283304452896,
+    0.07726719975471497,
+    0.06760621070861816,
+    0.07273248583078384
+   ],
+   "demo_source": "robot",
+   "prompt_dropout": 0.0,
+   "ratio_aug": 1.042843399625143,
+   "ratio_no_aug": 1.0416200291579811,
+   "pass": true
+  }
+ ]
+}

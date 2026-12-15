@@ -1,0 +1,266 @@
+2026-12-03 11:01:43 t-20261126023743-psnzm-worker-0 code_cf tests at demo_swap_m1-dirty (e71), libero_latent latent_m1.1-2-g6ee1aef-dirty
+.....
+parameter counts (frozen, trainable) per part [dummy Gemma sizes, real SigLIP]:
+  action expert (LoRA)               frozen            0  trainable       32,256
+  action expert (base, frozen)       frozen      284,352  trainable            0
+  action in/out/time projections     frozen            0  trainable       12,512
+  compressors                        frozen            0  trainable       71,968
+  context expert                     frozen            0  trainable   16,630,336
+  siglip                             frozen  412,516,144  trainable            0
+.
+cf: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen     414.8M  trainable       0.0M
+
+b0: parameters (frozen, trainable)
+  action expert (base, frozen)       frozen       0.0M  trainable     427.9M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen       0.0M  trainable     414.8M
+
+cf_a2_demo_siglip: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    1149.6M
+  demo siglip                        frozen       0.0M  trainable     414.8M
+  siglip                             frozen       0.0M  trainable     414.8M
+.
+variant A: context-expert layers equal pi05_base: False | variant B: True
+.Step 0: grad_norm=3.8766, loss=2.2021, param_norm=478.9126
+Step 1: grad_norm=3.9407, loss=2.2149, param_norm=478.9126
+Step 2: grad_norm=4.2246, loss=2.4513, param_norm=478.9126
+...
+max |grad| on demo_img: 1.667e+01
+..EEEEEE..........[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+..............
+empty context vs B0 (fp32): loss max |diff| 4.77e-07, actions max |diff| 4.77e-07
+
+empty context vs B0 (fp32): loss max |diff| 1.43e-06, actions max |diff| 4.77e-07
+..Step 0: grad_norm=7.8599, loss=6.3138, param_norm=479.4053
+Step 1: grad_norm=6.0956, loss=2.2729, param_norm=479.4053
+Step 2: grad_norm=11.5688, loss=10.7338, param_norm=479.4053
+.
+==================================== ERRORS ====================================
+_ ERROR at setup of test_default_parts_bitwise_equal_to_original[task-cf_a2_demo_siglip] _
+
+    @pytest.fixture(scope="module")
+    def original_policy_module():
+        """contextflow/policy.py as of ce84a63, imported under another name (it uses the same data / model modules,
+        which demo_swap does not change)."""
+        for path in ("contextflow/data.py", "contextflow/model.py", "contextflow/config.py"):
+>           assert (REPO / path).read_text() == _git_show(path), f"{path} differs from {BASE_COMMIT}"
+E           AssertionError: contextflow/config.py differs from ce84a63
+E           assert '"""Training ...NFIGS[name]\n' == '"""Training ...NFIGS[name]\n'
+E             
+E             Skipping 547 identical leading characters in diff, use -v to show
+E               e/params"
+E             + LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
+E             + B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+E               
+E               ...
+E             
+E             ...Full output truncated (170 lines hidden), use '-vv' to show
+
+contextflow/tests/test_demo_swap.py:60: AssertionError
+__ ERROR at setup of test_default_parts_bitwise_equal_to_original[task-cf_a2] __
+
+    @pytest.fixture(scope="module")
+    def original_policy_module():
+        """contextflow/policy.py as of ce84a63, imported under another name (it uses the same data / model modules,
+        which demo_swap does not change)."""
+        for path in ("contextflow/data.py", "contextflow/model.py", "contextflow/config.py"):
+>           assert (REPO / path).read_text() == _git_show(path), f"{path} differs from {BASE_COMMIT}"
+E           AssertionError: contextflow/config.py differs from ce84a63
+E           assert '"""Training ...NFIGS[name]\n' == '"""Training ...NFIGS[name]\n'
+E             
+E             Skipping 547 identical leading characters in diff, use -v to show
+E               e/params"
+E             + LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
+E             + B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+E               
+E               ...
+E             
+E             ...Full output truncated (170 lines hidden), use '-vv' to show
+
+contextflow/tests/test_demo_swap.py:60: AssertionError
+_ ERROR at setup of test_default_parts_bitwise_equal_to_original[mismatch-cf_a2_demo_siglip] _
+
+    @pytest.fixture(scope="module")
+    def original_policy_module():
+        """contextflow/policy.py as of ce84a63, imported under another name (it uses the same data / model modules,
+        which demo_swap does not change)."""
+        for path in ("contextflow/data.py", "contextflow/model.py", "contextflow/config.py"):
+>           assert (REPO / path).read_text() == _git_show(path), f"{path} differs from {BASE_COMMIT}"
+E           AssertionError: contextflow/config.py differs from ce84a63
+E           assert '"""Training ...NFIGS[name]\n' == '"""Training ...NFIGS[name]\n'
+E             
+E             Skipping 547 identical leading characters in diff, use -v to show
+E               e/params"
+E             + LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
+E             + B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+E               
+E               ...
+E             
+E             ...Full output truncated (170 lines hidden), use '-vv' to show
+
+contextflow/tests/test_demo_swap.py:60: AssertionError
+_ ERROR at setup of test_default_parts_bitwise_equal_to_original[mismatch-cf_a2] _
+
+    @pytest.fixture(scope="module")
+    def original_policy_module():
+        """contextflow/policy.py as of ce84a63, imported under another name (it uses the same data / model modules,
+        which demo_swap does not change)."""
+        for path in ("contextflow/data.py", "contextflow/model.py", "contextflow/config.py"):
+>           assert (REPO / path).read_text() == _git_show(path), f"{path} differs from {BASE_COMMIT}"
+E           AssertionError: contextflow/config.py differs from ce84a63
+E           assert '"""Training ...NFIGS[name]\n' == '"""Training ...NFIGS[name]\n'
+E             
+E             Skipping 547 identical leading characters in diff, use -v to show
+E               e/params"
+E             + LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
+E             + B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+E               
+E               ...
+E             
+E             ...Full output truncated (170 lines hidden), use '-vv' to show
+
+contextflow/tests/test_demo_swap.py:60: AssertionError
+_ ERROR at setup of test_default_parts_bitwise_equal_to_original[none-cf_a2_demo_siglip] _
+
+    @pytest.fixture(scope="module")
+    def original_policy_module():
+        """contextflow/policy.py as of ce84a63, imported under another name (it uses the same data / model modules,
+        which demo_swap does not change)."""
+        for path in ("contextflow/data.py", "contextflow/model.py", "contextflow/config.py"):
+>           assert (REPO / path).read_text() == _git_show(path), f"{path} differs from {BASE_COMMIT}"
+E           AssertionError: contextflow/config.py differs from ce84a63
+E           assert '"""Training ...NFIGS[name]\n' == '"""Training ...NFIGS[name]\n'
+E             
+E             Skipping 547 identical leading characters in diff, use -v to show
+E               e/params"
+E             + LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
+E             + B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+E               
+E               ...
+E             
+E             ...Full output truncated (170 lines hidden), use '-vv' to show
+
+contextflow/tests/test_demo_swap.py:60: AssertionError
+__ ERROR at setup of test_default_parts_bitwise_equal_to_original[none-cf_a2] __
+
+    @pytest.fixture(scope="module")
+    def original_policy_module():
+        """contextflow/policy.py as of ce84a63, imported under another name (it uses the same data / model modules,
+        which demo_swap does not change)."""
+        for path in ("contextflow/data.py", "contextflow/model.py", "contextflow/config.py"):
+>           assert (REPO / path).read_text() == _git_show(path), f"{path} differs from {BASE_COMMIT}"
+E           AssertionError: contextflow/config.py differs from ce84a63
+E           assert '"""Training ...NFIGS[name]\n' == '"""Training ...NFIGS[name]\n'
+E             
+E             Skipping 547 identical leading characters in diff, use -v to show
+E               e/params"
+E             + LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
+E             + B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+E               
+E               ...
+E             
+E             ...Full output truncated (170 lines hidden), use '-vv' to show
+
+contextflow/tests/test_demo_swap.py:60: AssertionError
+=============================== warnings summary ===============================
+contextflow/tests/test_contextflow.py: 160 warnings
+contextflow/tests/test_e71.py: 75 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_contextflow.py: 4833 warnings
+contextflow/tests/test_e71.py: 2064 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_e71.py::test_train_debug_e71
+contextflow/tests/test_e71.py::test_train_debug_e71
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+contextflow/tests/test_demo_swap.py::test_other_task_names_exist_in_bddl[S1]
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/macros.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+contextflow/tests/test_demo_swap.py::test_other_task_names_exist_in_bddl[S1]
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/macros.py:54: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+contextflow/tests/test_demo_swap.py::test_other_task_names_exist_in_bddl[S1]
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/macros.py:55: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR contextflow/tests/test_demo_swap.py::test_default_parts_bitwise_equal_to_original[task-cf_a2_demo_siglip]
+ERROR contextflow/tests/test_demo_swap.py::test_default_parts_bitwise_equal_to_original[task-cf_a2]
+ERROR contextflow/tests/test_demo_swap.py::test_default_parts_bitwise_equal_to_original[mismatch-cf_a2_demo_siglip]
+ERROR contextflow/tests/test_demo_swap.py::test_default_parts_bitwise_equal_to_original[mismatch-cf_a2]
+ERROR contextflow/tests/test_demo_swap.py::test_default_parts_bitwise_equal_to_original[none-cf_a2_demo_siglip]
+ERROR contextflow/tests/test_demo_swap.py::test_default_parts_bitwise_equal_to_original[none-cf_a2]
+43 passed, 7147 warnings, 6 errors in 947.81s (0:15:47)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+2026-12-03 11:17:45 exit 1

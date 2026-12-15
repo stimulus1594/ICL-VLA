@@ -1,0 +1,106 @@
+2026-12-02 07:54:52 start
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Collecting s3fs==2024.9.0
+  Downloading https://mirrors.aliyun.com/pypi/packages/d7/af/add60ba3a0bb78d900f6d9365000c1b0e06c97284154e20f0bda02dbb717/s3fs-2024.9.0-py3-none-any.whl (29 kB)
+Collecting types-boto3==1.35.81 (from types-boto3[boto3,s3]==1.35.81)
+  Downloading https://mirrors.aliyun.com/pypi/packages/95/54/ab47077be12caab4206b5d01693c87baeda1713c96d58d54876af5c9d6b8/types_boto3-1.35.81-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.1/65.1 kB 80.5 kB/s eta 0:00:00
+Collecting orbax-checkpoint==0.11.1
+  Downloading https://mirrors.aliyun.com/pypi/packages/00/06/90f972344350d12ed77b6cf28f8e06215eff9d8ca4da95679e8d0369d697/orbax_checkpoint-0.11.1-py3-none-any.whl (394 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 394.9/394.9 kB 23.3 kB/s eta 0:00:00
+Collecting transformers==4.48.1
+  Downloading https://mirrors.aliyun.com/pypi/packages/7b/9f/92d3091c44cb19add044064af1bf1345cd35fbb84d32a3690f912800a295/transformers-4.48.1-py3-none-any.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 23.0 kB/s eta 0:00:00
+Collecting aiobotocore<3.0.0,>=2.5.4 (from s3fs==2024.9.0)
+  Downloading https://mirrors.aliyun.com/pypi/packages/b7/58/3bf0b7d474607dc7fd67dd1365c4e0f392c8177eaf4054e5ddee3ebd53b5/aiobotocore-2.26.0-py3-none-any.whl (87 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.3/87.3 kB 29.3 kB/s eta 0:00:00
+Collecting fsspec==2024.9.0.* (from s3fs==2024.9.0)
+  Downloading https://mirrors.aliyun.com/pypi/packages/1d/a0/6aaea0c2fbea2f89bfd5db25fb1e3481896a423002ebe4e55288907a97a3/fsspec-2024.9.0-py3-none-any.whl (179 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 179.3/179.3 kB 28.5 kB/s eta 0:00:00
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from s3fs==2024.9.0) (3.13.5)
+Collecting botocore-stubs (from types-boto3==1.35.81->types-boto3[boto3,s3]==1.35.81)
+  Downloading https://mirrors.aliyun.com/pypi/packages/66/23/10b0f6ce12d3d85cfaf24d2e420f76e8e744970289e447d43846e51db32d/botocore_stubs-1.43.126-py3-none-any.whl (67 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 kB 30.2 kB/s eta 0:00:00
+Collecting types-s3transfer (from types-boto3==1.35.81->types-boto3[boto3,s3]==1.35.81)
+  Downloading https://mirrors.aliyun.com/pypi/packages/f5/98/972fa03c9a6e1cc9184a28ea0354af50a6764bb172fe2d0751798a295f07/types_s3transfer-0.19.3-py3-none-any.whl (19 kB)
+Requirement already satisfied: typing-extensions>=4.1.0 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from types-boto3==1.35.81->types-boto3[boto3,s3]==1.35.81) (4.15.0)
+Requirement already satisfied: absl-py in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (2.4.0)
+Requirement already satisfied: etils[epath,epy] in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (1.14.0)
+Requirement already satisfied: msgpack in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (1.1.2)
+Requirement already satisfied: jax>=0.4.34 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (0.5.3)
+Requirement already satisfied: numpy in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (1.26.4)
+Requirement already satisfied: pyyaml in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (6.0.3)
+Requirement already satisfied: tensorstore>=0.1.68 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (0.1.84)
+Requirement already satisfied: nest_asyncio in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (1.6.0)
+Requirement already satisfied: protobuf in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (6.33.6)
+Requirement already satisfied: humanize in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (4.15.0)
+Requirement already satisfied: simplejson>=3.16.0 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from orbax-checkpoint==0.11.1) (4.1.1)
+Requirement already satisfied: filelock in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (3.29.0)
+Requirement already satisfied: huggingface-hub<1.0,>=0.24.0 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (0.36.2)
+Requirement already satisfied: packaging>=20.0 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (26.2)
+Requirement already satisfied: regex!=2019.12.17 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (2026.5.9)
+Requirement already satisfied: requests in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (2.34.2)
+Requirement already satisfied: tokenizers<0.22,>=0.21 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (0.21.4)
+Requirement already satisfied: safetensors>=0.4.1 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (0.7.0)
+Requirement already satisfied: tqdm>=4.27 in /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages (from transformers==4.48.1) (4.67.3)
+Requirement already satisfied: boto3==1.35.81 in ./tools/fallback_env/lib/python3.11/site-packages (from types-boto3[boto3,s3]==1.35.81) (1.35.81)
+Collecting types-boto3-s3<1.36.0,>=1.35.0 (from types-boto3[boto3,s3]==1.35.81)
+  Downloading https://mirrors.aliyun.com/pypi/packages/8e/e7/dbb7a59f003da301ec070a7b6c1e2d285a4dcda8bebfa720fa1edf4a7505/types_boto3_s3-1.35.93-py3-none-any.whl (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.3/79.3 kB 49.0 kB/s eta 0:00:00
+Requirement already satisfied: botocore<1.36.0,>=1.35.81 in ./tools/fallback_env/lib/python3.11/site-packages (from boto3==1.35.81->types-boto3[boto3,s3]==1.35.81) (1.35.99)
+Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in ./tools/fallback_env/lib/python3.11/site-packages (from boto3==1.35.81->types-boto3[boto3,s3]==1.35.81) (1.1.0)
+Requirement already satisfied: s3transfer<0.11.0,>=0.10.0 in ./tools/fallback_env/lib/python3.11/site-packages (from boto3==1.35.81->types-boto3[boto3,s3]==1.35.81) (0.10.4)
+Collecting aioitertools<1.0.0,>=0.5.1 (from aiobotocore<3.0.0,>=2.5.4->s3fs==2024.9.0)
+  Downloading https://mirrors.aliyun.com/pypi/packages/10/a1/510b0a7fadc6f43a6ce50152e69dbd86415240835868bb0bd9b5b88b1e06/aioitertools-0.13.0-py3-none-any.whl (24 kB)
+INFO: pip is looking at multiple versions of aiobotocore to determine which version is compatible with other requirements. This could take a while.
+Collecting aiobotocore<3.0.0,>=2.5.4 (from s3fs==2024.9.0)
+  Downloading https://mirrors.aliyun.com/pypi/packages/8e/ad/a2f3964aa37da5a4c94c1e5f3934d6ac1333f991f675fcf08a618397a413/aiobotocore-2.25.2-py3-none-any.whl (86 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.0/86.0 kB 83.3 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/95/2a/d275ec4ce5cd0096665043995a7d76f5d0524853c76a3d04656de49f8808/aiobotocore-2.25.1-py3-none-any.whl (86 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.0/86.0 kB 28.3 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/a8/4e/3592d88436bbd60984a08440793c0ba245f538f9f6287b59c1e2c0aead8c/aiobotocore-2.25.0-py3-none-any.whl (86 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.0/86.0 kB 19.7 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/81/d0/0f5ac0a03360c5055a89721de26b8a56afc4a78bf75d45c92e143d195dd6/aiobotocore-2.24.3-py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.8/85.8 kB 22.2 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/87/03/2330062ac4ea9fa6447e02b0625f24efd6f05b6c44d61d86610b3555ee66/aiobotocore-2.24.2-py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.4/85.4 kB 37.9 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/20/26/c3c93209084e24990ad1b4214f67dce1c0183454cec9cd2cad9433f493bb/aiobotocore-2.24.1-py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.2/85.2 kB 59.8 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/e2/68/b29577197aa2e54b50d6f214524790cc1cb27d289585ad7c7bdfe5125285/aiobotocore-2.24.0-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 50.6 kB/s eta 0:00:00
+INFO: pip is still looking at multiple versions of aiobotocore to determine which version is compatible with other requirements. This could take a while.
+  Downloading https://mirrors.aliyun.com/pypi/packages/c9/2e/55780065672a69ab3d16062368d358ace7eac196b246e6b15b07301f8fbf/aiobotocore-2.23.2-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.3/84.3 kB 21.1 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/92/d9/25a697a959a7149c93efa4d849421aa5f22bcb82350ac89b4284b0b88aa8/aiobotocore-2.23.1-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.2/84.2 kB 29.4 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/ea/43/ccf9b29669cdb09fd4bfc0a8effeb2973b22a0f3c3be4142d0b485975d11/aiobotocore-2.23.0-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.2/84.2 kB 28.7 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/00/8e/ffa5840cb7de19ada85bda1fae1ae22671a18992e9373f2e2df9db5389b5/aiobotocore-2.22.0-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.9/78.9 kB 27.7 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/95/67/026598918f92145156f2feb7957f57daefda20375cc2ac1a0692a9b8010b/aiobotocore-2.21.1-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.3/78.3 kB 30.2 kB/s eta 0:00:00
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading https://mirrors.aliyun.com/pypi/packages/40/b1/861aac7eb2b656c7f633e1d4dc14d73adfb74754708150ddcda5b75ed517/aiobotocore-2.21.0-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.1/78.1 kB 33.1 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/b1/99/e7cb7c26c7109bf2b2a5b05a74575fada7c178718d2f3a57c7f621c44fd9/aiobotocore-2.20.0-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.1/78.1 kB 46.4 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/8c/43/8a1bdf8dd7f0d7eca7be0d64bacdd96c593cf3f3aea6c452f90e052cf9e8/aiobotocore-2.19.0-py3-none-any.whl (77 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.7/77.7 kB 52.5 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/40/fa/5c971881f662ef083e5dd9d8995237e919ec759246f4134bad9c9d92c525/aiobotocore-2.18.0-py3-none-any.whl (77 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.6/77.6 kB 47.1 kB/s eta 0:00:00
+  Downloading https://mirrors.aliyun.com/pypi/packages/9f/e4/412e859a95ff95c51b7a381bd546eb8048c6e6fa685636da6d9a75fb5e87/aiobotocore-2.17.0-py3-none-any.whl (77 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.6/77.6 kB 37.8 kB/s eta 0:00:00
+Collecting botocore<1.36.0,>=1.35.81 (from boto3==1.35.81->types-boto3[boto3,s3]==1.35.81)
+  Downloading https://mirrors.aliyun.com/pypi/packages/93/02/ae434045c9eabb0df01610f5feca18fc7afc86b3d061eb47123935a873cb/botocore-1.35.93-py3-none-any.whl (13.3 MB)
+2026-12-02 08:14:45 start (minimal)
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+lerobot 0.1.0 requires cmake>=3.29.0.1, which is not installed.
+robomimic 0.3.0 requires egl_probe>=1.0.1, which is not installed.
+robomimic 0.3.0 requires tensorboard, which is not installed.
+robomimic 0.3.0 requires tensorboardX, which is not installed.
+datasets 2.21.0 requires fsspec[http]<=2024.6.1,>=2023.1.0, but you have fsspec 2024.9.0 which is incompatible.
+lerobot 0.1.0 requires gymnasium==0.29.1, but you have gymnasium 1.3.0 which is incompatible.
+lerobot 0.1.0 requires omegaconf>=2.3.0, but you have omegaconf 1.4.1 which is incompatible.
+lerobot 0.1.0 requires pynput>=1.7.7, but you have pynput 1.6.8 which is incompatible.
+gcsfs 2026.2.0 requires fsspec==2026.2.0, but you have fsspec 2024.9.0 which is incompatible.
+2026-12-02 08:25:31 done

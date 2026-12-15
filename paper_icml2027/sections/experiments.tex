@@ -1,0 +1,140 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\pending{Progress checked 2026-12-14: completed experiments cover layout/index diagnosis (E0), robot critic (E1.1), VLM critics (E1.3), LIBERO-Latent (E5.0/E5.1) and ordinary-task histories (E7.1). Human-demonstration A (E2/E3), E1.2 and joint E8 are not run. Multi-frame micro-demonstrations are a planned ablation (\cref{fig:micro_video}), with no verified results. Generated values retain their original experiment sources and colour-corrected protocol (\cref{app:protocol}).}
+
+\subsection{Protocol}
+\label{sec:protocol}
+Every LIBERO task \citep{liu2023libero} is evaluated from its 50 standard initial states with a fixed seed, replanning every 5 steps, with suite-specific time limits (\cref{app:protocol}).
+For (A) on LIBERO we use the split of ContextFlow: 36 training tasks and four held-out tasks, S1 and S2 from LIBERO-Spatial (``pick up the black bowl on the cookie box / next to the plate and place it on the plate'') and O1 and O2 from LIBERO-Object (``pick up the milk / the tomato sauce and place it in the basket''). The test demonstration of a task is its first LIBERO-Ego video, and robot data of held-out tasks are never used.
+Conditions: c1 human demonstration with neutral instruction; c2 no demonstration; c3 the demonstration of the other held-out task of the suite (S1$\leftrightarrow$S2, O1$\leftrightarrow$O2); c4 true instruction only; c5 robot demonstration; c6 another human demonstration of the task; c7 human demonstration with true instruction.
+For (B), H is our policy with history and R the same policy with empty history, branching after a shared first attempt; NH is trained on the same data without history, R0 are independent retries of B0, Oracle is the expert that knows $z$, and controls give the second attempt the history of another scene or the scene's successful expert attempt.
+We report Wilson 95\% intervals \citep{wilson1927} and two-sided exact McNemar tests \citep{mcnemar1947} paired by task and initial state or by scene. Tables contain unadjusted $p$-values, interpreted with effect sizes and intervals; power calculations are in \cref{app:power}. For a fixed checkpoint, evaluation is deterministic.
+
+\subsection{Diagnosis: policies read only what their training made necessary (E0)}
+\label{sec:diagnosis}
+
+\begin{table}[t]
+  \caption{\textbf{Do existing in-context policies read their context?} Held-out success with the correct context, a mismatched context and no context, and the part of the context the policy relies on according to swaps and probes. Retrieval: 49 unseen LIBERO-90 tasks, \% of 490 episodes; mismatched is random retrieval, none is \pifive{} without retrieval. Others: S1, S2, O1, O2, successes out of 200 (two seeds pooled: out of 400); mismatched is the paired task's demonstration; ContextFlow-style models receive the instruction, pixel-only models do not.}
+  \label{tab:diag}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.3pt}
+  \begin{tabular}{@{}llrrrl@{}}
+    \toprule
+    Policy & Context & Correct & Mism. & None & Relies on \\
+    \midrule
+    Retrieval v3 & retrieved & 39.4\% & 38.0\% & 36.1\% & little \\
+    kNN copy & retrieved & 62.0\% & -- & -- & actions \\
+    \cfp{} & robot demo & 31 & 27 & 43 & nothing \\
+    \cfr{} & robot demo & 34 & 0 & 0 & state, action \\
+    \cfs{} & robot demo & 138 & 0 & -- & actions \\
+    \cfsd{} & robot demo & 145 & 0 & 7 & actions \\
+    \vr{} & robot video & 83 & 2 & 0 & frames \\
+    \vr{} & human video & 7/400 & 18/400 & 5/400 & train.\ tasks \\
+    \vp{} & human video & 64/400 & 65/400 & 85/400 & scene \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/demo_swap.pdf}
+  \caption{\textbf{The demonstrated actions decide success.} Held-out successes (of 200, with instruction) when the demonstration's images, states and/or actions come from the paired held-out task's demonstration. Hatched: the robot completed the paired task instead.}
+  \label{fig:swap}
+\end{figure}
+
+Before designing our method we trained several kinds of in-context policies; \cref{tab:diag} summarizes them and \cref{app:diagnosis} gives the details.
+
+\paragraph{Retrieval-based policies ignore their context.}
+\pifive{} policies that receive four retrieved pairs of observation and action chunk in the prefix (v1), also as clean action tokens of the action expert (v2), or also without instruction in half of the samples (v3) perform the same with random retrieval, and a RICL reproduction on \pizero{}-FAST \citep{sridhar2025ricl} falls below its base policy (16.3\% against 24.9\%), although copying the retrieved actions solves 62.0\%.
+As \cref{prop:necessity} predicts, the dependence fades during training: for v2, random context raises the action error over nearest-neighbour context by 0.0103 after 1,000 steps (higher on 39 of 49 tasks) and by 0.0024 after 10,000 (27 of 49, $p=0.57$), against 0.19 for the copy baseline.
+Dropping the instruction made the task identity necessary, and v3 learned exactly that: without instruction it solves 28.6\% by recognizing the task from the context, but on the 25 tasks that \pifive{} never solves it succeeds in 1 of 250 episodes, against 149 of 250 for copying.
+
+\paragraph{ContextFlow replays the demonstrated actions.}
+Following ContextFlow closely (random-initialized context expert, trainable SigLIP, continuous state token) gives 138/200 held-out successes (\cfs{}), and 145/200 with a separate demonstration encoder (\cfsd{}).
+Swapping the demonstration's images for those of the paired task has no significant effect (\cref{fig:swap}; $p=0.44$ and $0.65$), while swapping only its actions removes nearly all success (4/200 and 0/200). The robot then executes the other demonstration's motion in the current scene: in the O1 scene with O2's actions it lifts the cream cheese in 43 and 45 of 50 episodes, an object that stands 0.1\,cm from where O2's tomato sauce stands.
+A demonstration of the same LIBERO task is recorded in nearly the same layout, so its actions are the most direct predictor of the target actions, and the images add nothing.
+\begin{table}[t]
+  \caption{\textbf{Layout tests (E0).} Held-out success (\%) when the target object stays (none), moves by 5 or 10\,cm, or trades places with the paired task's object (swap; O1 and O2), with the unmodified demonstration. Old place: share of the episodes (\%) whose first gripper closure is nearer the target's original place. 200 episodes per cell (swap: 100). Released ContextFlow: mean of its three released training runs (\pizero{}). Transfer follows the demonstrated end-effector path, translated by the true object displacement or by one estimated from DINOv2 features, in closed loop and without learning; B1 fine-tunes B0 on the demonstration. Colour-corrected renderer.}
+  \label{tab:layout}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{4}{c}{Success} & \multicolumn{2}{c}{Old place} \\
+    \cmidrule(lr){2-5}\cmidrule(l){6-7}
+    Policy & None & 5\,cm & 10\,cm & Swap & 10\,cm & Swap \\
+    \midrule
+    \inputrows{generated/tab_layout.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Moving the target exposes the replay.}
+\Cref{tab:layout} keeps the demonstration and changes the scene. Executing the demonstration's actions open loop, with no model and no camera, solves \res{lay.replay_open.none}\% of the unperturbed episodes. \cfs{} is not distinguishable from it (\res{lay.cf_a2.none}\%, paired $p=\res{lay.p.cfs_vs_replay}$), and the three released ContextFlow runs solve \res{lay.official.none.runs} of 200, \res{lay.official.minus_replay} episodes against replay (paired $p$ = \res{lay.p.official_vs_replay}).
+After a 10\,cm shift the in-context policies lose about half of their success or more (\cfs{} \res{lay.cf_a2.shift10}\%, \cfsd{} \res{lay.cf_a2_demo_siglip.shift10}\%, released \res{lay.official.shift10.mean}\%), and the ContextFlow-style models fail every swap. Their first grasp goes to the demonstrated place in \res{lay.learned.shift10.old.min}--\res{lay.learned.shift10.old.max}\% of the shifted and \res{lay.learned.swap.old.min}--\res{lay.learned.swap.old.max}\% of the swapped episodes, as replay's does.
+Fine-tuning on the demonstration (B1) keeps \res{lay.b1.shift10}\% after the shift, with \res{lay.b1.shift10.old}\% of first grasps at the old place, and following the demonstrated path translated by the true displacement keeps \res{lay.track_oracle.shift10}\% (\res{lay.track_dino.shift10}\% with DINOv2 displacements). The in-context policies execute the demonstrated motion in the current scene without locating the demonstrated object in it.
+
+\paragraph{How the demonstration is indexed does not change this.}
+\cfs{} reads eight uniformly spaced frames and 128 uniformly resampled steps of the demonstration. Taking the frames at the gripper events instead (K), a window around the current phase (L) or both (GL) does not help (\cref{fig:index}): pooled over two seeds, K changes held-out success by \res{ix.k_vs_u.pooled.held.none} points (95\% interval \res{ix.k_vs_u.pooled.held.none.ci}) and by \res{ix.k_vs_u.pooled.held.shift10} after a 10\,cm shift, and L changes it by \res{ix.ci_l_vs_u.held.none} points (one seed, $p=\res{ix.ci_l_vs_u.held.none.p}$).
+Nor do short segments retrieved from a library, as in ICI-VLA \citep{yang2026icivla}. A \pifive{} policy trained with three 25-step segments of the current subtask (each its first frame, state and actions), retrieved at every replanning step with ICI-VLA's frozen encoder from a library that holds one demonstration of the held-out task, with the subtask given by the simulator (\cref{fig:stage_method}), takes \res{sr.share.k}\% of its segments from that demonstration. It beats random segments of the same subtask by \res{sr.k_vs_r.none.pooled} points and no demonstration by \res{sr.k_vs_b.none.pooled} (two seeds pooled), but stays below the whole demonstration under the same training (difference \res{sr.k_vs_g.none.pooled} points, $p=\res{sr.k_vs_g.none.pooled.p}$), and after a 10\,cm shift it falls below no demonstration (\res{sr.k_vs_b.shift10.pooled}). No index keeps more success after the shift than the whole, uniformly sampled demonstration (\cref{app:index}).
+
+\paragraph{Pretrained context experts use the scene.}
+\cfp{}, whose context expert starts from \pifive{}, does better without its demonstration than with it (43 against 31), and its predictions change by at most 0.003 when the demonstration is swapped or removed. Without instruction, a random-initialized model reads robot videos (83/200 against 2/200 with the paired task's video), whereas human videos help it only on training tasks, and the pretrained \vp{} solves 190/200 training-task episodes with neither video nor instruction: the initial scene identifies 24 of the 36 training tasks (\cref{app:scenes}).
+\pending{E0.1/E0.2: $\hat\nec_{\text{swap}}$ for all models above and $\hat\nec_{\text{pair}}$ where a context-free twin exists; $\hat\nec$ against the held-out gain c1$-$c3; dependence over training with and without counterfactual pairs (E9.2); E0.4: headroom of B0 retries on LIBERO.}
+
+\subsection{Critic (E1)}
+\label{sec:exp_critic}
+The measured comparison is on held-out robot tasks: normalized time, supervised progress regression, subgoal-feature similarity and the DGAC value \citep{chen2026dgac} (\cref{tab:critic,app:critic}); VLM alternatives are evaluated separately in E1.3. Human-video transfer has not been evaluated. Before use in (B), the critic must reach boundary F1 at least 0.7 and AUC at least 0.8 on held-out tasks.
+\paragraph{Results (E1.1, robot data).} The critic does not pass this test. On the held-out tasks its boundary F1 is \res{crit.critic.unseen.f1_5} (\res{crit.critic.unseen.f1_10} with a tolerance of $\pm10$ steps) and its AUC \res{crit.critic.unseen.auc}, against \res{crit.critic.seen.f1_5} and \res{crit.critic.seen.auc} on held-out demonstrations of training tasks (\cref{tab:critic}). Normalized time alone reaches an F1 of \res{crit.time.unseen.f1_5} on the held-out tasks, so boundary F1 on successful demonstrations hardly separates the estimates, and progress regression and the DGAC value predict success better (AUC \res{crit.progress_reg.unseen.auc} and \res{crit.value_dgac.unseen.auc}). At branch points the critic prefers the successful continuation in \res{crit.critic.unseen.branch} of the pairs, below a rule that scores only the type of perturbation (\res{crit.prior.unseen.branch}). E5.1 and E7.1 use raw attempts as history (\cref{sec:exp_b}).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/vlm_critic.pdf}
+  \caption{\textbf{Success detection on held-out tasks (E1.3).} AUC of the last-frame success score on successful and failed rollouts of the same policies in the same scenes (filled, 95\% bootstrap intervals) and on demonstrations against another policy's failures, the test set of E1.1 (open). $^\dagger$Robometer's training data contain LIBERO demonstrations and failures. Dashed: the gate of E1 (0.8).}
+  \label{fig:vlm_critic}
+\end{figure}
+
+\paragraph{Results (E1.3, VLM critics).} The E1.1 test set compares demonstrations with another policy's failures, and the two differ in their source: the critic's success head scores an AUC of \res{vc.critic_head.dgx} there but \res{vc.critic_head.roll} on \res{vc.n.roll_unseen} held-out-task rollouts of three policies (B0 and the \pizero{} baselines B32 and B36 of \cref{app:pi0}) whose successes and failures share the source (\cref{fig:vlm_critic}). On these rollouts zero-shot VLMs do better (Qwen3.5-9B: \res{vc.zs_qwen35_9b.roll}), and Qwen3-VL-8B \citep{bai2025qwen3vl}, fine-tuned with LoRA \citep{hu2022lora} on yes/no questions about task and subgoal completion (\cref{fig:vlm_critic_method}), reaches \res{vc.sft_s.roll} when its training data include the same policies' successes and failures on the training tasks, against \res{vc.sft_demo.roll} with demonstrations only and \res{vc.sft_x.roll} with the failures used for the critic. GRPO \citep{shao2024deepseekmath} on top adds \res{vc.d.rlsft_sfts} (\res{vc.rl_sft.roll}); from the base model it reaches \res{vc.rl_base.roll}.
+Both critics trained on same-source rollouts pass the gate on held-out demonstrations (boundary F1$_{\pm10}$ \res{vc.sft_s.f1_dgx} and \res{vc.rl_sft.f1_dgx}). Their first-frame AUCs on the mixed-source test are \res{vc.sft_s.first} (95\% interval \res{vc.sft_s.first.ci}) and \res{vc.rl_sft.first} (\res{vc.rl_sft.first.ci}), compared with \res{vc.sft_x.first} for the critic trained with the other policy's failures. The SFT interval lies below 0.5, so this check does not establish source independence. Three weaknesses remain: the GRPO critic accepts \res{vc.rl_sft.fpr_wrong}\% of the failures in which another object ends in the goal region (other failures: \res{vc.rl_sft.fpr_other}\%), boundary F1$_{\pm10}$ on rollouts is only \res{vc.sft_s.f1_roll}, and with the last-frame threshold applied every 10 steps it would stop \res{vc.rl_sft.false_alarm}\% of the failed rollouts as successes (\cref{app:vlm_critic}).
+\pending{E1.2 (human videos) and the masking and alignment ablation are not run. The VLM critic needs an online stopping rule, calibrated on validation, before it ends attempts in (B).}
+
+\subsection{Human-demonstration adaptation and joint evaluation}
+\label{sec:exp_a}
+
+Counterfactual human-to-robot adaptation (A), the combined watch-once, try-again evaluation E8 and the remaining compact-history ablations have not been run. Their planned conditions, baseline table and success criteria are retained in \cref{app:planned_evaluations}; the proposed multi-frame segment comparison is in \cref{fig:micro_video}. Existing robot-demonstration and instruction-only baselines remain in \cref{tab:a,app:pi0}.
+
+\subsection{Learning from earlier attempts (B)}
+\label{sec:exp_b}
+
+\begin{table}[t]
+  \caption{\textbf{Learning from earlier attempts (B).} Success within $k$ attempts (\%). L1: trained groups (bowl, switch; \res{b.l1_trained.scenes} scenes) and the group not seen in training (wine; \res{b.l1_wine.scenes}); L2: training angles (\res{b.l2_train.scenes} scenes) and the unseen angles 15$^\circ$ and 45$^\circ$ (\res{b.l2_t45.scenes} each); ordinary: ten LIBERO-90 tasks with mixed outcomes (E7.1, \res{b.e71.scenes} test scenes). H and R share the first attempt; H's history is the scene's most recent failure. Oracle: one attempt with $z$ given. Bayes: posterior sampling at the measured $q$, remembering all failures or only the last (\cref{prop:latent}). Per block and attempt: \cref{tab:b_full}.}
+  \label{tab:b}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.1pt}
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{L1} & \multicolumn{3}{c}{L2, $k{=}4$} & Ord. \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-8}
+    Branch & $k{=}1$ & $k{=}4$ & new & train & 15$^\circ$ & 45$^\circ$ & $k{=}4$ \\
+    \midrule
+    \inputrows{generated/tab_b.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/b_curves.pdf}
+  \caption{\textbf{Success within $k$ attempts} for H, R, NH and R0 on the same scenes (E5.1, E7.1), with the Bayes references on L1. The history helps on L2, and on L1 less than the references allow; on ordinary tasks it does not help.}
+  \label{fig:curves}
+\end{figure*}
+
+LIBERO-Latent is valid only if the expert succeeds in at least 85\% of the episodes for every candidate goal and the policy without history chooses the correct goal with a frequency close to $1/N$.
+\Cref{tab:b} and \cref{fig:curves} then compare H with R on the same scenes. The controls separate the use of the history from the effect of extra training data: the history of another scene and the scene's own successful expert attempt should remove the gain, and a model trained on the same data without history (NH) isolates the contribution of the history.
+In E5.1 and E7.1 the history is the scene's most recent failure in ContextFlow's demonstration format (eight frames per camera, states and actions resampled to 128 steps), not the history block of \cref{sec:policy}; the training targets are the actions of the expert that knows $z$ (E5.1) or B0's own successful attempts (E7.1).
+
+\paragraph{Hidden goals (E5.0/E5.1).}
+The expert passes the 85\% validity check, but the no-history policy does not reliably execute any candidate goal, violating the second requirement. H reaches \res{b.l1_trained.H.k4}\% versus R's \res{b.l1_trained.R.k4}\% after four attempts, yet another scene's failure helps as much as its own, and H remains \res{b.g2.gap_bayes} points below the posterior-sampling reference. The gain therefore does not establish scene-specific hidden-goal inference; the unseen wine group also fails.
+
+\paragraph{Rotations and ordinary tasks.}
+L2 gives stronger evidence: H versus R is \res{b.l2_train.H.k4}\% versus \res{b.l2_train.R.k4}\% on training angles and \res{b.l2_t45.H.k4}\% versus \res{b.l2_t45.R.k4}\% at the unseen $45^\circ$ angle; another scene's failure removes much of the gain. On ordinary tasks, same-data training improves the baseline but history adds no success: H \res{b.e71.H.k4}\%, R \res{b.e71.R.k4}\%, NH \res{b.e71.NH.k4}\% (H versus R, $p=\res{b.e71.p_HR}$). Detailed validity, control and offline-probe results are in \cref{app:b_analysis}.

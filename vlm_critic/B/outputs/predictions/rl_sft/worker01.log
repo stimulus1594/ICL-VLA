@@ -1,0 +1,188 @@
+INFO 12-08 03:28:51 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'max_model_len': 6144, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 16384, 'max_num_seqs': 256, 'disable_log_stats': True, 'limit_mm_per_prompt': {'image': 17}, 'mm_processor_kwargs': {'size': {'shortest_edge': 65536, 'longest_edge': 65536}}, 'model': '/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft'}
+INFO 12-08 03:28:51 [model.py:549] Resolved architecture: Qwen3VLForConditionalGeneration
+INFO 12-08 03:28:51 [model.py:1678] Using max model len 6144
+INFO 12-08 03:28:51 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-08 03:28:51 [vllm.py:790] Asynchronous scheduling is enabled.
+`Qwen2VLImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `Qwen2VLImageProcessor` instead.
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=3097855) INFO 12-08 03:29:01 [core.py:105] Initializing a V1 LLM engine (v0.19.1) with config: model='/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft', speculative_config=None, tokenizer='/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=6144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=3097855) INFO 12-08 03:29:01 [parallel_state.py:1400] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.96.56.231:47637 backend=nccl
+(EngineCore pid=3097855) INFO 12-08 03:29:02 [parallel_state.py:1716] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3097855) INFO 12-08 03:29:03 [gpu_model_runner.py:4735] Starting to load model /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft...
+(EngineCore pid=3097855) INFO 12-08 03:29:03 [cuda.py:390] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=3097855) INFO 12-08 03:29:03 [mm_encoder_attention.py:230] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=3097855) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2059: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+(EngineCore pid=3097855)   a_major_mode: tcgen05.OperandMajorMode,
+(EngineCore pid=3097855) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2061: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+(EngineCore pid=3097855)   b_major_mode: tcgen05.OperandMajorMode,
+(EngineCore pid=3097855) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2064: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3097855)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3097855) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_grouped_gemm.py:1920: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3097855)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3097855) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_grouped_gemm_swiglu_fusion.py:2269: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3097855)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3097855) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_swiglu_fusion.py:3028: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3097855)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3097855) INFO 12-08 03:29:05 [cuda.py:334] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3097855) INFO 12-08 03:29:05 [flash_attn.py:596] Using FlashAttention version 3
+(EngineCore pid=3097855) <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+(EngineCore pid=3097855) <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=3097855) Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+(EngineCore pid=3097855) Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:03<00:09,  3.10s/it]
+(EngineCore pid=3097855) Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:06<00:06,  3.34s/it]
+(EngineCore pid=3097855) Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:10<00:03,  3.51s/it]
+(EngineCore pid=3097855) Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:12<00:00,  2.92s/it]
+(EngineCore pid=3097855) Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:12<00:00,  3.08s/it]
+(EngineCore pid=3097855) 
+(EngineCore pid=3097855) INFO 12-08 03:29:18 [default_loader.py:384] Loading weights took 12.43 seconds
+(EngineCore pid=3097855) INFO 12-08 03:29:19 [gpu_model_runner.py:4820] Model loading took 16.97 GiB memory and 15.255498 seconds
+(EngineCore pid=3097855) INFO 12-08 03:29:20 [gpu_model_runner.py:5753] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 256 image items of the maximum feature size.
+(EngineCore pid=3097855) INFO 12-08 03:29:24 [backends.py:1051] Using cache directory: /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/.cache/vllm/torch_compile_cache/b46d8ea6df/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3097855) INFO 12-08 03:29:24 [backends.py:1111] Dynamo bytecode transform time: 3.49 s
+(EngineCore pid=3097855) INFO 12-08 03:29:26 [backends.py:285] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 1.701 s
+(EngineCore pid=3097855) INFO 12-08 03:29:26 [decorators.py:305] Directly load AOT compilation from path /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/.cache/vllm/torch_compile_cache/torch_aot_compile/6ae65c98991997a6b0f52bd4b6f209c91f11488ad4c3962758e878d1becda458/rank_0_0/model
+(EngineCore pid=3097855) INFO 12-08 03:29:26 [monitor.py:48] torch.compile took 5.55 s in total
+(EngineCore pid=3097855) INFO 12-08 03:29:26 [monitor.py:76] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=3097855) INFO 12-08 03:29:28 [kv_cache_utils.py:829] Overriding num_gpu_blocks=0 with num_gpu_blocks_override=512
+(EngineCore pid=3097855) INFO 12-08 03:29:28 [gpu_model_runner.py:5876] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=35 (largest=256)
+(EngineCore pid=3097855) INFO 12-08 03:29:30 [gpu_model_runner.py:5955] Estimated CUDA graph memory: 2.69 GiB total
+(EngineCore pid=3097855) INFO 12-08 03:29:31 [gpu_worker.py:436] Available KV cache memory: 61.37 GiB
+(EngineCore pid=3097855) INFO 12-08 03:29:31 [gpu_worker.py:470] In v0.19, CUDA graph memory profiling will be enabled by default (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1), which more accurately accounts for CUDA graph memory during KV cache allocation. To try it now, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1 and increase --gpu-memory-utilization from 0.8500 to 0.8782 to maintain the same effective KV cache size.
+(EngineCore pid=3097855) INFO 12-08 03:29:31 [kv_cache_utils.py:1319] GPU KV cache size: 446,880 tokens
+(EngineCore pid=3097855) INFO 12-08 03:29:31 [kv_cache_utils.py:1324] Maximum concurrency for 6,144 tokens per request: 72.73x
+(EngineCore pid=3097855) 2026-12-08 03:29:31,412 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=3097855) 2026-12-08 03:29:31,427 - INFO - autotuner.py:268 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3097855) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   4%|▍         | 2/51 [00:00<00:04, 12.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 11.99it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 11.79it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  16%|█▌        | 8/51 [00:00<00:03, 11.84it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  20%|█▉        | 10/51 [00:00<00:03, 11.92it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:03, 12.20it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 14/51 [00:01<00:02, 12.41it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 12.41it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 13.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  39%|███▉      | 20/51 [00:01<00:02, 13.65it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|████▎     | 22/51 [00:01<00:02, 13.13it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:01<00:02, 13.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  51%|█████     | 26/51 [00:02<00:01, 13.96it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 28/51 [00:02<00:01, 14.44it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 13.88it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 14.68it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 15.44it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 16.03it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 16.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 16.62it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:02<00:00, 17.07it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▋ | 44/51 [00:03<00:00, 17.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  90%|█████████ | 46/51 [00:03<00:00, 16.28it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:03<00:00, 16.64it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 17.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.51it/s]
+(EngineCore pid=3097855) Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   6%|▌         | 2/35 [00:00<00:01, 19.08it/s]Capturing CUDA graphs (decode, FULL):  11%|█▏        | 4/35 [00:00<00:01, 16.40it/s]Capturing CUDA graphs (decode, FULL):  17%|█▋        | 6/35 [00:00<00:01, 17.60it/s]Capturing CUDA graphs (decode, FULL):  23%|██▎       | 8/35 [00:00<00:01, 18.42it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 11/35 [00:00<00:01, 20.20it/s]Capturing CUDA graphs (decode, FULL):  40%|████      | 14/35 [00:00<00:00, 21.62it/s]Capturing CUDA graphs (decode, FULL):  49%|████▊     | 17/35 [00:00<00:00, 22.96it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 20/35 [00:00<00:00, 24.49it/s]Capturing CUDA graphs (decode, FULL):  69%|██████▊   | 24/35 [00:01<00:00, 26.35it/s]Capturing CUDA graphs (decode, FULL):  80%|████████  | 28/35 [00:01<00:00, 28.01it/s]Capturing CUDA graphs (decode, FULL):  91%|█████████▏| 32/35 [00:01<00:00, 29.11it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 24.92it/s]
+(EngineCore pid=3097855) INFO 12-08 03:29:38 [gpu_model_runner.py:6046] Graph capturing finished in 7 secs, took 2.79 GiB
+(EngineCore pid=3097855) INFO 12-08 03:29:38 [gpu_worker.py:597] CUDA graph pool memory: 2.79 GiB (actual), 2.69 GiB (estimated), difference: 0.1 GiB (3.6%).
+(EngineCore pid=3097855) INFO 12-08 03:29:38 [core.py:283] init engine (profile, create kv cache, warmup model) took 18.91 seconds
+1529 queries, 1529 to do, 8 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/demo_gx_val_done.shard01.jsonl
+192/1529 in 22s (8.86 q/s)
+1529/1529 in 130s (11.80 q/s)
+5284 queries, 5284 to do, 28 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/demo_gx_val_sub.shard01.jsonl
+192/5284 in 8s (22.95 q/s)
+2112/5284 in 86s (24.56 q/s)
+4032/5284 in 166s (24.33 q/s)
+5284/5284 in 217s (24.35 q/s)
+216 queries, 216 to do, 2 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/branch_val_done.shard01.jsonl
+192/216 in 9s (21.73 q/s)
+216/216 in 10s (21.71 q/s)
+4211 queries, 4211 to do, 22 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/rollout_val_done.shard01.jsonl
+192/4211 in 17s (11.47 q/s)
+2112/4211 in 174s (12.16 q/s)
+4032/4211 in 331s (12.20 q/s)
+4211/4211 in 345s (12.22 q/s)
+6224 queries, 6224 to do, 33 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/rollout_val_sub.shard01.jsonl
+192/6224 in 9s (20.69 q/s)
+2112/6224 in 86s (24.66 q/s)
+4032/6224 in 164s (24.62 q/s)
+5952/6224 in 243s (24.51 q/s)
+6224/6224 in 253s (24.56 q/s)
+(EngineCore pid=3097855) INFO 12-08 03:45:36 [core.py:1210] Shutdown initiated (timeout=0)
+(EngineCore pid=3097855) INFO 12-08 03:45:36 [core.py:1233] Shutdown complete
+INFO 12-08 06:44:18 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'max_model_len': 6144, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 16384, 'max_num_seqs': 256, 'disable_log_stats': True, 'limit_mm_per_prompt': {'image': 17}, 'mm_processor_kwargs': {'size': {'shortest_edge': 65536, 'longest_edge': 65536}}, 'model': 'models/rl_sft'}
+INFO 12-08 06:44:18 [model.py:549] Resolved architecture: Qwen3VLForConditionalGeneration
+INFO 12-08 06:44:18 [model.py:1678] Using max model len 6144
+INFO 12-08 06:44:18 [scheduler.py:238] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-08 06:44:18 [vllm.py:790] Asynchronous scheduling is enabled.
+`Qwen2VLImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `Qwen2VLImageProcessor` instead.
+The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=3248990) INFO 12-08 06:44:28 [core.py:105] Initializing a V1 LLM engine (v0.19.1) with config: model='models/rl_sft', speculative_config=None, tokenizer='models/rl_sft', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=6144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=0, served_model_name=models/rl_sft, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'splitting_ops': ['vllm::unified_attention', 'vllm::unified_attention_with_output', 'vllm::unified_mla_attention', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::gdn_attention_core', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_images_per_batch': 0, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore pid=3248990) INFO 12-08 06:44:29 [parallel_state.py:1400] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://10.96.56.231:39495 backend=nccl
+(EngineCore pid=3248990) INFO 12-08 06:44:29 [parallel_state.py:1716] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3248990) INFO 12-08 06:44:30 [gpu_model_runner.py:4735] Starting to load model models/rl_sft...
+(EngineCore pid=3248990) INFO 12-08 06:44:30 [cuda.py:390] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=3248990) INFO 12-08 06:44:30 [mm_encoder_attention.py:230] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=3248990) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2059: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+(EngineCore pid=3248990)   a_major_mode: tcgen05.OperandMajorMode,
+(EngineCore pid=3248990) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2061: DSLDeprecationWarning: tcgen05.OperandMajorMode is deprecated, use cute.nvgpu.OperandMajorMode instead
+(EngineCore pid=3248990)   b_major_mode: tcgen05.OperandMajorMode,
+(EngineCore pid=3248990) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2064: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3248990)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3248990) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_grouped_gemm.py:1920: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3248990)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3248990) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_grouped_gemm_swiglu_fusion.py:2269: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3248990)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3248990) /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_swiglu_fusion.py:3028: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+(EngineCore pid=3248990)   c_layout: utils.LayoutEnum,
+(EngineCore pid=3248990) INFO 12-08 06:44:32 [cuda.py:334] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3248990) INFO 12-08 06:44:32 [flash_attn.py:596] Using FlashAttention version 3
+(EngineCore pid=3248990) <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+(EngineCore pid=3248990) <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(EngineCore pid=3248990) Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+(EngineCore pid=3248990) Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:03<00:10,  3.48s/it]
+(EngineCore pid=3248990) Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:06<00:06,  3.48s/it]
+(EngineCore pid=3248990) Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:10<00:03,  3.46s/it]
+(EngineCore pid=3248990) Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:12<00:00,  2.86s/it]
+(EngineCore pid=3248990) Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:12<00:00,  3.08s/it]
+(EngineCore pid=3248990) 
+(EngineCore pid=3248990) INFO 12-08 06:44:45 [default_loader.py:384] Loading weights took 12.41 seconds
+(EngineCore pid=3248990) INFO 12-08 06:44:46 [gpu_model_runner.py:4820] Model loading took 16.97 GiB memory and 15.241924 seconds
+(EngineCore pid=3248990) INFO 12-08 06:44:47 [gpu_model_runner.py:5753] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 256 image items of the maximum feature size.
+(EngineCore pid=3248990) INFO 12-08 06:44:56 [backends.py:1051] Using cache directory: /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/.cache/vllm/torch_compile_cache/d21d56e052/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3248990) INFO 12-08 06:44:56 [backends.py:1111] Dynamo bytecode transform time: 8.40 s
+(EngineCore pid=3248990) INFO 12-08 06:44:59 [backends.py:285] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 2.227 s
+(EngineCore pid=3248990) INFO 12-08 06:45:02 [decorators.py:655] saved AOT compiled function to /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/.cache/vllm/torch_compile_cache/torch_aot_compile/203c4e6f6584e23a9785ff8381822920862c94fa92de7b66a2ebb963fcacbf7b/rank_0_0/model
+(EngineCore pid=3248990) INFO 12-08 06:45:02 [monitor.py:48] torch.compile took 13.71 s in total
+(EngineCore pid=3248990) INFO 12-08 06:45:02 [monitor.py:76] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=3248990) INFO 12-08 06:45:04 [kv_cache_utils.py:829] Overriding num_gpu_blocks=0 with num_gpu_blocks_override=512
+(EngineCore pid=3248990) INFO 12-08 06:45:04 [gpu_model_runner.py:5876] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=35 (largest=256)
+(EngineCore pid=3248990) INFO 12-08 06:45:06 [gpu_model_runner.py:5955] Estimated CUDA graph memory: 2.69 GiB total
+(EngineCore pid=3248990) INFO 12-08 06:45:07 [gpu_worker.py:436] Available KV cache memory: 61.37 GiB
+(EngineCore pid=3248990) INFO 12-08 06:45:07 [gpu_worker.py:470] In v0.19, CUDA graph memory profiling will be enabled by default (VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1), which more accurately accounts for CUDA graph memory during KV cache allocation. To try it now, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=1 and increase --gpu-memory-utilization from 0.8500 to 0.8782 to maintain the same effective KV cache size.
+(EngineCore pid=3248990) INFO 12-08 06:45:07 [kv_cache_utils.py:1319] GPU KV cache size: 446,880 tokens
+(EngineCore pid=3248990) INFO 12-08 06:45:07 [kv_cache_utils.py:1324] Maximum concurrency for 6,144 tokens per request: 72.73x
+(EngineCore pid=3248990) 2026-12-08 06:45:07,450 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=3248990) 2026-12-08 06:45:07,465 - INFO - autotuner.py:268 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=3248990) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   4%|▍         | 2/51 [00:00<00:04, 11.43it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 4/51 [00:00<00:04, 11.67it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:04, 10.48it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  16%|█▌        | 8/51 [00:00<00:03, 10.96it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  20%|█▉        | 10/51 [00:00<00:03, 11.37it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:01<00:03, 11.77it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 14/51 [00:01<00:03, 12.04it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 12.49it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 13.23it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  39%|███▉      | 20/51 [00:01<00:02, 13.89it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|████▎     | 22/51 [00:01<00:02, 12.84it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:01<00:02, 13.39it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  51%|█████     | 26/51 [00:02<00:01, 14.08it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 28/51 [00:02<00:01, 14.66it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 14.88it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 15.46it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 14.43it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:02<00:00, 15.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 15.95it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 16.19it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:03<00:00, 16.85it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▋ | 44/51 [00:03<00:00, 16.62it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  90%|█████████ | 46/51 [00:03<00:00, 16.94it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:03<00:00, 17.39it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 17.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.41it/s]
+(EngineCore pid=3248990) Capturing CUDA graphs (decode, FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   6%|▌         | 2/35 [00:00<00:01, 18.82it/s]Capturing CUDA graphs (decode, FULL):  11%|█▏        | 4/35 [00:00<00:01, 19.05it/s]Capturing CUDA graphs (decode, FULL):  17%|█▋        | 6/35 [00:00<00:01, 19.47it/s]Capturing CUDA graphs (decode, FULL):  23%|██▎       | 8/35 [00:00<00:01, 19.49it/s]Capturing CUDA graphs (decode, FULL):  31%|███▏      | 11/35 [00:00<00:01, 20.74it/s]Capturing CUDA graphs (decode, FULL):  40%|████      | 14/35 [00:00<00:00, 21.99it/s]Capturing CUDA graphs (decode, FULL):  49%|████▊     | 17/35 [00:00<00:00, 23.24it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 20/35 [00:00<00:00, 24.66it/s]Capturing CUDA graphs (decode, FULL):  66%|██████▌   | 23/35 [00:00<00:00, 25.78it/s]Capturing CUDA graphs (decode, FULL):  74%|███████▍  | 26/35 [00:01<00:00, 25.71it/s]Capturing CUDA graphs (decode, FULL):  83%|████████▎ | 29/35 [00:01<00:00, 26.47it/s]Capturing CUDA graphs (decode, FULL):  91%|█████████▏| 32/35 [00:01<00:00, 27.46it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 28.19it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 35/35 [00:01<00:00, 24.60it/s]
+(EngineCore pid=3248990) INFO 12-08 06:45:14 [gpu_model_runner.py:6046] Graph capturing finished in 7 secs, took 2.79 GiB
+(EngineCore pid=3248990) INFO 12-08 06:45:14 [gpu_worker.py:597] CUDA graph pool memory: 2.79 GiB (actual), 2.69 GiB (estimated), difference: 0.1 GiB (3.6%).
+(EngineCore pid=3248990) INFO 12-08 06:45:14 [core.py:283] init engine (profile, create kv cache, warmup model) took 27.79 seconds
+2080 queries, 2080 to do, 11 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/demo_gx_test_seen_done.shard01.jsonl
+192/2080 in 22s (8.79 q/s)
+2080/2080 in 172s (12.10 q/s)
+6046 queries, 6046 to do, 32 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/demo_gx_test_seen_sub.shard01.jsonl
+192/6046 in 8s (23.01 q/s)
+2112/6046 in 89s (23.83 q/s)
+4032/6046 in 171s (23.58 q/s)
+5952/6046 in 250s (23.79 q/s)
+6046/6046 in 254s (23.81 q/s)
+1085 queries, 1085 to do, 6 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/demo_gx_test_unseen_done.shard01.jsonl
+192/1085 in 16s (12.10 q/s)
+1085/1085 in 87s (12.54 q/s)
+1188 queries, 1188 to do, 7 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/demo_gx_test_unseen_sub.shard01.jsonl
+192/1188 in 8s (23.69 q/s)
+1188/1188 in 48s (24.50 q/s)
+178 queries, 178 to do, 1 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/branch_test_seen_done.shard01.jsonl
+178/178 in 8s (21.30 q/s)
+484 queries, 484 to do, 3 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/branch_test_unseen_done.shard01.jsonl
+192/484 in 10s (19.70 q/s)
+484/484 in 23s (21.26 q/s)
+4156 queries, 4156 to do, 22 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/rollout_test_seen_done.shard01.jsonl
+192/4156 in 17s (11.39 q/s)
+2112/4156 in 175s (12.07 q/s)
+4032/4156 in 335s (12.03 q/s)
+4156/4156 in 345s (12.05 q/s)
+6134 queries, 6134 to do, 32 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/rollout_test_seen_sub.shard01.jsonl
+192/6134 in 8s (24.17 q/s)
+2112/6134 in 87s (24.18 q/s)
+4032/6134 in 167s (24.08 q/s)
+5952/6134 in 249s (23.94 q/s)
+6134/6134 in 256s (23.99 q/s)
+7301 queries, 7301 to do, 39 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/rollout_test_unseen_done.shard01.jsonl
+192/7301 in 17s (11.55 q/s)
+2112/7301 in 174s (12.14 q/s)
+4032/7301 in 330s (12.21 q/s)
+5952/7301 in 488s (12.20 q/s)
+7301/7301 in 597s (12.23 q/s)
+9528 queries, 9528 to do, 50 batches -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/predictions/rl_sft/rollout_test_unseen_sub.shard01.jsonl
+192/9528 in 10s (18.70 q/s)
+2112/9528 in 88s (24.00 q/s)
+4032/9528 in 165s (24.42 q/s)
+5952/9528 in 243s (24.54 q/s)
+7872/9528 in 324s (24.27 q/s)
+9528/9528 in 392s (24.28 q/s)
+(EngineCore pid=3248990) INFO 12-08 07:21:42 [core.py:1210] Shutdown initiated (timeout=0)
+(EngineCore pid=3248990) INFO 12-08 07:21:42 [core.py:1233] Shutdown complete

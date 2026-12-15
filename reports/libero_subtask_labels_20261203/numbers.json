@@ -1,0 +1,2389 @@
+{
+ "generated_at_utc": "2026-12-03 04:00",
+ "sources": {
+  "labels": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/outputs/subtasks/libero_raw",
+  "summary": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/outputs/subtasks/libero_raw_summary.json",
+  "labeler": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/eicl/libero_subtasks.py",
+  "raw_hdf5": "/high_perf_store3/users/fuhu/shared/datasets/libero_original_hdf5",
+  "ego_summary": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/outputs/subtasks/libero_ego/summary.json",
+  "cappro_phases_check": "/high_perf_store3/users/fuhu/zero-wam/cappro/outputs/report/phases_check.json",
+  "labeler_log": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/logs/libero_subtasks_full.log"
+ },
+ "stats": {
+  "summary_matches_recomputation": true,
+  "summary_mismatches": [],
+  "tasks": 130,
+  "demos": 6500,
+  "states": 1007618,
+  "success_any": 6500,
+  "success_last": 6473,
+  "m_tasks": {
+   "1": 15,
+   "2": 96,
+   "3": 11,
+   "4": 8
+  },
+  "m_demos": {
+   "1": 726,
+   "2": 4825,
+   "3": 549,
+   "4": 400
+  },
+  "share_1_tasks": 122,
+  "xml_reset_false": [
+   "LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray",
+   "LIVING_ROOM_SCENE4_pick_up_the_chocolate_pudding_and_put_it_in_the_tray",
+   "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+   "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray"
+  ],
+  "implicit_tasks": {
+   "open_the_top_drawer_and_put_the_bowl_inside": [
+    "open wooden_cabinet_1_top_region"
+   ]
+  },
+  "pred_types": {
+   "on": 61,
+   "in": 63,
+   "open": 7,
+   "turnon": 8,
+   "close": 11,
+   "turnoff": 1
+  },
+  "pred_total": 151,
+  "pred_true_at_start": {
+   "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": 50,
+   "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove": 50
+  },
+  "goal_preds_settling_after_first_true": 1443,
+  "late_settle": {
+   "predicates": 1443,
+   "demos": 1425,
+   "gap_steps": {
+    "n": 1443,
+    "median": 10.0,
+    "p5": 2.0,
+    "p95": 41.899999999999864,
+    "min": 2.0,
+    "max": 291.0,
+    "mean": 15.594594594594595
+   }
+  },
+  "families": {
+   "grasp": 6124,
+   "place": 6200,
+   "articulation": 1250,
+   "implicit": 49
+  },
+  "subtasks_total": 13623,
+  "duration_steps": {
+   "grasp": {
+    "n": 6124,
+    "median": 62.0,
+    "p5": 44.0,
+    "p95": 124.0,
+    "min": 4.0,
+    "max": 398.0,
+    "mean": 70.03363814500327
+   },
+   "place": {
+    "n": 6200,
+    "median": 59.0,
+    "p5": 31.0,
+    "p95": 100.0,
+    "min": 0.0,
+    "max": 209.0,
+    "mean": 61.80967741935484
+   },
+   "articulation": {
+    "n": 1250,
+    "median": 87.0,
+    "p5": 51.45,
+    "p95": 175.0,
+    "min": 1.0,
+    "max": 284.0,
+    "mean": 96.6936
+   },
+   "implicit": {
+    "n": 49,
+    "median": 57.0,
+    "p5": 53.0,
+    "p95": 65.6,
+    "min": 52.0,
+    "max": 72.0,
+    "mean": 58.59183673469388
+   }
+  },
+  "tail_steps": {
+   "n": 6500,
+   "median": 11.0,
+   "p5": 10.0,
+   "p95": 12.0,
+   "min": 1.0,
+   "max": 62.0,
+   "mean": 11.042153846153846
+  },
+  "last_end_frac": {
+   "n": 6500,
+   "median": 0.9225352112676056,
+   "p5": 0.872093023255814,
+   "p95": 0.9611375852286864,
+   "min": 0.5373134328358209,
+   "max": 0.9973190348525469,
+   "mean": 0.9207344144762113
+  },
+  "grasp_end_frac_2step": {
+   "n": 4749,
+   "median": 0.46923076923076923,
+   "p5": 0.3491220005516227,
+   "p95": 0.6376744065646756,
+   "min": 0.1968503937007874,
+   "max": 0.9235668789808917,
+   "mean": 0.4780926395813742
+  },
+  "T": {
+   "n": 6500,
+   "median": 142.0,
+   "p5": 90.0,
+   "p95": 267.0,
+   "min": 58.0,
+   "max": 517.0,
+   "mean": 155.01815384615384
+  },
+  "variant_causes": {
+   "top": 6439,
+   "implicit_missing": 1,
+   "order_temporary_loss": 31,
+   "order_first_true": 3,
+   "grasp_extra": 25,
+   "grasp_missing": 1
+  },
+  "variant_by_task": {
+   "open_the_top_drawer_and_put_the_bowl_inside": {
+    "top": 49,
+    "implicit_missing": 1
+   },
+   "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": {
+    "top": 48,
+    "order_temporary_loss": 2
+   },
+   "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+    "top": 44,
+    "order_temporary_loss": 5,
+    "order_first_true": 1
+   },
+   "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it": {
+    "top": 44,
+    "order_temporary_loss": 4,
+    "order_first_true": 2
+   },
+   "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf": {
+    "top": 25,
+    "grasp_extra": 25
+   },
+   "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray": {
+    "top": 49,
+    "grasp_missing": 1
+   },
+   "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray": {
+    "top": 43,
+    "order_temporary_loss": 7
+   },
+   "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray": {
+    "top": 37,
+    "order_temporary_loss": 13
+   }
+  },
+  "short_subtasks": {
+   "threshold_steps": 5,
+   "count": 19,
+   "demos": 19,
+   "by_cause": {
+    "top": 11,
+    "order_temporary_loss": 7,
+    "order_first_true": 1
+   },
+   "by_family": {
+    "place": 14,
+    "articulation": 4,
+    "grasp": 1
+   },
+   "list": [
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+     "demo": "demo_22",
+     "name": "on akita_black_bowl_1 plate_1",
+     "start": 130,
+     "end": 134,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+     "demo": "demo_49",
+     "name": "on akita_black_bowl_1 plate_1",
+     "start": 124,
+     "end": 128,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_10",
+     "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+     "demo": "demo_28",
+     "name": "on moka_pot_1 flat_stove_1_cook_region",
+     "start": 490,
+     "end": 494,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_10",
+     "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo": "demo_4",
+     "name": "on chocolate_pudding_1 living_room_table_plate_right_region",
+     "start": 248,
+     "end": 252,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo": "demo_6",
+     "name": "open wooden_cabinet_1_top_region",
+     "start": 175,
+     "end": 176,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo": "demo_7",
+     "name": "open wooden_cabinet_1_top_region",
+     "start": 175,
+     "end": 177,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo": "demo_19",
+     "name": "open wooden_cabinet_1_top_region",
+     "start": 237,
+     "end": 241,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo": "demo_49",
+     "name": "open wooden_cabinet_1_top_region",
+     "start": 176,
+     "end": 180,
+     "cause": "order_first_true"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+     "demo": "demo_11",
+     "name": "on akita_black_bowl_1 plate_1",
+     "start": 118,
+     "end": 122,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+     "demo": "demo_21",
+     "name": "on akita_black_bowl_1 plate_1",
+     "start": 130,
+     "end": 133,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+     "demo": "demo_0",
+     "name": "on white_yellow_mug_1 kitchen_table_porcelain_mug_front_region",
+     "start": 132,
+     "end": 133,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+     "demo": "demo_49",
+     "name": "on white_bowl_1 kitchen_table_plate_right_region",
+     "start": 110,
+     "end": 114,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo": "demo_11",
+     "name": "grasp akita_black_bowl_2",
+     "start": 169,
+     "end": 173,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo": "demo_13",
+     "name": "in akita_black_bowl_2 wooden_tray_1_contain_region",
+     "start": 248,
+     "end": 248,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo": "demo_1",
+     "name": "on akita_black_bowl_2 akita_black_bowl_1",
+     "start": 163,
+     "end": 166,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo": "demo_30",
+     "name": "on akita_black_bowl_2 akita_black_bowl_1",
+     "start": 155,
+     "end": 157,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo": "demo_36",
+     "name": "on akita_black_bowl_2 akita_black_bowl_1",
+     "start": 221,
+     "end": 222,
+     "cause": "order_temporary_loss"
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+     "demo": "demo_44",
+     "name": "on red_coffee_mug_1 plate_1",
+     "start": 145,
+     "end": 147,
+     "cause": "top"
+    },
+    {
+     "suite": "libero_90",
+     "task": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+     "demo": "demo_21",
+     "name": "on red_coffee_mug_1 study_table_desk_caddy_right_region",
+     "start": 141,
+     "end": 142,
+     "cause": "top"
+    }
+   ]
+  },
+  "suites": {
+   "libero_spatial": {
+    "tasks": 10,
+    "demos": 500,
+    "success_any": 500,
+    "success_last": 490,
+    "m": {
+     "2": 10
+    },
+    "share_1": 10,
+    "xml_reset_false": 0,
+    "families": {
+     "grasp": 500,
+     "place": 500
+    }
+   },
+   "libero_object": {
+    "tasks": 10,
+    "demos": 500,
+    "success_any": 500,
+    "success_last": 500,
+    "m": {
+     "2": 10
+    },
+    "share_1": 10,
+    "xml_reset_false": 0,
+    "families": {
+     "grasp": 500,
+     "place": 500
+    }
+   },
+   "libero_goal": {
+    "tasks": 10,
+    "demos": 500,
+    "success_any": 500,
+    "success_last": 498,
+    "m": {
+     "1": 3,
+     "2": 6,
+     "3": 1
+    },
+    "share_1": 9,
+    "xml_reset_false": 0,
+    "families": {
+     "articulation": 100,
+     "implicit": 49,
+     "grasp": 350,
+     "place": 400
+    }
+   },
+   "libero_10": {
+    "tasks": 10,
+    "demos": 500,
+    "success_any": 500,
+    "success_last": 498,
+    "m": {
+     "2": 1,
+     "3": 3,
+     "4": 6
+    },
+    "share_1": 8,
+    "xml_reset_false": 0,
+    "families": {
+     "articulation": 150,
+     "grasp": 800,
+     "place": 800
+    }
+   },
+   "libero_90": {
+    "tasks": 90,
+    "demos": 4500,
+    "success_any": 4500,
+    "success_last": 4487,
+    "m": {
+     "1": 12,
+     "2": 69,
+     "3": 7,
+     "4": 2
+    },
+    "share_1": 85,
+    "xml_reset_false": 4,
+    "families": {
+     "articulation": 1000,
+     "grasp": 3974,
+     "place": 4000
+    }
+   }
+  },
+  "labeler_run": {
+   "workers": 60,
+   "seconds": 343
+  }
+ },
+ "issues": {
+  "order": 34,
+  "split": 33,
+  "missed_grasp": 26,
+  "implicit": 1,
+  "false_grasp": 9,
+  "demos": 102,
+  "overlap": 1,
+  "in_cappro": {
+   "order": 4,
+   "split": 13,
+   "missed_grasp": 0,
+   "implicit": 1,
+   "false_grasp": 1,
+   "cappro_not_in_canonical_order_equals_order_plus_implicit": true
+  },
+  "lists": {
+   "order": [
+    [
+     "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo_14"
+    ],
+    [
+     "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo_19"
+    ],
+    [
+     "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo_32"
+    ],
+    [
+     "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo_49"
+    ],
+    [
+     "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo_6"
+    ],
+    [
+     "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+     "demo_7"
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+     "demo_13"
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+     "demo_28"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_12"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_13"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_17"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_18"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_30"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_49"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+     "demo_7"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_1"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_11"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_13"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_15"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_24"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_3"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_33"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_36"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_44"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_45"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_48"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_5"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_8"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo_16"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo_2"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo_27"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo_28"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo_35"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+     "demo_47"
+    ]
+   ],
+   "split": [
+    [
+     "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+     "demo_5"
+    ],
+    [
+     "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+     "demo_28"
+    ],
+    [
+     "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+     "demo_46"
+    ],
+    [
+     "KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+     "demo_21"
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+     "demo_0"
+    ],
+    [
+     "KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+     "demo_11"
+    ],
+    [
+     "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+     "demo_49"
+    ],
+    [
+     "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+     "demo_33"
+    ],
+    [
+     "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+     "demo_49"
+    ],
+    [
+     "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+     "demo_8"
+    ],
+    [
+     "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+     "demo_14"
+    ],
+    [
+     "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+     "demo_22"
+    ],
+    [
+     "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+     "demo_45"
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+     "demo_44"
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate",
+     "demo_17"
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate",
+     "demo_22"
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+     "demo_37"
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+     "demo_28"
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate",
+     "demo_45"
+    ],
+    [
+     "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "demo_42"
+    ],
+    [
+     "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+     "demo_7"
+    ],
+    [
+     "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+     "demo_6"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+     "demo_25"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+     "demo_8"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+     "demo_48"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+     "demo_0"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+     "demo_2"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+     "demo_24"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+     "demo_30"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+     "demo_6"
+    ],
+    [
+     "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+     "demo_14"
+    ],
+    [
+     "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+     "demo_17"
+    ],
+    [
+     "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+     "demo_49"
+    ]
+   ],
+   "missed_grasp": [
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_0"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_1"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_10"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_13"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_15"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_16"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_2"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_20"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_21"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_26"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_27"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_28"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_29"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_30"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_32"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_33"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_35"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_37"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_39"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_4"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_40"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_41"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_42"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_45"
+    ],
+    [
+     "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+     "demo_49"
+    ],
+    [
+     "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+     "demo_26"
+    ]
+   ],
+   "implicit": [
+    [
+     "open_the_top_drawer_and_put_the_bowl_inside",
+     "demo_32"
+    ]
+   ],
+   "false_grasp": [
+    [
+     "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+     "demo_11"
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+     "demo_32"
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+     "demo_29"
+    ],
+    [
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_13"
+    ],
+    [
+     "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "demo_31"
+    ],
+    [
+     "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+     "demo_45"
+    ],
+    [
+     "put_the_cream_cheese_in_the_bowl",
+     "demo_21"
+    ],
+    [
+     "put_the_wine_bottle_on_the_rack",
+     "demo_0"
+    ],
+    [
+     "put_the_wine_bottle_on_the_rack",
+     "demo_3"
+    ]
+   ]
+  }
+ },
+ "gripper_check": {
+  "rule": "Compare every \"grasp X\" boundary of the 6,500 labelled LIBERO demos with the recorded gripper.\n\nThe CapPro M2 check (cappro/outputs/report/phases_check.json) did this for the first grasp subtask of the 1,516\nLeRobot episodes of 36 tasks. This script uses the same definitions on the raw HDF5 of all 130 tasks and every\ngrasp subtask:\n  * close command: action dim 7 goes from open (-1) to closed (+1);\n  * fingers stop: first step >= 2 after the close command whose finger-width change is < 1 mm\n    (width = |gripper qpos| summed, obs/gripper_states);\n  * split hold: CapPro's merge rule (contextflow/cappro_phases.py merge_held_grasp_runs): if the gripper command\n    stays closed from the end of an earlier grasp run (inside the same grasp subtask) to the start of the run the\n    label uses, the runs are one hold and the boundary should be the earlier run's start.",
+  "tolerance": 0.05,
+  "grasp_subtasks": 6124,
+  "demos_with_grasp": 5724,
+  "first_grasp_subtasks": 5431,
+  "steps_close_first_to_label": {
+   "n": 6109,
+   "median": 10.0,
+   "p5": 5.0,
+   "p95": 41.0,
+   "min": -7.0,
+   "max": 274.0
+  },
+  "steps_close_last_to_label": {
+   "n": 6124,
+   "median": 10.0,
+   "p5": 5.0,
+   "p95": 19.0,
+   "min": -7.0,
+   "max": 208.0
+  },
+  "steps_stop_to_label": {
+   "n": 6109,
+   "median": 1.0,
+   "p5": 0.0,
+   "p95": 30.0,
+   "min": -21.0,
+   "max": 267.0
+  },
+  "no_close_after_start": 15,
+  "label_before_close_first": 2,
+  "norm_vs_close_first": {
+   "n": 6109,
+   "median": 0.06766917293233082,
+   "p95": 0.21215691037162965,
+   "share_below_tol": 0.32231134391880834
+  },
+  "norm_vs_stop": {
+   "n": 6109,
+   "median": 0.008695652173913044,
+   "p95": 0.1574418962598121,
+   "share_below_tol": 0.8557865444426256
+  },
+  "first_only_norm_vs_close_first": {
+   "n": 5431,
+   "median": 0.07142857142857142,
+   "p95": 0.21728151075977165,
+   "share_below_tol": 0.29165899466028355
+  },
+  "first_only_norm_vs_stop": {
+   "n": 5431,
+   "median": 0.008771929824561403,
+   "p95": 0.1614532420984034,
+   "share_below_tol": 0.8473577610016572
+  },
+  "categories_all": {
+   "within": 5228,
+   "regrasp": 347,
+   "closed_empty": 40,
+   "late_contact": 494,
+   "other": 15
+  },
+  "categories_first": {
+   "within": 4602,
+   "regrasp": 302,
+   "closed_empty": 39,
+   "late_contact": 488
+  },
+  "hold_at_boundary": {
+   "closed_empty": 1492,
+   "closed_on_object": 4621,
+   "open": 11
+  },
+  "hold_by_category": {
+   "closed_empty": {
+    "closed_empty": 35,
+    "open": 5
+   },
+   "late_contact": {
+    "closed_on_object": 489,
+    "open": 5
+   },
+   "other": {
+    "closed_on_object": 13,
+    "closed_empty": 2
+   },
+   "regrasp": {
+    "closed_empty": 89,
+    "closed_on_object": 258
+   },
+   "within": {
+    "closed_empty": 1366,
+    "closed_on_object": 3861,
+    "open": 1
+   }
+  },
+  "hold_problem_examples": [
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_0",
+    "T": 98,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 49,
+    "end_fixed": 49,
+    "close_first": 36,
+    "close_last": 36,
+    "stop": 49,
+    "n_close": 1,
+    "width_at_stop": 0.004623242232116322,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.004623242232116322
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_1",
+    "T": 84,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 46,
+    "end_fixed": 46,
+    "close_first": 35,
+    "close_last": 35,
+    "stop": 45,
+    "n_close": 1,
+    "width_at_stop": 0.006224106221017234,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.006224106221017234
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_2",
+    "T": 90,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 54,
+    "end_fixed": 54,
+    "close_first": 39,
+    "close_last": 39,
+    "stop": 53,
+    "n_close": 1,
+    "width_at_stop": 0.0050986108089862165,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.0050986108089862165
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_3",
+    "T": 97,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 49,
+    "end_fixed": 49,
+    "close_first": 40,
+    "close_last": 40,
+    "stop": 51,
+    "n_close": 1,
+    "width_at_stop": 0.005058313670665162,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005058313670665162
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_4",
+    "T": 105,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 62,
+    "end_fixed": 62,
+    "close_first": 50,
+    "close_last": 50,
+    "stop": 63,
+    "n_close": 1,
+    "width_at_stop": 0.00573482196099199,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.00573482196099199
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_5",
+    "T": 134,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 50,
+    "end_fixed": 50,
+    "close_first": 38,
+    "close_last": 38,
+    "stop": 49,
+    "n_close": 1,
+    "width_at_stop": 0.005019477593449428,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005019477593449428
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_6",
+    "T": 92,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 43,
+    "end_fixed": 43,
+    "close_first": 32,
+    "close_last": 32,
+    "stop": 44,
+    "n_close": 1,
+    "width_at_stop": 0.004364817565462694,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.004364817565462694
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_7",
+    "T": 92,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 46,
+    "end_fixed": 46,
+    "close_first": 33,
+    "close_last": 33,
+    "stop": 45,
+    "n_close": 1,
+    "width_at_stop": 0.004019949839901829,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.004019949839901829
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_8",
+    "T": 79,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 44,
+    "end_fixed": 44,
+    "close_first": 31,
+    "close_last": 31,
+    "stop": 42,
+    "n_close": 1,
+    "width_at_stop": 0.0058332080971206166,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.0058332080971206166
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_9",
+    "T": 89,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 49,
+    "end_fixed": 49,
+    "close_first": 36,
+    "close_last": 36,
+    "stop": 47,
+    "n_close": 1,
+    "width_at_stop": 0.004751378775110693,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.004751378775110693
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_10",
+    "T": 93,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 54,
+    "end_fixed": 54,
+    "close_first": 43,
+    "close_last": 43,
+    "stop": 53,
+    "n_close": 1,
+    "width_at_stop": 0.006152508904175508,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.006152508904175508
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_11",
+    "T": 128,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 84,
+    "end_fixed": 84,
+    "close_first": 39,
+    "close_last": 71,
+    "stop": 50,
+    "n_close": 2,
+    "width_at_stop": 0.003968242151814379,
+    "cat": "regrasp",
+    "hold": "closed_empty",
+    "width_hold": 0.004809938052102857
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_12",
+    "T": 86,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 53,
+    "end_fixed": 53,
+    "close_first": 39,
+    "close_last": 39,
+    "stop": 48,
+    "n_close": 1,
+    "width_at_stop": 0.009584408201162027,
+    "cat": "closed_empty",
+    "hold": "closed_empty",
+    "width_hold": 0.009584408201162027
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_13",
+    "T": 88,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 50,
+    "end_fixed": 50,
+    "close_first": 37,
+    "close_last": 37,
+    "stop": 49,
+    "n_close": 1,
+    "width_at_stop": 0.0059218371375344605,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.0059218371375344605
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_14",
+    "T": 112,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 80,
+    "end_fixed": 80,
+    "close_first": 43,
+    "close_last": 68,
+    "stop": 47,
+    "n_close": 2,
+    "width_at_stop": 0.0537654623547959,
+    "cat": "regrasp",
+    "hold": "closed_empty",
+    "width_hold": 0.004472459837139239
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_15",
+    "T": 84,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 49,
+    "end_fixed": 49,
+    "close_first": 36,
+    "close_last": 36,
+    "stop": 48,
+    "n_close": 1,
+    "width_at_stop": 0.005951599154167322,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005951599154167322
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_17",
+    "T": 97,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 54,
+    "end_fixed": 54,
+    "close_first": 38,
+    "close_last": 38,
+    "stop": 53,
+    "n_close": 1,
+    "width_at_stop": 0.005195572463265387,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005195572463265387
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_19",
+    "T": 99,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 60,
+    "end_fixed": 60,
+    "close_first": 47,
+    "close_last": 47,
+    "stop": 59,
+    "n_close": 1,
+    "width_at_stop": 0.005002582069493866,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005002582069493866
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_20",
+    "T": 87,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 51,
+    "end_fixed": 51,
+    "close_first": 38,
+    "close_last": 38,
+    "stop": 48,
+    "n_close": 1,
+    "width_at_stop": 0.007391250350776202,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.007391250350776202
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_21",
+    "T": 121,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 49,
+    "end_fixed": 49,
+    "close_first": 38,
+    "close_last": 38,
+    "stop": 49,
+    "n_close": 1,
+    "width_at_stop": 0.0054816963358521485,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.0054816963358521485
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_22",
+    "T": 96,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 53,
+    "end_fixed": 53,
+    "close_first": 42,
+    "close_last": 42,
+    "stop": 53,
+    "n_close": 1,
+    "width_at_stop": 0.004498938946471269,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.004498938946471269
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_23",
+    "T": 85,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 48,
+    "end_fixed": 48,
+    "close_first": 34,
+    "close_last": 34,
+    "stop": 47,
+    "n_close": 1,
+    "width_at_stop": 0.0050751668442733395,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.0050751668442733395
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_25",
+    "T": 91,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 55,
+    "end_fixed": 55,
+    "close_first": 36,
+    "close_last": 36,
+    "stop": 52,
+    "n_close": 1,
+    "width_at_stop": 0.005393680802089346,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005393680802089346
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_26",
+    "T": 105,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 52,
+    "end_fixed": 52,
+    "close_first": 41,
+    "close_last": 41,
+    "stop": 52,
+    "n_close": 1,
+    "width_at_stop": 0.005579887736083647,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005579887736083647
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_27",
+    "T": 113,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 58,
+    "end_fixed": 58,
+    "close_first": 43,
+    "close_last": 43,
+    "stop": 53,
+    "n_close": 1,
+    "width_at_stop": 0.008507639502834083,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.008507639502834083
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_28",
+    "T": 92,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 45,
+    "end_fixed": 45,
+    "close_first": 31,
+    "close_last": 31,
+    "stop": 45,
+    "n_close": 1,
+    "width_at_stop": 0.005368276755343359,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005368276755343359
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_30",
+    "T": 127,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 78,
+    "end_fixed": 78,
+    "close_first": 32,
+    "close_last": 67,
+    "stop": 43,
+    "n_close": 2,
+    "width_at_stop": 0.003985624570133397,
+    "cat": "regrasp",
+    "hold": "closed_empty",
+    "width_hold": 0.006312421381946112
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_31",
+    "T": 151,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 81,
+    "end_fixed": 81,
+    "close_first": 37,
+    "close_last": 37,
+    "stop": 48,
+    "n_close": 1,
+    "width_at_stop": 0.006193983782319276,
+    "cat": "closed_empty",
+    "hold": "open",
+    "width_hold": 0.006193983782319276
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_32",
+    "T": 93,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 53,
+    "end_fixed": 53,
+    "close_first": 40,
+    "close_last": 40,
+    "stop": 52,
+    "n_close": 1,
+    "width_at_stop": 0.006177742176624229,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.006177742176624229
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_34",
+    "T": 167,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 131,
+    "end_fixed": 131,
+    "close_first": 56,
+    "close_last": 118,
+    "stop": 68,
+    "n_close": 2,
+    "width_at_stop": 0.026091800258483084,
+    "cat": "regrasp",
+    "hold": "closed_empty",
+    "width_hold": 0.004821989806998734
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_36",
+    "T": 102,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 47,
+    "end_fixed": 47,
+    "close_first": 36,
+    "close_last": 36,
+    "stop": 46,
+    "n_close": 1,
+    "width_at_stop": 0.007206180361511442,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.007206180361511442
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_37",
+    "T": 168,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 113,
+    "end_fixed": 113,
+    "close_first": 41,
+    "close_last": 102,
+    "stop": 51,
+    "n_close": 2,
+    "width_at_stop": 0.021427937769967115,
+    "cat": "regrasp",
+    "hold": "closed_empty",
+    "width_hold": 0.0067065694779864585
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_38",
+    "T": 89,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 50,
+    "end_fixed": 50,
+    "close_first": 33,
+    "close_last": 33,
+    "stop": 44,
+    "n_close": 1,
+    "width_at_stop": 0.009285005995070483,
+    "cat": "closed_empty",
+    "hold": "closed_empty",
+    "width_hold": 0.009285005995070483
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_39",
+    "T": 108,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 51,
+    "end_fixed": 51,
+    "close_first": 38,
+    "close_last": 38,
+    "stop": 51,
+    "n_close": 1,
+    "width_at_stop": 0.005507951642242987,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005507951642242987
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_40",
+    "T": 95,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 55,
+    "end_fixed": 55,
+    "close_first": 40,
+    "close_last": 40,
+    "stop": 50,
+    "n_close": 1,
+    "width_at_stop": 0.006517432981670807,
+    "cat": "closed_empty",
+    "hold": "closed_empty",
+    "width_hold": 0.006517432981670807
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_41",
+    "T": 95,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 57,
+    "end_fixed": 57,
+    "close_first": 43,
+    "close_last": 43,
+    "stop": 52,
+    "n_close": 1,
+    "width_at_stop": 0.008807463936573785,
+    "cat": "closed_empty",
+    "hold": "closed_empty",
+    "width_hold": 0.008807463936573785
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_42",
+    "T": 109,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 88,
+    "end_fixed": 50,
+    "close_first": 37,
+    "close_last": 37,
+    "stop": 50,
+    "n_close": 1,
+    "width_at_stop": 0.005968762997471697,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005968762997471697
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_45",
+    "T": 90,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 50,
+    "end_fixed": 50,
+    "close_first": 35,
+    "close_last": 35,
+    "stop": 48,
+    "n_close": 1,
+    "width_at_stop": 0.005231880855854584,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.005231880855854584
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_47",
+    "T": 92,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 55,
+    "end_fixed": 55,
+    "close_first": 39,
+    "close_last": 39,
+    "stop": 51,
+    "n_close": 1,
+    "width_at_stop": 0.007342030328718821,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.007342030328718821
+   },
+   {
+    "suite": "libero_spatial",
+    "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo": "demo_48",
+    "T": 96,
+    "obj": "akita_black_bowl_1",
+    "k": 0,
+    "first": true,
+    "start": 0,
+    "end": 47,
+    "end_fixed": 47,
+    "close_first": 35,
+    "close_last": 35,
+    "stop": 45,
+    "n_close": 1,
+    "width_at_stop": 0.0065948145730511535,
+    "cat": "within",
+    "hold": "closed_empty",
+    "width_hold": 0.0065948145730511535
+   }
+  ],
+  "regrasp_subtasks": 349,
+  "split_hold": {
+   "subtasks": 33,
+   "demos": 33,
+   "tasks": 21,
+   "shift_steps": {
+    "n": 33,
+    "median": 50.0,
+    "p5": 22.6,
+    "p95": 82.79999999999998,
+    "min": 20.0,
+    "max": 99.0
+   },
+   "by_suite": {
+    "libero_spatial": 14,
+    "libero_10": 1,
+    "libero_90": 18
+   },
+   "in_cappro_episodes": 13,
+   "cappro_corrections": 13,
+   "cappro_corrections_found_here": 13,
+   "examples": [
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+     "demo": "demo_44",
+     "T": 157,
+     "obj": "red_coffee_mug_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 145,
+     "end_fixed": 46,
+     "close_first": 36,
+     "close_last": 36,
+     "stop": 45,
+     "n_close": 1,
+     "width_at_stop": 0.015271654000467165,
+     "cat": "within",
+     "hold": "closed_on_object",
+     "width_hold": 0.015271654000467165
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+     "demo": "demo_6",
+     "T": 167,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 147,
+     "end_fixed": 57,
+     "close_first": 47,
+     "close_last": 47,
+     "stop": 58,
+     "n_close": 1,
+     "width_at_stop": 0.004715317384151075,
+     "cat": "within",
+     "hold": "closed_empty",
+     "width_hold": 0.004715317384151075
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+     "demo": "demo_11",
+     "T": 185,
+     "obj": "white_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 163,
+     "end_fixed": 85,
+     "close_first": 64,
+     "close_last": 64,
+     "stop": 75,
+     "n_close": 1,
+     "width_at_stop": 0.015090756935814707,
+     "cat": "late_contact",
+     "hold": "closed_on_object",
+     "width_hold": 0.015090756935814707
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate",
+     "demo": "demo_45",
+     "T": 214,
+     "obj": "porcelain_mug_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 174,
+     "end_fixed": 108,
+     "close_first": 57,
+     "close_last": 98,
+     "stop": 68,
+     "n_close": 2,
+     "width_at_stop": 0.003955367146490335,
+     "cat": "regrasp",
+     "hold": "closed_empty",
+     "width_hold": 0.0070620728988525
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+     "demo": "demo_0",
+     "T": 144,
+     "obj": "white_yellow_mug_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 132,
+     "end_fixed": 67,
+     "close_first": 57,
+     "close_last": 57,
+     "stop": 66,
+     "n_close": 1,
+     "width_at_stop": 0.01246527151404054,
+     "cat": "within",
+     "hold": "closed_on_object",
+     "width_hold": 0.01246527151404054
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+     "demo": "demo_49",
+     "T": 138,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 124,
+     "end_fixed": 60,
+     "close_first": 47,
+     "close_last": 47,
+     "stop": 55,
+     "n_close": 1,
+     "width_at_stop": 0.017755713320875853,
+     "cat": "within",
+     "hold": "closed_on_object",
+     "width_hold": 0.017755713320875853
+    },
+    {
+     "suite": "libero_90",
+     "task": "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+     "demo": "demo_8",
+     "T": 173,
+     "obj": "ketchup_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 154,
+     "end_fixed": 90,
+     "close_first": 58,
+     "close_last": 58,
+     "stop": 67,
+     "n_close": 1,
+     "width_at_stop": 0.03634018635383044,
+     "cat": "late_contact",
+     "hold": "closed_on_object",
+     "width_hold": 0.03634018635383044
+    },
+    {
+     "suite": "libero_90",
+     "task": "KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+     "demo": "demo_21",
+     "T": 147,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 130,
+     "end_fixed": 73,
+     "close_first": 63,
+     "close_last": 63,
+     "stop": 72,
+     "n_close": 1,
+     "width_at_stop": 0.009685974483545433,
+     "cat": "within",
+     "hold": "closed_empty",
+     "width_hold": 0.009685974483545433
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+     "demo": "demo_8",
+     "T": 133,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 113,
+     "end_fixed": 58,
+     "close_first": 47,
+     "close_last": 47,
+     "stop": 59,
+     "n_close": 1,
+     "width_at_stop": 0.005398075907239046,
+     "cat": "within",
+     "hold": "closed_empty",
+     "width_hold": 0.005398075907239046
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+     "demo": "demo_25",
+     "T": 146,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 122,
+     "end_fixed": 68,
+     "close_first": 56,
+     "close_last": 56,
+     "stop": 67,
+     "n_close": 1,
+     "width_at_stop": 0.005399681389191243,
+     "cat": "within",
+     "hold": "closed_empty",
+     "width_hold": 0.005399681389191243
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+     "demo": "demo_17",
+     "T": 120,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 102,
+     "end_fixed": 48,
+     "close_first": 33,
+     "close_last": 33,
+     "stop": 41,
+     "n_close": 1,
+     "width_at_stop": 0.01412849489554492,
+     "cat": "late_contact",
+     "hold": "closed_on_object",
+     "width_hold": 0.01412849489554492
+    },
+    {
+     "suite": "libero_spatial",
+     "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+     "demo": "demo_0",
+     "T": 152,
+     "obj": "akita_black_bowl_1",
+     "k": 0,
+     "first": true,
+     "start": 0,
+     "end": 121,
+     "end_fixed": 68,
+     "close_first": 55,
+     "close_last": 55,
+     "stop": 67,
+     "n_close": 1,
+     "width_at_stop": 0.006072754888333943,
+     "cat": "within",
+     "hold": "closed_empty",
+     "width_hold": 0.006072754888333943
+    }
+   ]
+  },
+  "by_suite": {
+   "libero_spatial": {
+    "grasp_subtasks": 500,
+    "within_vs_stop": 0.73
+   },
+   "libero_object": {
+    "grasp_subtasks": 500,
+    "within_vs_stop": 0.83
+   },
+   "libero_goal": {
+    "grasp_subtasks": 350,
+    "within_vs_stop": 0.8542857142857143
+   },
+   "libero_10": {
+    "grasp_subtasks": 800,
+    "within_vs_stop": 0.925
+   },
+   "libero_90": {
+    "grasp_subtasks": 3974,
+    "within_vs_stop": 0.857825868142929
+   }
+  },
+  "seconds": 5.8
+ },
+ "rerun": {
+  "n": 15,
+  "same": 15,
+  "demos": [
+   "libero_goal/open_the_top_drawer_and_put_the_bowl_inside/demo_0",
+   "libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it/demo_0",
+   "libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/demo_0",
+   "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it/demo_6",
+   "libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/demo_2",
+   "libero_goal/open_the_top_drawer_and_put_the_bowl_inside/demo_32",
+   "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate/demo_42",
+   "libero_90/KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf/demo_0",
+   "libero_90/KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf/demo_3",
+   "libero_90/LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate/demo_44",
+   "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it/demo_14",
+   "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it/demo_49",
+   "libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate/demo_35",
+   "libero_90/LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray/demo_26",
+   "libero_goal/put_the_wine_bottle_on_the_rack/demo_0"
+  ]
+ },
+ "regrasp_audit": {
+  "rule": "The labeler ends \"grasp X\" at the start of the last grasp run before the placement. When the object was held earlier in the same subtask, released, and a grasp run starts again, that later run is either a real second grasp (both finger pads on the object) or the lifted-object fallback firing while the open or empty gripper is near an object that rests on a raised surface (plate, rack, drawer). This script re-reads the re-run signals of those demos and tells the two apart by the finger-pad contact at the boundary.",
+  "long_steps": 20,
+  "subtasks": 108,
+  "demos": 108,
+  "by_class_and_earlier_length": {
+   "fallback_rule_after_release/long": 11,
+   "fallback_rule_after_release/short": 8,
+   "object_never_reports_pad_contact/long": 2,
+   "object_never_reports_pad_contact/short": 15,
+   "real_second_grasp/long": 20,
+   "real_second_grasp/short": 52
+  },
+  "by_class": {
+   "fallback_rule_after_release": 19,
+   "real_second_grasp": 72,
+   "object_never_reports_pad_contact": 17
+  },
+  "open_at_boundary": {
+   "subtasks": 8,
+   "demos": [
+    [
+     "libero_90",
+     "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+     "demo_11"
+    ],
+    [
+     "libero_90",
+     "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+     "demo_32"
+    ],
+    [
+     "libero_90",
+     "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+     "demo_29"
+    ],
+    [
+     "libero_90",
+     "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+     "demo_13"
+    ],
+    [
+     "libero_goal",
+     "put_the_cream_cheese_in_the_bowl",
+     "demo_21"
+    ],
+    [
+     "libero_goal",
+     "put_the_wine_bottle_on_the_rack",
+     "demo_3"
+    ],
+    [
+     "libero_spatial",
+     "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+     "demo_31"
+    ],
+    [
+     "libero_spatial",
+     "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+     "demo_45"
+    ]
+   ],
+   "earlier_hold_steps": [
+    19,
+    37,
+    62,
+    75,
+    35,
+    65,
+    146,
+    72
+   ],
+   "label_late_by_steps": [
+    31,
+    74,
+    74,
+    100,
+    48,
+    131,
+    163,
+    95
+   ]
+  },
+  "fallback_after_release": {
+   "subtasks": 19,
+   "demos": 19,
+   "tasks": 16,
+   "boundary_shift_steps": [
+    12,
+    37,
+    23,
+    12,
+    15,
+    33,
+    13,
+    52,
+    28,
+    66,
+    31,
+    17,
+    68,
+    73,
+    70,
+    46,
+    23,
+    27,
+    28
+   ],
+   "cmd_closed_at_boundary": 12,
+   "steps_to_place_done_median": 39.0
+  }
+ },
+ "manual_false_grasp": [
+  [
+   "libero_goal",
+   "put_the_wine_bottle_on_the_rack",
+   "demo_0"
+  ]
+ ],
+ "libero_ego": {
+  "tasks": 40,
+  "demos": 2000,
+  "matched": 1989,
+  "approx": 0,
+  "by_suite": {
+   "libero_spatial": {
+    "tasks": 10,
+    "demos": 500,
+    "matched": 500
+   },
+   "libero_object": {
+    "tasks": 10,
+    "demos": 500,
+    "matched": 492
+   },
+   "libero_goal": {
+    "tasks": 10,
+    "demos": 500,
+    "matched": 498
+   },
+   "libero_10": {
+    "tasks": 10,
+    "demos": 500,
+    "matched": 499
+   }
+  },
+  "unmatched_tasks": [
+   {
+    "suite": "libero_10",
+    "task_id": 7,
+    "task": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "demos": 50,
+    "matched": 49,
+    "cycle_counts": {
+     "2": 49,
+     "3": 1
+    }
+   },
+   {
+    "suite": "libero_goal",
+    "task_id": 1,
+    "task": "put_the_bowl_on_the_stove",
+    "demos": 50,
+    "matched": 49,
+    "cycle_counts": {
+     "1": 49,
+     "2": 1
+    }
+   },
+   {
+    "suite": "libero_goal",
+    "task_id": 9,
+    "task": "put_the_wine_bottle_on_the_rack",
+    "demos": 50,
+    "matched": 49,
+    "cycle_counts": {
+     "1": 49,
+     "2": 1
+    }
+   },
+   {
+    "suite": "libero_object",
+    "task_id": 0,
+    "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+    "demos": 50,
+    "matched": 48,
+    "cycle_counts": {
+     "1": 48,
+     "2": 1,
+     "3": 1
+    }
+   },
+   {
+    "suite": "libero_object",
+    "task_id": 1,
+    "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "demos": 50,
+    "matched": 48,
+    "cycle_counts": {
+     "1": 48,
+     "2": 2
+    }
+   },
+   {
+    "suite": "libero_object",
+    "task_id": 9,
+    "task": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+    "demos": 50,
+    "matched": 49,
+    "cycle_counts": {
+     "1": 49,
+     "2": 1
+    }
+   },
+   {
+    "suite": "libero_object",
+    "task_id": 5,
+    "task": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+    "demos": 50,
+    "matched": 47,
+    "cycle_counts": {
+     "1": 47,
+     "2": 2,
+     "3": 1
+    }
+   }
+  ]
+ },
+ "cappro_m2": {
+  "episodes": 1516,
+  "grasp_episodes": 1390,
+  "vs_close": {
+   "n": 1390,
+   "no_close": 0,
+   "median": 0.06416034099456097,
+   "p95": 0.18797129695251577,
+   "share_below_tol": 0.3712230215827338,
+   "max": 0.584051724137931
+  },
+  "vs_stop": {
+   "n": 1390,
+   "no_close": 0,
+   "median": 0.00610643418661122,
+   "p95": 0.12289902942041242,
+   "share_below_tol": 0.8892086330935252,
+   "max": 0.5301823039446802
+  },
+  "steps_close_to_grasp": {
+   "n": 1390,
+   "median": 11.0,
+   "p5": 5.0,
+   "p95": 33.549999999999955,
+   "min": 3.0,
+   "max": 274.0
+  },
+  "categories": {
+   "within tolerance": 1186,
+   "regrasp: the gripper reopens and closes again before the labelled grasp (first attempt missed)": 68,
+   "fingers stop on the object, the label (both pads touching or object lifted) comes later": 126,
+   "fingers fully closed (< 1 cm) before the label": 10
+  },
+  "corrected": 13
+ }
+}

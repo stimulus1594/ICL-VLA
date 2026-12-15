@@ -1,0 +1,35 @@
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 28.24it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 28.19it/s]
+Loading checkpoint shards:   0%|          | 0/15 [00:00<?, ?it/s]Loading checkpoint shards:  13%|█▎        | 2/15 [00:00<00:01, 11.72it/s]Loading checkpoint shards:  27%|██▋       | 4/15 [00:00<00:00, 12.50it/s]Loading checkpoint shards:  40%|████      | 6/15 [00:00<00:00, 11.49it/s]Loading checkpoint shards:  53%|█████▎    | 8/15 [00:00<00:00, 12.05it/s]Loading checkpoint shards:  67%|██████▋   | 10/15 [00:01<00:00,  8.33it/s]Loading checkpoint shards:  80%|████████  | 12/15 [00:01<00:00,  9.59it/s]Loading checkpoint shards:  93%|█████████▎| 14/15 [00:01<00:00, 10.77it/s]Loading checkpoint shards: 100%|██████████| 15/15 [00:01<00:00, 10.98it/s]
+2026-11-18 22:11:24,106 - root - INFO - ******************************USE Server mode******************************
+2026-11-18 22:11:24,106 - root - INFO - Running in ASYNC SERVER mode
+2026-11-18 22:11:24,109 - websockets.server - INFO - server listening on 0.0.0.0:29056
+2026-11-18 22:11:25,924 - websockets.server - INFO - connection rejected (200 OK)
+W1118 22:19:41.300000 1083744 site-packages/torch/distributed/elastic/agent/server/api.py:725] Received Signals.SIGTERM death signal, shutting down workers
+W1118 22:19:41.301000 1083744 site-packages/torch/distributed/elastic/multiprocessing/api.py:908] Sending process 1083833 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/run.py", line 940, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/run.py", line 936, in main
+    run(args)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/run.py", line 927, in run
+    elastic_launch(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 156, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 284, in launch_agent
+    result = agent.run()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+    result = f(*args, **kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 717, in run
+    result = self._invoke_run(role)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 881, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 85, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1083744 got signal: 15

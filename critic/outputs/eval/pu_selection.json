@@ -1,0 +1,585 @@
+{
+ "notes": "Selection study on pseudo-unseen tasks (crit.data.PU_IDX: libero_spatial 1 and 6, libero_object 0 and 9). Each model was trained without these four training tasks (Bank(pu=True)); readouts calibrated on val (demos 40-44 of the remaining training tasks); 'pu' = all demos vs all gxllll failures of the four tasks, minhao groups of spatial 1 and 6. No S1/S2/O1/O2 data is involved. Source files: outputs/eval/dev/pu_*.json.",
+ "runs": {
+  "pu_baselines": {
+   "method": "time",
+   "readout": "time",
+   "readout_param": null,
+   "config_diff": null,
+   "val": {
+    "boundary_f1@10": null,
+    "auc_final_progress": 0.5,
+    "fork_rank": 0.5
+   },
+   "pu": {
+    "boundary_f1@10": 0.8194444444444444,
+    "boundary_f1@5": 0.6722222222222223,
+    "auc_final_progress": 0.5,
+    "auc_success_head": null,
+    "fork_rank": 0.5,
+    "minhao_auc_final_progress": null,
+    "progress_spearman_mean": 0.9996987176691338
+   }
+  },
+  "pu_critic_pu_reg": {
+   "method": "critic_pu_reg",
+   "readout": "handover",
+   "readout_param": [
+    4.237603797912597,
+    [
+     "abs",
+     22.037817001342773
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "act_feats": "raw",
+    "drop": 0.3,
+    "wd": 0.01,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.9188118811881189,
+    "auc_final_progress": 0.9727100224253924,
+    "fork_rank": 0.7753378378378378
+   },
+   "pu": {
+    "boundary_f1@10": 0.11363636363636363,
+    "boundary_f1@5": 0.05303030303030303,
+    "auc_final_progress": 0.4669124877089479,
+    "auc_success_head": 0.995575221238938,
+    "fork_rank": 0.4814032121724429,
+    "minhao_auc_final_progress": 0.4163347591499578,
+    "progress_spearman_mean": 0.8921406556077658
+   }
+  },
+  "pu_critic_pu_s10k": {
+   "method": "critic_pu_s10k",
+   "readout": "handover",
+   "readout_param": [
+    1.47144546508789,
+    [
+     "abs",
+     17.780933380126953
+    ]
+   ],
+   "config_diff": {
+    "steps": 10000,
+    "neg_scope": "batch",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.9215530903328051,
+    "auc_final_progress": 0.9503881317923064,
+    "fork_rank": 0.7516891891891891
+   },
+   "pu": {
+    "boundary_f1@10": 0.28422876949740034,
+    "boundary_f1@5": 0.19410745233968804,
+    "auc_final_progress": 0.5986479842674532,
+    "auc_success_head": 0.9969026548672566,
+    "fork_rank": 0.55156382079459,
+    "minhao_auc_final_progress": 0.5204006328282005,
+    "progress_spearman_mean": 0.828871094319478
+   }
+  },
+  "pu_critic_pu_s2k": {
+   "method": "critic_pu_s2k",
+   "readout": "handover",
+   "readout_param": [
+    0.6860381889343254,
+    [
+     "abs",
+     10.815356254577637
+    ]
+   ],
+   "config_diff": {
+    "steps": 2000,
+    "neg_scope": "batch",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.8459616985845129,
+    "auc_final_progress": 0.939692944626531,
+    "fork_rank": 0.7550675675675675
+   },
+   "pu": {
+    "boundary_f1@10": 0.2277580071174377,
+    "boundary_f1@5": 0.20284697508896798,
+    "auc_final_progress": 0.8184119960668633,
+    "auc_success_head": 1.0,
+    "fork_rank": 0.5870667793744717,
+    "minhao_auc_final_progress": 0.5800513420677139,
+    "progress_spearman_mean": 0.8606693404319494
+   }
+  },
+  "pu_critic_pu_s5k": {
+   "method": "critic_pu_s5k",
+   "readout": "handover",
+   "readout_param": [
+    0.9875294113159123,
+    [
+     "abs",
+     12.968759536743164
+    ]
+   ],
+   "config_diff": {
+    "steps": 5000,
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.896911351784998,
+    "auc_final_progress": 0.9405382094186648,
+    "fork_rank": 0.785472972972973
+   },
+   "pu": {
+    "boundary_f1@10": 0.2391304347826087,
+    "boundary_f1@5": 0.18840579710144928,
+    "auc_final_progress": 0.6073746312684366,
+    "auc_success_head": 0.9976892822025566,
+    "fork_rank": 0.5312764158918005,
+    "minhao_auc_final_progress": 0.5497766255813991,
+    "progress_spearman_mean": 0.8826359683739237
+   }
+  },
+  "pu_critic_pu_s5k_stats": {
+   "method": "critic_pu_s5k_stats",
+   "readout": "handover",
+   "readout_param": [
+    2.2689988756179806,
+    [
+     "abs",
+     11.750560760498047
+    ]
+   ],
+   "config_diff": {
+    "steps": 5000,
+    "neg_scope": "batch",
+    "act_feats": "stats",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.874031797798614,
+    "auc_final_progress": 0.9511298947731586,
+    "fork_rank": 0.7010135135135135
+   },
+   "pu": {
+    "boundary_f1@10": 0.19168173598553345,
+    "boundary_f1@5": 0.12658227848101267,
+    "auc_final_progress": 0.6622173058013766,
+    "auc_success_head": 0.9982792527040315,
+    "fork_rank": 0.5270498732037193,
+    "minhao_auc_final_progress": 0.5218544273427392,
+    "progress_spearman_mean": 0.8930652668944327
+   }
+  },
+  "pu_critic_pu_s5k_task": {
+   "method": "critic_pu_s5k_task",
+   "readout": "handover",
+   "readout_param": [
+    1.0978205299377426,
+    [
+     "abs",
+     7.193411827087402
+    ]
+   ],
+   "config_diff": {
+    "steps": 5000,
+    "neg_scope": "task",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.9052547770700637,
+    "auc_final_progress": 0.9078488873555287,
+    "fork_rank": 0.731418918918919
+   },
+   "pu": {
+    "boundary_f1@10": 0.3223570190641248,
+    "boundary_f1@5": 0.18024263431542462,
+    "auc_final_progress": 0.5166175024582105,
+    "auc_success_head": 0.9944444444444445,
+    "fork_rank": 0.4940828402366864,
+    "minhao_auc_final_progress": 0.5519026812848503,
+    "progress_spearman_mean": 0.8776722352456982
+   }
+  },
+  "pu_critic_pu_small": {
+   "method": "critic_pu_small",
+   "readout": "handover",
+   "readout_param": [
+    1.818103084564203,
+    [
+     "abs",
+     26.20462417602539
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 512,
+    "d": 128
+   },
+   "val": {
+    "boundary_f1@10": 0.9217391304347826,
+    "auc_final_progress": 0.9477833362083836,
+    "fork_rank": 0.6908783783783784
+   },
+   "pu": {
+    "boundary_f1@10": 0.15217391304347827,
+    "boundary_f1@5": 0.11594202898550725,
+    "auc_final_progress": 0.6001474926253687,
+    "auc_success_head": 0.9971484759095378,
+    "fork_rank": 0.4459002535925613,
+    "minhao_auc_final_progress": 0.5614798297888514,
+    "progress_spearman_mean": 0.8462179390094072
+   }
+  },
+  "pu_critic_pu_stats": {
+   "method": "critic_pu_stats",
+   "readout": "handover",
+   "readout_param": [
+    3.9389637279510485,
+    [
+     "abs",
+     25.32671546936035
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "act_feats": "stats",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.9158061953931692,
+    "auc_final_progress": 0.9688977057098499,
+    "fork_rank": 0.7449324324324325
+   },
+   "pu": {
+    "boundary_f1@10": 0.09737827715355805,
+    "boundary_f1@5": 0.04868913857677903,
+    "auc_final_progress": 0.4222222222222222,
+    "auc_success_head": 0.9993117010816126,
+    "fork_rank": 0.5025359256128487,
+    "minhao_auc_final_progress": 0.5099303033806265,
+    "progress_spearman_mean": 0.8578198840560005
+   }
+  },
+  "pu_critic_pu_task": {
+   "method": "critic_pu_task",
+   "readout": "handover",
+   "readout_param": [
+    3.8768193888664246,
+    [
+     "abs",
+     13.63963794708252
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "neg_scope": "task",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.9284302095689996,
+    "auc_final_progress": 0.955666724167673,
+    "fork_rank": 0.7584459459459459
+   },
+   "pu": {
+    "boundary_f1@10": 0.13565891472868216,
+    "boundary_f1@5": 0.06589147286821706,
+    "auc_final_progress": 0.4603244837758112,
+    "auc_success_head": 0.9920353982300885,
+    "fork_rank": 0.5456466610312765,
+    "minhao_auc_final_progress": 0.5447263524802399,
+    "progress_spearman_mean": 0.9188091919530728
+   }
+  },
+  "pu_critic_pu_task_reg": {
+   "method": "critic_pu_task_reg",
+   "readout": "handover",
+   "readout_param": [
+    3.982742838859558,
+    [
+     "abs",
+     12.743045806884766
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "neg_scope": "task",
+    "act_feats": "raw",
+    "drop": 0.3,
+    "wd": 0.01,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.9286846275752774,
+    "auc_final_progress": 0.9723132654821459,
+    "fork_rank": 0.7449324324324325
+   },
+   "pu": {
+    "boundary_f1@10": 0.1464354527938343,
+    "boundary_f1@5": 0.06936416184971098,
+    "auc_final_progress": 0.4107669616519174,
+    "auc_success_head": 0.998180924287119,
+    "fork_rank": 0.4915469146238377,
+    "minhao_auc_final_progress": 0.5277733347480644,
+    "progress_spearman_mean": 0.9136738091705331
+   }
+  },
+  "pu_critic_pu_tied": {
+   "method": "critic_pu_tied",
+   "readout": "handover",
+   "readout_param": [
+    0.8030577278137204,
+    [
+     "abs",
+     27.10417366027832
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "arch": "tied",
+    "neg_scope": "batch",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.7582236842105263,
+    "auc_final_progress": 0.9247196825944454,
+    "fork_rank": 0.6537162162162162
+   },
+   "pu": {
+    "boundary_f1@10": 0.10714285714285714,
+    "boundary_f1@5": 0.06785714285714285,
+    "auc_final_progress": 0.4135693215339233,
+    "auc_success_head": 0.9968043264503441,
+    "fork_rank": 0.5507185122569738,
+    "minhao_auc_final_progress": 0.5364129599921451,
+    "progress_spearman_mean": 0.8240485028701086
+   }
+  },
+  "pu_critic_pu_tied_s10k": {
+   "method": "critic_pu_tied_s10k",
+   "readout": "handover",
+   "readout_param": [
+    0.3625192546844482,
+    [
+     "abs",
+     18.42051124572754
+    ]
+   ],
+   "config_diff": {
+    "steps": 10000,
+    "arch": "tied",
+    "neg_scope": "batch",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.6491447642886942,
+    "auc_final_progress": 0.9087286527514231,
+    "fork_rank": 0.6739864864864865
+   },
+   "pu": {
+    "boundary_f1@10": 0.14625850340136054,
+    "boundary_f1@5": 0.09523809523809523,
+    "auc_final_progress": 0.6001720747295969,
+    "auc_success_head": 0.9989183874139627,
+    "fork_rank": 0.6166525781910397,
+    "minhao_auc_final_progress": 0.4873442278181522,
+    "progress_spearman_mean": 0.7777489757690096
+   }
+  },
+  "pu_critic_pu_tied_s5k": {
+   "method": "critic_pu_tied_s5k",
+   "readout": "handover",
+   "readout_param": [
+    -0.1926329612731963,
+    [
+     "abs",
+     13.669782161712646
+    ]
+   ],
+   "config_diff": {
+    "steps": 5000,
+    "arch": "tied",
+    "neg_scope": "batch",
+    "act_feats": "raw",
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.5787700084245998,
+    "auc_final_progress": 0.8764015870277729,
+    "fork_rank": 0.6773648648648649
+   },
+   "pu": {
+    "boundary_f1@10": 0.1423611111111111,
+    "boundary_f1@5": 0.06597222222222222,
+    "auc_final_progress": 0.5789577187807277,
+    "auc_success_head": 0.9995575221238938,
+    "fork_rank": 0.6327134404057481,
+    "minhao_auc_final_progress": 0.5271857990564589,
+    "progress_spearman_mean": 0.7235348102297708
+   }
+  },
+  "pu_gate_abs": {
+   "method": "critic_pu",
+   "readout": "handover",
+   "readout_param": [
+    4.074157752990722,
+    [
+     "abs",
+     25.550098419189453
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.918747522790329,
+    "auc_final_progress": 0.9699154735207867,
+    "fork_rank": 0.7787162162162162
+   },
+   "pu": {
+    "boundary_f1@10": 0.12692307692307692,
+    "boundary_f1@5": 0.08846153846153847,
+    "auc_final_progress": 0.4306784660766962,
+    "auc_success_head": 0.9907571288102262,
+    "fork_rank": 0.4180050718512257,
+    "minhao_auc_final_progress": 0.543212379107801,
+    "progress_spearman_mean": 0.8697194728794464
+   }
+  },
+  "pu_gate_none": {
+   "method": "critic_pu",
+   "readout": "handover",
+   "readout_param": [
+    6.760844039916995,
+    null
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.8901318417898522,
+    "auc_final_progress": 0.9703467310677937,
+    "fork_rank": 0.7787162162162162
+   },
+   "pu": {
+    "boundary_f1@10": 0.08123791102514506,
+    "boundary_f1@5": 0.058027079303675046,
+    "auc_final_progress": 0.4909537856440511,
+    "auc_success_head": 0.9907571288102262,
+    "fork_rank": 0.4180050718512257,
+    "minhao_auc_final_progress": 0.5365166893393153,
+    "progress_spearman_mean": 0.8923333518925941
+   }
+  },
+  "pu_gate_rel": {
+   "method": "critic_pu",
+   "readout": "handover",
+   "readout_param": [
+    4.074157752990722,
+    [
+     "rel",
+     0.2
+    ]
+   ],
+   "config_diff": {
+    "steps": 30000,
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.8488964346349746,
+    "auc_final_progress": 0.9771260997067449,
+    "fork_rank": 0.7787162162162162
+   },
+   "pu": {
+    "boundary_f1@10": 0.16029143897996356,
+    "boundary_f1@5": 0.11293260473588343,
+    "auc_final_progress": 0.4281219272369715,
+    "auc_success_head": 0.9907571288102262,
+    "fork_rank": 0.4180050718512257,
+    "minhao_auc_final_progress": 0.5466061499625465,
+    "progress_spearman_mean": 0.8710126094508739
+   }
+  },
+  "pu_threshold": {
+   "method": "critic_pu",
+   "readout": "abs",
+   "readout_param": 24.811657948855697,
+   "config_diff": {
+    "steps": 30000,
+    "drop": 0.1,
+    "wd": 0.0001,
+    "dh": 1024,
+    "d": 256
+   },
+   "val": {
+    "boundary_f1@10": 0.41862315957023477,
+    "auc_final_progress": 0.8624115922028636,
+    "fork_rank": 0.7787162162162162
+   },
+   "pu": {
+    "boundary_f1@10": 0.19801980198019803,
+    "boundary_f1@5": 0.09108910891089109,
+    "auc_final_progress": 0.5122418879056048,
+    "auc_success_head": 0.9907571288102262,
+    "fork_rank": 0.4180050718512257,
+    "minhao_auc_final_progress": 0.6889109368739618,
+    "progress_spearman_mean": 0.9269012205789462
+   }
+  }
+ }
+}

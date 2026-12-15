@@ -1,0 +1,2516 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0 -- /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python
+rootdir: /high_perf_store3/users/fuhu/zero-wam/pi0_check/C/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collecting ... collected 5 items
+
+contextflow/tests/test_pi0_check_c.py::test_config_differs_only_in_training_tasks 
+config diff pc_b0_32 vs b0: TrainConfig 25 fields, different: name: 'b0' -> 'pc_b0_32'; split: 'text' -> 'official32'; splits_path: '/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/splits.json' -> '/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/data/splits.json'; equal: ['model', 'init_params', 'data_dir', 'norm_stats_dir', 'asset_id', 'exp_name', 'checkpoint_base_dir', 'batch_size', 'num_train_steps', 'lr_schedule', 'optimizer', 'ema_decay', 'fsdp_devices', 'seed', 'num_workers', 'log_interval', 'save_interval', 'keep_period', 'overwrite', 'resume', 'task_limit', 'b1_task']; ContextFlowConfig 24 fields, different: {}
+PASSED
+contextflow/tests/test_pi0_check_c.py::test_training_data_is_official32 
+training datasets (tasks, demonstrations, frames): {'pc_b0_32': (32, 1350, 223060), 'pc_b32': (32, 1350, 223060), 'b0': (36, 1516, 251068)}
+dropped from b0's 36: [(1, 'put the white mug on the plate and put the chocolate pudding to the right of the plate'), (5, 'put both the alphabet soup and the tomato sauce in the basket'), (10, 'put the bowl on the plate'), (17, 'put the bowl on the stove')]
+norm stats /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/norm_stats.json sha256 f5ef7c63eadb3271e152789aa51bf8aad4700049380658086cd60530e39fd735
+PASSED
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss FAILED
+contextflow/tests/test_pi0_check_c.py::test_policy_inputs_equal_training_inputs_pc_b0_32 
+policy inputs of pc_b0_32 = training samples for frames of tasks [100, 112, 127, 131]
+PASSED
+contextflow/tests/test_pi0_check_c.py::test_checkpoint_loads_with_pc_b0_32 
+checkpoint /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999 with --config pc_b0_32: 51 arrays restored; actions (50, 7), |a| max 1.0252, bitwise equal to --config b0: True
+PASSED
+
+=================================== FAILURES ===================================
+_____________________________ test_step0_same_loss _____________________________
+
+args = (TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State({
+  'PaliGemma': {
+ ...n at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None),)
+kwargs = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+bound = <BoundArguments (self=TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State...fn at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None)>
+memos = ({}, {}, {}, {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes...e)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...})
+
+    def wrapped_fn_impl(args, kwargs, bound, memos):
+        # First type-check just the parameters before the function is
+        # called.
+        try:
+>           param_fn(*args, **kwargs)
+E           beartype.roar.BeartypeCallHintParamViolation: Method openpi.training.utils.TrainState() parameter step="ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False)" violates type hint typing.Union[jaxtyping.Int[Array, ''], jaxtyping.Int[ndarray, ''], numpy.number, int], as <protocol "jax._src.stages.ArgInfo"> "ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False)" not <protocol "jaxtyping.Int[Array, '']">, <protocol "numpy.number">, <protocol "jaxtyping.Int[ndarray, '']">, or int.
+
+/root/miniconda3/envs/spatialforcing-jax/lib/python3.11/site-packages/jaxtyping/_decorator.py:446: BeartypeCallHintParamViolation
+
+During handling of the above exception, another exception occurred:
+
+param_signature = <Signature (self: Any, step: Union[jaxtyping.Int[Array, ''], jaxtyping.Int[ndarray, ''], numpy.number, int], params: f...x: optax._src.base.GradientTransformation, ema_decay: float | None, ema_params: flax.nnx.statelib.State | None) -> Any>
+args = (TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State({
+  'PaliGemma': {
+ ...n at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None),)
+kwargs = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+arguments = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+module = 'openpi.training.utils'
+typechecker = <function beartype at 0x7f02e628d760>
+
+    def _get_problem_arg(
+        param_signature: inspect.Signature, args, kwargs, arguments, module, typechecker
+    ) -> NoReturn:
+        """Determines which argument was likely to be the problematic one responsible for
+        raising a type-check error.
+    
+        It returns the result by raising an Exception: you should grab this and extract the
+        string out of it. We do this, rather than just returning the value, to aid debugging
+        by making it possible to walk down the stack to the issue.
+        """
+        # No performance concerns, as this is only used when we're about to raise an error
+        # anyway.
+        for keep_name in param_signature.parameters.keys():
+            new_parameters = []
+            keep_annotation = sentinel = object()
+            for p_name, p in param_signature.parameters.items():
+                if p_name == keep_name:
+                    new_parameters.append(
+                        inspect.Parameter(
+                            p.name, p.kind, default=p.default, annotation=p.annotation
+                        )
+                    )
+                    assert keep_annotation is sentinel
+                    keep_annotation = _remove_typing(p.annotation)
+                else:
+                    new_parameters.append(
+                        inspect.Parameter(p.name, p.kind, default=p.default)
+                    )
+            assert keep_annotation is not sentinel
+            new_signature = inspect.Signature(new_parameters)
+            fn = _make_fn_with_signature(
+                "check_single_arg", "check_single_arg", module, new_signature, output=False
+            )
+            fn = _apply_typechecker(
+                typechecker, fn
+            )  # but no `jaxtyped`; keep the same environment.
+            try:
+>               fn(*args, **kwargs)
+E               beartype.roar.BeartypeCallHintParamViolation: Method openpi.training.utils.check_single_arg() parameter step="ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False)" violates type hint typing.Union[jaxtyping.Int[Array, ''], jaxtyping.Int[ndarray, ''], numpy.number, int], as <protocol "jax._src.stages.ArgInfo"> "ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False)" not <protocol "jaxtyping.Int[Array, '']">, <protocol "numpy.number">, <protocol "jaxtyping.Int[ndarray, '']">, or int.
+
+/root/miniconda3/envs/spatialforcing-jax/lib/python3.11/site-packages/jaxtyping/_decorator.py:811: BeartypeCallHintParamViolation
+
+The above exception was the direct cause of the following exception:
+
+args = (TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State({
+  'PaliGemma': {
+ ...n at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None),)
+kwargs = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+bound = <BoundArguments (self=TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State...fn at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None)>
+memos = ({}, {}, {}, {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes...e)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...})
+
+    def wrapped_fn_impl(args, kwargs, bound, memos):
+        # First type-check just the parameters before the function is
+        # called.
+        try:
+            param_fn(*args, **kwargs)
+        except AnnotationError:
+            raise
+        except Exception:
+            try:
+>               argmsg = _get_problem_arg(
+                    param_signature,
+                    args,
+                    kwargs,
+                    bound.arguments,
+                    module,
+                    typechecker,
+                )
+
+/root/miniconda3/envs/spatialforcing-jax/lib/python3.11/site-packages/jaxtyping/_decorator.py:451: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+param_signature = <Signature (self: Any, step: Union[jaxtyping.Int[Array, ''], jaxtyping.Int[ndarray, ''], numpy.number, int], params: f...x: optax._src.base.GradientTransformation, ema_decay: float | None, ema_params: flax.nnx.statelib.State | None) -> Any>
+args = (TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State({
+  'PaliGemma': {
+ ...n at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None),)
+kwargs = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+arguments = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+module = 'openpi.training.utils'
+typechecker = <function beartype at 0x7f02e628d760>
+
+    def _get_problem_arg(
+        param_signature: inspect.Signature, args, kwargs, arguments, module, typechecker
+    ) -> NoReturn:
+        """Determines which argument was likely to be the problematic one responsible for
+        raising a type-check error.
+    
+        It returns the result by raising an Exception: you should grab this and extract the
+        string out of it. We do this, rather than just returning the value, to aid debugging
+        by making it possible to walk down the stack to the issue.
+        """
+        # No performance concerns, as this is only used when we're about to raise an error
+        # anyway.
+        for keep_name in param_signature.parameters.keys():
+            new_parameters = []
+            keep_annotation = sentinel = object()
+            for p_name, p in param_signature.parameters.items():
+                if p_name == keep_name:
+                    new_parameters.append(
+                        inspect.Parameter(
+                            p.name, p.kind, default=p.default, annotation=p.annotation
+                        )
+                    )
+                    assert keep_annotation is sentinel
+                    keep_annotation = _remove_typing(p.annotation)
+                else:
+                    new_parameters.append(
+                        inspect.Parameter(p.name, p.kind, default=p.default)
+                    )
+            assert keep_annotation is not sentinel
+            new_signature = inspect.Signature(new_parameters)
+            fn = _make_fn_with_signature(
+                "check_single_arg", "check_single_arg", module, new_signature, output=False
+            )
+            fn = _apply_typechecker(
+                typechecker, fn
+            )  # but no `jaxtyped`; keep the same environment.
+            try:
+                fn(*args, **kwargs)
+            except Exception as e:
+                keep_value = _pformat(arguments[keep_name], short_self=False)
+>               raise TypeCheckError(
+                    f"\nThe problem arose whilst typechecking parameter '{keep_name}'.\n"
+                    f"Actual value: {keep_value}\n"
+                    f"Expected type: {keep_annotation}."
+                ) from e
+E               jaxtyping.TypeCheckError: 
+E               The problem arose whilst typechecking parameter 'step'.
+E               Actual value: ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False)
+E               Expected type: typing.Union[Int[Array, ''], Int[ndarray, ''], numpy.number, int].
+
+/root/miniconda3/envs/spatialforcing-jax/lib/python3.11/site-packages/jaxtyping/_decorator.py:814: TypeCheckError
+
+The above exception was the direct cause of the following exception:
+
+train_loaders = {'b0': (<contextflow.train.CFDataLoader object at 0x7f0145947890>, <contextflow.data.CFDataset object at 0x7f02e6da435...2': (<contextflow.train.CFDataLoader object at 0x7f02e6da4fd0>, <contextflow.data.CFDataset object at 0x7f01468d5b50>)}
+
+    def test_step0_same_loss(train_loaders):
+        """b0 and pc_b0_32 (dummy sizes, the same fixed random parameters from the training init with seed 42) on the same batch
+        of training frames: train.train_step gives bitwise the same loss, gradient norm and updated parameters / optimizer
+        state (the noise and the time come from the same rng)."""
+        ds32, ds36 = train_loaders["pc_b0_32"][1], train_loaders["b0"][1]
+        pos36 = {tuple(x): i for i, x in enumerate(ds36.index.tolist())}
+        picks = [0, 5000, 100_000, len(ds32) - 1]
+        items32 = [ds32[i] for i in picks]
+        items36 = [ds36[pos36[tuple(ds32.index[i].tolist())]] for i in picks]
+        batches = [jax.tree.map(lambda *xs: jnp.asarray(np.stack(xs)), *it) for it in (items32, items36)]
+        for x, y in zip(jax.tree.leaves(batches[0]), jax.tree.leaves(batches[1])):
+            _same(x, y, "batch")
+        mesh = sharding.make_mesh(1)
+        res, hlo = {}, {}
+        for name, batch in zip(("pc_b0_32", "b0"), batches):
+            cfg = _dummy(_config.get_config(name))
+            train_rng, init_rng = jax.random.split(jax.random.key(cfg.seed))
+            state, _ = _train.init_train_state(cfg, init_rng, mesh, resume=False)
+            params0 = _flat(state.params.to_pure_dict())
+            step = jax.jit(functools.partial(_train.train_step, cfg))
+            args = (train_rng, state, (CFObservation.from_dict(batch), batch["actions"]))
+            with sharding.set_mesh(mesh):
+>               hlo[name] = step.lower(*args).as_text()
+                            ^^^^^^^^^^^^^^^^^
+
+contextflow/tests/test_pi0_check_c.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../icl/openpi/src/openpi/shared/array_typing.py:39: in _check_dataclass_annotations
+    return _original_check_dataclass_annotations(self, typechecker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/miniconda3/envs/spatialforcing-jax/lib/python3.11/site-packages/jaxtyping/_decorator.py:621: in _check_dataclass_annotations
+    f(self, **values)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State({
+  'PaliGemma': {
+ ...n at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None),)
+kwargs = {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes=('PaliGemma'...se)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...}
+bound = <BoundArguments (self=TrainState(step=ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False), params=State...fn at 0x7f013409f9c0>, update=<function chain.<locals>.update_fn at 0x7f013409f2e0>), ema_decay=None, ema_params=None)>
+memos = ({}, {}, {}, {'ema_decay': None, 'ema_params': None, 'model_def': NodeDef(
+  type=ContextFlow,
+  index=0,
+  attributes...e)
+    )
+  }
+})), EmptyState(), ScaleByScheduleState(count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)))), ...})
+
+    def wrapped_fn_impl(args, kwargs, bound, memos):
+        # First type-check just the parameters before the function is
+        # called.
+        try:
+            param_fn(*args, **kwargs)
+        except AnnotationError:
+            raise
+        except Exception:
+            try:
+                argmsg = _get_problem_arg(
+                    param_signature,
+                    args,
+                    kwargs,
+                    bound.arguments,
+                    module,
+                    typechecker,
+                )
+            except TypeCheckError as e:
+                argmsg = str(e)
+                try:
+                    module_name = fn.__module__
+                    qualname = fn.__qualname__
+                except AttributeError:
+                    module_name = fn.__class__.__module__
+                    qualname = fn.__class__.__qualname__
+                param_values = _pformat(bound.arguments, short_self=True)
+                param_hints = _remove_typing(param_signature)
+                msg = (
+                    "Type-check error whilst checking the parameters of "
+                    f"{module_name}.{qualname}.{argmsg}\n"
+                    "----------------------\n"
+                    f"Called with parameters: {param_values}\n"
+                    f"Parameter annotations: {param_hints}.\n"
+                    + shape_str(memos)
+                )
+                if config.jaxtyping_remove_typechecker_stack:
+                    raise TypeCheckError(msg) from None
+                else:
+>                   raise TypeCheckError(msg) from e
+E                   jaxtyping.TypeCheckError: Type-check error whilst checking the parameters of openpi.training.utils.TrainState.
+E                   The problem arose whilst typechecking parameter 'step'.
+E                   Actual value: ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False)
+E                   Expected type: typing.Union[Int[Array, ''], Int[ndarray, ''], numpy.number, int].
+E                   ----------------------
+E                   Called with parameters: {
+E                     'self': TrainState(...),
+E                     'step': ArgInfo(_aval=ShapedArray(int32[], weak_type=True), donated=False),
+E                     'params':
+E                     State({
+E                       'PaliGemma': {
+E                         'img': {
+E                           'Transformer': {
+E                             'encoder_norm': {
+E                               'bias': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                               ),
+E                               'scale': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                               )
+E                             },
+E                             'encoderblock': {
+E                               'LayerNorm_0': {
+E                                 'bias': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                 ),
+E                                 'scale': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                 )
+E                               },
+E                               'LayerNorm_1': {
+E                                 'bias': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                 ),
+E                                 'scale': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                 )
+E                               },
+E                               'MlpBlock_0': {
+E                                 'Dense_0': {
+E                                   'bias': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,4304]), donated=False)
+E                                   ),
+E                                   'kernel': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,1152,4304]), donated=False)
+E                                   )
+E                                 },
+E                                 'Dense_1': {
+E                                   'bias': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                   ),
+E                                   'kernel': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,4304,1152]), donated=False)
+E                                   )
+E                                 }
+E                               },
+E                               'MultiHeadDotProductAttention_0': {
+E                                 'key': {
+E                                   'bias': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                   ),
+E                                   'kernel': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                   )
+E                                 },
+E                                 'out': {
+E                                   'bias': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                   ),
+E                                   'kernel': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,16,72,1152]), donated=False)
+E                                   )
+E                                 },
+E                                 'query': {
+E                                   'bias': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                   ),
+E                                   'kernel': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                   )
+E                                 },
+E                                 'value': {
+E                                   'bias': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                   ),
+E                                   'kernel': VariableState(
+E                                     type=Param,
+E                                     value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                   )
+E                                 }
+E                               }
+E                             }
+E                           },
+E                           'embedding': {
+E                             'bias': VariableState(
+E                               type=Param,
+E                               value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                             ),
+E                             'kernel': VariableState(
+E                               type=Param,
+E                               value=ArgInfo(_aval=ShapedArray(float32[14,14,3,1152]), donated=False)
+E                             )
+E                           },
+E                           'head': {
+E                             'bias': VariableState(
+E                               type=Param,
+E                               value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                             ),
+E                             'kernel': VariableState(
+E                               type=Param,
+E                               value=ArgInfo(_aval=ShapedArray(float32[1152,64]), donated=False)
+E                             )
+E                           },
+E                           'pos_embedding': VariableState(
+E                             type=Param,
+E                             value=ArgInfo(_aval=ShapedArray(float32[1,256,1152]), donated=False)
+E                           )
+E                         },
+E                         'llm': {
+E                           'embedder': {
+E                             'input_embedding': VariableState(
+E                               type=Param,
+E                               value=ArgInfo(_aval=ShapedArray(float32[257152,64]), donated=False)
+E                             )
+E                           },
+E                           'final_norm': {
+E                             'scale': VariableState(
+E                               type=Param,
+E                               value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                             )
+E                           },
+E                           'final_norm_1': {
+E                             'Dense_0': {
+E                               'bias': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[192]), donated=False)
+E                               ),
+E                               'kernel': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[64,192]), donated=False)
+E                               )
+E                             }
+E                           },
+E                           'layers': {
+E                             'attn': {
+E                               'attn_vec_einsum': {
+E                                 'w': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,8,16,64]), donated=False)
+E                                 )
+E                               },
+E                               'attn_vec_einsum_1': {
+E                                 'w': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,8,16,64]), donated=False)
+E                                 )
+E                               },
+E                               'kv_einsum': {
+E                                 'w': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,2,1,64,16]), donated=False)
+E                                 )
+E                               },
+E                               'kv_einsum_1': {
+E                                 'w': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,2,1,64,16]), donated=False)
+E                                 )
+E                               },
+E                               'q_einsum': {
+E                                 'w': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,8,64,16]), donated=False)
+E                                 )
+E                               },
+E                               'q_einsum_1': {
+E                                 'w': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,8,64,16]), donated=False)
+E                                 )
+E                               }
+E                             },
+E                             'mlp': {
+E                               'gating_einsum': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[4,2,64,128]), donated=False)
+E                               ),
+E                               'linear': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[4,128,64]), donated=False)
+E                               )
+E                             },
+E                             'mlp_1': {
+E                               'gating_einsum': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[4,2,64,128]), donated=False)
+E                               ),
+E                               'linear': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[4,128,64]), donated=False)
+E                               )
+E                             },
+E                             'pre_attention_norm': {
+E                               'scale': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[4,64]), donated=False)
+E                               )
+E                             },
+E                             'pre_attention_norm_1': {
+E                               'Dense_0': {
+E                                 'bias': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,192]), donated=False)
+E                                 ),
+E                                 'kernel': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,64,192]), donated=False)
+E                                 )
+E                               }
+E                             },
+E                             'pre_ffw_norm': {
+E                               'scale': VariableState(
+E                                 type=Param,
+E                                 value=ArgInfo(_aval=ShapedArray(float32[4,64]), donated=False)
+E                               )
+E                             },
+E                             'pre_ffw_norm_1': {
+E                               'Dense_0': {
+E                                 'bias': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,192]), donated=False)
+E                                 ),
+E                                 'kernel': VariableState(
+E                                   type=Param,
+E                                   value=ArgInfo(_aval=ShapedArray(float32[4,64,192]), donated=False)
+E                                 )
+E                               }
+E                             }
+E                           }
+E                         }
+E                       },
+E                       'action_in_proj': {
+E                         'bias': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                         ),
+E                         'kernel': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[32,64]), donated=False)
+E                         )
+E                       },
+E                       'action_out_proj': {
+E                         'bias': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[32]), donated=False)
+E                         ),
+E                         'kernel': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[64,32]), donated=False)
+E                         )
+E                       },
+E                       'time_mlp_in': {
+E                         'bias': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                         ),
+E                         'kernel': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[64,64]), donated=False)
+E                         )
+E                       },
+E                       'time_mlp_out': {
+E                         'bias': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                         ),
+E                         'kernel': VariableState(
+E                           type=Param,
+E                           value=ArgInfo(_aval=ShapedArray(float32[64,64]), donated=False)
+E                         )
+E                       }
+E                     }),
+E                     'model_def':
+E                     NodeDef(
+E                       type=contextflow.model.ContextFlow,
+E                       index=0,
+E                       attributes=(
+E                         'PaliGemma',
+E                         'action_dim',
+E                         'action_horizon',
+E                         'action_in_proj',
+E                         'action_out_proj',
+E                         'cfg',
+E                         'deterministic',
+E                         'max_token_len',
+E                         'pi05',
+E                         'time_mlp_in',
+E                         'time_mlp_out'
+E                       ),
+E                       subgraphs={'PaliGemma': NodeDef(
+E                                   type=Dict,
+E                                   index=1,
+E                                   attributes=('img', 'llm'),
+E                                   subgraphs={
+E                                     'img': NodeDef(
+E                                       type=ToNNX,
+E                                       index=2,
+E                                       attributes=('Transformer', 'embedding', 'head', 'linen_attributes', 'module', 'pos_embedding', 'rngs'),
+E                                       subgraphs={
+E                                         'Transformer': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('encoder_norm', 'encoderblock'),
+E                                           subgraphs={
+E                                             'encoder_norm': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('bias', 'scale'),
+E                                               subgraphs={},
+E                                               static_fields={},
+E                                               leaves={
+E                                                 'bias': VariableDef(
+E                                                   type=Param,
+E                                                   index=3,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 ),
+E                                                 'scale': VariableDef(
+E                                                   type=Param,
+E                                                   index=4,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 )
+E                                               },
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'encoderblock': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('LayerNorm_0', 'LayerNorm_1', 'MlpBlock_0', 'MultiHeadDotProductAttention_0'),
+E                                               subgraphs={
+E                                                 'LayerNorm_0': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('bias', 'scale'),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'bias': VariableDef(
+E                                                       type=Param,
+E                                                       index=5,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     ),
+E                                                     'scale': VariableDef(
+E                                                       type=Param,
+E                                                       index=6,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'LayerNorm_1': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('bias', 'scale'),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'bias': VariableDef(
+E                                                       type=Param,
+E                                                       index=7,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     ),
+E                                                     'scale': VariableDef(
+E                                                       type=Param,
+E                                                       index=8,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'MlpBlock_0': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('Dense_0', 'Dense_1'),
+E                                                   subgraphs={
+E                                                     'Dense_0': NodeDef(
+E                                                       type=dict,
+E                                                       index=-1,
+E                                                       attributes=('bias', 'kernel'),
+E                                                       subgraphs={},
+E                                                       static_fields={},
+E                                                       leaves={
+E                                                         'bias': VariableDef(
+E                                                           type=Param,
+E                                                           index=9,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         ),
+E                                                         'kernel': VariableDef(
+E                                                           type=Param,
+E                                                           index=10,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         )
+E                                                       },
+E                                                       metadata=None,
+E                                                       index_mapping=None
+E                                                     ),
+E                                                     'Dense_1': NodeDef(
+E                                                       type=dict,
+E                                                       index=-1,
+E                                                       attributes=('bias', 'kernel'),
+E                                                       subgraphs={},
+E                                                       static_fields={},
+E                                                       leaves={
+E                                                         'bias': VariableDef(
+E                                                           type=Param,
+E                                                           index=11,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         ),
+E                                                         'kernel': VariableDef(
+E                                                           type=Param,
+E                                                           index=12,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         )
+E                                                       },
+E                                                       metadata=None,
+E                                                       index_mapping=None
+E                                                     )
+E                                                   },
+E                                                   static_fields={},
+E                                                   leaves={},
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'MultiHeadDotProductAttention_0': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('key', 'out', 'query', 'value'),
+E                                                   subgraphs={
+E                                                     'key': NodeDef(
+E                                                       type=dict,
+E                                                       index=-1,
+E                                                       attributes=('bias', 'kernel'),
+E                                                       subgraphs={},
+E                                                       static_fields={},
+E                                                       leaves={
+E                                                         'bias': VariableDef(
+E                                                           type=Param,
+E                                                           index=13,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         ),
+E                                                         'kernel': VariableDef(
+E                                                           type=Param,
+E                                                           index=14,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         )
+E                                                       },
+E                                                       metadata=None,
+E                                                       index_mapping=None
+E                                                     ),
+E                                                     'out': NodeDef(
+E                                                       type=dict,
+E                                                       index=-1,
+E                                                       attributes=('bias', 'kernel'),
+E                                                       subgraphs={},
+E                                                       static_fields={},
+E                                                       leaves={
+E                                                         'bias': VariableDef(
+E                                                           type=Param,
+E                                                           index=15,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         ),
+E                                                         'kernel': VariableDef(
+E                                                           type=Param,
+E                                                           index=16,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         )
+E                                                       },
+E                                                       metadata=None,
+E                                                       index_mapping=None
+E                                                     ),
+E                                                     'query': NodeDef(
+E                                                       type=dict,
+E                                                       index=-1,
+E                                                       attributes=('bias', 'kernel'),
+E                                                       subgraphs={},
+E                                                       static_fields={},
+E                                                       leaves={
+E                                                         'bias': VariableDef(
+E                                                           type=Param,
+E                                                           index=17,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         ),
+E                                                         'kernel': VariableDef(
+E                                                           type=Param,
+E                                                           index=18,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         )
+E                                                       },
+E                                                       metadata=None,
+E                                                       index_mapping=None
+E                                                     ),
+E                                                     'value': NodeDef(
+E                                                       type=dict,
+E                                                       index=-1,
+E                                                       attributes=('bias', 'kernel'),
+E                                                       subgraphs={},
+E                                                       static_fields={},
+E                                                       leaves={
+E                                                         'bias': VariableDef(
+E                                                           type=Param,
+E                                                           index=19,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         ),
+E                                                         'kernel': VariableDef(
+E                                                           type=Param,
+E                                                           index=20,
+E                                                           metadata={
+E                                                             'get_value_hooks': (),
+E                                                             'set_value_hooks': (),
+E                                                             'create_value_hooks': (),
+E                                                             'add_axis_hooks': (),
+E                                                             'remove_axis_hooks': ()
+E                                                           }
+E                                                         )
+E                                                       },
+E                                                       metadata=None,
+E                                                       index_mapping=None
+E                                                     )
+E                                                   },
+E                                                   static_fields={},
+E                                                   leaves={},
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 )
+E                                               },
+E                                               static_fields={},
+E                                               leaves={},
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             )
+E                                           },
+E                                           static_fields={},
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'embedding': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('bias', 'kernel'),
+E                                           subgraphs={},
+E                                           static_fields={},
+E                                           leaves={
+E                                             'bias': VariableDef(
+E                                               type=Param,
+E                                               index=21,
+E                                               metadata={
+E                                                 'get_value_hooks': (),
+E                                                 'set_value_hooks': (),
+E                                                 'create_value_hooks': (),
+E                                                 'add_axis_hooks': (),
+E                                                 'remove_axis_hooks': ()
+E                                               }
+E                                             ),
+E                                             'kernel': VariableDef(
+E                                               type=Param,
+E                                               index=22,
+E                                               metadata={
+E                                                 'get_value_hooks': (),
+E                                                 'set_value_hooks': (),
+E                                                 'create_value_hooks': (),
+E                                                 'add_axis_hooks': (),
+E                                                 'remove_axis_hooks': ()
+E                                               }
+E                                             )
+E                                           },
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'head': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('bias', 'kernel'),
+E                                           subgraphs={},
+E                                           static_fields={},
+E                                           leaves={
+E                                             'bias': VariableDef(
+E                                               type=Param,
+E                                               index=23,
+E                                               metadata={
+E                                                 'get_value_hooks': (),
+E                                                 'set_value_hooks': (),
+E                                                 'create_value_hooks': (),
+E                                                 'add_axis_hooks': (),
+E                                                 'remove_axis_hooks': ()
+E                                               }
+E                                             ),
+E                                             'kernel': VariableDef(
+E                                               type=Param,
+E                                               index=24,
+E                                               metadata={
+E                                                 'get_value_hooks': (),
+E                                                 'set_value_hooks': (),
+E                                                 'create_value_hooks': (),
+E                                                 'add_axis_hooks': (),
+E                                                 'remove_axis_hooks': ()
+E                                               }
+E                                             )
+E                                           },
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'linen_attributes': NodeDef(
+E                                           type=tuple,
+E                                           index=-1,
+E                                           attributes=(0, 1, 2, 3),
+E                                           subgraphs={},
+E                                           static_fields={
+E                                             0: head,
+E                                             1: pos_embedding,
+E                                             2: embedding,
+E                                             3: Transformer
+E                                           },
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'rngs': NodeDef(
+E                                           type=NoneType,
+E                                           index=-1,
+E                                           attributes=(),
+E                                           subgraphs={},
+E                                           static_fields={},
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         )
+E                                       },
+E                                       static_fields={
+E                                         'module': _Module(
+E                                             # attributes
+E                                             num_classes = 64
+E                                             patch_size = (14, 14)
+E                                             width = 1152
+E                                             depth = 27
+E                                             mlp_dim = 4304
+E                                             num_heads = 16
+E                                             posemb = 'learn'
+E                                             rep_size = False
+E                                             dropout = 0.0
+E                                             pool_type = 'none'
+E                                             head_zeroinit = True
+E                                             scan = True
+E                                             remat_policy = 'nothing_saveable'
+E                                             dtype_mm = 'bfloat16'
+E                                         )
+E                                       },
+E                                       leaves={
+E                                         'pos_embedding': VariableDef(
+E                                           type=Param,
+E                                           index=25,
+E                                           metadata={
+E                                             'get_value_hooks': (),
+E                                             'set_value_hooks': (),
+E                                             'create_value_hooks': (),
+E                                             'add_axis_hooks': (),
+E                                             'remove_axis_hooks': ()
+E                                           }
+E                                         )
+E                                       },
+E                                       metadata=(<class 'flax.nnx.bridge.wrappers.ToNNX'>, False),
+E                                       index_mapping=None
+E                                     ),
+E                                     'llm': NodeDef(
+E                                       type=ToNNX,
+E                                       index=26,
+E                                       attributes=('embedder', 'final_norm', 'final_norm_1', 'layers', 'linen_attributes', 'module', 'rngs'),
+E                                       subgraphs={
+E                                         'embedder': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('input_embedding',),
+E                                           subgraphs={},
+E                                           static_fields={},
+E                                           leaves={
+E                                             'input_embedding': VariableDef(
+E                                               type=Param,
+E                                               index=27,
+E                                               metadata={
+E                                                 'get_value_hooks': (),
+E                                                 'set_value_hooks': (),
+E                                                 'create_value_hooks': (),
+E                                                 'add_axis_hooks': (),
+E                                                 'remove_axis_hooks': ()
+E                                               }
+E                                             )
+E                                           },
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'final_norm': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('scale',),
+E                                           subgraphs={},
+E                                           static_fields={},
+E                                           leaves={
+E                                             'scale': VariableDef(
+E                                               type=Param,
+E                                               index=28,
+E                                               metadata={
+E                                                 'get_value_hooks': (),
+E                                                 'set_value_hooks': (),
+E                                                 'create_value_hooks': (),
+E                                                 'add_axis_hooks': (),
+E                                                 'remove_axis_hooks': ()
+E                                               }
+E                                             )
+E                                           },
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'final_norm_1': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('Dense_0',),
+E                                           subgraphs={
+E                                             'Dense_0': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('bias', 'kernel'),
+E                                               subgraphs={},
+E                                               static_fields={},
+E                                               leaves={
+E                                                 'bias': VariableDef(
+E                                                   type=Param,
+E                                                   index=29,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 ),
+E                                                 'kernel': VariableDef(
+E                                                   type=Param,
+E                                                   index=30,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 )
+E                                               },
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             )
+E                                           },
+E                                           static_fields={},
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'layers': NodeDef(
+E                                           type=dict,
+E                                           index=-1,
+E                                           attributes=('attn', 'mlp', 'mlp_1', 'pre_attention_norm', 'pre_attention_norm_1', 'pre_ffw_norm', 'pre_ffw_norm_1'),
+E                                           subgraphs={
+E                                             'attn': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('attn_vec_einsum', 'attn_vec_einsum_1', 'kv_einsum', 'kv_einsum_1', 'q_einsum', 'q_einsum_1'),
+E                                               subgraphs={
+E                                                 'attn_vec_einsum': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('w',),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'w': VariableDef(
+E                                                       type=Param,
+E                                                       index=31,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'attn_vec_einsum_1': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('w',),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'w': VariableDef(
+E                                                       type=Param,
+E                                                       index=32,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'kv_einsum': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('w',),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'w': VariableDef(
+E                                                       type=Param,
+E                                                       index=33,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'kv_einsum_1': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('w',),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'w': VariableDef(
+E                                                       type=Param,
+E                                                       index=34,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'q_einsum': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('w',),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'w': VariableDef(
+E                                                       type=Param,
+E                                                       index=35,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 ),
+E                                                 'q_einsum_1': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('w',),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'w': VariableDef(
+E                                                       type=Param,
+E                                                       index=36,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 )
+E                                               },
+E                                               static_fields={},
+E                                               leaves={},
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'mlp': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('gating_einsum', 'linear'),
+E                                               subgraphs={},
+E                                               static_fields={},
+E                                               leaves={
+E                                                 'gating_einsum': VariableDef(
+E                                                   type=Param,
+E                                                   index=37,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 ),
+E                                                 'linear': VariableDef(
+E                                                   type=Param,
+E                                                   index=38,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 )
+E                                               },
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'mlp_1': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('gating_einsum', 'linear'),
+E                                               subgraphs={},
+E                                               static_fields={},
+E                                               leaves={
+E                                                 'gating_einsum': VariableDef(
+E                                                   type=Param,
+E                                                   index=39,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 ),
+E                                                 'linear': VariableDef(
+E                                                   type=Param,
+E                                                   index=40,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 )
+E                                               },
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'pre_attention_norm': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('scale',),
+E                                               subgraphs={},
+E                                               static_fields={},
+E                                               leaves={
+E                                                 'scale': VariableDef(
+E                                                   type=Param,
+E                                                   index=41,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 )
+E                                               },
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'pre_attention_norm_1': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('Dense_0',),
+E                                               subgraphs={
+E                                                 'Dense_0': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('bias', 'kernel'),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'bias': VariableDef(
+E                                                       type=Param,
+E                                                       index=42,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     ),
+E                                                     'kernel': VariableDef(
+E                                                       type=Param,
+E                                                       index=43,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 )
+E                                               },
+E                                               static_fields={},
+E                                               leaves={},
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'pre_ffw_norm': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('scale',),
+E                                               subgraphs={},
+E                                               static_fields={},
+E                                               leaves={
+E                                                 'scale': VariableDef(
+E                                                   type=Param,
+E                                                   index=44,
+E                                                   metadata={
+E                                                     'get_value_hooks': (),
+E                                                     'set_value_hooks': (),
+E                                                     'create_value_hooks': (),
+E                                                     'add_axis_hooks': (),
+E                                                     'remove_axis_hooks': ()
+E                                                   }
+E                                                 )
+E                                               },
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             ),
+E                                             'pre_ffw_norm_1': NodeDef(
+E                                               type=dict,
+E                                               index=-1,
+E                                               attributes=('Dense_0',),
+E                                               subgraphs={
+E                                                 'Dense_0': NodeDef(
+E                                                   type=dict,
+E                                                   index=-1,
+E                                                   attributes=('bias', 'kernel'),
+E                                                   subgraphs={},
+E                                                   static_fields={},
+E                                                   leaves={
+E                                                     'bias': VariableDef(
+E                                                       type=Param,
+E                                                       index=45,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     ),
+E                                                     'kernel': VariableDef(
+E                                                       type=Param,
+E                                                       index=46,
+E                                                       metadata={
+E                                                         'get_value_hooks': (),
+E                                                         'set_value_hooks': (),
+E                                                         'create_value_hooks': (),
+E                                                         'add_axis_hooks': (),
+E                                                         'remove_axis_hooks': ()
+E                                                       }
+E                                                     )
+E                                                   },
+E                                                   metadata=None,
+E                                                   index_mapping=None
+E                                                 )
+E                                               },
+E                                               static_fields={},
+E                                               leaves={},
+E                                               metadata=None,
+E                                               index_mapping=None
+E                                             )
+E                                           },
+E                                           static_fields={},
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'linen_attributes': NodeDef(
+E                                           type=tuple,
+E                                           index=-1,
+E                                           attributes=(0, 1, 2, 3),
+E                                           subgraphs={},
+E                                           static_fields={
+E                                             0: embedder,
+E                                             1: final_norm_1,
+E                                             2: final_norm,
+E                                             3: layers
+E                                           },
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         ),
+E                                         'rngs': NodeDef(
+E                                           type=NoneType,
+E                                           index=-1,
+E                                           attributes=(),
+E                                           subgraphs={},
+E                                           static_fields={},
+E                                           leaves={},
+E                                           metadata=None,
+E                                           index_mapping=None
+E                                         )
+E                                       },
+E                                       static_fields={
+E                                         'module': Module(
+E                                             # attributes
+E                                             configs = [Config(width=64, depth=4, mlp_dim=128, num_heads=8, num_kv_heads=1, head_dim=16, lora_configs={}), Config(width=64, depth=4, mlp_dim=128, num_heads=8, num_kv_heads=1, head_dim=16, lora_configs={})]
+E                                             embed_dtype = 'bfloat16'
+E                                             dropout = 0.0
+E                                             dropout_bdims = ()
+E                                             adarms = True
+E                                         )
+E                                       },
+E                                       leaves={},
+E                                       metadata=(<class 'flax.nnx.bridge.wrappers.ToNNX'>, False),
+E                                       index_mapping=None
+E                                     )
+E                                   },
+E                                   static_fields={},
+E                                   leaves={},
+E                                   metadata=(<class 'flax.nnx.helpers.Dict'>, False),
+E                                   index_mapping=None
+E                                 ), 'action_in_proj': NodeDef(
+E                                   type=Linear,
+E                                   index=47,
+E                                   attributes=('bias', 'bias_init', 'dot_general', 'dtype', 'in_features', 'kernel', 'kernel_init', 'out_features', 'param_dtype', 'precision', 'use_bias'),
+E                                   subgraphs={
+E                                     'dtype': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     ),
+E                                     'precision': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     )
+E                                   },
+E                                   static_fields={
+E                                     'bias_init': <function zeros at 0x7f02e6df5440>,
+E                                     'dot_general': <function dot_general at 0x7f02e75de520>,
+E                                     'in_features': 32,
+E                                     'kernel_init': <function variance_scaling.<locals>.init at 0x7f02e65f74c0>,
+E                                     'out_features': 64,
+E                                     'param_dtype': <class 'jax.numpy.float32'>,
+E                                     'use_bias': True
+E                                   },
+E                                   leaves={
+E                                     'bias': VariableDef(
+E                                       type=Param,
+E                                       index=48,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     ),
+E                                     'kernel': VariableDef(
+E                                       type=Param,
+E                                       index=49,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     )
+E                                   },
+E                                   metadata=(<class 'flax.nnx.nn.linear.Linear'>, False),
+E                                   index_mapping=None
+E                                 ), 'action_out_proj': NodeDef(
+E                                   type=Linear,
+E                                   index=50,
+E                                   attributes=('bias', 'bias_init', 'dot_general', 'dtype', 'in_features', 'kernel', 'kernel_init', 'out_features', 'param_dtype', 'precision', 'use_bias'),
+E                                   subgraphs={
+E                                     'dtype': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     ),
+E                                     'precision': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     )
+E                                   },
+E                                   static_fields={
+E                                     'bias_init': <function zeros at 0x7f02e6df5440>,
+E                                     'dot_general': <function dot_general at 0x7f02e75de520>,
+E                                     'in_features': 64,
+E                                     'kernel_init': <function variance_scaling.<locals>.init at 0x7f02e65f74c0>,
+E                                     'out_features': 32,
+E                                     'param_dtype': <class 'jax.numpy.float32'>,
+E                                     'use_bias': True
+E                                   },
+E                                   leaves={
+E                                     'bias': VariableDef(
+E                                       type=Param,
+E                                       index=51,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     ),
+E                                     'kernel': VariableDef(
+E                                       type=Param,
+E                                       index=52,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     )
+E                                   },
+E                                   metadata=(<class 'flax.nnx.nn.linear.Linear'>, False),
+E                                   index_mapping=None
+E                                 ), 'time_mlp_in': NodeDef(
+E                                   type=Linear,
+E                                   index=53,
+E                                   attributes=('bias', 'bias_init', 'dot_general', 'dtype', 'in_features', 'kernel', 'kernel_init', 'out_features', 'param_dtype', 'precision', 'use_bias'),
+E                                   subgraphs={
+E                                     'dtype': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     ),
+E                                     'precision': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     )
+E                                   },
+E                                   static_fields={
+E                                     'bias_init': <function zeros at 0x7f02e6df5440>,
+E                                     'dot_general': <function dot_general at 0x7f02e75de520>,
+E                                     'in_features': 64,
+E                                     'kernel_init': <function variance_scaling.<locals>.init at 0x7f02e65f74c0>,
+E                                     'out_features': 64,
+E                                     'param_dtype': <class 'jax.numpy.float32'>,
+E                                     'use_bias': True
+E                                   },
+E                                   leaves={
+E                                     'bias': VariableDef(
+E                                       type=Param,
+E                                       index=54,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     ),
+E                                     'kernel': VariableDef(
+E                                       type=Param,
+E                                       index=55,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     )
+E                                   },
+E                                   metadata=(<class 'flax.nnx.nn.linear.Linear'>, False),
+E                                   index_mapping=None
+E                                 ), 'time_mlp_out': NodeDef(
+E                                   type=Linear,
+E                                   index=56,
+E                                   attributes=('bias', 'bias_init', 'dot_general', 'dtype', 'in_features', 'kernel', 'kernel_init', 'out_features', 'param_dtype', 'precision', 'use_bias'),
+E                                   subgraphs={
+E                                     'dtype': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     ),
+E                                     'precision': NodeDef(
+E                                       type=NoneType,
+E                                       index=-1,
+E                                       attributes=(),
+E                                       subgraphs={},
+E                                       static_fields={},
+E                                       leaves={},
+E                                       metadata=None,
+E                                       index_mapping=None
+E                                     )
+E                                   },
+E                                   static_fields={
+E                                     'bias_init': <function zeros at 0x7f02e6df5440>,
+E                                     'dot_general': <function dot_general at 0x7f02e75de520>,
+E                                     'in_features': 64,
+E                                     'kernel_init': <function variance_scaling.<locals>.init at 0x7f02e65f74c0>,
+E                                     'out_features': 64,
+E                                     'param_dtype': <class 'jax.numpy.float32'>,
+E                                     'use_bias': True
+E                                   },
+E                                   leaves={
+E                                     'bias': VariableDef(
+E                                       type=Param,
+E                                       index=57,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     ),
+E                                     'kernel': VariableDef(
+E                                       type=Param,
+E                                       index=58,
+E                                       metadata={
+E                                         'get_value_hooks': (),
+E                                         'set_value_hooks': (),
+E                                         'create_value_hooks': (),
+E                                         'add_axis_hooks': (),
+E                                         'remove_axis_hooks': ()
+E                                       }
+E                                     )
+E                                   },
+E                                   metadata=(<class 'flax.nnx.nn.linear.Linear'>, False),
+E                                   index_mapping=None
+E                                 )},
+E                       static_fields={'action_dim': 32, 'action_horizon': 50, 'cfg': ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', paligemma_variant='dummy', action_expert_variant='dummy', pi05=True, discrete_state_input=True, pytorch_compile_mode='max-autotune', use_demo=False, ctx_init='random', freeze_siglip=False, loss_dims=7, state_dim=8, env_action_dim=7, demo_frames=8, demo_steps=128, num_queries=32, comp_width=1024, comp_heads=16, img_layers=4, vec_layers=2, continuous_state=False, demo_siglip=False), 'deterministic': True, 'max_token_len': 128, 'pi05': True},
+E                       leaves={},
+E                       metadata=(contextflow.model.ContextFlow, False),
+E                       index_mapping=None
+E                     ),
+E                     'opt_state':
+E                     (
+E                       EmptyState(),
+E                       (
+E                         ScaleByAdamState(
+E                           count=ArgInfo(_aval=ShapedArray(int32[]), donated=False),
+E                           mu=State({
+E                                'PaliGemma': {
+E                                  'img': {
+E                                    'Transformer': {
+E                                      'encoder_norm': {
+E                                        'bias': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                                        ),
+E                                        'scale': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                                        )
+E                                      },
+E                                      'encoderblock': {
+E                                        'LayerNorm_0': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          ),
+E                                          'scale': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          )
+E                                        },
+E                                        'LayerNorm_1': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          ),
+E                                          'scale': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          )
+E                                        },
+E                                        'MlpBlock_0': {
+E                                          'Dense_0': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,4304]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,4304]), donated=False)
+E                                            )
+E                                          },
+E                                          'Dense_1': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,4304,1152]), donated=False)
+E                                            )
+E                                          }
+E                                        },
+E                                        'MultiHeadDotProductAttention_0': {
+E                                          'key': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                            )
+E                                          },
+E                                          'out': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72,1152]), donated=False)
+E                                            )
+E                                          },
+E                                          'query': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                            )
+E                                          },
+E                                          'value': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                            )
+E                                          }
+E                                        }
+E                                      }
+E                                    },
+E                                    'embedding': {
+E                                      'bias': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                                      ),
+E                                      'kernel': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[14,14,3,1152]), donated=False)
+E                                      )
+E                                    },
+E                                    'head': {
+E                                      'bias': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                      ),
+E                                      'kernel': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[1152,64]), donated=False)
+E                                      )
+E                                    },
+E                                    'pos_embedding': VariableState(
+E                                      type=Param,
+E                                      value=ArgInfo(_aval=ShapedArray(float32[1,256,1152]), donated=False)
+E                                    )
+E                                  },
+E                                  'llm': {
+E                                    'embedder': {
+E                                      'input_embedding': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[257152,64]), donated=False)
+E                                      )
+E                                    },
+E                                    'final_norm': {
+E                                      'scale': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                      )
+E                                    },
+E                                    'final_norm_1': {
+E                                      'Dense_0': {
+E                                        'bias': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[192]), donated=False)
+E                                        ),
+E                                        'kernel': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[64,192]), donated=False)
+E                                        )
+E                                      }
+E                                    },
+E                                    'layers': {
+E                                      'attn': {
+E                                        'attn_vec_einsum': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,16,64]), donated=False)
+E                                          )
+E                                        },
+E                                        'attn_vec_einsum_1': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,16,64]), donated=False)
+E                                          )
+E                                        },
+E                                        'kv_einsum': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,2,1,64,16]), donated=False)
+E                                          )
+E                                        },
+E                                        'kv_einsum_1': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,2,1,64,16]), donated=False)
+E                                          )
+E                                        },
+E                                        'q_einsum': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,64,16]), donated=False)
+E                                          )
+E                                        },
+E                                        'q_einsum_1': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,64,16]), donated=False)
+E                                          )
+E                                        }
+E                                      },
+E                                      'mlp': {
+E                                        'gating_einsum': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,2,64,128]), donated=False)
+E                                        ),
+E                                        'linear': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,128,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'mlp_1': {
+E                                        'gating_einsum': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,2,64,128]), donated=False)
+E                                        ),
+E                                        'linear': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,128,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'pre_attention_norm': {
+E                                        'scale': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'pre_attention_norm_1': {
+E                                        'Dense_0': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,192]), donated=False)
+E                                          ),
+E                                          'kernel': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,64,192]), donated=False)
+E                                          )
+E                                        }
+E                                      },
+E                                      'pre_ffw_norm': {
+E                                        'scale': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'pre_ffw_norm_1': {
+E                                        'Dense_0': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,192]), donated=False)
+E                                          ),
+E                                          'kernel': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,64,192]), donated=False)
+E                                          )
+E                                        }
+E                                      }
+E                                    }
+E                                  }
+E                                },
+E                                'action_in_proj': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[32,64]), donated=False)
+E                                  )
+E                                },
+E                                'action_out_proj': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[32]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64,32]), donated=False)
+E                                  )
+E                                },
+E                                'time_mlp_in': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64,64]), donated=False)
+E                                  )
+E                                },
+E                                'time_mlp_out': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64,64]), donated=False)
+E                                  )
+E                                }
+E                              }),
+E                           nu=State({
+E                                'PaliGemma': {
+E                                  'img': {
+E                                    'Transformer': {
+E                                      'encoder_norm': {
+E                                        'bias': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                                        ),
+E                                        'scale': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                                        )
+E                                      },
+E                                      'encoderblock': {
+E                                        'LayerNorm_0': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          ),
+E                                          'scale': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          )
+E                                        },
+E                                        'LayerNorm_1': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          ),
+E                                          'scale': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                          )
+E                                        },
+E                                        'MlpBlock_0': {
+E                                          'Dense_0': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,4304]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,4304]), donated=False)
+E                                            )
+E                                          },
+E                                          'Dense_1': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,4304,1152]), donated=False)
+E                                            )
+E                                          }
+E                                        },
+E                                        'MultiHeadDotProductAttention_0': {
+E                                          'key': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                            )
+E                                          },
+E                                          'out': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72,1152]), donated=False)
+E                                            )
+E                                          },
+E                                          'query': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                            )
+E                                          },
+E                                          'value': {
+E                                            'bias': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,16,72]), donated=False)
+E                                            ),
+E                                            'kernel': VariableState(
+E                                              type=Param,
+E                                              value=ArgInfo(_aval=ShapedArray(float32[27,1152,16,72]), donated=False)
+E                                            )
+E                                          }
+E                                        }
+E                                      }
+E                                    },
+E                                    'embedding': {
+E                                      'bias': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[1152]), donated=False)
+E                                      ),
+E                                      'kernel': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[14,14,3,1152]), donated=False)
+E                                      )
+E                                    },
+E                                    'head': {
+E                                      'bias': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                      ),
+E                                      'kernel': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[1152,64]), donated=False)
+E                                      )
+E                                    },
+E                                    'pos_embedding': VariableState(
+E                                      type=Param,
+E                                      value=ArgInfo(_aval=ShapedArray(float32[1,256,1152]), donated=False)
+E                                    )
+E                                  },
+E                                  'llm': {
+E                                    'embedder': {
+E                                      'input_embedding': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[257152,64]), donated=False)
+E                                      )
+E                                    },
+E                                    'final_norm': {
+E                                      'scale': VariableState(
+E                                        type=Param,
+E                                        value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                      )
+E                                    },
+E                                    'final_norm_1': {
+E                                      'Dense_0': {
+E                                        'bias': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[192]), donated=False)
+E                                        ),
+E                                        'kernel': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[64,192]), donated=False)
+E                                        )
+E                                      }
+E                                    },
+E                                    'layers': {
+E                                      'attn': {
+E                                        'attn_vec_einsum': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,16,64]), donated=False)
+E                                          )
+E                                        },
+E                                        'attn_vec_einsum_1': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,16,64]), donated=False)
+E                                          )
+E                                        },
+E                                        'kv_einsum': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,2,1,64,16]), donated=False)
+E                                          )
+E                                        },
+E                                        'kv_einsum_1': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,2,1,64,16]), donated=False)
+E                                          )
+E                                        },
+E                                        'q_einsum': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,64,16]), donated=False)
+E                                          )
+E                                        },
+E                                        'q_einsum_1': {
+E                                          'w': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,8,64,16]), donated=False)
+E                                          )
+E                                        }
+E                                      },
+E                                      'mlp': {
+E                                        'gating_einsum': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,2,64,128]), donated=False)
+E                                        ),
+E                                        'linear': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,128,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'mlp_1': {
+E                                        'gating_einsum': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,2,64,128]), donated=False)
+E                                        ),
+E                                        'linear': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,128,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'pre_attention_norm': {
+E                                        'scale': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'pre_attention_norm_1': {
+E                                        'Dense_0': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,192]), donated=False)
+E                                          ),
+E                                          'kernel': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,64,192]), donated=False)
+E                                          )
+E                                        }
+E                                      },
+E                                      'pre_ffw_norm': {
+E                                        'scale': VariableState(
+E                                          type=Param,
+E                                          value=ArgInfo(_aval=ShapedArray(float32[4,64]), donated=False)
+E                                        )
+E                                      },
+E                                      'pre_ffw_norm_1': {
+E                                        'Dense_0': {
+E                                          'bias': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,192]), donated=False)
+E                                          ),
+E                                          'kernel': VariableState(
+E                                            type=Param,
+E                                            value=ArgInfo(_aval=ShapedArray(float32[4,64,192]), donated=False)
+E                                          )
+E                                        }
+E                                      }
+E                                    }
+E                                  }
+E                                },
+E                                'action_in_proj': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[32,64]), donated=False)
+E                                  )
+E                                },
+E                                'action_out_proj': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[32]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64,32]), donated=False)
+E                                  )
+E                                },
+E                                'time_mlp_in': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64,64]), donated=False)
+E                                  )
+E                                },
+E                                'time_mlp_out': {
+E                                  'bias': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64]), donated=False)
+E                                  ),
+E                                  'kernel': VariableState(
+E                                    type=Param,
+E                                    value=ArgInfo(_aval=ShapedArray(float32[64,64]), donated=False)
+E                                  )
+E                                }
+E                              })
+E                         ),
+E                         EmptyState(),
+E                         ScaleByScheduleState(
+E                           count=ArgInfo(_aval=ShapedArray(int32[]), donated=False)
+E                         )
+E                       )
+E                     ),
+E                     'tx':
+E                     GradientTransformationExtraArgs(
+E                       init=<function chain.<locals>.init_fn>,
+E                       update=<function chain.<locals>.update_fn>
+E                     ),
+E                     'ema_decay': None,
+E                     'ema_params': None
+E                   }
+E                   Parameter annotations: (self: Any, step: Union[Int[Array, ''], Int[ndarray, ''], numpy.number, int], params: flax.nnx.statelib.State, model_def: flax.nnx.graph.GraphDef[openpi.models.model.BaseModel], opt_state: Union[jax.Array, numpy.ndarray, numpy.bool_, numpy.number, bool, int, float, complex, Iterable[ForwardRef('ArrayTree')], Mapping[Any, ForwardRef('ArrayTree')]], tx: optax._src.base.GradientTransformation, ema_decay: float | None, ema_params: flax.nnx.statelib.State | None) -> Any.
+E                   
+E                   --------------------
+E                   For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+
+/root/miniconda3/envs/spatialforcing-jax/lib/python3.11/site-packages/jaxtyping/_decorator.py:480: TypeCheckError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_pi0_check_c.py: 19 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_pi0_check_c.py: 362 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+contextflow/tests/test_pi0_check_c.py::test_step0_same_loss
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_pi0_check_c.py::test_step0_same_loss - jaxtypin...
+================== 1 failed, 4 passed, 391 warnings in 52.80s ==================

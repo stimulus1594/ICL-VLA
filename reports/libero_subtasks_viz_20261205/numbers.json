@@ -1,0 +1,6242 @@
+{
+ "generated_at_utc": "2026-12-05 12:14",
+ "sources": {
+  "labels": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/outputs/subtasks/libero_raw",
+  "raw_hdf5": "/high_perf_store3/users/fuhu/shared/datasets/libero_original_hdf5",
+  "task_order": "/high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/benchmark/libero_suite_task_map.py",
+  "roles": "pi0_check/GOAL.md lines 78 and 85"
+ },
+ "step_convention": "label step e = recorded state e; the frame showing it is obs[e-1] (obs[t] is recorded after action t)",
+ "selections": {
+  "anatomy": [
+   "libero_10",
+   0,
+   "demo_0"
+  ],
+  "heldout": [
+   [
+    "libero_spatial",
+    3,
+    "留出 S1"
+   ],
+   [
+    "libero_spatial",
+    8,
+    "留出 S2"
+   ],
+   [
+    "libero_object",
+    7,
+    "留出 O1"
+   ],
+   [
+    "libero_object",
+    5,
+    "留出 O2"
+   ]
+  ],
+  "heldout_demos": [
+   "demo_0",
+   "demo_1",
+   "demo_2",
+   "demo_3",
+   "demo_4",
+   "demo_5",
+   "demo_6",
+   "demo_7"
+  ],
+  "paths": [
+   [
+    "libero_spatial",
+    3
+   ],
+   [
+    "libero_object",
+    7
+   ],
+   [
+    "libero_10",
+    0
+   ],
+   [
+    "libero_10",
+    2
+   ]
+  ],
+  "keyframes": "demo_0 of every task"
+ },
+ "stats": {
+  "tasks": 130,
+  "demos": 6500,
+  "tasks_by_nseg": {
+   "libero_spatial": {
+    "1": 0,
+    "2": 10,
+    "3": 0,
+    "4": 0
+   },
+   "libero_object": {
+    "1": 0,
+    "2": 10,
+    "3": 0,
+    "4": 0
+   },
+   "libero_goal": {
+    "1": 3,
+    "2": 6,
+    "3": 1,
+    "4": 0
+   },
+   "libero_10": {
+    "1": 0,
+    "2": 1,
+    "3": 3,
+    "4": 6
+   },
+   "libero_90": {
+    "1": 12,
+    "2": 69,
+    "3": 7,
+    "4": 2
+   }
+  },
+  "tasks_by_nseg_total": {
+   "1": 15,
+   "2": 96,
+   "3": 11,
+   "4": 8
+  },
+  "demos_by_nseg": {
+   "1": 726,
+   "2": 4825,
+   "3": 549,
+   "4": 400
+  },
+  "subtasks_total": 13623,
+  "consistent_tasks": 122,
+  "consistent_by_suite": {
+   "libero_spatial": 10,
+   "libero_object": 10,
+   "libero_goal": 9,
+   "libero_10": 8,
+   "libero_90": 85
+  },
+  "deviating_demos": 61,
+  "T_seconds_by_suite": {
+   "libero_spatial": {
+    "n": 500,
+    "median": 6.2,
+    "p5": 4.598,
+    "p95": 8.255
+   },
+   "libero_object": {
+    "n": 500,
+    "median": 7.4,
+    "p5": 6.2,
+    "p95": 8.95
+   },
+   "libero_goal": {
+    "n": 500,
+    "median": 5.5,
+    "p5": 4.298,
+    "p95": 10.2
+   },
+   "libero_10": {
+    "n": 500,
+    "median": 13.15,
+    "p5": 9.348,
+    "p95": 20.51
+   },
+   "libero_90": {
+    "n": 4500,
+    "median": 7.05,
+    "p5": 4.45,
+    "p95": 11.8
+   }
+  },
+  "T_seconds_all": {
+   "n": 6500,
+   "median": 7.1,
+   "p5": 4.5,
+   "p95": 13.35
+  },
+  "duration_seconds_by_family": {
+   "grasp": {
+    "n": 6124,
+    "median": 3.1,
+    "p5": 2.2,
+    "p95": 6.2
+   },
+   "place": {
+    "n": 6200,
+    "median": 2.95,
+    "p5": 1.55,
+    "p95": 5.0
+   },
+   "articulation": {
+    "n": 1250,
+    "median": 4.35,
+    "p5": 2.573,
+    "p95": 8.75
+   },
+   "implicit": {
+    "n": 49,
+    "median": 2.85,
+    "p5": 2.65,
+    "p95": 3.28
+   }
+  },
+  "cv_within_task_by_family": {
+   "grasp": {
+    "n": 122,
+    "median": 0.197,
+    "p5": 0.102,
+    "p95": 0.333
+   },
+   "place": {
+    "n": 124,
+    "median": 0.177,
+    "p5": 0.081,
+    "p95": 0.325
+   },
+   "articulation": {
+    "n": 25,
+    "median": 0.136,
+    "p5": 0.084,
+    "p95": 0.242
+   },
+   "implicit": {
+    "n": 1,
+    "median": 0.071,
+    "p5": 0.071,
+    "p95": 0.071
+   }
+  },
+  "cv_within_task_total_length": {
+   "n": 130,
+   "median": 0.115,
+   "p5": 0.07,
+   "p95": 0.181
+  },
+  "unique_names": 106,
+  "unique_names_by_verb": {
+   "in": 37,
+   "on": 32,
+   "grasp": 26,
+   "open": 5,
+   "close": 4,
+   "turnoff": 1,
+   "turnon": 1
+  },
+  "shared_names_top": [
+   {
+    "name": "grasp akita_black_bowl_1",
+    "zh": "抓黑碗",
+    "tasks": 30,
+    "by_suite": {
+     "libero_spatial": 10,
+     "libero_goal": 4,
+     "libero_10": 1,
+     "libero_90": 15
+    }
+   },
+   {
+    "name": "on akita_black_bowl_1 plate_1",
+    "zh": "黑碗放到盘子上",
+    "tasks": 14,
+    "by_suite": {
+     "libero_spatial": 10,
+     "libero_goal": 1,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "grasp black_book_1",
+    "zh": "抓黑书",
+    "tasks": 12,
+    "by_suite": {
+     "libero_10": 1,
+     "libero_90": 11
+    }
+   },
+   {
+    "name": "grasp alphabet_soup_1",
+    "zh": "抓字母汤",
+    "tasks": 6,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_10": 2,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "grasp chocolate_pudding_1",
+    "zh": "抓布丁",
+    "tasks": 6,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_10": 1,
+     "libero_90": 4
+    }
+   },
+   {
+    "name": "grasp cream_cheese_1",
+    "zh": "抓奶油奶酪",
+    "tasks": 6,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_goal": 1,
+     "libero_10": 2,
+     "libero_90": 2
+    }
+   },
+   {
+    "name": "turnon flat_stove_1",
+    "zh": "打开炉子",
+    "tasks": 6,
+    "by_suite": {
+     "libero_goal": 1,
+     "libero_10": 1,
+     "libero_90": 4
+    }
+   },
+   {
+    "name": "close wooden_cabinet_1_top_region",
+    "zh": "关上上层抽屉",
+    "tasks": 5,
+    "by_suite": {
+     "libero_90": 5
+    }
+   },
+   {
+    "name": "grasp akita_black_bowl_2",
+    "zh": "抓黑碗2",
+    "tasks": 5,
+    "by_suite": {
+     "libero_90": 5
+    }
+   },
+   {
+    "name": "grasp butter_1",
+    "zh": "抓黄油",
+    "tasks": 5,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_10": 1,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "grasp chefmate_8_frypan_1",
+    "zh": "抓平底锅",
+    "tasks": 5,
+    "by_suite": {
+     "libero_90": 5
+    }
+   },
+   {
+    "name": "grasp porcelain_mug_1",
+    "zh": "抓白杯",
+    "tasks": 5,
+    "by_suite": {
+     "libero_10": 2,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "grasp tomato_sauce_1",
+    "zh": "抓番茄酱罐",
+    "tasks": 5,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_10": 1,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "grasp white_yellow_mug_1",
+    "zh": "抓黄白杯",
+    "tasks": 5,
+    "by_suite": {
+     "libero_10": 2,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "in alphabet_soup_1 basket_1_contain_region",
+    "zh": "字母汤放进篮子",
+    "tasks": 5,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_10": 2,
+     "libero_90": 2
+    }
+   },
+   {
+    "name": "grasp ketchup_1",
+    "zh": "抓番茄酱瓶",
+    "tasks": 4,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_90": 3
+    }
+   },
+   {
+    "name": "grasp moka_pot_1",
+    "zh": "抓摩卡壶",
+    "tasks": 4,
+    "by_suite": {
+     "libero_10": 2,
+     "libero_90": 2
+    }
+   },
+   {
+    "name": "grasp red_coffee_mug_1",
+    "zh": "抓红杯",
+    "tasks": 4,
+    "by_suite": {
+     "libero_90": 4
+    }
+   },
+   {
+    "name": "grasp wine_bottle_1",
+    "zh": "抓酒瓶",
+    "tasks": 4,
+    "by_suite": {
+     "libero_goal": 2,
+     "libero_90": 2
+    }
+   },
+   {
+    "name": "in cream_cheese_1 basket_1_contain_region",
+    "zh": "奶油奶酪放进篮子",
+    "tasks": 4,
+    "by_suite": {
+     "libero_object": 1,
+     "libero_10": 2,
+     "libero_90": 1
+    }
+   }
+  ],
+  "shared_names_in_2plus_tasks": 49,
+  "names_in_mode_sequences": 106
+ },
+ "tasks": [
+  {
+   "suite": "libero_spatial",
+   "idx": 0,
+   "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.85,
+    1.6
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.29,
+     4.0
+    ],
+    [
+     3.65,
+     5.56
+    ]
+   ],
+   "end_fraction_median": [
+    0.565,
+    0.88
+   ],
+   "tail_seconds_mean": 0.62,
+   "T_seconds_median": 4.75,
+   "T_seconds_min_max": [
+    3.75,
+    8.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 1,
+   "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "language": "pick up the black bowl next to the ramekin and place it on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.77,
+    2.42
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.1,
+     5.87
+    ],
+    [
+     5.15,
+     7.23
+    ]
+   ],
+   "end_fraction_median": [
+    0.529,
+    0.916
+   ],
+   "tail_seconds_mean": 0.52,
+   "T_seconds_median": 6.62,
+   "T_seconds_min_max": [
+    5.45,
+    9.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 2,
+   "task": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+   "language": "pick up the black bowl from table center and place it on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.81,
+    2.48
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.35,
+     3.87
+    ],
+    [
+     4.59,
+     6.16
+    ]
+   ],
+   "end_fraction_median": [
+    0.465,
+    0.902
+   ],
+   "tail_seconds_mean": 0.59,
+   "T_seconds_median": 5.85,
+   "T_seconds_min_max": [
+    4.65,
+    8.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 3,
+   "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "language": "pick up the black bowl on the cookie box and place it on the plate",
+   "role": "留出 S1",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.84,
+    1.67
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.55,
+     2.95
+    ],
+    [
+     4.0,
+     5.01
+    ]
+   ],
+   "end_fraction_median": [
+    0.564,
+    0.889
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 4.95,
+   "T_seconds_min_max": [
+    4.3,
+    8.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 4,
+   "task": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+   "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "role": "门槛 TS2",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.29,
+    3.61
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.79,
+     3.71
+    ],
+    [
+     6.14,
+     7.78
+    ]
+   ],
+   "end_fraction_median": [
+    0.428,
+    0.921
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 7.42,
+   "T_seconds_min_max": [
+    6.35,
+    9.5
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 5,
+   "task": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+   "language": "pick up the black bowl on the ramekin and place it on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.76,
+    2.46
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.15,
+     4.05
+    ],
+    [
+     4.34,
+     6.17
+    ]
+   ],
+   "end_fraction_median": [
+    0.45,
+    0.899
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 5.75,
+   "T_seconds_min_max": [
+    4.3,
+    7.7
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 6,
+   "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "language": "pick up the black bowl next to the cookie box and place it on the plate",
+   "role": "门槛 TS1",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.41,
+    2.35
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.9,
+     4.3
+    ],
+    [
+     4.99,
+     6.53
+    ]
+   ],
+   "end_fraction_median": [
+    0.523,
+    0.911
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 6.2,
+   "T_seconds_min_max": [
+    5.3,
+    7.95
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 7,
+   "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "language": "pick up the black bowl on the stove and place it on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.1,
+    3.43
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.4,
+     4.33
+    ],
+    [
+     5.7,
+     7.71
+    ]
+   ],
+   "end_fraction_median": [
+    0.408,
+    0.917
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 6.88,
+   "T_seconds_min_max": [
+    6.0,
+    9.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 8,
+   "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "language": "pick up the black bowl next to the plate and place it on the plate",
+   "role": "留出 S2",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.5,
+    1.93
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.9,
+     4.05
+    ],
+    [
+     4.58,
+     6.56
+    ]
+   ],
+   "end_fraction_median": [
+    0.582,
+    0.907
+   ],
+   "tail_seconds_mean": 0.53,
+   "T_seconds_median": 5.72,
+   "T_seconds_min_max": [
+    4.75,
+    8.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_spatial",
+   "idx": 9,
+   "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.18,
+    3.13
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     3.37
+    ],
+    [
+     5.65,
+     6.71
+    ]
+   ],
+   "end_fraction_median": [
+    0.44,
+    0.917
+   ],
+   "tail_seconds_mean": 0.57,
+   "T_seconds_median": 6.8,
+   "T_seconds_min_max": [
+    5.85,
+    9.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 0,
+   "task": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+   "language": "pick up the alphabet soup and place it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp alphabet_soup_1",
+    "in alphabet_soup_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓字母汤",
+    "字母汤放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.0,
+    4.26
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     4.07
+    ],
+    [
+     6.59,
+     8.31
+    ]
+   ],
+   "end_fraction_median": [
+    0.368,
+    0.928
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.65,
+   "T_seconds_min_max": [
+    6.8,
+    9.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 1,
+   "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "language": "pick up the cream cheese and place it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp cream_cheese_1",
+    "in cream_cheese_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓奶油奶酪",
+    "奶油奶酪放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.28,
+    3.36
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     4.5
+    ],
+    [
+     5.75,
+     8.01
+    ]
+   ],
+   "end_fraction_median": [
+    0.432,
+    0.921
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.97,
+   "T_seconds_min_max": [
+    5.95,
+    9.35
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 2,
+   "task": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+   "language": "pick up the salad dressing and place it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp salad_dressing_1",
+    "in salad_dressing_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓沙拉酱",
+    "沙拉酱放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.88,
+    3.2
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.45,
+     3.48
+    ],
+    [
+     5.45,
+     6.93
+    ]
+   ],
+   "end_fraction_median": [
+    0.42,
+    0.914
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.4,
+   "T_seconds_min_max": [
+    5.75,
+    10.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 3,
+   "task": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "language": "pick up the bbq sauce and place it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp bbq_sauce_1",
+    "in bbq_sauce_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓烧烤酱",
+    "烧烤酱放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.5,
+    3.29
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.65,
+     4.91
+    ],
+    [
+     5.84,
+     8.15
+    ]
+   ],
+   "end_fraction_median": [
+    0.448,
+    0.919
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.95,
+   "T_seconds_min_max": [
+    6.15,
+    11.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 4,
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket",
+   "language": "pick up the ketchup and place it in the basket",
+   "role": "门槛 TO2",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp ketchup_1",
+    "in ketchup_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱瓶",
+    "番茄酱瓶放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.64,
+    3.86
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.85,
+     4.45
+    ],
+    [
+     6.5,
+     9.5
+    ]
+   ],
+   "end_fraction_median": [
+    0.432,
+    0.927
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.58,
+   "T_seconds_min_max": [
+    6.75,
+    12.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 5,
+   "task": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+   "language": "pick up the tomato sauce and place it in the basket",
+   "role": "留出 O2",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp tomato_sauce_1",
+    "in tomato_sauce_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱罐",
+    "番茄酱罐放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.5,
+    3.31
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.8,
+     4.8
+    ],
+    [
+     6.0,
+     8.26
+    ]
+   ],
+   "end_fraction_median": [
+    0.451,
+    0.922
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.05,
+   "T_seconds_min_max": [
+    6.3,
+    9.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 6,
+   "task": "pick_up_the_butter_and_place_it_in_the_basket",
+   "language": "pick up the butter and place it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp butter_1",
+    "in butter_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓黄油",
+    "黄油放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.93,
+    4.37
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.55,
+     3.25
+    ],
+    [
+     6.75,
+     8.01
+    ]
+   ],
+   "end_fraction_median": [
+    0.368,
+    0.929
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 7.7,
+   "T_seconds_min_max": [
+    7.2,
+    10.35
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 7,
+   "task": "pick_up_the_milk_and_place_it_in_the_basket",
+   "language": "pick up the milk and place it in the basket",
+   "role": "留出 O1",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp milk_1",
+    "in milk_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓牛奶",
+    "牛奶放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.75,
+    3.98
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.4,
+     3.06
+    ],
+    [
+     5.95,
+     7.88
+    ]
+   ],
+   "end_fraction_median": [
+    0.376,
+    0.922
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.05,
+   "T_seconds_min_max": [
+    6.3,
+    9.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 8,
+   "task": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "language": "pick up the chocolate pudding and place it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chocolate_pudding_1",
+    "in chocolate_pudding_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓布丁",
+    "布丁放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.02,
+    4.41
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.7,
+     3.25
+    ],
+    [
+     6.9,
+     7.9
+    ]
+   ],
+   "end_fraction_median": [
+    0.375,
+    0.93
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.9,
+   "T_seconds_min_max": [
+    7.25,
+    11.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_object",
+   "idx": 9,
+   "task": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+   "language": "pick up the orange juice and place it in the basket",
+   "role": "门槛 TO1",
+   "n_subtasks": 2,
+   "mode": [
+    "grasp orange_juice_1",
+    "in orange_juice_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓橙汁",
+    "橙汁放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.8,
+    3.61
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.45,
+     3.01
+    ],
+    [
+     5.54,
+     7.67
+    ]
+   ],
+   "end_fraction_median": [
+    0.408,
+    0.916
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.65,
+   "T_seconds_min_max": [
+    5.7,
+    12.7
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 0,
+   "task": "open_the_middle_drawer_of_the_cabinet",
+   "language": "open the middle drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "open wooden_cabinet_1_middle_region"
+   ],
+   "mode_zh": [
+    "打开中层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    6.48
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.75,
+     7.49
+    ]
+   ],
+   "end_fraction_median": [
+    0.919
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.83,
+   "T_seconds_min_max": [
+    5.8,
+    9.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 1,
+   "task": "put_the_bowl_on_the_stove",
+   "language": "put the bowl on the stove",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.68,
+    1.83
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.4,
+     2.96
+    ],
+    [
+     4.04,
+     5.15
+    ]
+   ],
+   "end_fraction_median": [
+    0.529,
+    0.888
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 5.0,
+   "T_seconds_min_max": [
+    4.5,
+    6.15
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 2,
+   "task": "put_the_wine_bottle_on_top_of_the_cabinet",
+   "language": "put the wine bottle on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp wine_bottle_1",
+    "on wine_bottle_1 wooden_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "抓酒瓶",
+    "酒瓶放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.33,
+    2.52
+   ],
+   "end_seconds_p10_p90": [
+    [
+     1.9,
+     2.9
+    ],
+    [
+     4.05,
+     5.85
+    ]
+   ],
+   "end_fraction_median": [
+    0.434,
+    0.894
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 5.22,
+   "T_seconds_min_max": [
+    4.35,
+    7.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 3,
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "language": "open the top drawer and put the bowl inside",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "open wooden_cabinet_1_top_region",
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "打开上层抽屉",
+    "抓黑碗",
+    "黑碗放进上层抽屉"
+   ],
+   "consistent": "49/50",
+   "tie": false,
+   "variants": 2,
+   "mean_seconds": [
+    2.93,
+    4.09,
+    2.64
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.65,
+     3.2
+    ],
+    [
+     6.0,
+     9.34
+    ],
+    [
+     8.33,
+     11.91
+    ]
+   ],
+   "end_fraction_median": [
+    0.301,
+    0.681,
+    0.944
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.93,
+   "T_seconds_min_max": [
+    8.5,
+    14.95
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 4,
+   "task": "put_the_bowl_on_top_of_the_cabinet",
+   "language": "put the bowl on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 wooden_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.34,
+    2.23
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.0,
+     2.51
+    ],
+    [
+     4.0,
+     5.08
+    ]
+   ],
+   "end_fraction_median": [
+    0.45,
+    0.888
+   ],
+   "tail_seconds_mean": 0.53,
+   "T_seconds_median": 4.95,
+   "T_seconds_min_max": [
+    4.3,
+    7.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 5,
+   "task": "push_the_plate_to_the_front_of_the_stove",
+   "language": "push the plate to the front of the stove",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "on plate_1 main_table_stove_front_region"
+   ],
+   "mode_zh": [
+    "盘子放到炉子前方"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    7.09
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.75,
+     9.13
+    ]
+   ],
+   "end_fraction_median": [
+    0.924
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.28,
+   "T_seconds_min_max": [
+    5.75,
+    11.0
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 6,
+   "task": "put_the_cream_cheese_in_the_bowl",
+   "language": "put the cream cheese in the bowl",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp cream_cheese_1",
+    "on cream_cheese_1 akita_black_bowl_1"
+   ],
+   "mode_zh": [
+    "抓奶油奶酪",
+    "奶油奶酪放到黑碗上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.74,
+    2.07
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.2,
+     3.93
+    ],
+    [
+     4.14,
+     6.21
+    ]
+   ],
+   "end_fraction_median": [
+    0.495,
+    0.894
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 5.2,
+   "T_seconds_min_max": [
+    4.25,
+    8.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 7,
+   "task": "turn_on_the_stove",
+   "language": "turn on the stove",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "turnon flat_stove_1"
+   ],
+   "mode_zh": [
+    "打开炉子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.91
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.4,
+     4.25
+    ]
+   ],
+   "end_fraction_median": [
+    0.877
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 4.47,
+   "T_seconds_min_max": [
+    3.75,
+    5.95
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 8,
+   "task": "put_the_bowl_on_the_plate",
+   "language": "put the bowl on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.56,
+    1.57
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.25,
+     2.95
+    ],
+    [
+     3.6,
+     4.71
+    ]
+   ],
+   "end_fraction_median": [
+    0.556,
+    0.884
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 4.6,
+   "T_seconds_min_max": [
+    3.95,
+    6.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_goal",
+   "idx": 9,
+   "task": "put_the_wine_bottle_on_the_rack",
+   "language": "put the wine bottle on the rack",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp wine_bottle_1",
+    "on wine_bottle_1 wine_rack_1_top_region"
+   ],
+   "mode_zh": [
+    "抓酒瓶",
+    "酒瓶放到酒架上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.64,
+    3.61
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.85,
+     5.6
+    ],
+    [
+     6.99,
+     9.52
+    ]
+   ],
+   "end_fraction_median": [
+    0.519,
+    0.934
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 8.47,
+   "T_seconds_min_max": [
+    6.9,
+    17.35
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 0,
+   "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+   "language": "put both the alphabet soup and the tomato sauce in the basket",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp alphabet_soup_1",
+    "in alphabet_soup_1 basket_1_contain_region",
+    "grasp tomato_sauce_1",
+    "in tomato_sauce_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓字母汤",
+    "字母汤放进篮子",
+    "抓番茄酱罐",
+    "番茄酱罐放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.56,
+    4.0,
+    3.71,
+    2.88
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.45,
+     5.34
+    ],
+    [
+     6.22,
+     10.04
+    ],
+    [
+     9.45,
+     13.82
+    ],
+    [
+     12.2,
+     16.61
+    ]
+   ],
+   "end_fraction_median": [
+    0.222,
+    0.51,
+    0.76,
+    0.961
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 14.28,
+   "T_seconds_min_max": [
+    11.5,
+    19.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 1,
+   "task": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+   "language": "put both the cream cheese box and the butter in the basket",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp cream_cheese_1",
+    "in cream_cheese_1 basket_1_contain_region",
+    "grasp butter_1",
+    "in butter_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓奶油奶酪",
+    "奶油奶酪放进篮子",
+    "抓黄油",
+    "黄油放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.03,
+    3.78,
+    3.06,
+    2.6
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     3.4
+    ],
+    [
+     6.25,
+     7.16
+    ],
+    [
+     8.95,
+     11.37
+    ],
+    [
+     11.64,
+     13.67
+    ]
+   ],
+   "end_fraction_median": [
+    0.235,
+    0.528,
+    0.76,
+    0.957
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 12.75,
+   "T_seconds_min_max": [
+    11.7,
+    16.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 2,
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+   "language": "turn on the stove and put the moka pot on it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "turnon flat_stove_1",
+    "grasp moka_pot_1",
+    "on moka_pot_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "打开炉子",
+    "抓摩卡壶",
+    "摩卡壶放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.39,
+    5.89,
+    2.47
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.8,
+     5.11
+    ],
+    [
+     8.95,
+     11.54
+    ],
+    [
+     11.15,
+     14.76
+    ]
+   ],
+   "end_fraction_median": [
+    0.329,
+    0.776,
+    0.958
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 13.12,
+   "T_seconds_min_max": [
+    10.95,
+    17.0
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 3,
+   "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+   "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+    "close white_cabinet_1_bottom_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放进下层抽屉",
+    "关上下层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.68,
+    2.67,
+    4.53
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.19,
+     5.3
+    ],
+    [
+     6.64,
+     7.97
+    ],
+    [
+     10.78,
+     13.67
+    ]
+   ],
+   "end_fraction_median": [
+    0.38,
+    0.599,
+    0.955
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 12.28,
+   "T_seconds_min_max": [
+    9.95,
+    15.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 4,
+   "task": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+   "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp porcelain_mug_1",
+    "on porcelain_mug_1 plate_1",
+    "grasp white_yellow_mug_1",
+    "on white_yellow_mug_1 plate_2"
+   ],
+   "mode_zh": [
+    "抓白杯",
+    "白杯放到盘子上",
+    "抓黄白杯",
+    "黄白杯放到盘子2上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.89,
+    2.73,
+    4.46,
+    2.26
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     3.21
+    ],
+    [
+     4.7,
+     6.5
+    ],
+    [
+     8.9,
+     11.29
+    ],
+    [
+     11.1,
+     13.77
+    ]
+   ],
+   "end_fraction_median": [
+    0.219,
+    0.447,
+    0.787,
+    0.958
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 12.9,
+   "T_seconds_min_max": [
+    10.8,
+    16.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 5,
+   "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the back compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_back_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒后格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.37,
+    5.55
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.74,
+     4.0
+    ],
+    [
+     7.8,
+     10.29
+    ]
+   ],
+   "end_fraction_median": [
+    0.37,
+    0.94
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.32,
+   "T_seconds_min_max": [
+    7.5,
+    12.95
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 6,
+   "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp porcelain_mug_1",
+    "on porcelain_mug_1 plate_1",
+    "grasp chocolate_pudding_1",
+    "on chocolate_pudding_1 living_room_table_plate_right_region"
+   ],
+   "mode_zh": [
+    "抓白杯",
+    "白杯放到盘子上",
+    "抓布丁",
+    "布丁放到盘子右边"
+   ],
+   "consistent": "44/50",
+   "tie": false,
+   "variants": 3,
+   "mean_seconds": [
+    2.98,
+    3.43,
+    3.89,
+    1.74
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.45,
+     3.49
+    ],
+    [
+     5.51,
+     7.7
+    ],
+    [
+     8.74,
+     12.2
+    ],
+    [
+     10.24,
+     14.01
+    ]
+   ],
+   "end_fraction_median": [
+    0.234,
+    0.52,
+    0.829,
+    0.955
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 12.45,
+   "T_seconds_min_max": [
+    10.15,
+    17.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 7,
+   "task": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+   "language": "put both the alphabet soup and the cream cheese box in the basket",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp alphabet_soup_1",
+    "in alphabet_soup_1 basket_1_contain_region",
+    "grasp cream_cheese_1",
+    "in cream_cheese_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓字母汤",
+    "字母汤放进篮子",
+    "抓奶油奶酪",
+    "奶油奶酪放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.29,
+    3.24,
+    3.45,
+    2.93
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     4.25
+    ],
+    [
+     5.59,
+     7.66
+    ],
+    [
+     8.86,
+     11.16
+    ],
+    [
+     11.44,
+     14.57
+    ]
+   ],
+   "end_fraction_median": [
+    0.24,
+    0.49,
+    0.745,
+    0.959
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 13.4,
+   "T_seconds_min_max": [
+    10.95,
+    16.7
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 8,
+   "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+   "language": "put both moka pots on the stove",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp moka_pot_2",
+    "on moka_pot_2 flat_stove_1_cook_region",
+    "grasp moka_pot_1",
+    "on moka_pot_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "抓摩卡壶2",
+    "摩卡壶2放到炉面上",
+    "抓摩卡壶",
+    "摩卡壶放到炉面上"
+   ],
+   "consistent": "48/50",
+   "tie": false,
+   "variants": 3,
+   "mean_seconds": [
+    6.17,
+    3.2,
+    6.9,
+    3.93
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.3,
+     7.52
+    ],
+    [
+     8.13,
+     11.0
+    ],
+    [
+     14.29,
+     18.6
+    ],
+    [
+     17.84,
+     22.52
+    ]
+   ],
+   "end_fraction_median": [
+    0.291,
+    0.454,
+    0.787,
+    0.973
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 20.43,
+   "T_seconds_min_max": [
+    17.05,
+    25.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_10",
+   "idx": 9,
+   "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+   "language": "put the yellow and white mug in the microwave and close it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "grasp white_yellow_mug_1",
+    "in white_yellow_mug_1 microwave_1_heating_region",
+    "close microwave_1"
+   ],
+   "mode_zh": [
+    "抓黄白杯",
+    "黄白杯放进微波炉里",
+    "关上微波炉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.39,
+    2.87,
+    6.43
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.34,
+     6.8
+    ],
+    [
+     6.63,
+     10.46
+    ],
+    [
+     12.19,
+     17.7
+    ]
+   ],
+   "end_fraction_median": [
+    0.352,
+    0.542,
+    0.963
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 15.03,
+   "T_seconds_min_max": [
+    11.2,
+    22.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 0,
+   "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+   "language": "close the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "close wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "关上上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.28
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.95,
+     3.7
+    ]
+   ],
+   "end_fraction_median": [
+    0.855
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 3.8,
+   "T_seconds_min_max": [
+    3.2,
+    4.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 1,
+   "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+   "language": "close the top drawer of the cabinet and put the black bowl on top of it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "close wooden_cabinet_1_top_region",
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 wooden_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "关上上层抽屉",
+    "抓黑碗",
+    "黑碗放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.45,
+    3.78,
+    2.9
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.99,
+     4.1
+    ],
+    [
+     6.19,
+     8.76
+    ],
+    [
+     8.88,
+     11.29
+    ]
+   ],
+   "end_fraction_median": [
+    0.326,
+    0.671,
+    0.948
+   ],
+   "tail_seconds_mean": 0.53,
+   "T_seconds_median": 10.4,
+   "T_seconds_min_max": [
+    8.95,
+    16.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 2,
+   "task": "KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+   "language": "put the black bowl in the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放进上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.84,
+    2.81
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.54,
+     3.22
+    ],
+    [
+     5.09,
+     6.31
+    ]
+   ],
+   "end_fraction_median": [
+    0.461,
+    0.909
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.05,
+   "T_seconds_min_max": [
+    5.15,
+    8.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 3,
+   "task": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "language": "put the butter at the back in the top drawer of the cabinet and close it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "grasp butter_2",
+    "in butter_2 wooden_cabinet_1_top_region",
+    "close wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "抓黄油2",
+    "黄油2放进上层抽屉",
+    "关上上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.09,
+    3.06,
+    2.74
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.75,
+     3.45
+    ],
+    [
+     5.65,
+     6.65
+    ],
+    [
+     8.23,
+     9.65
+    ]
+   ],
+   "end_fraction_median": [
+    0.33,
+    0.657,
+    0.941
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.3,
+   "T_seconds_min_max": [
+    8.45,
+    10.6
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 4,
+   "task": "KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "language": "put the butter at the front in the top drawer of the cabinet and close it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "grasp butter_1",
+    "in butter_1 wooden_cabinet_1_top_region",
+    "close wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "抓黄油",
+    "黄油放进上层抽屉",
+    "关上上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.97,
+    2.79,
+    2.76
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.45,
+     3.38
+    ],
+    [
+     5.0,
+     6.41
+    ],
+    [
+     7.79,
+     10.06
+    ]
+   ],
+   "end_fraction_median": [
+    0.328,
+    0.636,
+    0.938
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.8,
+   "T_seconds_min_max": [
+    7.95,
+    12.05
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 5,
+   "task": "KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "language": "put the chocolate pudding in the top drawer of the cabinet and close it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "grasp chocolate_pudding_1",
+    "in chocolate_pudding_1 wooden_cabinet_1_top_region",
+    "close wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "抓布丁",
+    "布丁放进上层抽屉",
+    "关上上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.97,
+    2.78,
+    2.66
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.55,
+     3.25
+    ],
+    [
+     5.25,
+     6.22
+    ],
+    [
+     7.74,
+     8.96
+    ]
+   ],
+   "end_fraction_median": [
+    0.326,
+    0.642,
+    0.939
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.97,
+   "T_seconds_min_max": [
+    8.0,
+    10.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 6,
+   "task": "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+   "language": "open the bottom drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "open wooden_cabinet_1_bottom_region"
+   ],
+   "mode_zh": [
+    "打开下层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    6.61
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.65,
+     7.76
+    ]
+   ],
+   "end_fraction_median": [
+    0.921
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.92,
+   "T_seconds_min_max": [
+    5.85,
+    10.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 7,
+   "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
+   "language": "open the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "open wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "打开上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.19
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.3,
+     5.49
+    ]
+   ],
+   "end_fraction_median": [
+    0.876
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 4.45,
+   "T_seconds_min_max": [
+    3.35,
+    8.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 8,
+   "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+   "language": "open the top drawer of the cabinet and put the bowl in it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "open wooden_cabinet_1_top_region",
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "打开上层抽屉",
+    "抓黑碗",
+    "黑碗放进上层抽屉"
+   ],
+   "consistent": "44/50",
+   "tie": false,
+   "variants": 2,
+   "mean_seconds": [
+    3.92,
+    2.92,
+    2.54
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.45,
+     4.51
+    ],
+    [
+     6.06,
+     7.8
+    ],
+    [
+     8.58,
+     10.3
+    ]
+   ],
+   "end_fraction_median": [
+    0.391,
+    0.687,
+    0.944
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.78,
+   "T_seconds_min_max": [
+    8.4,
+    12.6
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 9,
+   "task": "KITCHEN_SCENE1_put_the_black_bowl_on_the_plate",
+   "language": "put the black bowl on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.17,
+    2.89
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.79,
+     3.41
+    ],
+    [
+     5.44,
+     6.8
+    ]
+   ],
+   "end_fraction_median": [
+    0.473,
+    0.913
+   ],
+   "tail_seconds_mean": 0.57,
+   "T_seconds_median": 6.45,
+   "T_seconds_min_max": [
+    5.75,
+    10.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 10,
+   "task": "KITCHEN_SCENE1_put_the_black_bowl_on_top_of_the_cabinet",
+   "language": "put the black bowl on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 wooden_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.28,
+    3.01
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.75,
+     3.75
+    ],
+    [
+     5.39,
+     7.28
+    ]
+   ],
+   "end_fraction_median": [
+    0.474,
+    0.921
+   ],
+   "tail_seconds_mean": 0.52,
+   "T_seconds_median": 6.75,
+   "T_seconds_min_max": [
+    5.4,
+    8.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 11,
+   "task": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+   "language": "open the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "open wooden_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "打开上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.21
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.8,
+     3.65
+    ]
+   ],
+   "end_fraction_median": [
+    0.851
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 3.7,
+   "T_seconds_min_max": [
+    3.2,
+    4.9
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 12,
+   "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+   "language": "put the black bowl at the back on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_3",
+    "on akita_black_bowl_3 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗3",
+    "黑碗3放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.68,
+    2.3
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.25,
+     3.04
+    ],
+    [
+     4.3,
+     5.96
+    ]
+   ],
+   "end_fraction_median": [
+    0.47,
+    0.898
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 5.38,
+   "T_seconds_min_max": [
+    4.15,
+    8.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 13,
+   "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+   "language": "put the black bowl at the front on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.01,
+    2.32
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.35,
+     5.4
+    ],
+    [
+     5.54,
+     6.99
+    ]
+   ],
+   "end_fraction_median": [
+    0.562,
+    0.917
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 6.8,
+   "T_seconds_min_max": [
+    5.4,
+    9.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 14,
+   "task": "KITCHEN_SCENE2_put_the_middle_black_bowl_on_the_plate",
+   "language": "put the middle black bowl on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_2",
+    "on akita_black_bowl_2 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗2",
+    "黑碗2放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.9,
+    1.94
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     3.15
+    ],
+    [
+     4.34,
+     5.3
+    ]
+   ],
+   "end_fraction_median": [
+    0.54,
+    0.896
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 5.33,
+   "T_seconds_min_max": [
+    4.6,
+    8.25
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 15,
+   "task": "KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet",
+   "language": "put the middle black bowl on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_2",
+    "on akita_black_bowl_2 wooden_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "抓黑碗2",
+    "黑碗2放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.1,
+    3.19
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.7,
+     3.5
+    ],
+    [
+     5.7,
+     6.93
+    ]
+   ],
+   "end_fraction_median": [
+    0.452,
+    0.92
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 6.78,
+   "T_seconds_min_max": [
+    6.1,
+    8.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 16,
+   "task": "KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle",
+   "language": "stack the black bowl at the front on the black bowl in the middle",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 akita_black_bowl_2"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到黑碗2上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.43,
+    2.4
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.0,
+     3.77
+    ],
+    [
+     5.14,
+     6.6
+    ]
+   ],
+   "end_fraction_median": [
+    0.531,
+    0.909
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 6.3,
+   "T_seconds_min_max": [
+    5.15,
+    9.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 17,
+   "task": "KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+   "language": "stack the middle black bowl on the back black bowl",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_2",
+    "on akita_black_bowl_2 akita_black_bowl_3"
+   ],
+   "mode_zh": [
+    "抓黑碗2",
+    "黑碗2放到黑碗3上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.76,
+    2.41
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     3.17
+    ],
+    [
+     4.4,
+     5.82
+    ]
+   ],
+   "end_fraction_median": [
+    0.472,
+    0.902
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.8,
+   "T_seconds_min_max": [
+    4.5,
+    7.15
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 18,
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "language": "put the frying pan on the stove",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chefmate_8_frypan_1",
+    "on chefmate_8_frypan_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "抓平底锅",
+    "平底锅放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.61,
+    3.82
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.7,
+     6.5
+    ],
+    [
+     8.3,
+     10.58
+    ]
+   ],
+   "end_fraction_median": [
+    0.552,
+    0.945
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.78,
+   "T_seconds_min_max": [
+    8.2,
+    14.05
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 19,
+   "task": "KITCHEN_SCENE3_put_the_moka_pot_on_the_stove",
+   "language": "put the moka pot on the stove",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp moka_pot_1",
+    "on moka_pot_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "抓摩卡壶",
+    "摩卡壶放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.18,
+    1.84
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.49,
+     5.85
+    ],
+    [
+     6.25,
+     7.66
+    ]
+   ],
+   "end_fraction_median": [
+    0.683,
+    0.926
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.42,
+   "T_seconds_min_max": [
+    6.3,
+    10.9
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 20,
+   "task": "KITCHEN_SCENE3_turn_on_the_stove",
+   "language": "turn on the stove",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "turnon flat_stove_1"
+   ],
+   "mode_zh": [
+    "打开炉子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.09
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.55,
+     4.45
+    ]
+   ],
+   "end_fraction_median": [
+    0.882
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 4.67,
+   "T_seconds_min_max": [
+    4.0,
+    5.25
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 21,
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "language": "turn on the stove and put the frying pan on it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "turnon flat_stove_1",
+    "grasp chefmate_8_frypan_1",
+    "on chefmate_8_frypan_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "打开炉子",
+    "抓平底锅",
+    "平底锅放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.32,
+    5.51,
+    3.64
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.84,
+     4.8
+    ],
+    [
+     8.85,
+     10.7
+    ],
+    [
+     12.24,
+     14.77
+    ]
+   ],
+   "end_fraction_median": [
+    0.311,
+    0.702,
+    0.96
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 13.82,
+   "T_seconds_min_max": [
+    11.95,
+    16.75
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 22,
+   "task": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+   "language": "close the bottom drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "close white_cabinet_1_bottom_region"
+   ],
+   "mode_zh": [
+    "关上下层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.28
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.5,
+     6.25
+    ]
+   ],
+   "end_fraction_median": [
+    0.904
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.75,
+   "T_seconds_min_max": [
+    4.35,
+    7.5
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 23,
+   "task": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer",
+   "language": "close the bottom drawer of the cabinet and open the top drawer",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "close white_cabinet_1_bottom_region",
+    "open white_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "关上下层抽屉",
+    "打开上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.61,
+    5.62
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.64,
+     6.66
+    ],
+    [
+     9.1,
+     13.71
+    ]
+   ],
+   "end_fraction_median": [
+    0.481,
+    0.953
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 11.68,
+   "T_seconds_min_max": [
+    9.1,
+    17.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 24,
+   "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+   "language": "put the black bowl in the bottom drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 white_cabinet_1_bottom_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放进下层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.06,
+    2.03
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.45,
+     4.98
+    ],
+    [
+     5.4,
+     7.44
+    ]
+   ],
+   "end_fraction_median": [
+    0.606,
+    0.913
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.35,
+   "T_seconds_min_max": [
+    5.35,
+    8.7
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 25,
+   "task": "KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+   "language": "put the black bowl on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 white_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.14,
+    3.21
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.7,
+     4.66
+    ],
+    [
+     6.59,
+     8.11
+    ]
+   ],
+   "end_fraction_median": [
+    0.524,
+    0.931
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.9,
+   "T_seconds_min_max": [
+    6.8,
+    9.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 26,
+   "task": "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+   "language": "put the wine bottle in the bottom drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp wine_bottle_1",
+    "in wine_bottle_1 white_cabinet_1_bottom_region"
+   ],
+   "mode_zh": [
+    "抓酒瓶",
+    "酒瓶放进下层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.2,
+    2.62
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.54,
+     4.92
+    ],
+    [
+     5.0,
+     7.62
+    ]
+   ],
+   "end_fraction_median": [
+    0.477,
+    0.907
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.9,
+   "T_seconds_min_max": [
+    5.2,
+    11.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 27,
+   "task": "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+   "language": "put the wine bottle on the wine rack",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp wine_bottle_1",
+    "on wine_bottle_1 wine_rack_1_top_region"
+   ],
+   "mode_zh": [
+    "抓酒瓶",
+    "酒瓶放到酒架上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    7.18,
+    4.38
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.5,
+     8.53
+    ],
+    [
+     9.24,
+     14.28
+    ]
+   ],
+   "end_fraction_median": [
+    0.581,
+    0.95
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 11.57,
+   "T_seconds_min_max": [
+    9.15,
+    18.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 28,
+   "task": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+   "language": "close the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "close white_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "关上上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.21
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.75,
+     3.8
+    ]
+   ],
+   "end_fraction_median": [
+    0.85
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 3.67,
+   "T_seconds_min_max": [
+    2.9,
+    5.5
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 29,
+   "task": "KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+   "language": "put the black bowl in the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 white_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放进上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.09,
+    2.46
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.8,
+     3.45
+    ],
+    [
+     5.15,
+     6.05
+    ]
+   ],
+   "end_fraction_median": [
+    0.5,
+    0.909
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.05,
+   "T_seconds_min_max": [
+    5.4,
+    8.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 30,
+   "task": "KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+   "language": "put the black bowl on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.37,
+    2.74
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.9,
+     3.71
+    ],
+    [
+     5.2,
+     6.8
+    ]
+   ],
+   "end_fraction_median": [
+    0.5,
+    0.918
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.7,
+   "T_seconds_min_max": [
+    5.5,
+    8.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 31,
+   "task": "KITCHEN_SCENE5_put_the_black_bowl_on_top_of_the_cabinet",
+   "language": "put the black bowl on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 white_cabinet_1_top_side"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到柜子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.59,
+    3.44
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.15,
+     3.85
+    ],
+    [
+     6.5,
+     7.45
+    ]
+   ],
+   "end_fraction_median": [
+    0.466,
+    0.927
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 7.4,
+   "T_seconds_min_max": [
+    6.55,
+    11.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 32,
+   "task": "KITCHEN_SCENE5_put_the_ketchup_in_the_top_drawer_of_the_cabinet",
+   "language": "put the ketchup in the top drawer of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp ketchup_1",
+    "in ketchup_1 white_cabinet_1_top_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱瓶",
+    "番茄酱瓶放进上层抽屉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.45,
+    4.54
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.35,
+     6.5
+    ],
+    [
+     8.58,
+     11.56
+    ]
+   ],
+   "end_fraction_median": [
+    0.502,
+    0.947
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 10.38,
+   "T_seconds_min_max": [
+    8.35,
+    13.75
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 33,
+   "task": "KITCHEN_SCENE6_close_the_microwave",
+   "language": "close the microwave",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "close microwave_1"
+   ],
+   "mode_zh": [
+    "关上微波炉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    9.61
+   ],
+   "end_seconds_p10_p90": [
+    [
+     8.0,
+     11.78
+    ]
+   ],
+   "end_fraction_median": [
+    0.944
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.82,
+   "T_seconds_min_max": [
+    7.75,
+    14.75
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 34,
+   "task": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+   "language": "put the yellow and white mug to the front of the white mug",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp white_yellow_mug_1",
+    "on white_yellow_mug_1 kitchen_table_porcelain_mug_front_region"
+   ],
+   "mode_zh": [
+    "抓黄白杯",
+    "黄白杯放到白杯前面"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.39,
+    2.34
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.74,
+     4.16
+    ],
+    [
+     4.8,
+     7.27
+    ]
+   ],
+   "end_fraction_median": [
+    0.533,
+    0.908
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.03,
+   "T_seconds_min_max": [
+    5.05,
+    9.6
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 35,
+   "task": "KITCHEN_SCENE7_open_the_microwave",
+   "language": "open the microwave",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "open microwave_1"
+   ],
+   "mode_zh": [
+    "打开微波炉"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    6.86
+   ],
+   "end_seconds_p10_p90": [
+    [
+     6.25,
+     7.55
+    ]
+   ],
+   "end_fraction_median": [
+    0.926
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.45,
+   "T_seconds_min_max": [
+    5.1,
+    8.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 36,
+   "task": "KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+   "language": "put the white bowl on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp white_bowl_1",
+    "on white_bowl_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓白碗",
+    "白碗放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.96,
+    4.18
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.04,
+     6.13
+    ],
+    [
+     7.93,
+     10.82
+    ]
+   ],
+   "end_fraction_median": [
+    0.503,
+    0.944
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 9.38,
+   "T_seconds_min_max": [
+    7.1,
+    13.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 37,
+   "task": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+   "language": "put the white bowl to the right of the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp white_bowl_1",
+    "on white_bowl_1 kitchen_table_plate_right_region"
+   ],
+   "mode_zh": [
+    "抓白碗",
+    "白碗放到盘子右边"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.97,
+    2.42
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.15,
+     5.55
+    ],
+    [
+     5.35,
+     8.27
+    ]
+   ],
+   "end_fraction_median": [
+    0.559,
+    0.916
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.58,
+   "T_seconds_min_max": [
+    5.6,
+    11.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 38,
+   "task": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+   "language": "put the right moka pot on the stove",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp moka_pot_1",
+    "on moka_pot_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "抓摩卡壶",
+    "摩卡壶放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    6.47,
+    3.56
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.6,
+     7.27
+    ],
+    [
+     8.8,
+     11.6
+    ]
+   ],
+   "end_fraction_median": [
+    0.607,
+    0.947
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 10.3,
+   "T_seconds_min_max": [
+    8.7,
+    14.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 39,
+   "task": "KITCHEN_SCENE8_turn_off_the_stove",
+   "language": "turn off the stove",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "turnoff flat_stove_1"
+   ],
+   "mode_zh": [
+    "关掉炉子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    8.24
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.65,
+     10.66
+    ]
+   ],
+   "end_fraction_median": [
+    0.938
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.88,
+   "T_seconds_min_max": [
+    5.05,
+    14.15
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 40,
+   "task": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+   "language": "put the frying pan on the cabinet shelf",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chefmate_8_frypan_1",
+    "in chefmate_8_frypan_1 wooden_two_layer_shelf_1_top_region"
+   ],
+   "mode_zh": [
+    "抓平底锅",
+    "平底锅放进架子上层"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    6.1,
+    2.81
+   ],
+   "end_seconds_p10_p90": [
+    [
+     5.39,
+     6.91
+    ],
+    [
+     7.74,
+     10.06
+    ]
+   ],
+   "end_fraction_median": [
+    0.652,
+    0.942
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 9.47,
+   "T_seconds_min_max": [
+    7.8,
+    12.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 41,
+   "task": "KITCHEN_SCENE9_put_the_frying_pan_on_top_of_the_cabinet",
+   "language": "put the frying pan on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chefmate_8_frypan_1",
+    "on chefmate_8_frypan_1 wooden_two_layer_shelf_1_top_side"
+   ],
+   "mode_zh": [
+    "抓平底锅",
+    "平底锅放到架子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.34,
+    3.42
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.5,
+     6.24
+    ],
+    [
+     7.74,
+     10.04
+    ]
+   ],
+   "end_fraction_median": [
+    0.574,
+    0.942
+   ],
+   "tail_seconds_mean": 0.52,
+   "T_seconds_median": 9.1,
+   "T_seconds_min_max": [
+    7.55,
+    13.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 42,
+   "task": "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+   "language": "put the frying pan under the cabinet shelf",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "in chefmate_8_frypan_1 wooden_two_layer_shelf_1_bottom_region"
+   ],
+   "mode_zh": [
+    "平底锅放进架子下层"
+   ],
+   "consistent": "25/50",
+   "tie": true,
+   "variants": 2,
+   "mean_seconds": [
+    7.96
+   ],
+   "end_seconds_p10_p90": [
+    [
+     7.0,
+     8.98
+    ]
+   ],
+   "end_fraction_median": [
+    0.935
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.47,
+   "T_seconds_min_max": [
+    7.1,
+    10.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 43,
+   "task": "KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet",
+   "language": "put the white bowl on top of the cabinet",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp white_bowl_1",
+    "on white_bowl_1 wooden_two_layer_shelf_1_top_side"
+   ],
+   "mode_zh": [
+    "抓白碗",
+    "白碗放到架子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.05,
+    2.95
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.25,
+     5.25
+    ],
+    [
+     6.0,
+     8.21
+    ]
+   ],
+   "end_fraction_median": [
+    0.524,
+    0.926
+   ],
+   "tail_seconds_mean": 0.52,
+   "T_seconds_median": 7.3,
+   "T_seconds_min_max": [
+    6.15,
+    11.0
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 44,
+   "task": "KITCHEN_SCENE9_turn_on_the_stove",
+   "language": "turn on the stove",
+   "role": null,
+   "n_subtasks": 1,
+   "mode": [
+    "turnon flat_stove_1"
+   ],
+   "mode_zh": [
+    "打开炉子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    5.32
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.7,
+     5.75
+    ]
+   ],
+   "end_fraction_median": [
+    0.908
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.95,
+   "T_seconds_min_max": [
+    4.85,
+    6.95
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 45,
+   "task": "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "language": "turn on the stove and put the frying pan on it",
+   "role": null,
+   "n_subtasks": 3,
+   "mode": [
+    "turnon flat_stove_1",
+    "grasp chefmate_8_frypan_1",
+    "on chefmate_8_frypan_1 flat_stove_1_cook_region"
+   ],
+   "mode_zh": [
+    "打开炉子",
+    "抓平底锅",
+    "平底锅放到炉面上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.57,
+    5.0,
+    2.94
+   ],
+   "end_seconds_p10_p90": [
+    [
+     4.0,
+     5.35
+    ],
+    [
+     8.54,
+     10.79
+    ],
+    [
+     10.89,
+     13.77
+    ]
+   ],
+   "end_fraction_median": [
+    0.353,
+    0.742,
+    0.957
+   ],
+   "tail_seconds_mean": 0.53,
+   "T_seconds_median": 12.9,
+   "T_seconds_min_max": [
+    11.1,
+    17.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 46,
+   "task": "LIVING_ROOM_SCENE1_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+   "language": "pick up the alphabet soup and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp alphabet_soup_1",
+    "in alphabet_soup_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓字母汤",
+    "字母汤放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.21,
+    3.18
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.55,
+     3.96
+    ],
+    [
+     5.64,
+     7.17
+    ]
+   ],
+   "end_fraction_median": [
+    0.451,
+    0.92
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.9,
+   "T_seconds_min_max": [
+    5.65,
+    8.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 47,
+   "task": "LIVING_ROOM_SCENE1_pick_up_the_cream_cheese_box_and_put_it_in_the_basket",
+   "language": "pick up the cream cheese box and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp cream_cheese_1",
+    "in cream_cheese_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓奶油奶酪",
+    "奶油奶酪放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.24,
+    3.63
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.85,
+     3.61
+    ],
+    [
+     6.2,
+     7.5
+    ]
+   ],
+   "end_fraction_median": [
+    0.436,
+    0.925
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.38,
+   "T_seconds_min_max": [
+    6.4,
+    9.1
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 48,
+   "task": "LIVING_ROOM_SCENE1_pick_up_the_ketchup_and_put_it_in_the_basket",
+   "language": "pick up the ketchup and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp ketchup_1",
+    "in ketchup_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱瓶",
+    "番茄酱瓶放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    4.74,
+    3.38
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.34,
+     7.3
+    ],
+    [
+     7.04,
+     9.84
+    ]
+   ],
+   "end_fraction_median": [
+    0.548,
+    0.934
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.28,
+   "T_seconds_min_max": [
+    7.15,
+    13.15
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 49,
+   "task": "LIVING_ROOM_SCENE1_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+   "language": "pick up the tomato sauce and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp tomato_sauce_1",
+    "in tomato_sauce_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱罐",
+    "番茄酱罐放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.84,
+    3.7
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.0,
+     4.62
+    ],
+    [
+     6.6,
+     8.65
+    ]
+   ],
+   "end_fraction_median": [
+    0.467,
+    0.931
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.05,
+   "T_seconds_min_max": [
+    6.65,
+    10.75
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 50,
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+   "language": "pick up the alphabet soup and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp alphabet_soup_1",
+    "in alphabet_soup_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓字母汤",
+    "字母汤放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.95,
+    3.52
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.4,
+     3.7
+    ],
+    [
+     5.84,
+     7.25
+    ]
+   ],
+   "end_fraction_median": [
+    0.394,
+    0.92
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 6.9,
+   "T_seconds_min_max": [
+    5.55,
+    10.6
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 51,
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_butter_and_put_it_in_the_basket",
+   "language": "pick up the butter and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp butter_1",
+    "in butter_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓黄油",
+    "黄油放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.18,
+    2.88
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.95,
+     3.55
+    ],
+    [
+     5.54,
+     6.56
+    ]
+   ],
+   "end_fraction_median": [
+    0.488,
+    0.917
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.6,
+   "T_seconds_min_max": [
+    5.8,
+    7.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 52,
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket",
+   "language": "pick up the milk and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp milk_1",
+    "in milk_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓牛奶",
+    "牛奶放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.39,
+    2.93
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.0,
+     2.71
+    ],
+    [
+     4.7,
+     5.82
+    ]
+   ],
+   "end_fraction_median": [
+    0.404,
+    0.904
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.72,
+   "T_seconds_min_max": [
+    5.0,
+    8.8
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 53,
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_orange_juice_and_put_it_in_the_basket",
+   "language": "pick up the orange juice and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp orange_juice_1",
+    "in orange_juice_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓橙汁",
+    "橙汁放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.62,
+    4.21
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.9,
+     4.37
+    ],
+    [
+     6.84,
+     9.8
+    ]
+   ],
+   "end_fraction_median": [
+    0.418,
+    0.932
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.1,
+   "T_seconds_min_max": [
+    7.0,
+    13.6
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 54,
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+   "language": "pick up the tomato sauce and put it in the basket",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp tomato_sauce_1",
+    "in tomato_sauce_1 basket_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱罐",
+    "番茄酱罐放进篮子"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.23,
+    2.53
+   ],
+   "end_seconds_p10_p90": [
+    [
+     1.9,
+     2.4
+    ],
+    [
+     4.25,
+     5.32
+    ]
+   ],
+   "end_fraction_median": [
+    0.415,
+    0.894
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.2,
+   "T_seconds_min_max": [
+    4.4,
+    8.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 55,
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+   "language": "pick up the alphabet soup and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp alphabet_soup_1",
+    "in alphabet_soup_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓字母汤",
+    "字母汤放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.66,
+    2.79
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.2,
+     2.96
+    ],
+    [
+     4.85,
+     6.03
+    ]
+   ],
+   "end_fraction_median": [
+    0.439,
+    0.906
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.9,
+   "T_seconds_min_max": [
+    5.35,
+    8.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 56,
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray",
+   "language": "pick up the butter and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp butter_1",
+    "in butter_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓黄油",
+    "黄油放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.36,
+    2.16
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.04,
+     2.71
+    ],
+    [
+     4.1,
+     4.95
+    ]
+   ],
+   "end_fraction_median": [
+    0.455,
+    0.891
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.03,
+   "T_seconds_min_max": [
+    4.4,
+    6.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 57,
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_cream_cheese_and_put_it_in_the_tray",
+   "language": "pick up the cream cheese and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp cream_cheese_1",
+    "in cream_cheese_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓奶油奶酪",
+    "奶油奶酪放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.45,
+    3.7
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.95,
+     4.0
+    ],
+    [
+     6.3,
+     7.96
+    ]
+   ],
+   "end_fraction_median": [
+    0.437,
+    0.928
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.6,
+   "T_seconds_min_max": [
+    6.3,
+    10.7
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 58,
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_ketchup_and_put_it_in_the_tray",
+   "language": "pick up the ketchup and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp ketchup_1",
+    "in ketchup_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱瓶",
+    "番茄酱瓶放进托盘"
+   ],
+   "consistent": "49/50",
+   "tie": false,
+   "variants": 2,
+   "mean_seconds": [
+    4.35,
+    3.03
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.24,
+     6.3
+    ],
+    [
+     6.38,
+     8.34
+    ]
+   ],
+   "end_fraction_median": [
+    0.503,
+    0.929
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.67,
+   "T_seconds_min_max": [
+    6.2,
+    11.9
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 59,
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_tomato_sauce_and_put_it_in_the_tray",
+   "language": "pick up the tomato sauce and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp tomato_sauce_1",
+    "in tomato_sauce_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓番茄酱罐",
+    "番茄酱罐放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.9,
+    2.12
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.35,
+     3.76
+    ],
+    [
+     4.29,
+     5.85
+    ]
+   ],
+   "end_fraction_median": [
+    0.502,
+    0.896
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.28,
+   "T_seconds_min_max": [
+    4.75,
+    8.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 60,
+   "task": "LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray",
+   "language": "pick up the black bowl on the left and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.09,
+    2.54
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     3.55
+    ],
+    [
+     4.95,
+     6.22
+    ]
+   ],
+   "end_fraction_median": [
+    0.492,
+    0.909
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.05,
+   "T_seconds_min_max": [
+    5.25,
+    9.35
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 61,
+   "task": "LIVING_ROOM_SCENE4_pick_up_the_chocolate_pudding_and_put_it_in_the_tray",
+   "language": "pick up the chocolate pudding and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chocolate_pudding_1",
+    "in chocolate_pudding_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓布丁",
+    "布丁放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.26,
+    3.85
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.9,
+     3.65
+    ],
+    [
+     6.6,
+     7.6
+    ]
+   ],
+   "end_fraction_median": [
+    0.42,
+    0.928
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.6,
+   "T_seconds_min_max": [
+    6.95,
+    8.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 62,
+   "task": "LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray",
+   "language": "pick up the salad dressing and put it in the tray",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp new_salad_dressing_1",
+    "in new_salad_dressing_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓沙拉酱",
+    "沙拉酱放进托盘"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.94,
+    2.48
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.25,
+     4.29
+    ],
+    [
+     4.55,
+     6.66
+    ]
+   ],
+   "end_fraction_median": [
+    0.471,
+    0.904
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.75,
+   "T_seconds_min_max": [
+    4.85,
+    8.75
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 63,
+   "task": "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+   "language": "stack the left bowl on the right bowl and place them in the tray",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp akita_black_bowl_1",
+    "on akita_black_bowl_1 akita_black_bowl_2",
+    "grasp akita_black_bowl_2",
+    "in akita_black_bowl_2 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑碗",
+    "黑碗放到黑碗2上",
+    "抓黑碗2",
+    "黑碗2放进托盘"
+   ],
+   "consistent": "43/50",
+   "tie": false,
+   "variants": 3,
+   "mean_seconds": [
+    3.29,
+    3.37,
+    1.92,
+    1.45
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.7,
+     4.3
+    ],
+    [
+     5.31,
+     8.29
+    ],
+    [
+     7.65,
+     9.82
+    ],
+    [
+     9.0,
+     11.22
+    ]
+   ],
+   "end_fraction_median": [
+    0.291,
+    0.612,
+    0.812,
+    0.947
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 10.57,
+   "T_seconds_min_max": [
+    8.25,
+    16.35
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 64,
+   "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+   "language": "stack the right bowl on the left bowl and place them in the tray",
+   "role": null,
+   "n_subtasks": 4,
+   "mode": [
+    "grasp akita_black_bowl_2",
+    "on akita_black_bowl_2 akita_black_bowl_1",
+    "grasp akita_black_bowl_1",
+    "in akita_black_bowl_1 wooden_tray_1_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑碗2",
+    "黑碗2放到黑碗上",
+    "抓黑碗",
+    "黑碗放进托盘"
+   ],
+   "consistent": "37/50",
+   "tie": false,
+   "variants": 3,
+   "mean_seconds": [
+    3.07,
+    3.83,
+    2.05,
+    2.24
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.58,
+     3.4
+    ],
+    [
+     5.74,
+     8.75
+    ],
+    [
+     7.84,
+     10.41
+    ],
+    [
+     10.08,
+     12.8
+    ]
+   ],
+   "end_fraction_median": [
+    0.252,
+    0.573,
+    0.756,
+    0.952
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 11.57,
+   "T_seconds_min_max": [
+    9.7,
+    15.7
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 65,
+   "task": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+   "language": "put the red mug on the left plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp red_coffee_mug_1",
+    "on red_coffee_mug_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓红杯",
+    "红杯放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.02,
+    3.68
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     3.46
+    ],
+    [
+     5.7,
+     8.18
+    ]
+   ],
+   "end_fraction_median": [
+    0.411,
+    0.922
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.05,
+   "T_seconds_min_max": [
+    5.6,
+    9.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 66,
+   "task": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_right_plate",
+   "language": "put the red mug on the right plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp red_coffee_mug_1",
+    "on red_coffee_mug_1 plate_2"
+   ],
+   "mode_zh": [
+    "抓红杯",
+    "红杯放到盘子2上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.96,
+    3.5
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.5,
+     3.92
+    ],
+    [
+     5.49,
+     7.81
+    ]
+   ],
+   "end_fraction_median": [
+    0.418,
+    0.917
+   ],
+   "tail_seconds_mean": 0.58,
+   "T_seconds_median": 6.78,
+   "T_seconds_min_max": [
+    5.25,
+    9.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 67,
+   "task": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate",
+   "language": "put the white mug on the left plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp porcelain_mug_1",
+    "on porcelain_mug_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓白杯",
+    "白杯放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.44,
+    2.36
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.0,
+     2.96
+    ],
+    [
+     4.05,
+     5.52
+    ]
+   ],
+   "end_fraction_median": [
+    0.439,
+    0.894
+   ],
+   "tail_seconds_mean": 0.53,
+   "T_seconds_median": 5.3,
+   "T_seconds_min_max": [
+    4.4,
+    7.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 68,
+   "task": "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+   "language": "put the yellow and white mug on the right plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp white_yellow_mug_1",
+    "on white_yellow_mug_1 plate_2"
+   ],
+   "mode_zh": [
+    "抓黄白杯",
+    "黄白杯放到盘子2上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.75,
+    2.08
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.4,
+     3.59
+    ],
+    [
+     4.15,
+     5.57
+    ]
+   ],
+   "end_fraction_median": [
+    0.51,
+    0.895
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.2,
+   "T_seconds_min_max": [
+    4.3,
+    7.5
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 69,
+   "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+   "language": "put the chocolate pudding to the left of the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chocolate_pudding_1",
+    "on chocolate_pudding_1 living_room_table_plate_left_region"
+   ],
+   "mode_zh": [
+    "抓布丁",
+    "布丁放到盘子左边"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.51,
+    2.13
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     4.82
+    ],
+    [
+     4.54,
+     8.15
+    ]
+   ],
+   "end_fraction_median": [
+    0.531,
+    0.906
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.83,
+   "T_seconds_min_max": [
+    4.8,
+    10.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 70,
+   "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "language": "put the chocolate pudding to the right of the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp chocolate_pudding_1",
+    "on chocolate_pudding_1 living_room_table_plate_right_region"
+   ],
+   "mode_zh": [
+    "抓布丁",
+    "布丁放到盘子右边"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.44,
+    1.49
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.05,
+     2.85
+    ],
+    [
+     3.4,
+     4.33
+    ]
+   ],
+   "end_fraction_median": [
+    0.547,
+    0.871
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 4.25,
+   "T_seconds_min_max": [
+    3.85,
+    8.2
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 71,
+   "task": "LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate",
+   "language": "put the red mug on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp red_coffee_mug_1",
+    "on red_coffee_mug_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓红杯",
+    "红杯放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.13,
+    3.0
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.55,
+     3.45
+    ],
+    [
+     5.2,
+     7.36
+    ]
+   ],
+   "end_fraction_median": [
+    0.455,
+    0.915
+   ],
+   "tail_seconds_mean": 0.54,
+   "T_seconds_median": 6.45,
+   "T_seconds_min_max": [
+    5.45,
+    10.45
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 72,
+   "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate",
+   "language": "put the white mug on the plate",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp porcelain_mug_1",
+    "on porcelain_mug_1 plate_1"
+   ],
+   "mode_zh": [
+    "抓白杯",
+    "白杯放到盘子上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.9,
+    3.44
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.1,
+     5.05
+    ],
+    [
+     6.35,
+     8.57
+    ]
+   ],
+   "end_fraction_median": [
+    0.481,
+    0.928
+   ],
+   "tail_seconds_mean": 0.57,
+   "T_seconds_median": 7.67,
+   "T_seconds_min_max": [
+    6.05,
+    11.0
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 73,
+   "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the front compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_front_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒前格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.23,
+    4.96
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     3.66
+    ],
+    [
+     7.2,
+     9.52
+    ]
+   ],
+   "end_fraction_median": [
+    0.369,
+    0.935
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.53,
+   "T_seconds_min_max": [
+    6.8,
+    12.15
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 74,
+   "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the left compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_left_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒左格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.81,
+    4.57
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.3,
+     3.3
+    ],
+    [
+     6.45,
+     8.56
+    ]
+   ],
+   "end_fraction_median": [
+    0.353,
+    0.928
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.67,
+   "T_seconds_min_max": [
+    6.5,
+    10.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 75,
+   "task": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the right compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_right_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒右格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.1,
+    4.18
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.6,
+     3.52
+    ],
+    [
+     6.25,
+     8.41
+    ]
+   ],
+   "end_fraction_median": [
+    0.385,
+    0.929
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.72,
+   "T_seconds_min_max": [
+    6.0,
+    12.35
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 76,
+   "task": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+   "language": "pick up the yellow and white mug and place it to the right of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp white_yellow_mug_1",
+    "on white_yellow_mug_1 study_table_desk_caddy_right_region"
+   ],
+   "mode_zh": [
+    "抓黄白杯",
+    "黄白杯放到收纳盒右边"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.98,
+    2.87
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.59,
+     3.35
+    ],
+    [
+     5.25,
+     6.41
+    ]
+   ],
+   "end_fraction_median": [
+    0.464,
+    0.915
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.45,
+   "T_seconds_min_max": [
+    5.4,
+    7.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 77,
+   "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the back compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_back_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒后格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.39,
+    4.39
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.05,
+     2.75
+    ],
+    [
+     5.79,
+     8.1
+    ]
+   ],
+   "end_fraction_median": [
+    0.329,
+    0.922
+   ],
+   "tail_seconds_mean": 0.56,
+   "T_seconds_median": 7.1,
+   "T_seconds_min_max": [
+    5.75,
+    11.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 78,
+   "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the front compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_front_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒前格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.86,
+    4.17
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.2,
+     3.4
+    ],
+    [
+     6.15,
+     7.99
+    ]
+   ],
+   "end_fraction_median": [
+    0.374,
+    0.925
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.35,
+   "T_seconds_min_max": [
+    5.6,
+    10.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 79,
+   "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the left compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_left_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒左格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.53,
+    3.02
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.15,
+     2.86
+    ],
+    [
+     5.0,
+     6.16
+    ]
+   ],
+   "end_fraction_median": [
+    0.412,
+    0.911
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.15,
+   "T_seconds_min_max": [
+    5.2,
+    7.3
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 80,
+   "task": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the right compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_right_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒右格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.75,
+    3.81
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.4,
+     3.21
+    ],
+    [
+     5.5,
+     8.16
+    ]
+   ],
+   "end_fraction_median": [
+    0.4,
+    0.918
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.7,
+   "T_seconds_min_max": [
+    5.6,
+    10.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 81,
+   "task": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the front compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_front_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒前格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.44,
+    4.75
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.98,
+     4.07
+    ],
+    [
+     6.4,
+     9.95
+    ]
+   ],
+   "end_fraction_median": [
+    0.392,
+    0.936
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.62,
+   "T_seconds_min_max": [
+    6.25,
+    11.75
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 82,
+   "task": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the left compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_left_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒左格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.23,
+    3.53
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.7,
+     3.75
+    ],
+    [
+     5.2,
+     8.29
+    ]
+   ],
+   "end_fraction_median": [
+    0.45,
+    0.924
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 7.2,
+   "T_seconds_min_max": [
+    5.25,
+    11.65
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 83,
+   "task": "STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+   "language": "pick up the book and place it in the right compartment of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 desk_caddy_1_right_contain_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进收纳盒右格"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.67,
+    3.55
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.25,
+     2.96
+    ],
+    [
+     5.2,
+     7.03
+    ]
+   ],
+   "end_fraction_median": [
+    0.389,
+    0.917
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 6.65,
+   "T_seconds_min_max": [
+    5.65,
+    9.85
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 84,
+   "task": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+   "language": "pick up the red mug and place it to the right of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp red_coffee_mug_1",
+    "on red_coffee_mug_1 study_table_desk_caddy_right_region"
+   ],
+   "mode_zh": [
+    "抓红杯",
+    "红杯放到收纳盒右边"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.32,
+    2.02
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.8,
+     3.75
+    ],
+    [
+     4.79,
+     5.8
+    ]
+   ],
+   "end_fraction_median": [
+    0.547,
+    0.905
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.8,
+   "T_seconds_min_max": [
+    5.1,
+    8.05
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 85,
+   "task": "STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy",
+   "language": "pick up the white mug and place it to the right of the caddy",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp porcelain_mug_1",
+    "on porcelain_mug_1 study_table_desk_caddy_right_region"
+   ],
+   "mode_zh": [
+    "抓白杯",
+    "白杯放到收纳盒右边"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.61,
+    2.0
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.3,
+     2.9
+    ],
+    [
+     4.25,
+     5.16
+    ]
+   ],
+   "end_fraction_median": [
+    0.509,
+    0.891
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.03,
+   "T_seconds_min_max": [
+    4.7,
+    6.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 86,
+   "task": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+   "language": "pick up the book in the middle and place it on the cabinet shelf",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp black_book_1",
+    "in black_book_1 wooden_two_layer_shelf_1_top_region"
+   ],
+   "mode_zh": [
+    "抓黑书",
+    "黑书放进架子上层"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.47,
+    4.03
+   ],
+   "end_seconds_p10_p90": [
+    [
+     3.04,
+     4.0
+    ],
+    [
+     6.55,
+     8.6
+    ]
+   ],
+   "end_fraction_median": [
+    0.424,
+    0.931
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 8.0,
+   "T_seconds_min_max": [
+    6.6,
+    10.55
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 87,
+   "task": "STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf",
+   "language": "pick up the book on the left and place it on top of the shelf",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp yellow_book_2",
+    "on yellow_book_2 wooden_two_layer_shelf_1_top_side"
+   ],
+   "mode_zh": [
+    "抓黄书2",
+    "黄书2放到架子顶上"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    3.38,
+    4.6
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.9,
+     3.81
+    ],
+    [
+     6.75,
+     9.36
+    ]
+   ],
+   "end_fraction_median": [
+    0.394,
+    0.934
+   ],
+   "tail_seconds_mean": 0.57,
+   "T_seconds_median": 8.32,
+   "T_seconds_min_max": [
+    6.55,
+    12.15
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 88,
+   "task": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf",
+   "language": "pick up the book on the right and place it on the cabinet shelf",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp yellow_book_1",
+    "in yellow_book_1 wooden_two_layer_shelf_1_top_region"
+   ],
+   "mode_zh": [
+    "抓黄书",
+    "黄书放进架子上层"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.38,
+    2.18
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.0,
+     2.71
+    ],
+    [
+     4.0,
+     5.12
+    ]
+   ],
+   "end_fraction_median": [
+    0.468,
+    0.891
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.05,
+   "T_seconds_min_max": [
+    4.3,
+    7.4
+   ],
+   "demo_0_follows_mode": true
+  },
+  {
+   "suite": "libero_90",
+   "idx": 89,
+   "task": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+   "language": "pick up the book on the right and place it under the cabinet shelf",
+   "role": null,
+   "n_subtasks": 2,
+   "mode": [
+    "grasp yellow_book_1",
+    "in yellow_book_1 wooden_two_layer_shelf_1_bottom_region"
+   ],
+   "mode_zh": [
+    "抓黄书",
+    "黄书放进架子下层"
+   ],
+   "consistent": "50/50",
+   "tie": false,
+   "variants": 1,
+   "mean_seconds": [
+    2.66,
+    2.78
+   ],
+   "end_seconds_p10_p90": [
+    [
+     2.25,
+     3.02
+    ],
+    [
+     4.75,
+     6.26
+    ]
+   ],
+   "end_fraction_median": [
+    0.444,
+    0.907
+   ],
+   "tail_seconds_mean": 0.55,
+   "T_seconds_median": 5.92,
+   "T_seconds_min_max": [
+    5.05,
+    8.95
+   ],
+   "demo_0_follows_mode": true
+  }
+ ]
+}

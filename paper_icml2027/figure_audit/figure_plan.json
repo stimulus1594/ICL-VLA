@@ -1,0 +1,404 @@
+{
+  "schema": "academic-figure/FigurePlan@1",
+  "source_revision": "e1c08a3 + 2026-12-14 update",
+  "venue": "ICML 2027 draft",
+  "sources": [
+    "contextflow_pi05/outputs/report/m3_latency_cf_a.json",
+    "critic/outputs/eval/metrics.json",
+    "critic/outputs/report/REPORT.md",
+    "ctx_index/outputs/report/numbers.json",
+    "paper_icml2027/generated/results_e1_index.json",
+    "paper_icml2027/sections/appendix.tex",
+    "paper_icml2027/sections/experiments.tex",
+    "paper_icml2027/sections/method.tex",
+    "pi05_micro_video/GOAL.md",
+    "pi05_stage_retrieval/GOAL.md",
+    "pi05_stage_retrieval/outputs/report/figs_method.json",
+    "reports/vlm_critic_20261209/numbers.json",
+    "vlm_critic/A/code/vc/prompts.py",
+    "vlm_critic/B/code/vcb/trainq.py"
+  ],
+  "figures": [
+    {
+      "figure_id": "method_overview",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "One demonstration and past attempts condition a cached VLA policy.",
+      "claim_scope": [
+        "The joint watch-once try-again integration is proposed; its modules are evaluated separately."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "demonstration",
+        "subgoals",
+        "cache",
+        "policy",
+        "attempt",
+        "summary"
+      ],
+      "required_connections": [
+        "demonstration -> subgoals: executed",
+        "subgoals -> cache: executed",
+        "cache -> policy: executed",
+        "policy -> attempt: executed",
+        "attempt -> summary: feedback",
+        "summary -> cache: persistence"
+      ],
+      "authority_boundaries": [
+        "End-to-end human-video adaptation and critic-controlled stopping are not yet validated."
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "The joint watch-once try-again integration is proposed; its modules are evaluated separately."
+      ],
+      "forbidden_connections": [
+        "simulator goal labels -> deployed policy",
+        "future test frames -> context cache"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "contrastive_critic_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "A goal-conditioned contrastive score is trained on robot data.",
+      "claim_scope": [
+        "Robot-only evaluation; human alignment and online improvement remain untested."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "current",
+        "goal",
+        "state_encoder",
+        "goal_encoder",
+        "score",
+        "future",
+        "branches",
+        "success"
+      ],
+      "required_connections": [
+        "current -> state_encoder: executed",
+        "goal -> goal_encoder: executed",
+        "state_encoder -> score: executed",
+        "goal_encoder -> score: executed",
+        "score -> future: advisory",
+        "score -> branches: advisory",
+        "state_encoder -> success: advisory",
+        "goal_encoder -> success: advisory"
+      ],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Robot-only evaluation; human alignment and online improvement remain untested."
+      ],
+      "forbidden_connections": [
+        "human alignment -> robot-only measured result",
+        "goal labels -> test-time score"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "vlm_critic_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "VLMs answer task and subgoal completion queries with real episode frames.",
+      "claim_scope": [
+        "Offline completion evaluation does not establish a reliable online stopping rule."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "done_query",
+        "subgoal_query",
+        "vlm",
+        "probability",
+        "demo_only",
+        "mixed_source",
+        "same_source",
+        "grpo"
+      ],
+      "required_connections": [
+        "done_query -> vlm: executed",
+        "subgoal_query -> vlm: executed",
+        "vlm -> probability: executed",
+        "same_source -> grpo: executed"
+      ],
+      "authority_boundaries": [
+        "All adaptation uses training tasks only; threshold selection uses validation rollouts."
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Offline completion evaluation does not establish a reliable online stopping rule."
+      ],
+      "forbidden_connections": [
+        "high last-frame AUC -> calibrated online stopping",
+        "held-out rollout labels -> fine-tuning"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "demo_index_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "U, K, L, and GL select different frames and action steps from one demonstration.",
+      "claim_scope": [
+        "These are measured input-index variants; the local phase is gripper-aligned, not predicted by a VLM."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "U",
+        "K",
+        "L_80",
+        "GL_80",
+        "visual_tokens",
+        "motion_tokens"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "These are measured input-index variants; the local phase is gripper-aligned, not predicted by a VLM."
+      ],
+      "forbidden_connections": [
+        "VLM critic -> measured local phase alignment"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "stage_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "Retrieve three same-stage micro-demonstrations at each replanning step.",
+      "claim_scope": [
+        "Stage is simulator-assisted; this does not measure autonomous stage recognition."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "library",
+        "observation",
+        "retriever",
+        "selection",
+        "segments",
+        "compression",
+        "action_policy"
+      ],
+      "required_connections": [
+        "observation -> retriever: executed",
+        "retriever -> selection: executed",
+        "library -> selection: executed",
+        "selection -> segments: executed",
+        "segments -> compression: executed",
+        "compression -> action_policy: executed",
+        "action_policy -> observation: feedback"
+      ],
+      "authority_boundaries": [
+        "The simulator supplies the current stage to B, G, R, and K alike.",
+        "The held-out library contains only the permitted support demonstration."
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Stage is simulator-assisted; this does not measure autonomous stage recognition."
+      ],
+      "forbidden_connections": [
+        "future execution frames -> RD-Encoder",
+        "unfiltered task ID -> main retrieval candidates"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "policy_cache_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "Context tokens are cached and the current action expert attends to them.",
+      "claim_scope": [
+        "History summary tokens and the joint deployment are proposed; demonstration caching is measured."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "demonstration",
+        "history",
+        "context_expert",
+        "cache",
+        "current",
+        "action_expert"
+      ],
+      "required_connections": [
+        "demonstration -> context_expert: executed",
+        "history -> context_expert: advisory",
+        "context_expert -> cache: executed",
+        "cache -> action_expert: executed",
+        "current -> action_expert: executed"
+      ],
+      "authority_boundaries": [
+        "The context blocks do not read the current block."
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "History summary tokens and the joint deployment are proposed; demonstration caching is measured."
+      ],
+      "forbidden_connections": [
+        "current observations -> cached context",
+        "future attempt summary -> current attempt"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "necessity_data_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "Match observations while changing the context-dependent target.",
+      "claim_scope": [
+        "Counterfactual human demonstration training and joint correction stages remain planned."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "matched_scene",
+        "demo_a",
+        "demo_b",
+        "action_a",
+        "action_b",
+        "latent_scene",
+        "hidden_goal",
+        "rotation",
+        "history_evidence"
+      ],
+      "required_connections": [
+        "matched_scene -> demo_a: executed",
+        "matched_scene -> demo_b: executed",
+        "demo_a -> action_a: executed",
+        "demo_b -> action_b: executed",
+        "latent_scene -> hidden_goal: executed",
+        "latent_scene -> rotation: executed",
+        "hidden_goal -> history_evidence: executed",
+        "rotation -> history_evidence: executed"
+      ],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Counterfactual human demonstration training and joint correction stages remain planned."
+      ],
+      "forbidden_connections": [
+        "hidden goal z -> learner input",
+        "hidden rotation z -> learner input"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "history_protocol_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "Compare history and independent retries after the same first failure.",
+      "claim_scope": [
+        "Measured E5.1/E7.1 histories use full most-recent failed trajectories, not compact summaries."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "scene",
+        "first_failure",
+        "history",
+        "independent",
+        "controls",
+        "success"
+      ],
+      "required_connections": [
+        "scene -> first_failure: executed",
+        "first_failure -> history: executed",
+        "first_failure -> independent: executed",
+        "history -> success: executed",
+        "independent -> success: executed"
+      ],
+      "authority_boundaries": [
+        "Only failures before the next attempt enter H; R uses the identical trained policy."
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "Measured E5.1/E7.1 histories use full most-recent failed trajectories, not compact summaries."
+      ],
+      "forbidden_connections": [
+        "successful future attempt -> H context",
+        "different first attempts -> paired H/R comparison"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    },
+    {
+      "figure_id": "micro_video_method",
+      "figure_type": "Module Detail",
+      "priority": "must",
+      "communication_goal": "Test whether support-segment temporal images add information beyond repeated starts.",
+      "claim_scope": [
+        "F1/REP3/VID3/VID8 are planned conditions with no verified evaluation results."
+      ],
+      "hero_element": "evidence-grounded mechanism",
+      "required_nodes": [
+        "f1",
+        "rep3",
+        "vid3",
+        "vid8"
+      ],
+      "required_connections": [],
+      "authority_boundaries": [],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "F1/REP3/VID3/VID8 are planned conditions with no verified evaluation results."
+      ],
+      "forbidden_connections": [
+        "future execution observations -> support images",
+        "historical K score -> new F1 result"
+      ],
+      "aspect_ratio": "custom",
+      "final_width_mm": 175.26,
+      "style_profile_hint": "classic-technical",
+      "reference_assets": [],
+      "open_questions": [],
+      "confidence": "high",
+      "review_status": "confirmed"
+    }
+  ]
+}

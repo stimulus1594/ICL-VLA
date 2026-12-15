@@ -1,0 +1,583 @@
+{
+ "num_episodes": 177,
+ "num_missing_labels": 0,
+ "missing_share": 0.0,
+ "sources": {
+  "labels": 177
+ },
+ "phases_per_episode": {
+  "2": 177
+ },
+ "not_in_canonical_order": [],
+ "length_diff_T_orig_minus_T_l4": {
+  "0": 162,
+  "1": 4,
+  "2": 3,
+  "3": 5,
+  "5": 1,
+  "7": 1,
+  "12": 1
+ },
+ "grasp_check": {
+  "episodes_with_a_grasp_subtask": 177,
+  "tolerance": 0.05,
+  "label_end_vs_first_close_of_episode": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.09616573902288195,
+   "p95": 0.23468685300207032,
+   "share_below_tol": 0.4067796610169492,
+   "max": 0.5803898791156932
+  },
+  "label_end_vs_first_close_after_grasp_start": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.09616573902288195,
+   "p95": 0.23468685300207032,
+   "share_below_tol": 0.4067796610169492,
+   "max": 0.5803898791156932
+  },
+  "corrected_episodes": 1,
+  "corrections": [
+   {
+    "episode": "136/8",
+    "fixes": [
+     {
+      "subtask": "grasp akita_black_bowl_1",
+      "label_end": 152,
+      "end": 113,
+      "runs": [
+       [
+        113,
+        141
+       ],
+       [
+        152,
+        157
+       ]
+      ]
+     }
+    ],
+    "T_orig": 169
+   }
+  ],
+  "a_first_close_of_episode": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.09616573902288195,
+   "p95": 0.23468685300207032,
+   "share_below_tol": 0.4067796610169492,
+   "max": 0.501277053367388
+  },
+  "b_first_close_after_grasp_start": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.09616573902288195,
+   "p95": 0.23468685300207032,
+   "share_below_tol": 0.4067796610169492,
+   "max": 0.501277053367388
+  },
+  "b_signed_grasp_end_minus_close": {
+   "median": 0.09616573902288195,
+   "p5": 0.027996111664618517,
+   "p95": 0.23468685300207032
+  },
+  "b_grasp_first_tasks_only": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.09616573902288195,
+   "p95": 0.23468685300207032,
+   "share_below_tol": 0.4067796610169492,
+   "max": 0.501277053367388
+  },
+  "raw_hdf5_close_command_after_grasp_start": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.10101010101010105,
+   "p95": 0.23620230700976033,
+   "share_below_tol": 0.4124293785310734,
+   "max": 0.5028901734104047
+  },
+  "libero4_fingers_closed_after_close_command": {
+   "n": 177,
+   "no_close": 0,
+   "median": 0.006772656832921997,
+   "p95": 0.17048509643483323,
+   "share_below_tol": 0.8813559322033898,
+   "max": 0.42569565801855086
+  },
+  "raw_steps_from_close_command_to_grasp": {
+   "n": 177,
+   "median": 11.0,
+   "p5": 5.0,
+   "p95": 39.99999999999994,
+   "min": 4.0,
+   "max": 87.0
+  },
+  "regrasp_share": 0.011299435028248588,
+  "why_not_within_tolerance": {
+   "rule": "Why a demo's grasp boundary is not within TOL of the gripper closing (raw hdf5, raw steps): compare the (corrected) end of the first grasp subtask with the step at which the fingers stop closing after the first close command of that subtask (finger width = |gripper qpos| summed; stop = first step >= 2 after the command whose width change is < 1 mm).",
+   "n": 177,
+   "counts": {
+    "within tolerance": 152,
+    "regrasp: the gripper reopens and closes again before the labelled grasp (first attempt missed)": 16,
+    "fingers stop on the object, the label (both pads touching or object lifted) comes later": 9
+   },
+   "shares": {
+    "within tolerance": 0.8587570621468926,
+    "regrasp: the gripper reopens and closes again before the labelled grasp (first attempt missed)": 0.0903954802259887,
+    "fingers stop on the object, the label (both pads touching or object lifted) comes later": 0.05084745762711865
+   },
+   "examples": {
+    "within tolerance": [
+     {
+      "episode": "125/0",
+      "T": 175,
+      "close": 55,
+      "fingers_stop": 59,
+      "grasp_end": 60
+     },
+     {
+      "episode": "125/1",
+      "T": 143,
+      "close": 43,
+      "fingers_stop": 47,
+      "grasp_end": 48
+     },
+     {
+      "episode": "125/2",
+      "T": 168,
+      "close": 50,
+      "fingers_stop": 55,
+      "grasp_end": 56
+     },
+     {
+      "episode": "125/3",
+      "T": 137,
+      "close": 48,
+      "fingers_stop": 53,
+      "grasp_end": 54
+     },
+     {
+      "episode": "125/4",
+      "T": 141,
+      "close": 44,
+      "fingers_stop": 49,
+      "grasp_end": 50
+     }
+    ],
+    "regrasp: the gripper reopens and closes again before the labelled grasp (first attempt missed)": [
+     {
+      "episode": "125/31",
+      "T": 196,
+      "close": 52,
+      "fingers_stop": 64,
+      "grasp_end": 98
+     },
+     {
+      "episode": "125/37",
+      "T": 175,
+      "close": 42,
+      "fingers_stop": 53,
+      "grasp_end": 88
+     },
+     {
+      "episode": "128/5",
+      "T": 161,
+      "close": 55,
+      "fingers_stop": 66,
+      "grasp_end": 94
+     },
+     {
+      "episode": "128/7",
+      "T": 177,
+      "close": 53,
+      "fingers_stop": 64,
+      "grasp_end": 99
+     },
+     {
+      "episode": "128/12",
+      "T": 162,
+      "close": 55,
+      "fingers_stop": 68,
+      "grasp_end": 90
+     }
+    ],
+    "fingers stop on the object, the label (both pads touching or object lifted) comes later": [
+     {
+      "episode": "135/7",
+      "T": 95,
+      "close": 41,
+      "fingers_stop": 49,
+      "grasp_end": 54
+     },
+     {
+      "episode": "135/9",
+      "T": 89,
+      "close": 39,
+      "fingers_stop": 47,
+      "grasp_end": 53
+     },
+     {
+      "episode": "135/29",
+      "T": 99,
+      "close": 44,
+      "fingers_stop": 52,
+      "grasp_end": 57
+     },
+     {
+      "episode": "136/6",
+      "T": 123,
+      "close": 52,
+      "fingers_stop": 62,
+      "grasp_end": 70
+     },
+     {
+      "episode": "136/13",
+      "T": 137,
+      "close": 44,
+      "fingers_stop": 56,
+      "grasp_end": 64
+     }
+    ]
+   }
+  },
+  "per_task": {
+   "125": {
+    "a": {
+     "n": 45,
+     "no_close": 0,
+     "median": 0.03974194819265242,
+     "p95": 0.07600753903944643,
+     "share_below_tol": 0.8888888888888888,
+     "max": 0.26147783251231527
+    },
+    "b": {
+     "n": 45,
+     "no_close": 0,
+     "median": 0.03974194819265242,
+     "p95": 0.07600753903944643,
+     "share_below_tol": 0.8888888888888888,
+     "max": 0.26147783251231527
+    },
+    "first_subtask_is_grasp": true
+   },
+   "128": {
+    "a": {
+     "n": 42,
+     "no_close": 0,
+     "median": 0.03475907044609333,
+     "p95": 0.23920453254327848,
+     "share_below_tol": 0.7619047619047619,
+     "max": 0.26610820873115953
+    },
+    "b": {
+     "n": 42,
+     "no_close": 0,
+     "median": 0.03475907044609333,
+     "p95": 0.23920453254327848,
+     "share_below_tol": 0.7619047619047619,
+     "max": 0.26610820873115953
+    },
+    "first_subtask_is_grasp": true
+   },
+   "135": {
+    "a": {
+     "n": 43,
+     "no_close": 0,
+     "median": 0.11874361593462718,
+     "p95": 0.13952936866720372,
+     "share_below_tol": 0.0,
+     "max": 0.3382994186046512
+    },
+    "b": {
+     "n": 43,
+     "no_close": 0,
+     "median": 0.11874361593462718,
+     "p95": 0.13952936866720372,
+     "share_below_tol": 0.0,
+     "max": 0.3382994186046512
+    },
+    "first_subtask_is_grasp": true
+   },
+   "136": {
+    "a": {
+     "n": 47,
+     "no_close": 0,
+     "median": 0.11769641495041949,
+     "p95": 0.3332710392083771,
+     "share_below_tol": 0.0,
+     "max": 0.501277053367388
+    },
+    "b": {
+     "n": 47,
+     "no_close": 0,
+     "median": 0.11769641495041949,
+     "p95": 0.3332710392083771,
+     "share_below_tol": 0.0,
+     "max": 0.501277053367388
+    },
+    "first_subtask_is_grasp": true
+   }
+  },
+  "largest_b": [
+   {
+    "episode": "136/32",
+    "task_id": 136,
+    "grasp": "grasp akita_black_bowl_1",
+    "grasp_end": 0.7803468208092486,
+    "grasp_end_label": 0.7803468208092486,
+    "grasp_end_step": 135,
+    "T_orig": 173,
+    "T_l4": 173,
+    "first_close_a": 0.27906976744186046,
+    "first_close_b": 0.27906976744186046,
+    "first_close_raw": 0.2774566473988439,
+    "first_close_raw_step": 48,
+    "fingers_closed_l4": 0.3546511627906977,
+    "grasp_first_subtask": true,
+    "regrasp": true
+   },
+   {
+    "episode": "136/40",
+    "task_id": 136,
+    "grasp": "grasp akita_black_bowl_1",
+    "grasp_end": 0.6776315789473685,
+    "grasp_end_label": 0.6776315789473685,
+    "grasp_end_step": 103,
+    "T_orig": 152,
+    "T_l4": 150,
+    "first_close_a": 0.3221476510067114,
+    "first_close_b": 0.3221476510067114,
+    "first_close_raw": 0.3223684210526316,
+    "first_close_raw_step": 49,
+    "fingers_closed_l4": 0.40268456375838924,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "136/8",
+    "task_id": 136,
+    "grasp": "grasp akita_black_bowl_1",
+    "grasp_end": 0.6686390532544378,
+    "grasp_end_label": 0.8994082840236687,
+    "grasp_end_step": 113,
+    "T_orig": 169,
+    "T_l4": 164,
+    "first_close_a": 0.31901840490797545,
+    "first_close_b": 0.31901840490797545,
+    "first_close_raw": 0.33727810650887574,
+    "first_close_raw_step": 57,
+    "fingers_closed_l4": 0.3803680981595092,
+    "grasp_first_subtask": true,
+    "regrasp": true
+   },
+   {
+    "episode": "135/38",
+    "task_id": 135,
+    "grasp": "grasp akita_black_bowl_1",
+    "grasp_end": 0.6976744186046512,
+    "grasp_end_label": 0.6976744186046512,
+    "grasp_end_step": 90,
+    "T_orig": 129,
+    "T_l4": 129,
+    "first_close_a": 0.359375,
+    "first_close_b": 0.359375,
+    "first_close_raw": 0.35658914728682173,
+    "first_close_raw_step": 46,
+    "fingers_closed_l4": 0.453125,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "136/28",
+    "task_id": 136,
+    "grasp": "grasp akita_black_bowl_1",
+    "grasp_end": 0.6,
+    "grasp_end_label": 0.6,
+    "grasp_end_step": 99,
+    "T_orig": 165,
+    "T_l4": 165,
+    "first_close_a": 0.3048780487804878,
+    "first_close_b": 0.3048780487804878,
+    "first_close_raw": 0.30303030303030304,
+    "first_close_raw_step": 50,
+    "fingers_closed_l4": 0.38414634146341464,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/16",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5683060109289617,
+    "grasp_end_label": 0.5683060109289617,
+    "grasp_end_step": 104,
+    "T_orig": 183,
+    "T_l4": 183,
+    "first_close_a": 0.3021978021978022,
+    "first_close_b": 0.3021978021978022,
+    "first_close_raw": 0.3005464480874317,
+    "first_close_raw_step": 55,
+    "fingers_closed_l4": 0.37362637362637363,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "125/37",
+    "task_id": 125,
+    "grasp": "grasp milk_1",
+    "grasp_end": 0.5028571428571429,
+    "grasp_end_label": 0.5028571428571429,
+    "grasp_end_step": 88,
+    "T_orig": 175,
+    "T_l4": 175,
+    "first_close_a": 0.2413793103448276,
+    "first_close_b": 0.2413793103448276,
+    "first_close_raw": 0.24,
+    "first_close_raw_step": 42,
+    "fingers_closed_l4": 0.3103448275862069,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/7",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.559322033898305,
+    "grasp_end_label": 0.559322033898305,
+    "grasp_end_step": 99,
+    "T_orig": 177,
+    "T_l4": 175,
+    "first_close_a": 0.3045977011494253,
+    "first_close_b": 0.3045977011494253,
+    "first_close_raw": 0.2994350282485876,
+    "first_close_raw_step": 53,
+    "fingers_closed_l4": 0.3735632183908046,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/5",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5838509316770186,
+    "grasp_end_label": 0.5838509316770186,
+    "grasp_end_step": 94,
+    "T_orig": 161,
+    "T_l4": 161,
+    "first_close_a": 0.34375,
+    "first_close_b": 0.34375,
+    "first_close_raw": 0.3416149068322981,
+    "first_close_raw_step": 55,
+    "fingers_closed_l4": 0.41875,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "125/31",
+    "task_id": 125,
+    "grasp": "grasp milk_1",
+    "grasp_end": 0.5,
+    "grasp_end_label": 0.5,
+    "grasp_end_step": 98,
+    "T_orig": 196,
+    "T_l4": 196,
+    "first_close_a": 0.26666666666666666,
+    "first_close_b": 0.26666666666666666,
+    "first_close_raw": 0.2653061224489796,
+    "first_close_raw_step": 52,
+    "fingers_closed_l4": 0.3333333333333333,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/36",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5636363636363636,
+    "grasp_end_label": 0.5636363636363636,
+    "grasp_end_step": 93,
+    "T_orig": 165,
+    "T_l4": 165,
+    "first_close_a": 0.34146341463414637,
+    "first_close_b": 0.34146341463414637,
+    "first_close_raw": 0.3393939393939394,
+    "first_close_raw_step": 56,
+    "fingers_closed_l4": 0.3719512195121951,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/29",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5657142857142857,
+    "grasp_end_label": 0.5657142857142857,
+    "grasp_end_step": 99,
+    "T_orig": 175,
+    "T_l4": 175,
+    "first_close_a": 0.3448275862068966,
+    "first_close_b": 0.3448275862068966,
+    "first_close_raw": 0.34285714285714286,
+    "first_close_raw_step": 60,
+    "fingers_closed_l4": 0.41379310344827586,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/12",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5555555555555556,
+    "grasp_end_label": 0.5555555555555556,
+    "grasp_end_step": 90,
+    "T_orig": 162,
+    "T_l4": 162,
+    "first_close_a": 0.3416149068322981,
+    "first_close_b": 0.3416149068322981,
+    "first_close_raw": 0.3395061728395062,
+    "first_close_raw_step": 55,
+    "fingers_closed_l4": 0.42857142857142855,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/38",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5480225988700564,
+    "grasp_end_label": 0.5480225988700564,
+    "grasp_end_step": 97,
+    "T_orig": 177,
+    "T_l4": 177,
+    "first_close_a": 0.3465909090909091,
+    "first_close_b": 0.3465909090909091,
+    "first_close_raw": 0.3446327683615819,
+    "first_close_raw_step": 61,
+    "fingers_closed_l4": 0.4772727272727273,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   },
+   {
+    "episode": "128/32",
+    "task_id": 128,
+    "grasp": "grasp tomato_sauce_1",
+    "grasp_end": 0.5414012738853503,
+    "grasp_end_label": 0.5414012738853503,
+    "grasp_end_step": 85,
+    "T_orig": 157,
+    "T_l4": 157,
+    "first_close_a": 0.358974358974359,
+    "first_close_b": 0.358974358974359,
+    "first_close_raw": 0.35668789808917195,
+    "first_close_raw_step": 56,
+    "fingers_closed_l4": 0.44871794871794873,
+    "grasp_first_subtask": true,
+    "regrasp": false
+   }
+  ]
+ },
+ "time_utc": "2026-12-02 19:42:25",
+ "seconds": 3.6
+}

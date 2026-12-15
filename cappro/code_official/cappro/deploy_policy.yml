@@ -1,0 +1,23 @@
+policy_name: cappro
+task_name: click_alarmclock
+task_config: demo_clean
+ckpt_setting: cappro_100000
+seed: 0
+instruction_type: unseen
+
+train_config_name: pi05_aloha_robotwin_cappro_lora
+model_name: cappro
+checkpoint_id: 100000
+pi0_step: 50
+action_chunk_size: 50
+
+use_support_context: true
+# If true, keep the CapPro checkpoint architecture but pass a null
+# support video (black frames with support_image_mask=false) at inference.
+mask_support_video: false
+random_support: false
+support_seed: 0
+support_bank_root: null
+support_id: human_demo_000
+support_view: ego
+num_support_frames: 8

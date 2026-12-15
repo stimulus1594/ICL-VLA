@@ -1,0 +1,78 @@
+                                                                                    Context Is Used Only When It Is Needed
+                         )                                                                                           Table 1.        Reference values for L1 (Proposition 3): success
+                           100                                           60
+          110                                                      r
+                         %               equal p for all scenes        )
+                         (                                         e                                                 within k attempts (%) of posterior sampling and of indepen-
+          111                                                      t   %
+                         K   80          Beta(0.72, 1.62)          f   (
+                                                                   a                                                  dent retries, for N candidate goals and execution success q
+                         n               measured                      s
+          112            i                                         k     40
+                                                                       e         27/80                               (scripts/latent_reference.py).
+                         h   60                                    t   r
+                         t                                             u
+          113            i                                         a   l
+                                                                       i
+                         w                                         s                     12/53
+                             40                                        a
+                         s                                         s   f                         7/41
+          114                                                            20                                                              Posterior sampling                Independent retries
+                         s                                         e
+                                                                   c   1
+                         e
+          115                20                                    c                                                        N,q         1        2        3       4        1       2        3       4
+                         c                                             −                                  2/34
+                         c                                         u
+                                                                   s   k
+          116            u
+                         s     0                                           0                                                2, 0.9    45.0 90.0 98.5 99.8 45.0 69.8 83.4 90.8
+          117                      1        2       3       4                   1       2       3       4                   3, 0.9    30.0 60.0 90.0 98.1 30.0 51.0 65.7 76.0
+          118                           attempts K                                   attempt k                              3, 0.8    26.7 53.3 80.0 93.0 26.7 46.2 60.6 71.1
+          119        Figure 2. Independent retries raise success through a selection
+          120         effect. Zero-WAM (Zhou et al., 2026a) on eight RoboTwin tasks,                                  Latent tasks and a Bayes-optimal reference.                                    If the
+          121         80 scenes, four independent attempts each. Left: success within                                 training target is the action of an expert that knows z, the
+          122         K attempts (scene bootstrap 95% intervals). Right: success at                                   loss-minimizing history-conditioned policy predicts the ex-
+          123         attempt k among scenes whose earlier attempts all failed (Wilson                                pert’s action under the posterior of z given the history, and
+          124         intervals). The Beta-binomial ﬁt (dashed) explains both curves;
+          125         equal success probabilities for all scenes (dotted) do not.                                     actingonitamountstoposteriorsampling(Leeetal.,2023).
+          126                                                                                                         In our hidden-goal tasks (L1, Section 3.3), N candidate
+          127         Independent retries and the selection effect.                             Let p be              goals look the same and only one counts as success. An
+          128                                                                                           s             attempt executes its chosen goal with probability q, and an
+          129         the single-attempt success probability of a policy in scene                                     executed wrong goal is ruled out.
+          130         s, with scenes drawn from the test distribution and attempts                                    Proposition 3 (Hidden-goal reference). In L1, posterior
+          131         independent given the scene.                                                                    sampling chooses uniformly among the goals not yet ruled
+          132         Proposition 2 (Independent retries). Success within K at-                                       out, and independentretrieschooseuniformlyamongallN
+          133         tempts is 1 − E[(1 − p)K], and success at attempt k given                                       goals, with success 1−(1−q/N)K withinK attempts. For
+          134         that attempts 1,...,k − 1 failed is                                                             N = 2, posterior sampling succeeds within two attempts
+          135                                             E[p(1−p)k−1]                                               with probability q.
+          136                                    ck =                              .                       (2)
+          137                                              E[(1−p)k−1]                                               Table 1 gives the references. With N = 2 the gap appears
+          138                                                                                                         at the second attempt (90.0% against 69.8% for q = 0.9);
+          139         ck is non-increasing in k, and decreasing whenever p takes                                     withN =3itislargestatthethird,whichtestswhetherthe
+          140         more than one value below 1. For p ∼ Beta(α,β), ck =                                            policy remembers two failures. A model’s curve should lie
+          141         α/(α+β+k−1).                                                                                    between the two references. For the rotated action frame
+          142         Figure 2 shows the effect for the ofﬁcial Zero-WAM check-                                      (L2) there is no closed form, and the expert that knows the
+          143         point on eight RoboTwin tasks (Chen et al., 2025). Success                                      rotation and independent retries serve as upper and lower
+          144         per attempt stays between 25.0% and 33.8%, yet success                                          references.
+          145        within four attempts rises to 60.0% (48/80), while among
+          146         scenes that failed so far it drops from 22.6% (12/53) at                                        3. Method
+          147         the second attempt to 5.9% (2/34) at the fourth. The ﬁt                                         Figure 3 shows the test-time loop. The critic (Section 3.1)
+          148         p ∼ Beta(0.72,1.62) predicts 60.8% within four attempts,                                        splits the demonstration into subgoals, and the policy (Sec-
+          149        whereasthesamesuccessprobabilityforallscenes(30.9%)                                              tion 3.2) encodes it once. In attempt k the policy acts on the
+          150        wouldgive77.3%;32ofthe80scenesneversucceedand5                                                   demonstration, the summaries σ ,...,σ                                 and the cur-
+          151         always do. A rising cumulative curve therefore says noth-                                                                                         1            k−1
+          152         ing about the use of history, and a falling conditional curve                                   rent observation, and the critic ends the attempt on success,
+          153         says nothing about the policy getting worse. Our protocol                                       at the time limit, or when the highest progress so far has
+          154         follows: the ﬁrst attempt of every scene is run once and                                        not increased for W steps. The scene is then reset to the
+          155         shared by the branches with and without history, whose                                          same initial state, up to K = 4 attempts. What the policy
+          156         histories are both empty at that point; success within K                                        learns to do with these inputs depends on the training data
+          157         attempts is compared with an exact McNemar test paired                                         (Section 3.3).
+          158         by scene; and curves get scene-bootstrap intervals and the
+          159         Beta-binomialreferenceofthebranchwithouthistory. Fail-                                          3.1. Demonstration-subgoal critic
+          160         ures of a scene carry information: in seven of the eight                                       The critic scores a state and an action chunk against a
+          161         tasks, failed end-effector paths in the same scene are 0.35–                                    goal image, f(o ,a                     , g) = ϕ(o ,a                   )⊤ψ(g). ϕ
+          162                                                                                                                                  t    t:t+H                      t    t:t+H
+          163         0.70 times as far apart as failed paths in different scenes                                     reads frozen SigLIP features (Zhai et al., 2023) of the head-
+          164        (Appendix E).                                                                                    mounted and wrist cameras, the proprioceptive state and
+                                                                                                                 3

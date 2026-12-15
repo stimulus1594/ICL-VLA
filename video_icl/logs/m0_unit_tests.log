@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/video_icl/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 12 items
+
+contextflow/tests/test_contextflow.py .....
+parameter counts (frozen, trainable) per part [dummy Gemma sizes, real SigLIP]:
+  action expert (LoRA)               frozen            0  trainable       32,256
+  action expert (base, frozen)       frozen      284,352  trainable            0
+  action in/out/time projections     frozen            0  trainable       12,512
+  compressors                        frozen            0  trainable       71,968
+  context expert                     frozen            0  trainable   16,630,336
+  siglip                             frozen  412,516,144  trainable            0
+.
+cf: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen     414.8M  trainable       0.0M
+
+b0: parameters (frozen, trainable)
+  action expert (base, frozen)       frozen       0.0M  trainable     427.9M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen       0.0M  trainable     414.8M
+.
+variant A: context-expert layers equal pi05_base: False | variant B: True
+.Step 0: grad_norm=3.8766, loss=2.2021, param_norm=478.9126
+Step 1: grad_norm=3.9407, loss=2.2149, param_norm=478.9126
+Step 2: grad_norm=4.2246, loss=2.4513, param_norm=478.9126
+....
+
+=============================== warnings summary ===============================
+contextflow/tests/test_contextflow.py: 147 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_contextflow.py: 4603 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 12 passed, 4760 warnings in 611.43s (0:10:11) =================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

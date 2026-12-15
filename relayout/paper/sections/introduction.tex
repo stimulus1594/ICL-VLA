@@ -1,0 +1,37 @@
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/replay.pdf}
+  \vskip -0.08in
+  \caption{\textbf{The replay test.} (a) On the four held-out LIBERO tasks of the ContextFlow protocol, the released ContextFlow (mean of three training runs) and our reproduction \cfs{} do about as well as executing the demonstration's actions open loop when nothing moves, lose about half of their success when the target moves 10\,cm, and fail every swap of the target with another object; B1, fine-tuned on the same demonstration, follows the object. \oursnat{}, trained with all our changes of the pairs (\cref{sec:method}; mean of two seeds), gives up part of the success that replay brings when nothing moves and follows moved and swapped targets more often. (b) On training tasks, pairing each target with a demonstration from another layout (decoupled) makes the policy follow a moved object; the same data paired within a layout (coupled) do not.}
+  \label{fig:replay}
+  \vskip -0.12in
+\end{figure}
+
+An in-context imitation policy takes a demonstration of a task as input and performs that task, with no parameter update \citep{duan2017oneshot,fu2024icrt,ding2026contextflow}.
+A demonstration carries two kinds of information: \emph{what} to do (which object to pick up, where to put it) and \emph{how} the demonstrator moved in the scene it was recorded in.
+Only the first is useful once objects are elsewhere.
+Benchmarks for these policies usually test a new task in the scene distribution of the demonstration, so they cannot tell the two apart.
+
+We ask what a demonstration-conditioned vision-language-action (VLA) model reads from its demonstration.
+Our test subjects are the weights released with ContextFlow \citep{ding2026contextflow}, three training runs that solve 73.0--79.5\% of the episodes of its four held-out LIBERO tasks in our evaluation (the paper reports 73.5\%), and \cfs{}, our \pifive{} \citep{pi2025pi05} reproduction, which solves 69.0\% and lets us retrain it.
+Executing the demonstration's actions open loop, with no model and no camera, solves 71.0\% of the same episodes; \cfs{} and two of the three released runs are not distinguishable from it (paired $p = 0.74$, $0.23$ and $0.73$), and the third is better by 17 episodes ($p=0.046$).
+Moving the target by 10\,cm halves their success, and exchanging the target with another object drives it to zero in each of the three released runs: the robot reaches where the target was in the demonstration and puts whatever stands there into the basket (\cref{fig:replay}a, \cref{sec:diagnosis}).
+
+Our answer is that a demonstration-conditioned policy reads from the demonstration only what nothing else in its training pairs provides (\cref{sec:theory}).
+ContextFlow-style training pairs a target trajectory with another demonstration of the same task in nearly the same layout, so the demonstrated trajectory already determines the target actions; replaying it attains the optimal flow-matching loss and the current image carries no training signal (zero \emph{layout necessity}).
+Pairing each target with a demonstration from a different layout, using demonstrations re-arranged in simulation and kept only if they succeed (\cref{sec:method}), removes replay: with the same data, the policy follows a moved object on training tasks in 96 of 100 episodes, against 40 when the pairs share a layout (\cref{fig:replay}b).
+It also exposes what replay was hiding.
+In LIBERO-Object every task has its own set of objects, so the scene says which task it is, and a decoupled policy reads the task from the scene: given the demonstration of another training task whose target is in view, it performs the scene's own task in 43 to 50 of 50 episodes, and on a held-out task it performs the training task whose scene the current one resembles.
+And with every target in a fixed appearance, the policy memorises which objects are targets and, as the two-dimensional model shows, which are not: an object seen only as a distractor is avoided when a held-out task asks for it.
+Each shortcut corresponds to a condition on the training pairs that a two-dimensional model reproduces and removes in isolation (\cref{sec:toy}).
+In LIBERO, pairs that remove all of them make the policy follow held-out targets after a 10\,cm shift (56.0\% and 46.5\% for two seeds, against 34.0\% for \cfs{}) but not after a swap. Offline, the same policies find the target in the swapped training pairs, also when it wears a held-out object's texture; for the natural look of a held-out object they fall back on the demonstrated place (\cref{sec:libero}). Groups in which these natural looks are targets raise the held-out swaps from at most 6 to 22 and 10 of 100 for two seeds; objects whose look no training pair shows are still taken from the demonstrated place.
+
+\noindent Our contributions:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item \textbf{Tests of what a policy reads from its demonstration}: layout perturbations with a record of where the first grasp goes, open-loop replay and trajectory transfer as references, and a probe that pits the scene against the demonstration. On held-out LIBERO tasks, the released ContextFlow and three demonstration-conditioned policies we trained lose 37--61\% of their successes to the demonstrated location after a 10\,cm shift; a fine-tuned policy loses 4\%.
+  \item \textbf{An explanation in terms of necessity}: replay, scene recognition and memorised identities are exact minimisers of the training loss when the pairs make the current image, the demonstration or matching unnecessary; a linear model locates the switch from replay to grounding, and a model-free estimate shows LIBERO's pairs to be far more replayable than RoboTwin~2.0's.
+  \item \textbf{Training pairs that restore each necessity}, with controls on identical data: layout-decoupled pairs from simulator-verified re-arranged demonstrations, identity groups and shuffled scenes; and a two-dimensional model in which each condition switches the learned solution.
+\end{itemize}

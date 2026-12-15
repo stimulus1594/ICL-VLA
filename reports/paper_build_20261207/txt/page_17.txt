@@ -1,0 +1,63 @@
+                                                               Context Is Used Only When It Is Needed
+                Table 11. Controls of (B). Success of the second attempt (%) in the scenes whose shared ﬁrst attempt failed, by the context given to it:
+        880     the scene’s own failure (H), none (R), an attempt of another scene of the same group or task (other scene), and the successful attempt of
+        881     the expert in the same scene (own success; L1 only).
+        882
+        883                                   Block                  Scenes       H       R Otherscene        Ownsuccess
+        884                                   L1, trained groups         60    28.3    16.7           25.0              5.0
+        885                                   L2, training angles       119    80.7    34.5           41.2                –
+        886                                          ◦
+                                              L2, 45                     77    36.4     7.8           19.5                –
+        887
+        888     Table 12. Independent retries per task: successful attempts (of 40), scenes that always fail, have mixed outcomes, or always succeed (of
+        889     10), and mean distance between failed end-effector paths in the same scene and in different scenes.
+        890
+        891                Task                    Successes     Alwaysfail     Mixed     Alwayssucceed      Same/otherscene(cm)         Ratio
+        892                beat_block_hammer           16             1           9              0                   6.5 / 18.7           0.35
+        893                blocks_ranking_rgb          11             3           7              0                  13.2 / 21.1           0.63
+        894                handover_block               2             8           2              0                  15.6 / 15.8           0.99
+        895                move_can_pot                 3             8           2              0                   8.7 / 19.3           0.45
+        896                place_a2b_left              12             5           4              1                   7.0 / 17.8           0.39
+                           place_phone_stand           15             4           4              2                  14.3 / 20.3           0.70
+        897                place_shoe                  12             3           7              0                  11.0 / 19.5           0.56
+        898                stack_blocks_two            28             0           8              2                  10.9 / 19.2           0.57
+        899                Total                    99/320           32           43             5
+        900
+        901
+        902     (V-R) and 3019.1M (V-P) trainable parameters; the separate SigLIP adds 414.8M.
+        903
+        904                                                                                                   ⋆
+        905     Training and cost.       20ksteps, global batch 32 with FSDP over 4 GPUs (8 for CF +DS), AdamW with openpi’s defaults
+                                                                                                                  −5              −6
+        906     and gradient clipping at 1.0, a cosine schedule with 1000 warm-up steps from 2.5×10                  to 2.5 ×10      , no EMA. For the
+        907     pixel-only models the demonstration is drawn with a generator seeded by the training seed, epoch and frame index. B0 is
+        908     trained for 30k steps with the same schedule stretched to 30k steps; B1 starts from B0 and trains for 100 steps on the single
+                                                                                                                             ⋆
+        909     test demonstration with batch size 2 and a constant learning rate. On NVIDIA H20 GPUs, CF took 1.8s per step on 4
+                GPUs(10.2h),CF⋆+DS1.8–1.9sperstepon8GPUs,V-R3.3sperstepon4GPUs(14.3GBpeakmemoryperGPU)and
+        910     V-P4.35sperstep(23.0GB);theseparatedemonstrationSigLIPaddednomeasurabletimeand1.2–2.1GBperGPU.The
+        911     latencies in Section 3.2 were measured for the CF-R architecture with batch size 1 and 10 ﬂow steps (median of 20 calls).
+        912
+        913     Runnames. For traceability: CF-R cf_a, CF-P cf_b, CF⋆ cf_a2, CF⋆+DS cf_a2_demo_siglip, V-R vid_a
+        914     (human) and vid_a_robot (robot), V-R+DS vid_a_ds, V-P vid_b and vid_b_robot, V-P+DS vid_b_ds,
+        915     B0 b0, B1 b1 and b1_paper. A variant of CF⋆ whose action expert is fully trained instead of LoRA-adapted
+        916     (cf_a2_full)reached91/200(S114,S20,O136,O241).
+        917
+        918     F.4. Evaluation protocol
+        919
+        920     Episodes and demonstrations.           Each task is evaluated from LIBERO’s initial states 0–49 with environment seed 7, ten
+        921     settling steps and replanning every 5 steps. Episodes end after 220 (Spatial), 280 (Object), 300 (Goal), 400 (LIBERO-90)
+        922     or 520 (LIBERO-10) steps. Test demonstrations are LeRobot episodes 1278 (S1), 1280 (S2), 814 (O1) and 821 (O2); for
+        923     the pixel-only models the robot video is the top camera of the same episode, and the human video is LIBERO-Ego’s ﬁrst
+        924     video of the task. Demonstrations are sub-sampled at test time exactly as in training (8 frames per camera and 128 state
+        925     and action steps for the ContextFlow models; 16 frames for the pixel-only models).
+        926
+        927     Rendering.      Our MuJoCo version honours the sRGB tag of some LIBERO textures (for example the ﬂoor of LIBERO-
+        928     Object) and renders them darker than the training data, which were rendered with all textures treated as linear. We patch
+        929                                                                                                  ⋆          ⋆
+        930     the scene so that every ﬁle texture is linear. The ﬁx is used for O1 and O2 for CF and CF +DS and for all tasks for the
+        931     pixel-only models; B0, B1, CF-R and CF-P were evaluated without it. Re-evaluating them on O1 and O2 with the ﬁx
+        932     changed their results within noise: B0 0→0 and 2→4, B1 (2.5 × 10−5) 14→11 and 34→37, CF-R 13→11 and 21→25,
+        933     CF-P0→1and0→1. Everysimulatorevaluationaddedon2026-12-07(Tables 3 and 5, Appendices D and G) uses the ﬁx
+        934     onevery task; with it B0 solves 18, 28, 0 and 8% of S1, S2, O1 and O2 (13.5%, against 10.0% in Table 4).
+                                                                                   17

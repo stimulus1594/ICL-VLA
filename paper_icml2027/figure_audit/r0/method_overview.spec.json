@@ -1,0 +1,284 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "method_overview",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/method.tex",
+      "evidence": "Proposed integration and block-causal policy"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/experiments.tex",
+      "evidence": "Actual E0, E1, E5.1, and E7.1 coverage"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: One demonstration and past attempts condition a cached VLA policy.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. The joint watch-once try-again integration is proposed; its modules are evaluated separately.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x642",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Watch once",
+    "(b) Condition the policy",
+    "(c) Try again",
+    "One demonstration",
+    "robot or human video + trajectory",
+    "Subgoal representation",
+    "keyframes, progress targets",
+    "Context blocks + KV cache",
+    "demonstration + past failures",
+    "π₀.₅ action policy",
+    "current images, instruction, state",
+    "Execute an attempt",
+    "action chunks in the same scene",
+    "Failure summary",
+    "reset to the same initial state",
+    "Proposed integration  ·  critic, indexing, and history experiments are evaluated separately"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "demonstration",
+    "reading_order": [
+      "demonstration",
+      "subgoals",
+      "cache",
+      "policy",
+      "attempt",
+      "summary"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "demonstration",
+        "label": "One demonstration",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ],
+        "visible_text": [
+          "One demonstration",
+          "robot or human video + trajectory"
+        ]
+      },
+      {
+        "id": "subgoals",
+        "label": "Subgoal representation",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ],
+        "visible_text": [
+          "Subgoal representation",
+          "keyframes, progress targets"
+        ]
+      },
+      {
+        "id": "cache",
+        "label": "Context blocks + KV cache",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ],
+        "visible_text": [
+          "Context blocks + KV cache",
+          "demonstration + past failures"
+        ]
+      },
+      {
+        "id": "policy",
+        "label": "π₀.₅ action policy",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ],
+        "visible_text": [
+          "π₀.₅ action policy",
+          "current images, instruction, state"
+        ]
+      },
+      {
+        "id": "attempt",
+        "label": "Execute an attempt",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ],
+        "visible_text": [
+          "Execute an attempt",
+          "action chunks in the same scene"
+        ]
+      },
+      {
+        "id": "summary",
+        "label": "Failure summary",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ],
+        "visible_text": [
+          "Failure summary",
+          "reset to the same initial state"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "demonstration_to_subgoals",
+        "from": "demonstration",
+        "to": "subgoals",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ]
+      },
+      {
+        "id": "subgoals_to_cache",
+        "from": "subgoals",
+        "to": "cache",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ]
+      },
+      {
+        "id": "cache_to_policy",
+        "from": "cache",
+        "to": "policy",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ]
+      },
+      {
+        "id": "policy_to_attempt",
+        "from": "policy",
+        "to": "attempt",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ]
+      },
+      {
+        "id": "attempt_to_summary",
+        "from": "attempt",
+        "to": "summary",
+        "kind": "feedback",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ]
+      },
+      {
+        "id": "summary_to_cache",
+        "from": "summary",
+        "to": "cache",
+        "kind": "persistence",
+        "direction": "forward",
+        "line": "dashed",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/method.tex",
+          "paper_icml2027/sections/experiments.tex"
+        ]
+      }
+    ],
+    "authority_boundaries": [
+      "End-to-end human-video adaptation and critic-controlled stopping are not yet validated."
+    ]
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "The joint watch-once try-again integration is proposed; its modules are evaluated separately."
+  ],
+  "forbidden_connections": [
+    "simulator goal labels -> deployed policy",
+    "future test frames -> context cache"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/method_overview.png"
+}

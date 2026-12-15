@@ -1,0 +1,171 @@
+2026-12-08 03:26:06 rl_sft: chosen step 100
+{
+ "method": "rl_sft",
+ "model_dir": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft",
+ "mode": "reason",
+ "subset": null,
+ "fraction": 1.0,
+ "limit": 1200,
+ "gpus": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "worker_rcs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 146.0,
+ "queries_per_second": 41.102,
+ "vc_code_version": "vc_a_m2",
+ "vcb_version": "vc_b_m1-8-gc74d4e9",
+ "host": "t-20261203164853-7qgg5-worker-0",
+ "time_utc": "2026-12-08 03:28:34",
+ "files": {
+  "demo_gx_val_done": {
+   "queries": 1200,
+   "scored": 1200,
+   "missing": 0,
+   "status": {
+    "ok": 1200
+   }
+  },
+  "demo_gx_val_sub": {
+   "queries": 1200,
+   "scored": 1200,
+   "missing": 0,
+   "status": {
+    "ok": 1200
+   }
+  },
+  "branch_val_done": {
+   "queries": 1200,
+   "scored": 1200,
+   "missing": 0,
+   "status": {
+    "ok": 1200
+   }
+  },
+  "rollout_val_done": {
+   "queries": 1200,
+   "scored": 1200,
+   "missing": 0,
+   "status": {
+    "ok": 1200
+   }
+  },
+  "rollout_val_sub": {
+   "queries": 1200,
+   "scored": 1200,
+   "missing": 0,
+   "status": {
+    "ok": 1200
+   }
+  }
+ }
+}
+{
+ "method": "rl_sft",
+ "throughput_from": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/throughput/rl_sft",
+ "qps_per_gpu_by_type": {
+  "done": 7.69,
+  "sub": 13.42
+ },
+ "seconds_unseen_incl_startup": 2119,
+ "seconds_val_and_test_seen": 3279,
+ "budget_seconds": 7200,
+ "fraction": 1.0
+}
+2026-12-08 03:28:34 rl_sft: fraction 1.0
+{
+ "method": "rl_sft",
+ "model_dir": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/rl_sft",
+ "mode": "reason",
+ "subset": null,
+ "fraction": 1.0,
+ "limit": null,
+ "gpus": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "worker_rcs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 1105.7,
+ "queries_per_second": 125.677,
+ "vc_code_version": "vc_a_m2",
+ "vcb_version": "vc_b_m1-8-gc74d4e9",
+ "host": "t-20261203164853-7qgg5-worker-0",
+ "time_utc": "2026-12-08 03:47:03",
+ "files": {
+  "demo_gx_val_done": {
+   "queries": 14006,
+   "scored": 14006,
+   "missing": 0,
+   "status": {
+    "ok": 14006
+   }
+  },
+  "demo_gx_val_sub": {
+   "queries": 45397,
+   "scored": 45397,
+   "missing": 0,
+   "status": {
+    "ok": 45397
+   }
+  },
+  "branch_val_done": {
+   "queries": 1440,
+   "scored": 1440,
+   "missing": 0,
+   "status": {
+    "ok": 1440
+   }
+  },
+  "rollout_val_done": {
+   "queries": 33415,
+   "scored": 33415,
+   "missing": 0,
+   "status": {
+    "ok": 33415
+   }
+  },
+  "rollout_val_sub": {
+   "queries": 44706,
+   "scored": 44706,
+   "missing": 0,
+   "status": {
+    "ok": 44706
+   }
+  }
+ }
+}
+rl_sft -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/metrics/rl_sft.json
+  demo_gx val: {"auc_end": 0.9974654377880184, "auc_first": 0.46204557091653864, "f1@10": 0.8031794095382286, "f1@5": 0.6131718395155186, "rho": 0.947700159372442}  theta_sub=0.3208258925629289 theta_done=0.7549178882961795
+  rollout val: {"auc_end": 0.9841185824676999, "auc_first": 0.510911202319814, "f1@10": 0.7874617737003058, "f1@5": 0.6055045871559633, "rho": 0.9510071648340196}  theta_sub=0.2942285216355529 theta_done=0.8519538968191095
+  branch val: {"auc_end": 0.9782427707165455, "auc_first": 0.5292025785171148, "fork_rank": 0.9363817097415507}  theta_sub=None theta_done=0.09535216035139867
+2026-12-08 03:47:19 rl_sft finalized

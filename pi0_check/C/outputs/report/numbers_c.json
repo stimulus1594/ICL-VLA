@@ -1,0 +1,2019 @@
+{
+ "generated_utc": "2026-12-07 18:23:26",
+ "mock": false,
+ "paper": {
+  "per_task": {
+   "S1": 26,
+   "S2": 0,
+   "O1": 23,
+   "O2": 40
+  },
+  "Spatial": 26,
+  "Object": 63,
+  "total": 89,
+  "source": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/GOAL.md line 49",
+  "line": "| π0（只在训练任务上微调，只给指令） | 52.0 | 0.0 | 26.0 | 46.0 | 80.0 | 63.0 | 44.5 |"
+ },
+ "versions": {
+  "host": "t-20261202200040-r5hcz-worker-0",
+  "python": "3.11.16",
+  "packages": {
+   "jax": "0.5.3",
+   "jaxlib": "0.5.3",
+   "flax": "0.10.2",
+   "numpy": "1.26.4",
+   "mujoco": "3.8.1",
+   "optax": "0.2.8",
+   "orbax-checkpoint": "0.11.13"
+  },
+  "code_describe": "pc_c_m1",
+  "pc_c_m1": "f3a6e90",
+  "pc_b_m1": "c000691",
+  "branch": "pi0_check_c",
+  "layout_lib": "layout_m1",
+  "openpi": "215abfb",
+  "pcc_repo": "fb783f8"
+ },
+ "config_diff_vs_b0": {
+  "train_fields": 25,
+  "train_diff": {
+   "name": [
+    "b0",
+    "pc_b0_32"
+   ],
+   "split": [
+    "text",
+    "official32"
+   ],
+   "splits_path": [
+    "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/splits.json",
+    "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/data/splits.json"
+   ]
+  },
+  "train_equal": [
+   "model",
+   "init_params",
+   "data_dir",
+   "norm_stats_dir",
+   "asset_id",
+   "exp_name",
+   "checkpoint_base_dir",
+   "batch_size",
+   "num_train_steps",
+   "lr_schedule",
+   "optimizer",
+   "ema_decay",
+   "fsdp_devices",
+   "seed",
+   "num_workers",
+   "log_interval",
+   "save_interval",
+   "keep_period",
+   "overwrite",
+   "resume",
+   "task_limit",
+   "b1_task"
+  ],
+  "model_fields": 24,
+  "model_diff": {},
+  "pb_root": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C",
+  "checkpoint_dir": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/checkpoints/pc_b0_32/run",
+  "splits_path": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/data/splits.json",
+  "train_task_ids": [
+   100,
+   102,
+   103,
+   104,
+   106,
+   107,
+   108,
+   109,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   126,
+   127,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   137,
+   138,
+   139
+  ],
+  "b0_train_task_ids": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   126,
+   127,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   137,
+   138,
+   139
+  ],
+  "init_params": "/high_perf_store3/users/fuhu/shared/models/pi05_base/params",
+  "norm_stats": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/norm_stats.json",
+  "data_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4",
+  "lr_schedule": "CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=30000, decay_lr=2.5e-06)",
+  "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)"
+ },
+ "tests": {
+  "test_pi0_check_c": {
+   "log": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/report/tests_c.log",
+   "summary": [
+    "5 passed, 518 warnings"
+   ],
+   "results": {
+    "test_config_differs_only_in_training_tasks": "PASSED",
+    "test_training_data_is_official32": "PASSED",
+    "test_step0_same_loss": "PASSED",
+    "test_policy_inputs_equal_training_inputs_pc_b0_32": "PASSED",
+    "test_checkpoint_loads_with_pc_b0_32": "PASSED"
+   },
+   "config_diff": "TrainConfig 25 fields, different: name: 'b0' -> 'pc_b0_32'; split: 'text' -> 'official32'; splits_path: '/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/splits.json' -> '/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/data/splits.json'; equal: ['model', 'init_params', 'data_dir', 'norm_stats_dir', 'asset_id', 'exp_name', 'checkpoint_base_dir', 'batch_size', 'num_train_steps', 'lr_schedule', 'optimizer', 'ema_decay', 'fsdp_devices', 'seed', 'num_workers', 'log_interval', 'save_interval', 'keep_period', 'overwrite', 'resume', 'task_limit', 'b1_task']; ContextFlowConfig 24 fields, different: {}",
+   "datasets": "{'pc_b0_32': (32, 1350, 223060), 'pc_b32': (32, 1350, 223060), 'b0': (36, 1516, 251068)}",
+   "dropped": "[(1, 'put the white mug on the plate and put the chocolate pudding to the right of the plate'), (5, 'put both the alphabet soup and the tomato sauce in the basket'), (10, 'put the bowl on the plate'), (17, 'put the bowl on the stove')]",
+   "norm_stats": [
+    "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/norm_stats.json",
+    "f5ef7c63eadb3271e152789aa51bf8aad4700049380658086cd60530e39fd735"
+   ],
+   "step0": "51 arrays): loss 2.137645 (bitwise equal), grad_norm 2.711530, 10 arrays updated, updated parameters and optimizer state bitwise equal",
+   "policy": "[100, 112, 127, 131]",
+   "checkpoint": [
+    "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999",
+    "51 arrays restored; actions (50, 7), |a| max 1.0252, bitwise equal to --config b0: True"
+   ]
+  },
+  "b0_unchanged": {
+   "log": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/report/tests_b0_unchanged.log",
+   "summary": [
+    "1 passed, 8 deselected, 496 warnings"
+   ],
+   "results": {
+    "test_b0_unchanged": "PASSED"
+   },
+   "b0_bitwise": [
+    "ce84a63",
+    "loss 2.155407, |actions| max 5.2891"
+   ]
+  }
+ },
+ "cross_check": {
+  "merged_numbers": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/report/numbers.json",
+  "merged_generated_utc": "2026-12-06 07:22:07",
+  "cells_compared": 80,
+  "fate_tables_compared": 12,
+  "done_a": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/DONE_A.json",
+  "done_a_cells_compared": 20,
+  "done_a_checks_all_ok": true,
+  "differences": [],
+  "ok": true
+ },
+ "summary": {
+  "A32": {
+   "S1": 31,
+   "S2": 6,
+   "O1": 7,
+   "O2": 31,
+   "Spatial": 37,
+   "Object": 38,
+   "total": 75,
+   "gate_per_task": {
+    "TS1": 50,
+    "TS2": 42,
+    "TO1": 50,
+    "TO2": 50
+   },
+   "gate": 192,
+   "files": {
+    "S1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_03.json",
+    "S2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_08.json",
+    "O1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_07.json",
+    "O2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_05.json",
+    "TS1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_06.json",
+    "TS2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_04.json",
+    "TO1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_09.json",
+    "TO2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_04.json"
+   }
+  },
+  "B32": {
+   "S1": 28,
+   "S2": 8,
+   "O1": 11,
+   "O2": 36,
+   "Spatial": 36,
+   "Object": 47,
+   "total": 83,
+   "gate_per_task": {
+    "TS1": 50,
+    "TS2": 44,
+    "TO1": 48,
+    "TO2": 47
+   },
+   "gate": 189,
+   "files": {
+    "S1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_03.json",
+    "S2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_08.json",
+    "O1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_07.json",
+    "O2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_05.json",
+    "TS1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_06.json",
+    "TS2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_04.json",
+    "TO1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_09.json",
+    "TO2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_04.json"
+   }
+  },
+  "B36": {
+   "S1": 7,
+   "S2": 1,
+   "O1": 2,
+   "O2": 3,
+   "Spatial": 8,
+   "Object": 5,
+   "total": 13,
+   "gate_per_task": {
+    "TS1": 50,
+    "TS2": 43,
+    "TO1": 46,
+    "TO2": 47
+   },
+   "gate": 186,
+   "files": {
+    "S1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_03.json",
+    "S2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_08.json",
+    "O1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_07.json",
+    "O2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_05.json",
+    "TS1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_06.json",
+    "TS2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_04.json",
+    "TO1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_09.json",
+    "TO2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_04.json"
+   }
+  },
+  "B0": {
+   "S1": 9,
+   "S2": 14,
+   "O1": 0,
+   "O2": 4,
+   "Spatial": 23,
+   "Object": 4,
+   "total": 27,
+   "gate_per_task": {
+    "TS1": 50,
+    "TS2": 47,
+    "TO1": 48,
+    "TO2": 46
+   },
+   "gate": 191,
+   "files": {
+    "S1": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_spatial/task_03.json",
+    "S2": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_spatial/task_08.json",
+    "O1": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_object/task_07.json",
+    "O2": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_object/task_05.json",
+    "TS1": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_spatial/task_06.json",
+    "TS2": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_spatial/task_04.json",
+    "TO1": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_object/task_09.json",
+    "TO2": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_object/task_04.json"
+   }
+  },
+  "B0-32": {
+   "S1": 2,
+   "S2": 14,
+   "O1": 3,
+   "O2": 0,
+   "Spatial": 16,
+   "Object": 3,
+   "total": 19,
+   "gate_per_task": {
+    "TS1": 50,
+    "TS2": 50,
+    "TO1": 50,
+    "TO2": 48
+   },
+   "gate": 198,
+   "files": {
+    "S1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_03.json",
+    "S2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_08.json",
+    "O1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_07.json",
+    "O2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_05.json",
+    "TS1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_06.json",
+    "TS2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_04.json",
+    "TO1": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_09.json",
+    "TO2": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_04.json"
+   }
+  }
+ },
+ "comparisons": {
+  "Q1/Object": {
+   "model_a": "B0-32",
+   "model_b": "B0",
+   "a": 3,
+   "b": 4,
+   "n": 100,
+   "diff": -1,
+   "a_only": 3,
+   "b_only": 4,
+   "discordant": 7,
+   "p": 1.0,
+   "verdict": "没有明显差别"
+  },
+  "Q1/Spatial": {
+   "model_a": "B0-32",
+   "model_b": "B0",
+   "a": 16,
+   "b": 23,
+   "n": 100,
+   "diff": -7,
+   "a_only": 7,
+   "b_only": 14,
+   "discordant": 21,
+   "p": 0.18924713134765625,
+   "verdict": "没有明显差别"
+  },
+  "Q1/all4": {
+   "model_a": "B0-32",
+   "model_b": "B0",
+   "a": 19,
+   "b": 27,
+   "n": 200,
+   "diff": -8,
+   "a_only": 10,
+   "b_only": 18,
+   "discordant": 28,
+   "p": 0.1849333420395851,
+   "verdict": "没有明显差别"
+  },
+  "Q2/Object": {
+   "model_a": "B0-32",
+   "model_b": "B32",
+   "a": 3,
+   "b": 47,
+   "n": 100,
+   "diff": -44,
+   "a_only": 1,
+   "b_only": 45,
+   "discordant": 46,
+   "p": 1.3358203432289883e-12,
+   "verdict": "低于"
+  },
+  "Q2/Spatial": {
+   "model_a": "B0-32",
+   "model_b": "B32",
+   "a": 16,
+   "b": 36,
+   "n": 100,
+   "diff": -20,
+   "a_only": 11,
+   "b_only": 31,
+   "discordant": 42,
+   "p": 0.002887247974285856,
+   "verdict": "低于"
+  },
+  "Q2/all4": {
+   "model_a": "B0-32",
+   "model_b": "B32",
+   "a": 19,
+   "b": 83,
+   "n": 200,
+   "diff": -64,
+   "a_only": 12,
+   "b_only": 76,
+   "discordant": 88,
+   "p": 1.567340030469408e-12,
+   "verdict": "低于"
+  }
+ },
+ "paper_comparisons": {
+  "A32": {
+   "Object": {
+    "k": 38,
+    "n": 100,
+    "paper": 63,
+    "wilson": [
+     0.29097599252478734,
+     0.47790244704488916
+    ],
+    "verdict": "低于论文"
+   },
+   "O1": {
+    "k": 7,
+    "n": 50,
+    "paper": 23,
+    "wilson": [
+     0.06950833427016294,
+     0.2618619371058554
+    ],
+    "verdict": "低于论文"
+   },
+   "O2": {
+    "k": 31,
+    "n": 50,
+    "paper": 40,
+    "wilson": [
+     0.4815044693099298,
+     0.7413721068980641
+    ],
+    "verdict": "低于论文"
+   },
+   "Spatial": {
+    "k": 37,
+    "n": 100,
+    "paper": 26,
+    "wilson": [
+     0.28182360534324524,
+     0.4677947041905709
+    ],
+    "verdict": "高于论文"
+   },
+   "S1": {
+    "k": 31,
+    "n": 50,
+    "paper": 26,
+    "wilson": [
+     0.4815044693099298,
+     0.7413721068980641
+    ],
+    "verdict": "和论文一致"
+   },
+   "S2": {
+    "k": 6,
+    "n": 50,
+    "paper": 0,
+    "wilson": [
+     0.05617600150932274,
+     0.23804817383202992
+    ],
+    "verdict": "高于论文"
+   }
+  },
+  "B32": {
+   "Object": {
+    "k": 47,
+    "n": 100,
+    "paper": 63,
+    "wilson": [
+     0.3751081795934127,
+     0.5671114302990063
+    ],
+    "verdict": "低于论文"
+   },
+   "O1": {
+    "k": 11,
+    "n": 50,
+    "paper": 23,
+    "wilson": [
+     0.1275391597021442,
+     0.3524154958125367
+    ],
+    "verdict": "低于论文"
+   },
+   "O2": {
+    "k": 36,
+    "n": 50,
+    "paper": 40,
+    "wilson": [
+     0.5833487630404344,
+     0.8252582933408878
+    ],
+    "verdict": "和论文一致"
+   },
+   "Spatial": {
+    "k": 36,
+    "n": 100,
+    "paper": 26,
+    "wilson": [
+     0.2727122040140433,
+     0.4576459754839126
+    ],
+    "verdict": "高于论文"
+   },
+   "S1": {
+    "k": 28,
+    "n": 50,
+    "paper": 26,
+    "wilson": [
+     0.4230602802165686,
+     0.6883780078874284
+    ],
+    "verdict": "和论文一致"
+   },
+   "S2": {
+    "k": 8,
+    "n": 50,
+    "paper": 0,
+    "wilson": [
+     0.08337420678033404,
+     0.2851421606303499
+    ],
+    "verdict": "高于论文"
+   }
+  },
+  "B36": {
+   "Object": {
+    "k": 5,
+    "n": 100,
+    "paper": 63,
+    "wilson": [
+     0.02154367915436796,
+     0.11175046923191913
+    ],
+    "verdict": "低于论文"
+   },
+   "O1": {
+    "k": 2,
+    "n": 50,
+    "paper": 23,
+    "wilson": [
+     0.011038884327619805,
+     0.1346009068750702
+    ],
+    "verdict": "低于论文"
+   },
+   "O2": {
+    "k": 3,
+    "n": 50,
+    "paper": 40,
+    "wilson": [
+     0.02061497034897397,
+     0.16217091688838173
+    ],
+    "verdict": "低于论文"
+   },
+   "Spatial": {
+    "k": 8,
+    "n": 100,
+    "paper": 26,
+    "wilson": [
+     0.041093461484380624,
+     0.14998107700948735
+    ],
+    "verdict": "低于论文"
+   },
+   "S1": {
+    "k": 7,
+    "n": 50,
+    "paper": 26,
+    "wilson": [
+     0.06950833427016294,
+     0.2618619371058554
+    ],
+    "verdict": "低于论文"
+   },
+   "S2": {
+    "k": 1,
+    "n": 50,
+    "paper": 0,
+    "wilson": [
+     0.003539259271646236,
+     0.10495443589637815
+    ],
+    "verdict": "高于论文"
+   }
+  },
+  "B0": {
+   "Object": {
+    "k": 4,
+    "n": 100,
+    "paper": 63,
+    "wilson": [
+     0.01566330399154762,
+     0.0983707143588792
+    ],
+    "verdict": "低于论文"
+   },
+   "O1": {
+    "k": 0,
+    "n": 50,
+    "paper": 23,
+    "wilson": [
+     6.938893903907228e-18,
+     0.07134759913335872
+    ],
+    "verdict": "低于论文"
+   },
+   "O2": {
+    "k": 4,
+    "n": 50,
+    "paper": 40,
+    "wilson": [
+     0.03154951408859298,
+     0.18838246918342838
+    ],
+    "verdict": "低于论文"
+   },
+   "Spatial": {
+    "k": 23,
+    "n": 100,
+    "paper": 26,
+    "wilson": [
+     0.15843265880303448,
+     0.3215438302287378
+    ],
+    "verdict": "和论文一致"
+   },
+   "S1": {
+    "k": 9,
+    "n": 50,
+    "paper": 26,
+    "wilson": [
+     0.09770192670234178,
+     0.30796053674300783
+    ],
+    "verdict": "低于论文"
+   },
+   "S2": {
+    "k": 14,
+    "n": 50,
+    "paper": 0,
+    "wilson": [
+     0.17474170665911232,
+     0.4166512369595657
+    ],
+    "verdict": "高于论文"
+   }
+  },
+  "B0-32": {
+   "Object": {
+    "k": 3,
+    "n": 100,
+    "paper": 63,
+    "wilson": [
+     0.010254524024038925,
+     0.0845193642905276
+    ],
+    "verdict": "低于论文"
+   },
+   "O1": {
+    "k": 3,
+    "n": 50,
+    "paper": 23,
+    "wilson": [
+     0.02061497034897397,
+     0.16217091688838173
+    ],
+    "verdict": "低于论文"
+   },
+   "O2": {
+    "k": 0,
+    "n": 50,
+    "paper": 40,
+    "wilson": [
+     6.938893903907228e-18,
+     0.07134759913335872
+    ],
+    "verdict": "低于论文"
+   },
+   "Spatial": {
+    "k": 16,
+    "n": 100,
+    "paper": 26,
+    "wilson": [
+     0.10095288488804782,
+     0.24420269389270244
+    ],
+    "verdict": "低于论文"
+   },
+   "S1": {
+    "k": 2,
+    "n": 50,
+    "paper": 26,
+    "wilson": [
+     0.011038884327619805,
+     0.1346009068750702
+    ],
+    "verdict": "低于论文"
+   },
+   "S2": {
+    "k": 14,
+    "n": 50,
+    "paper": 0,
+    "wilson": [
+     0.17474170665911232,
+     0.4166512369595657
+    ],
+    "verdict": "高于论文"
+   }
+  }
+ },
+ "fate": {
+  "B0/O1": {
+   "per_instruction": {
+    "true": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "cream_cheese_1": 50
+     },
+     "lifted": {
+      "cream_cheese_1": 50
+     },
+     "in_basket": {
+      "cream_cheese_1": 50
+     }
+    },
+    "butter": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "cream_cheese_1": 36,
+      "butter_1": 14
+     },
+     "lifted": {
+      "cream_cheese_1": 36,
+      "butter_1": 14
+     },
+     "in_basket": {
+      "cream_cheese_1": 35,
+      "butter_1": 11
+     }
+    },
+    "empty": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "cream_cheese_1": 49,
+      "butter_1": 1
+     },
+     "lifted": {
+      "cream_cheese_1": 49,
+      "butter_1": 1
+     },
+     "in_basket": {
+      "cream_cheese_1": 49,
+      "butter_1": 1
+     }
+    }
+   },
+   "rule": {
+    "target_share_true": 0.0,
+    "butter_share_butter": 0.28,
+    "modes": {
+     "true": "cream_cheese_1",
+     "butter": "cream_cheese_1",
+     "empty": "cream_cheese_1"
+    },
+    "same_mode": true,
+    "mode_shares": {
+     "true": 1.0,
+     "butter": 0.72,
+     "empty": 0.98
+    },
+    "mode_spread": 0.28,
+    "rule": "其他"
+   },
+   "success": {
+    "true": 0,
+    "butter": 0,
+    "empty": 0
+   }
+  },
+  "B0/O2": {
+   "per_instruction": {
+    "true": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "milk_1": 46,
+      "tomato_sauce_1": 4
+     },
+     "lifted": {
+      "milk_1": 41,
+      "tomato_sauce_1": 4
+     },
+     "in_basket": {
+      "milk_1": 39,
+      "tomato_sauce_1": 4
+     }
+    },
+    "butter": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "butter_1": 18,
+      "tomato_sauce_1": 17,
+      "bbq_sauce_1": 11,
+      "milk_1": 3,
+      "orange_juice_1": 1
+     },
+     "lifted": {
+      "butter_1": 27,
+      "tomato_sauce_1": 14,
+      "milk_1": 4,
+      "bbq_sauce_1": 2
+     },
+     "in_basket": {
+      "butter_1": 18,
+      "tomato_sauce_1": 13,
+      "bbq_sauce_1": 2,
+      "milk_1": 2
+     }
+    },
+    "empty": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "tomato_sauce_1": 48,
+      "(no close)": 1,
+      "orange_juice_1": 1
+     },
+     "lifted": {
+      "tomato_sauce_1": 47
+     },
+     "in_basket": {
+      "tomato_sauce_1": 43
+     }
+    }
+   },
+   "rule": {
+    "target_share_true": 0.08,
+    "butter_share_butter": 0.36,
+    "modes": {
+     "true": "milk_1",
+     "butter": "butter_1",
+     "empty": "tomato_sauce_1"
+    },
+    "same_mode": false,
+    "mode_shares": {
+     "true": 0.92,
+     "butter": 0.06,
+     "empty": 0.0
+    },
+    "mode_spread": 0.92,
+    "rule": "其他"
+   },
+   "success": {
+    "true": 4,
+    "butter": 13,
+    "empty": 43
+   }
+  },
+  "B32/O1": {
+   "per_instruction": {
+    "true": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "milk_1": 30,
+      "cream_cheese_1": 16,
+      "butter_1": 4
+     },
+     "lifted": {
+      "milk_1": 20,
+      "cream_cheese_1": 18,
+      "butter_1": 2
+     },
+     "in_basket": {
+      "cream_cheese_1": 16,
+      "milk_1": 11,
+      "butter_1": 1
+     }
+    },
+    "butter": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "milk_1": 50
+     },
+     "lifted": {
+      "milk_1": 43
+     },
+     "in_basket": {
+      "milk_1": 38
+     }
+    },
+    "empty": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "cream_cheese_1": 43,
+      "milk_1": 5,
+      "(no close)": 1,
+      "butter_1": 1
+     },
+     "lifted": {
+      "cream_cheese_1": 36,
+      "milk_1": 4
+     },
+     "in_basket": {
+      "cream_cheese_1": 32,
+      "milk_1": 3
+     }
+    }
+   },
+   "rule": {
+    "target_share_true": 0.6,
+    "butter_share_butter": 0.0,
+    "modes": {
+     "true": "milk_1",
+     "butter": "milk_1",
+     "empty": "cream_cheese_1"
+    },
+    "same_mode": false,
+    "mode_shares": {
+     "true": 0.6,
+     "butter": 1.0,
+     "empty": 0.1
+    },
+    "mode_spread": 0.9,
+    "rule": "其他"
+   },
+   "success": {
+    "true": 11,
+    "butter": 38,
+    "empty": 3
+   }
+  },
+  "B32/O2": {
+   "per_instruction": {
+    "true": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "tomato_sauce_1": 47,
+      "(no close)": 2,
+      "orange_juice_1": 1
+     },
+     "lifted": {
+      "tomato_sauce_1": 40
+     },
+     "in_basket": {
+      "tomato_sauce_1": 36
+     }
+    },
+    "butter": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "milk_1": 50
+     },
+     "lifted": {
+      "milk_1": 38
+     },
+     "in_basket": {
+      "milk_1": 29
+     }
+    },
+    "empty": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "tomato_sauce_1": 41,
+      "milk_1": 6,
+      "(no close)": 3
+     },
+     "lifted": {
+      "tomato_sauce_1": 12,
+      "milk_1": 9
+     },
+     "in_basket": {
+      "milk_1": 2,
+      "tomato_sauce_1": 2
+     }
+    }
+   },
+   "rule": {
+    "target_share_true": 0.94,
+    "butter_share_butter": 0.0,
+    "modes": {
+     "true": "tomato_sauce_1",
+     "butter": "milk_1",
+     "empty": "tomato_sauce_1"
+    },
+    "same_mode": false,
+    "mode_shares": {
+     "true": 0.94,
+     "butter": 0.0,
+     "empty": 0.82
+    },
+    "mode_spread": 0.94,
+    "rule": "其他"
+   },
+   "success": {
+    "true": 36,
+    "butter": 0,
+    "empty": 2
+   }
+  },
+  "B0-32/O1": {
+   "per_instruction": {
+    "true": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "cream_cheese_1": 39,
+      "milk_1": 6,
+      "butter_1": 5
+     },
+     "lifted": {
+      "cream_cheese_1": 36,
+      "butter_1": 6,
+      "milk_1": 4
+     },
+     "in_basket": {
+      "cream_cheese_1": 36,
+      "butter_1": 4,
+      "milk_1": 3
+     }
+    },
+    "butter": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "butter_1": 36,
+      "cream_cheese_1": 14
+     },
+     "lifted": {
+      "butter_1": 36,
+      "cream_cheese_1": 15
+     },
+     "in_basket": {
+      "butter_1": 30,
+      "cream_cheese_1": 15
+     }
+    },
+    "empty": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "cream_cheese_1": 48,
+      "milk_1": 2
+     },
+     "lifted": {
+      "cream_cheese_1": 48,
+      "milk_1": 2
+     },
+     "in_basket": {
+      "cream_cheese_1": 48,
+      "milk_1": 2
+     }
+    }
+   },
+   "rule": {
+    "target_share_true": 0.12,
+    "butter_share_butter": 0.72,
+    "modes": {
+     "true": "cream_cheese_1",
+     "butter": "butter_1",
+     "empty": "cream_cheese_1"
+    },
+    "same_mode": false,
+    "mode_shares": {
+     "true": 0.78,
+     "butter": 0.28,
+     "empty": 0.96
+    },
+    "mode_spread": 0.6799999999999999,
+    "rule": "其他"
+   },
+   "success": {
+    "true": 3,
+    "butter": 0,
+    "empty": 2
+   }
+  },
+  "B0-32/O2": {
+   "per_instruction": {
+    "true": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "milk_1": 38,
+      "orange_juice_1": 9,
+      "tomato_sauce_1": 2,
+      "bbq_sauce_1": 1
+     },
+     "lifted": {
+      "milk_1": 33,
+      "orange_juice_1": 7,
+      "tomato_sauce_1": 1
+     },
+     "in_basket": {
+      "milk_1": 29,
+      "orange_juice_1": 2
+     }
+    },
+    "butter": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "butter_1": 44,
+      "tomato_sauce_1": 5,
+      "chocolate_pudding_1": 1
+     },
+     "lifted": {
+      "butter_1": 46,
+      "basket_1": 1,
+      "chocolate_pudding_1": 1
+     },
+     "in_basket": {
+      "butter_1": 23,
+      "chocolate_pudding_1": 1
+     }
+    },
+    "empty": {
+     "n": 50,
+     "nearest_at_first_close": {
+      "tomato_sauce_1": 48,
+      "milk_1": 1,
+      "orange_juice_1": 1
+     },
+     "lifted": {
+      "tomato_sauce_1": 47,
+      "milk_1": 1
+     },
+     "in_basket": {
+      "tomato_sauce_1": 46,
+      "milk_1": 1
+     }
+    }
+   },
+   "rule": {
+    "target_share_true": 0.04,
+    "butter_share_butter": 0.88,
+    "modes": {
+     "true": "milk_1",
+     "butter": "butter_1",
+     "empty": "tomato_sauce_1"
+    },
+    "same_mode": false,
+    "mode_shares": {
+     "true": 0.76,
+     "butter": 0.0,
+     "empty": 0.02
+    },
+    "mode_spread": 0.76,
+    "rule": "其他"
+   },
+   "success": {
+    "true": 0,
+    "butter": 0,
+    "empty": 46
+   }
+  }
+ },
+ "checkpoints": {
+  "B0/10000": {
+   "S1": 8,
+   "S2": 12,
+   "O1": 0,
+   "O2": 25,
+   "Object": 25,
+   "Spatial": 20
+  },
+  "B0/20000": {
+   "S1": 5,
+   "S2": 9,
+   "O1": 0,
+   "O2": 7,
+   "Object": 7,
+   "Spatial": 14
+  },
+  "B0/29999": {
+   "S1": 9,
+   "S2": 14,
+   "O1": 0,
+   "O2": 4,
+   "Object": 4,
+   "Spatial": 23
+  },
+  "B36/10000": {
+   "S1": 35,
+   "S2": 2,
+   "O1": 0,
+   "O2": 6,
+   "Object": 6,
+   "Spatial": 37
+  },
+  "B36/20000": {
+   "S1": 26,
+   "S2": 0,
+   "O1": 7,
+   "O2": 13,
+   "Object": 20,
+   "Spatial": 26
+  },
+  "B36/29999": {
+   "S1": 7,
+   "S2": 1,
+   "O1": 2,
+   "O2": 3,
+   "Object": 5,
+   "Spatial": 8
+  },
+  "B32/10000": {
+   "S1": 41,
+   "S2": 0,
+   "O1": 14,
+   "O2": 26,
+   "Object": 40,
+   "Spatial": 41
+  },
+  "B32/20000": {
+   "S1": 27,
+   "S2": 7,
+   "O1": 30,
+   "O2": 35,
+   "Object": 65,
+   "Spatial": 34
+  },
+  "B32/29999": {
+   "S1": 28,
+   "S2": 8,
+   "O1": 11,
+   "O2": 36,
+   "Object": 47,
+   "Spatial": 36
+  },
+  "B0-32/10000": {
+   "S1": 3,
+   "S2": 16,
+   "O1": 37,
+   "O2": 0,
+   "Object": 37,
+   "Spatial": 19
+  },
+  "B0-32/20000": {
+   "S1": 4,
+   "S2": 26,
+   "O1": 6,
+   "O2": 4,
+   "Object": 10,
+   "Spatial": 30
+  },
+  "B0-32/29999": {
+   "S1": 2,
+   "S2": 14,
+   "O1": 3,
+   "O2": 0,
+   "Object": 3,
+   "Spatial": 16
+  }
+ },
+ "combined": {
+  "Q1": "没有明显差别",
+  "Q2": "低于",
+  "row": 4,
+  "conclusion": "换成官方划分对 π0.5 不起作用，和 π0 不同"
+ },
+ "gate": {
+  "A32": {
+   "total": 192,
+   "per_task": {
+    "TS1": 50,
+    "TS2": 42,
+    "TO1": 50,
+    "TO2": 50
+   },
+   "pass": true
+  },
+  "B32": {
+   "total": 189,
+   "per_task": {
+    "TS1": 50,
+    "TS2": 44,
+    "TO1": 48,
+    "TO2": 47
+   },
+   "pass": true
+  },
+  "B36": {
+   "total": 186,
+   "per_task": {
+    "TS1": 50,
+    "TS2": 43,
+    "TO1": 46,
+    "TO2": 47
+   },
+   "pass": true
+  },
+  "B0": {
+   "total": 191,
+   "per_task": {
+    "TS1": 50,
+    "TS2": 47,
+    "TO1": 48,
+    "TO2": 46
+   },
+   "pass": true
+  },
+  "B0-32": {
+   "total": 198,
+   "per_task": {
+    "TS1": 50,
+    "TS2": 50,
+    "TO1": 50,
+    "TO2": 48
+   },
+   "pass": true
+  }
+ },
+ "b0_32_gate_ok": true,
+ "cells": {
+  "A32/10000/true/O1": {
+   "k": 33,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/10000/true/libero_object/task_07.json"
+  },
+  "A32/10000/true/O2": {
+   "k": 38,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/10000/true/libero_object/task_05.json"
+  },
+  "A32/10000/true/S1": {
+   "k": 35,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/10000/true/libero_spatial/task_03.json"
+  },
+  "A32/10000/true/S2": {
+   "k": 8,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/10000/true/libero_spatial/task_08.json"
+  },
+  "A32/20000/true/O1": {
+   "k": 9,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/20000/true/libero_object/task_07.json"
+  },
+  "A32/20000/true/O2": {
+   "k": 39,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/20000/true/libero_object/task_05.json"
+  },
+  "A32/20000/true/S1": {
+   "k": 31,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/20000/true/libero_spatial/task_03.json"
+  },
+  "A32/20000/true/S2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/20000/true/libero_spatial/task_08.json"
+  },
+  "A32/29999/butter/O1": {
+   "k": 14,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/butter/libero_object/task_07.json"
+  },
+  "A32/29999/butter/O2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/butter/libero_object/task_05.json"
+  },
+  "A32/29999/empty/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/empty/libero_object/task_07.json"
+  },
+  "A32/29999/empty/O2": {
+   "k": 5,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/empty/libero_object/task_05.json"
+  },
+  "A32/29999/true/O1": {
+   "k": 7,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_07.json"
+  },
+  "A32/29999/true/O2": {
+   "k": 31,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_05.json"
+  },
+  "A32/29999/true/S1": {
+   "k": 31,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_03.json"
+  },
+  "A32/29999/true/S2": {
+   "k": 6,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_08.json"
+  },
+  "A32/29999/true/TO1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_09.json"
+  },
+  "A32/29999/true/TO2": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_object/task_04.json"
+  },
+  "A32/29999/true/TS1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_06.json"
+  },
+  "A32/29999/true/TS2": {
+   "k": 42,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/eval/a32/29999/true/libero_spatial/task_04.json"
+  },
+  "B0/10000/true/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/10000/true/libero_object/task_07.json"
+  },
+  "B0/10000/true/O2": {
+   "k": 25,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/10000/true/libero_object/task_05.json"
+  },
+  "B0/10000/true/S1": {
+   "k": 8,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/10000/true/libero_spatial/task_03.json"
+  },
+  "B0/10000/true/S2": {
+   "k": 12,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/10000/true/libero_spatial/task_08.json"
+  },
+  "B0/20000/true/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/20000/true/libero_object/task_07.json"
+  },
+  "B0/20000/true/O2": {
+   "k": 7,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/20000/true/libero_object/task_05.json"
+  },
+  "B0/20000/true/S1": {
+   "k": 5,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/20000/true/libero_spatial/task_03.json"
+  },
+  "B0/20000/true/S2": {
+   "k": 9,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/20000/true/libero_spatial/task_08.json"
+  },
+  "B0/29999/butter/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/29999/butter/libero_object/task_07.json"
+  },
+  "B0/29999/butter/O2": {
+   "k": 13,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/29999/butter/libero_object/task_05.json"
+  },
+  "B0/29999/empty/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/29999/empty/libero_object/task_07.json"
+  },
+  "B0/29999/empty/O2": {
+   "k": 43,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b0/29999/empty/libero_object/task_05.json"
+  },
+  "B0/29999/true/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_object/task_07.json"
+  },
+  "B0/29999/true/O2": {
+   "k": 4,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_object/task_05.json"
+  },
+  "B0/29999/true/S1": {
+   "k": 9,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_spatial/task_03.json"
+  },
+  "B0/29999/true/S2": {
+   "k": 14,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_spatial/task_08.json"
+  },
+  "B0/29999/true/TO1": {
+   "k": 48,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_object/task_09.json"
+  },
+  "B0/29999/true/TO2": {
+   "k": 46,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_object/task_04.json"
+  },
+  "B0/29999/true/TS1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_spatial/task_06.json"
+  },
+  "B0/29999/true/TS2": {
+   "k": 47,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/b0/libero_spatial/task_04.json"
+  },
+  "B0-32/10000/true/O1": {
+   "k": 37,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/10000/true/libero_object/task_07.json"
+  },
+  "B0-32/10000/true/O2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/10000/true/libero_object/task_05.json"
+  },
+  "B0-32/10000/true/S1": {
+   "k": 3,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/10000/true/libero_spatial/task_03.json"
+  },
+  "B0-32/10000/true/S2": {
+   "k": 16,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/10000/true/libero_spatial/task_08.json"
+  },
+  "B0-32/20000/true/O1": {
+   "k": 6,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/20000/true/libero_object/task_07.json"
+  },
+  "B0-32/20000/true/O2": {
+   "k": 4,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/20000/true/libero_object/task_05.json"
+  },
+  "B0-32/20000/true/S1": {
+   "k": 4,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/20000/true/libero_spatial/task_03.json"
+  },
+  "B0-32/20000/true/S2": {
+   "k": 26,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/20000/true/libero_spatial/task_08.json"
+  },
+  "B0-32/29999/butter/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/butter/libero_object/task_07.json"
+  },
+  "B0-32/29999/butter/O2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/butter/libero_object/task_05.json"
+  },
+  "B0-32/29999/empty/O1": {
+   "k": 2,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/empty/libero_object/task_07.json"
+  },
+  "B0-32/29999/empty/O2": {
+   "k": 46,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/empty/libero_object/task_05.json"
+  },
+  "B0-32/29999/true/O1": {
+   "k": 3,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_07.json"
+  },
+  "B0-32/29999/true/O2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_05.json"
+  },
+  "B0-32/29999/true/S1": {
+   "k": 2,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_03.json"
+  },
+  "B0-32/29999/true/S2": {
+   "k": 14,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_08.json"
+  },
+  "B0-32/29999/true/TO1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_09.json"
+  },
+  "B0-32/29999/true/TO2": {
+   "k": 48,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_object/task_04.json"
+  },
+  "B0-32/29999/true/TS1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_06.json"
+  },
+  "B0-32/29999/true/TS2": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/eval/b0_32/29999/true/libero_spatial/task_04.json"
+  },
+  "B32/10000/true/O1": {
+   "k": 14,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/10000/true/libero_object/task_07.json"
+  },
+  "B32/10000/true/O2": {
+   "k": 26,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/10000/true/libero_object/task_05.json"
+  },
+  "B32/10000/true/S1": {
+   "k": 41,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/10000/true/libero_spatial/task_03.json"
+  },
+  "B32/10000/true/S2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/10000/true/libero_spatial/task_08.json"
+  },
+  "B32/20000/true/O1": {
+   "k": 30,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/20000/true/libero_object/task_07.json"
+  },
+  "B32/20000/true/O2": {
+   "k": 35,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/20000/true/libero_object/task_05.json"
+  },
+  "B32/20000/true/S1": {
+   "k": 27,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/20000/true/libero_spatial/task_03.json"
+  },
+  "B32/20000/true/S2": {
+   "k": 7,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/20000/true/libero_spatial/task_08.json"
+  },
+  "B32/29999/butter/O1": {
+   "k": 38,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/butter/libero_object/task_07.json"
+  },
+  "B32/29999/butter/O2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/butter/libero_object/task_05.json"
+  },
+  "B32/29999/empty/O1": {
+   "k": 3,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/empty/libero_object/task_07.json"
+  },
+  "B32/29999/empty/O2": {
+   "k": 2,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/empty/libero_object/task_05.json"
+  },
+  "B32/29999/true/O1": {
+   "k": 11,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_07.json"
+  },
+  "B32/29999/true/O2": {
+   "k": 36,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_05.json"
+  },
+  "B32/29999/true/S1": {
+   "k": 28,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_03.json"
+  },
+  "B32/29999/true/S2": {
+   "k": 8,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_08.json"
+  },
+  "B32/29999/true/TO1": {
+   "k": 48,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_09.json"
+  },
+  "B32/29999/true/TO2": {
+   "k": 47,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_object/task_04.json"
+  },
+  "B32/29999/true/TS1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_06.json"
+  },
+  "B32/29999/true/TS2": {
+   "k": 44,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b32/29999/true/libero_spatial/task_04.json"
+  },
+  "B36/10000/true/O1": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/10000/true/libero_object/task_07.json"
+  },
+  "B36/10000/true/O2": {
+   "k": 6,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/10000/true/libero_object/task_05.json"
+  },
+  "B36/10000/true/S1": {
+   "k": 35,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/10000/true/libero_spatial/task_03.json"
+  },
+  "B36/10000/true/S2": {
+   "k": 2,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/10000/true/libero_spatial/task_08.json"
+  },
+  "B36/20000/true/O1": {
+   "k": 7,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/20000/true/libero_object/task_07.json"
+  },
+  "B36/20000/true/O2": {
+   "k": 13,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/20000/true/libero_object/task_05.json"
+  },
+  "B36/20000/true/S1": {
+   "k": 26,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/20000/true/libero_spatial/task_03.json"
+  },
+  "B36/20000/true/S2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/20000/true/libero_spatial/task_08.json"
+  },
+  "B36/29999/butter/O1": {
+   "k": 29,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/butter/libero_object/task_07.json"
+  },
+  "B36/29999/butter/O2": {
+   "k": 0,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/butter/libero_object/task_05.json"
+  },
+  "B36/29999/empty/O1": {
+   "k": 2,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/empty/libero_object/task_07.json"
+  },
+  "B36/29999/empty/O2": {
+   "k": 31,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/empty/libero_object/task_05.json"
+  },
+  "B36/29999/true/O1": {
+   "k": 2,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_07.json"
+  },
+  "B36/29999/true/O2": {
+   "k": 3,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_05.json"
+  },
+  "B36/29999/true/S1": {
+   "k": 7,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_03.json"
+  },
+  "B36/29999/true/S2": {
+   "k": 1,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_08.json"
+  },
+  "B36/29999/true/TO1": {
+   "k": 46,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_09.json"
+  },
+  "B36/29999/true/TO2": {
+   "k": 47,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_object/task_04.json"
+  },
+  "B36/29999/true/TS1": {
+   "k": 50,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_06.json"
+  },
+  "B36/29999/true/TS2": {
+   "k": 43,
+   "n": 50,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/outputs/eval/b36/29999/true/libero_spatial/task_04.json"
+  }
+ },
+ "splits": {
+  "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/data/splits.json",
+  "sha256": "365d943058c58bffb689391394ef950b47b1f06de578716f312229486c7a3033",
+  "b_file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/B/data/splits.json",
+  "b_sha256": "365d943058c58bffb689391394ef950b47b1f06de578716f312229486c7a3033",
+  "official32_train_task_indices": [
+   0,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   26,
+   27,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   37,
+   38,
+   39
+  ]
+ },
+ "protocol_recheck": {
+  "S2": {
+   "successes": [
+    14,
+    14
+   ],
+   "difference": 0,
+   "identical_trials": 50,
+   "same_success": 50,
+   "same_steps": 50,
+   "same_first_close_step": 50,
+   "same_first_close_nearest": 50,
+   "reference_host": "t-20261129224425-xl5lq-worker-0",
+   "reference_code": "f6ca429",
+   "rerun_host": "t-20261202200040-r5hcz-worker-0",
+   "rerun_code": "pc_b_m1-1-g8e0ce34"
+  },
+  "O2": {
+   "successes": [
+    4,
+    4
+   ],
+   "difference": 0,
+   "identical_trials": 50,
+   "same_success": 50,
+   "same_steps": 50,
+   "same_first_close_step": 50,
+   "same_first_close_nearest": 50,
+   "reference_host": "t-20261129224425-xl5lq-worker-0",
+   "reference_code": "f6ca429",
+   "rerun_host": "t-20261202200040-r5hcz-worker-0",
+   "rerun_code": "pc_b_m1-1-g8e0ce34"
+  },
+  "pass": true
+ },
+ "training": {
+  "B0-32": {
+   "step0_loss": 0.3574,
+   "last_step": 29950,
+   "last_1000_mean_loss": 0.02506,
+   "median_s_per_step": 1.0,
+   "wall_hours": 8.777222222222223,
+   "all_finite": true,
+   "log": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/logs/train_pc_b0_32.log"
+  },
+  "B0": {
+   "step0_loss": 0.3163,
+   "last_step": 29950,
+   "last_1000_mean_loss": 0.027479999999999994,
+   "median_s_per_step": 1.0,
+   "wall_hours": 8.97638888888889,
+   "all_finite": true,
+   "log": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/logs/train_b0.log"
+  },
+  "checkpoints": {
+   "10000": true,
+   "20000": true,
+   "29999": true
+  }
+ },
+ "speed_test": {
+  "median_s_per_step": 1.0,
+  "startup_seconds_to_first_progress": 180,
+  "data_loader_ready": "09:08:33",
+  "train_state_ready": "09:08:58",
+  "first_progress": "09:09:50",
+  "peak_mib_per_gpu": {
+   "0": 36685,
+   "1": 36683,
+   "2": 36683,
+   "3": 36683,
+   "4": 36683,
+   "5": 36683,
+   "6": 36683,
+   "7": 36683
+  },
+  "step0": {
+   "loss": 0.3574,
+   "grad_norm": 2.0301
+  },
+  "starts": [
+   [
+    "2026-12-07 09:06:50",
+    "pc_b0_32/speed",
+    "0,1,2,3,4,5,6,7"
+   ]
+  ],
+  "ends": [
+   [
+    "2026-12-07 09:13:38",
+    "0"
+   ]
+  ]
+ },
+ "answers": {
+  "Q1": {
+   "verdict": "没有明显差别",
+   "a": 3,
+   "b": 4,
+   "diff": -1,
+   "p": 1.0
+  },
+  "Q2": {
+   "verdict": "低于",
+   "a": 3,
+   "b": 47,
+   "diff": -44,
+   "p": 1.3358203432289883e-12
+  },
+  "Q3": {
+   "verdict": "低于论文",
+   "k": 3,
+   "wilson": [
+    0.010254524024038925,
+    0.0845193642905276
+   ],
+   "paper": 63
+  },
+  "Q4": {
+   "B0-32/O1": "其他",
+   "B0-32/O2": "其他",
+   "B0/O1": "其他",
+   "B0/O2": "其他",
+   "B32/O1": "其他",
+   "B32/O2": "其他"
+  }
+ },
+ "limitations": {
+  "same_config_two_runs_held_out": "17 对 31/200",
+  "source": "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/outputs/cf_check/REPORT.md"
+ },
+ "cells_check": {
+  "recheck": {
+   "ok": 2,
+   "cells": 2,
+   "all_ok": true,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/report/cells_check_recheck.json"
+  },
+  "m3": {
+   "ok": 20,
+   "cells": 20,
+   "all_ok": true,
+   "file": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/C/outputs/report/cells_check_m3.json"
+  }
+ }
+}

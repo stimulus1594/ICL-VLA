@@ -1,0 +1,147 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "method_overview",
+  "render_revision": "r2",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/method_overview.png",
+  "image_sha256": "fdd2fdff88e1509a3a5c06837a9946ac985b3fd62b03889a0cde5e5b0a6f7ddc",
+  "spec_sha256": "e2933b1b922d0f743e9f34c583c0a4ccdd6c669fa0ef3bed0b846877b6850098",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened the exact final PNG at original resolution using view_image. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+  },
+  "nodes": [
+    {
+      "id": "demonstration",
+      "status": "pass",
+      "evidence": "Inspected One demonstration in the original-resolution diagram; matches the declared semantic unit. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "subgoals",
+      "status": "pass",
+      "evidence": "Inspected Subgoal representation in the original-resolution diagram; matches the declared semantic unit. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "cache",
+      "status": "pass",
+      "evidence": "Inspected Context blocks + KV cache in the original-resolution diagram; matches the declared semantic unit. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "policy",
+      "status": "pass",
+      "evidence": "Inspected π₀.₅ action policy in the original-resolution diagram; matches the declared semantic unit. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "attempt",
+      "status": "pass",
+      "evidence": "Inspected Execute an attempt in the original-resolution diagram; matches the declared semantic unit. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "summary",
+      "status": "pass",
+      "evidence": "Inspected Failure summary in the original-resolution diagram; matches the declared semantic unit. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    }
+  ],
+  "edges": [
+    {
+      "id": "demonstration_to_subgoals",
+      "from": "demonstration",
+      "to": "subgoals",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from demonstration to subgoals; arrowhead enters the declared target. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "subgoals_to_cache",
+      "from": "subgoals",
+      "to": "cache",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from subgoals to cache; arrowhead enters the declared target. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "cache_to_policy",
+      "from": "cache",
+      "to": "policy",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from cache to policy; arrowhead enters the declared target. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "policy_to_attempt",
+      "from": "policy",
+      "to": "attempt",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from policy to attempt; arrowhead enters the declared target. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "attempt_to_summary",
+      "from": "attempt",
+      "to": "summary",
+      "kind": "feedback",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from attempt to summary; arrowhead enters the declared target. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    },
+    {
+      "id": "summary_to_cache",
+      "from": "summary",
+      "to": "cache",
+      "kind": "persistence",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the dashed route from summary to cache; arrowhead enters the declared target. Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "Three aligned zones show demonstration-to-subgoal, context-to-policy, execution-to-failure, and the dashed return to context. The bottom caption marks the integration as proposed. Scanned for additional arrowheads and forbidden oracle/future-data shortcuts; none observed."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Compared the full declared text inventory against the original PNG and its live-text SVG; labels, symbols, numbers, and planned/measured wording match. No missing or malformed glyphs observed."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "Final cleaned PNG decodes normally with opaque white outer canvas and white inter-panel space. Metadata cleaned before binding its SHA256."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Inspected all panels at original resolution and at 6.9-inch print width. Primary labels remain readable, text stays inside the canvas, and arrowheads do not cover labels."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "User-selected technical vector style is retained: thin semantic borders, aligned panels, upright sans-serif text, light fills, no shadows, and explicit directed routes."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "Color roles are reinforced by component names, solid/dashed route styles, and distinct image/marker shapes; all scientific conclusions remain textual."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": []
+}

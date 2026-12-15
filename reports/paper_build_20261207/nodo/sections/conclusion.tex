@@ -1,0 +1,8 @@
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+
+Our diagnosis supports a simple rule: a VLA policy reads its context only to the extent that its training data make the context necessary. We therefore build training data in which demonstrations and earlier attempts are necessary, from counterfactual demonstration pairs and latent-variable tasks, connect both through a critic whose goals are the demonstration's subgoals, and evaluate retries against independent retries on the same scenes, since a selection effect alone raised success from 33.8\% to 60.0\% in our RoboTwin study.
+% TODO: summarize the results of (A), (B) and E8 once available.
+
+\paragraph{Limitations.}
+All experiments are in simulation. The human demonstrations are VR recordings in the LIBERO scenes (LIBERO-Ego) or generated videos (HumanGen on RoboTwin). Our new tasks recombine skills seen in training, and LIBERO-Ego overlaps with LIBERO-90 in scenes and objects. The critic's accuracy on the failures of a new policy has to be re-checked in every round of on-policy data. The four held-out tasks of the ContextFlow split give only 200 paired episodes per condition, so finer comparisons use LIBERO-Gen.

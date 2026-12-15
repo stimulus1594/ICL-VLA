@@ -1,0 +1,326 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "stage_method",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/report/figs_method.json",
+      "evidence": "Real library, query, and top-three entries"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/GOAL.md",
+      "evidence": "Fixed stage filter, 25 actions, and replanning protocol"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/appendix.tex",
+      "evidence": "Matched B/G/R/K training and input conditions"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: Retrieve three same-stage micro-demonstrations at each replanning step.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. Stage is simulator-assisted; this does not measure autonomous stage recognition.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x1035",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Build the segment index",
+    "(b) Query the same stage",
+    "(c) Condition the policy",
+    "grasp",
+    "place",
+    "one entry every 5 steps",
+    "entry: first top + wrist frames",
+    "first state + next 25 actions",
+    "At test: training library +\none support demo of this task",
+    "+ instruction + state",
+    "+ simulator-provided subtask",
+    "Frozen RD-Encoder",
+    "cosine similarity",
+    "Same-stage candidates",
+    "K: top 3   /   R: random 3",
+    "3 starts + states + action segments",
+    "128 context tokens",
+    "top 32 · wrist 32 · state 32 · action 32",
+    "π₀.₅ + context expert",
+    "flow-matching action chunk",
+    "execute 5 steps; observe again",
+    "Execute 5 steps, then query again  ·  G: whole demonstration  ·  B: no demonstration  ·  all receive subtask"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "library",
+    "reading_order": [
+      "library",
+      "observation",
+      "retriever",
+      "selection",
+      "segments",
+      "compression",
+      "action_policy"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "library",
+        "label": "Subtask segment library",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "observation",
+        "label": "Current observation and simulator stage",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "retriever",
+        "label": "Frozen RD-Encoder",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "Frozen RD-Encoder",
+          "cosine similarity"
+        ]
+      },
+      {
+        "id": "selection",
+        "label": "Same-stage candidates",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "Same-stage candidates",
+          "K: top 3   /   R: random 3"
+        ]
+      },
+      {
+        "id": "segments",
+        "label": "Three retrieved micro-demonstrations",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "compression",
+        "label": "128 context tokens",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "128 context tokens",
+          "top 32 · wrist 32 · state 32 · action 32"
+        ]
+      },
+      {
+        "id": "action_policy",
+        "label": "π₀.₅ + context expert",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "π₀.₅ + context expert",
+          "flow-matching action chunk"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "observation_to_retriever",
+        "from": "observation",
+        "to": "retriever",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "retriever_to_selection",
+        "from": "retriever",
+        "to": "selection",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "library_to_selection",
+        "from": "library",
+        "to": "selection",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "selection_to_segments",
+        "from": "selection",
+        "to": "segments",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "segments_to_compression",
+        "from": "segments",
+        "to": "compression",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "compression_to_action_policy",
+        "from": "compression",
+        "to": "action_policy",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "action_policy_to_observation",
+        "from": "action_policy",
+        "to": "observation",
+        "kind": "feedback",
+        "direction": "forward",
+        "line": "dashed",
+        "label": "execute 5 steps; observe again",
+        "evidence": [
+          "pi05_stage_retrieval/outputs/report/figs_method.json",
+          "pi05_stage_retrieval/GOAL.md",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      }
+    ],
+    "authority_boundaries": [
+      "The simulator supplies the current stage to B, G, R, and K alike.",
+      "The held-out library contains only the permitted support demonstration."
+    ]
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "Stage is simulator-assisted; this does not measure autonomous stage recognition."
+  ],
+  "forbidden_connections": [
+    "future execution frames -> RD-Encoder",
+    "unfiltered task ID -> main retrieval candidates"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/stage_method.png"
+}

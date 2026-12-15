@@ -1,0 +1,466 @@
+{
+  "schema": "academic-figure/SemanticArchitecture@1",
+  "source_revision": "344406aee313ef874c495003cc7a060b5f9ff7a9",
+  "domain": "Robotics",
+  "evidence_level": "high",
+  "components": [
+    {
+      "id": "current_query",
+      "label": "当前观测与任务",
+      "role": "input_data",
+      "figure_importance": "primary",
+      "responsibility": "当前双相机观测、任务指令与状态；不包含当前执行的未来观测。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "id": "stage_adapter",
+      "label": "模拟器辅助阶段",
+      "role": "observation",
+      "figure_importance": "primary",
+      "responsibility": "从模拟器信号维护阶段和子任务文字；不是自主视觉阶段识别。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.set_task",
+        "pi05_stage_retrieval/code/psr/adapter.py:StageAdapter"
+      ]
+    },
+    {
+      "id": "support_library",
+      "label": "允许的示范片段库",
+      "role": "memory",
+      "figure_importance": "primary",
+      "responsibility": "训练库与当前留出任务允许的支持回合；L1不加入其他留出任务支持。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.set_task"
+      ]
+    },
+    {
+      "id": "stage_filter",
+      "label": "同阶段候选过滤",
+      "role": "processor",
+      "figure_importance": "primary",
+      "responsibility": "按stage_type过滤允许条目，不按task_id硬筛。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/rank.py:candidates"
+      ]
+    },
+    {
+      "id": "rd_encoder",
+      "label": "冻结检索编码器",
+      "role": "encoder_backbone",
+      "figure_importance": "primary",
+      "responsibility": "编码当前查询及候选起始信息；额外中后帧不改变本轮检索打分。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer",
+        "pi05_micro_video/GOAL.md:4.1"
+      ]
+    },
+    {
+      "id": "cosine_ranker",
+      "label": "余弦相似度前三段",
+      "role": "decision",
+      "figure_importance": "primary",
+      "responsibility": "在同阶段候选中按余弦降序取3段，同分按segment_id稳定排序。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/rank.py:top_k"
+      ]
+    },
+    {
+      "id": "micro_support",
+      "label": "微示范内容",
+      "role": "input_data",
+      "figure_importance": "primary",
+      "responsibility": "三个槽；每槽起始双相机图、一个起始状态、25步动作；末尾有效长度与mask保留。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/train_data.py:micro_demo"
+      ]
+    },
+    {
+      "id": "support_vision",
+      "label": "示范视觉特征",
+      "role": "encoder_backbone",
+      "figure_importance": "primary",
+      "responsibility": "共享SigLIP编码支持图像，示范分支stop_gradient；不能因此称整个视觉编码器冻结。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "id": "image_compressor",
+      "label": "图像压缩",
+      "role": "fusion_interaction",
+      "figure_importance": "primary",
+      "responsibility": "两路相机分别压缩，各输出32个令牌；槽号与相机标记保留。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo",
+        "pi05_stage_retrieval/code/contextflow/model.py:MicroPerceiver"
+      ]
+    },
+    {
+      "id": "state_compressor",
+      "label": "状态压缩",
+      "role": "fusion_interaction",
+      "figure_importance": "primary",
+      "responsibility": "三个起始状态压缩为32令牌；不是每段25步未来状态。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "id": "action_compressor",
+      "label": "动作压缩",
+      "role": "fusion_interaction",
+      "figure_importance": "primary",
+      "responsibility": "三段25步动作压缩为32令牌，段ID和段内步号不能混成单条75步轨迹。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:MicroPerceiver",
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "id": "demo_prefix",
+      "label": "128个示范令牌",
+      "role": "fusion_interaction",
+      "figure_importance": "primary",
+      "responsibility": "两路图像64、状态32、动作32，合计128；空槽与无示范正确mask。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "id": "current_tokens",
+      "label": "当前图像与文本令牌",
+      "role": "encoder_backbone",
+      "figure_importance": "primary",
+      "responsibility": "当前图像和任务/子任务文本进入同一上下文前缀；与检索编码器区分。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_current",
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.prefix"
+      ]
+    },
+    {
+      "id": "continuous_state",
+      "label": "当前连续状态令牌",
+      "role": "input_data",
+      "figure_importance": "primary",
+      "responsibility": "当前策略状态经连续状态投影进入动作专家；与检索器的状态文本输入区分。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow._embed_actions",
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.sample_actions"
+      ]
+    },
+    {
+      "id": "context_expert",
+      "label": "上下文专家",
+      "role": "model",
+      "figure_importance": "primary",
+      "responsibility": "处理示范块和当前块；当前块可看示范，示范块不能看当前块。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.prefix",
+        "pi05_stage_retrieval/code/contextflow/model.py:module docstring"
+      ]
+    },
+    {
+      "id": "action_expert",
+      "label": "连续流匹配动作专家",
+      "role": "task_head",
+      "figure_importance": "primary",
+      "responsibility": "动作专家读取前缀及带噪动作，预测连续流；不改为离散动作分类。",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow._embed_actions",
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.compute_loss",
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.sample_actions"
+      ]
+    },
+    {
+      "id": "action_block",
+      "label": "50步动作块",
+      "role": "output",
+      "figure_importance": "primary",
+      "responsibility": "反归一化后只执行前5步，再重规划。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer",
+        "pi05_stage_retrieval/outputs/frozen_plan.json:eval"
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "当前执行环境",
+      "role": "deterministic_execution",
+      "figure_importance": "secondary",
+      "responsibility": "执行策略动作并反馈新的当前观测与阶段信号。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/adapter.py:StageAdapter",
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "id": "global_support",
+      "label": "全局示范G",
+      "role": "input_data",
+      "figure_importance": "secondary",
+      "responsibility": "对照路径：本任务允许库中固定完整示范，8时刻画面、128步状态/动作；独立训练，不与K混合。",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.set_task",
+        "pi05_stage_retrieval/code/psr/train_data.py:global_demo"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "environment",
+      "to": "current_query",
+      "kind": "feedback",
+      "label": "最新当前观测",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/adapter.py:StageAdapter"
+      ]
+    },
+    {
+      "from": "environment",
+      "to": "stage_adapter",
+      "kind": "feedback",
+      "label": "模拟器阶段信号",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/adapter.py:StageAdapter"
+      ]
+    },
+    {
+      "from": "stage_adapter",
+      "to": "stage_filter",
+      "kind": "executed",
+      "label": "当前阶段类型",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.candidates"
+      ]
+    },
+    {
+      "from": "stage_adapter",
+      "to": "rd_encoder",
+      "kind": "executed",
+      "label": "子任务文本",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "from": "support_library",
+      "to": "stage_filter",
+      "kind": "executed",
+      "label": "允许条目",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.set_task",
+        "pi05_stage_retrieval/code/psr/rank.py:candidates"
+      ]
+    },
+    {
+      "from": "current_query",
+      "to": "rd_encoder",
+      "kind": "executed",
+      "label": "当前查询",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "from": "rd_encoder",
+      "to": "cosine_ranker",
+      "kind": "executed",
+      "label": "查询向量与候选起始向量",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/rd_server.py",
+        "pi05_stage_retrieval/code/psr/rank.py:top_k"
+      ]
+    },
+    {
+      "from": "stage_filter",
+      "to": "cosine_ranker",
+      "kind": "executed",
+      "label": "候选ID",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "from": "cosine_ranker",
+      "to": "micro_support",
+      "kind": "executed",
+      "label": "三个片段ID及读取内容",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer",
+        "pi05_stage_retrieval/code/psr/train_data.py:micro_demo"
+      ]
+    },
+    {
+      "from": "micro_support",
+      "to": "support_vision",
+      "kind": "executed",
+      "label": "起始双相机图像",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "support_vision",
+      "to": "image_compressor",
+      "kind": "executed",
+      "label": "图像特征与槽号",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "micro_support",
+      "to": "state_compressor",
+      "kind": "executed",
+      "label": "每槽起始状态",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "micro_support",
+      "to": "action_compressor",
+      "kind": "executed",
+      "label": "每槽25步动作",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "image_compressor",
+      "to": "demo_prefix",
+      "kind": "executed",
+      "label": "两路各32令牌",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "state_compressor",
+      "to": "demo_prefix",
+      "kind": "executed",
+      "label": "32令牌",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "action_compressor",
+      "to": "demo_prefix",
+      "kind": "executed",
+      "label": "32令牌",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_micro_demo"
+      ]
+    },
+    {
+      "from": "current_query",
+      "to": "current_tokens",
+      "kind": "executed",
+      "label": "当前图像与任务文字",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.embed_current"
+      ]
+    },
+    {
+      "from": "stage_adapter",
+      "to": "current_tokens",
+      "kind": "executed",
+      "label": "子任务文字",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "from": "current_query",
+      "to": "continuous_state",
+      "kind": "executed",
+      "label": "当前连续状态",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow._embed_actions",
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "from": "continuous_state",
+      "to": "action_expert",
+      "kind": "executed",
+      "label": "投影后的状态令牌",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow._embed_actions"
+      ]
+    },
+    {
+      "from": "demo_prefix",
+      "to": "context_expert",
+      "kind": "executed",
+      "label": "示范前缀",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.prefix"
+      ]
+    },
+    {
+      "from": "current_tokens",
+      "to": "context_expert",
+      "kind": "executed",
+      "label": "当前前缀",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.prefix"
+      ]
+    },
+    {
+      "from": "context_expert",
+      "to": "action_expert",
+      "kind": "executed",
+      "label": "前缀条件与共享注意力",
+      "evidence": [
+        "pi05_stage_retrieval/code/contextflow/model.py:ContextFlow.compute_loss"
+      ]
+    },
+    {
+      "from": "action_expert",
+      "to": "action_block",
+      "kind": "executed",
+      "label": "连续动作采样与反归一化",
+      "evidence": [
+        "pi05_stage_retrieval/code/psr/policy.py:PSRPolicy.infer"
+      ]
+    },
+    {
+      "from": "action_block",
+      "to": "environment",
+      "kind": "executed",
+      "label": "仅执行前5步",
+      "evidence": [
+        "pi05_stage_retrieval/outputs/frozen_plan.json:eval"
+      ]
+    }
+  ],
+  "authority_boundaries": [
+    "oracle_stage是模拟器辅助条件，不表示自主阶段识别或绝对正确标签。",
+    "支持示范后续观测可读取；当前执行回合的未来观测、未来动作不可作为检索输入。",
+    "G与K是独立训练的对照模型，不是同一策略的两路融合。",
+    "拟议多帧图像采样位于检索之后；额外画面只进入策略。"
+  ],
+  "semantic_component_count": 19,
+  "visual_group_count": 4,
+  "peer_module_count": 3,
+  "figure_types": [
+    "Overall Framework",
+    "Concept/Motivation",
+    "Comparison/Ablation",
+    "Module Detail"
+  ],
+  "forbidden_claims": [
+    "新增过程画面已提高成功率",
+    "缺少过程画面是G/K差距的唯一原因",
+    "K必然在同任务中检索",
+    "示范动作序列没有时间信息",
+    "G和K共享一套已训练权重",
+    "VID8收益可独自归因于时间内容",
+    "交换任务泛化已经解决",
+    "示范分支stop_gradient意味着整个SigLIP被冻结"
+  ]
+}

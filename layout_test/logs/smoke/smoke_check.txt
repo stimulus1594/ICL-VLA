@@ -1,0 +1,30 @@
+# M1 GPU smoke check, 2026-12-01 16:48:19 UTC, t-20261129233922-d9r42-worker-0
+# cells: cf_a2 O2/S1 x none/shift10, vid_a_robot O2 swap; 1 trial (init state 0) each; outputs/smoke/, logs/smoke/
+
+cf_a2 none libero_object 5: OK []
+  success True steps 123 inferences 25; moved {}, target old [0.05024, -0.09994] new [0.05024, -0.09994]
+  first close step 49: eef xy [0.05782, -0.12241], to old 0.02372, to new 0.02372, nearest tomato_sauce_1; lifted ['tomato_sauce_1']; swap partner in basket None
+
+cf_a2 none libero_spatial 3: OK []
+  success True steps 130 inferences 27; moved {}, target old [0.06788, 0.02375] new [0.06788, 0.02375]
+  first close step 49: eef xy [0.0747, 0.00081], to old 0.02393, to new 0.02393, nearest akita_black_bowl_1; lifted ['akita_black_bowl_1']; swap partner in basket None
+
+cf_a2 shift10 libero_object 5: OK []
+  success False steps 280 inferences 56; moved {'tomato_sauce_1': [0.1, 0.0]}, target old [0.05024, -0.09994] new [0.15024, -0.09994]
+  first close step 49: eef xy [0.07592, -0.2], to old 0.10331, to new 0.12464, nearest orange_juice_1; lifted ['orange_juice_1']; swap partner in basket None
+
+cf_a2 shift10 libero_spatial 3: OK []
+  success True steps 106 inferences 22; moved {'akita_black_bowl_1': [-0.0, -0.1], 'cookies_1': [-0.0, -0.1]}, target old [0.06788, 0.02375] new [0.06788, -0.07625]
+  first close step 49: eef xy [0.06137, -0.03562], to old 0.05973, to new 0.04114, nearest cookies_1; lifted ['akita_black_bowl_1']; swap partner in basket None
+
+vid_a_robot swap libero_object 5: OK []
+  success False steps 280 inferences 56; moved {'tomato_sauce_1': [-0.16754, -0.13944], 'milk_1': [0.16754, 0.13944]}, target old [0.05024, -0.09994] new [-0.1173, -0.23938]
+  first close step 64: eef xy [-0.01578, -0.23642], to old 0.15161, to new 0.10156, nearest tomato_sauce_1; lifted []; swap partner in basket False
+
+previous results, trial 0 (init state 0):
+  outputs/smoke/cf_a2/none/libero_object/task_05.json: success True steps 123 inferences 25; ../contextflow_pi05/outputs/eval/cf_a2_19999/task/libero_object/task_05.json: True 123 25 -> same
+  outputs/smoke/cf_a2/none/libero_spatial/task_03.json: success True steps 130 inferences 27; ../contextflow_pi05/outputs/eval/cf_a2_19999/task/libero_spatial/task_03.json: True 130 27 -> same
+
+videos (first frame of trial 0): logs/smoke/frames/first_frames.png (top: O2 none / shift10 / swap(vid_a_robot); bottom: S1 none / shift10), logs/smoke/frames/O2_none_swap_shift10_zoom.png: the tomato sauce is 10 cm away in shift10; in swap the milk stands where the tomato sauce was and the tomato sauce where the milk was; in S1 shift10 the bowl and the cookie box moved together.
+
+ALL OK

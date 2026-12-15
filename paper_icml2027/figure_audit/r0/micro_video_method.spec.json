@@ -1,0 +1,162 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "micro_video_method",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/pi05_micro_video/GOAL.md",
+      "evidence": "Frozen four-condition temporal-image ablation"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/report/figs_method.json",
+      "evidence": "Real support-segment example"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: Test whether support-segment temporal images add information beyond repeated starts.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. F1/REP3/VID3/VID8 are planned conditions with no verified evaluation results.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x828",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Change only support-image time coverage",
+    "(b) Hold fixed",
+    "F1",
+    "0",
+    "REP3",
+    "12",
+    "24",
+    "VID3",
+    "VID8",
+    "3",
+    "7",
+    "10",
+    "14",
+    "17",
+    "21",
+    "3 retrieved segments\n2 cameras\n25 actions / segment\nfirst state only\n128 context tokens",
+    "Same retriever\nand stage source",
+    "Planned ablation  ·  REP3 and VID3 share nominal time slots  ·  VID8 is exploratory  ·  no new success rates"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "f1",
+    "reading_order": [
+      "f1",
+      "rep3",
+      "vid3",
+      "vid8"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "f1",
+        "label": "F1",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_micro_video/GOAL.md",
+          "pi05_stage_retrieval/outputs/report/figs_method.json"
+        ]
+      },
+      {
+        "id": "rep3",
+        "label": "REP3",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_micro_video/GOAL.md",
+          "pi05_stage_retrieval/outputs/report/figs_method.json"
+        ]
+      },
+      {
+        "id": "vid3",
+        "label": "VID3",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_micro_video/GOAL.md",
+          "pi05_stage_retrieval/outputs/report/figs_method.json"
+        ]
+      },
+      {
+        "id": "vid8",
+        "label": "VID8",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "pi05_micro_video/GOAL.md",
+          "pi05_stage_retrieval/outputs/report/figs_method.json"
+        ]
+      }
+    ],
+    "connections": [],
+    "authority_boundaries": []
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "F1/REP3/VID3/VID8 are planned conditions with no verified evaluation results."
+  ],
+  "forbidden_connections": [
+    "future execution observations -> support images",
+    "historical K score -> new F1 result"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [
+    "The last support image is at offset 24; it is not necessarily the post-action image after step 25.",
+    "Extra images come only from the support demonstration, never the current rollout's future."
+  ],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/micro_video_method.png"
+}

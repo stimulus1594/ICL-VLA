@@ -1,0 +1,5968 @@
+{
+ "suite": "libero_spatial",
+ "task_id": 9,
+ "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+ "prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+ "num_trials": 10,
+ "num_success": 0,
+ "seconds": 911.6,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 101.5,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.9416642189025879,
+      0.9277044534683228,
+      0.8847946524620056
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9789120586531809,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 9.872,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.124,
+     "total_seconds": 9.999,
+     "episode": 0
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9303858913856329,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 8.599,
+     "plan_seconds": 0.177,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 8.777,
+     "episode": 0
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.8141703605651855,
+      0.8130192160606384,
+      0.7690043449401855
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.8967194489270259,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 657,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.098,
+     "plan_seconds": 0.108,
+     "retrieve_seconds": 0.161,
+     "total_seconds": 10.369,
+     "episode": 0
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.7965099811553955,
+      0.750403106212616,
+      0.7045901417732239
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9226006460783021,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3027,
+     "gen_seconds": 10.902,
+     "plan_seconds": 0.132,
+     "retrieve_seconds": 0.252,
+     "total_seconds": 11.288,
+     "episode": 0
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "similarities": [
+      0.7911604642868042,
+      0.7646831274032593,
+      0.7388746738433838
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.952054615537977,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3012,
+     "gen_seconds": 10.524,
+     "plan_seconds": 0.159,
+     "retrieve_seconds": 0.219,
+     "total_seconds": 10.904,
+     "episode": 0
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.950612665137174,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 729,
+     "finish_reason": "stop",
+     "prompt_tokens": 3011,
+     "gen_seconds": 9.596,
+     "plan_seconds": 0.093,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 9.691,
+     "episode": 0
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9528238053486402,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3012,
+     "gen_seconds": 10.643,
+     "plan_seconds": 0.12,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.765,
+     "episode": 0
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9686639970251477,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3012,
+     "gen_seconds": 10.606,
+     "plan_seconds": 0.118,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.726,
+     "episode": 0
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9502309642561229,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 717,
+     "finish_reason": "stop",
+     "prompt_tokens": 3012,
+     "gen_seconds": 10.358,
+     "plan_seconds": 0.118,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.478,
+     "episode": 0
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "init_state": 1,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 101.5,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8704997301101685,
+      0.8559883832931519,
+      0.8325092792510986
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9764,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9924,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9815,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.971105096722843,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 9.859,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.179,
+     "total_seconds": 10.041,
+     "episode": 1
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "yes",
+     "similarities": [
+      0.7022481560707092,
+      0.6926217675209045,
+      0.6895142793655396
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9764,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9904,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9100007283694425,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 644,
+     "finish_reason": "stop",
+     "prompt_tokens": 2791,
+     "gen_seconds": 9.774,
+     "plan_seconds": 0.103,
+     "retrieve_seconds": 0.164,
+     "total_seconds": 10.043,
+     "episode": 1
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "no",
+     "similarities": [
+      0.7325685024261475,
+      0.7187232971191406,
+      0.7054112553596497
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9436521780521129,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3013,
+     "gen_seconds": 11.162,
+     "plan_seconds": 0.124,
+     "retrieve_seconds": 0.208,
+     "total_seconds": 11.495,
+     "episode": 1
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.7311894297599792,
+      0.7167263031005859,
+      0.6781386137008667
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9535326186816062,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.497,
+     "plan_seconds": 0.074,
+     "retrieve_seconds": 0.053,
+     "total_seconds": 10.626,
+     "episode": 1
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9352640434008191,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 724,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.506,
+     "plan_seconds": 0.149,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.657,
+     "episode": 1
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "similarities": [
+      0.6931288242340088,
+      0.6749053597450256,
+      0.6678131818771362
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9593755030625166,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 726,
+     "finish_reason": "stop",
+     "prompt_tokens": 2940,
+     "gen_seconds": 8.386,
+     "plan_seconds": 0.098,
+     "retrieve_seconds": 0.161,
+     "total_seconds": 8.647,
+     "episode": 1
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9548774775328117,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2941,
+     "gen_seconds": 10.246,
+     "plan_seconds": 0.157,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.405,
+     "episode": 1
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9540483856549129,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 705,
+     "finish_reason": "stop",
+     "prompt_tokens": 2941,
+     "gen_seconds": 10.166,
+     "plan_seconds": 0.124,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.292,
+     "episode": 1
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9727502474670555,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2941,
+     "gen_seconds": 10.745,
+     "plan_seconds": 0.117,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.863,
+     "episode": 1
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "init_state": 2,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 102.7,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.9021437168121338,
+      0.8959559202194214,
+      0.865962564945221
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.979260274340842,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 9.651,
+     "plan_seconds": 0.0,
+     "retrieve_seconds": 0.222,
+     "total_seconds": 9.875,
+     "episode": 2
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9252026364311768,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 8.415,
+     "plan_seconds": 0.147,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 8.563,
+     "episode": 2
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "no",
+     "similarities": [
+      0.8472195863723755,
+      0.7575980424880981,
+      0.7035198211669922
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9603,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9905,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9816,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9198993833813123,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 693,
+     "finish_reason": "stop",
+     "prompt_tokens": 2821,
+     "gen_seconds": 10.046,
+     "plan_seconds": 0.118,
+     "retrieve_seconds": 0.142,
+     "total_seconds": 10.308,
+     "episode": 2
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "yes",
+     "similarities": [
+      0.7602239847183228,
+      0.7536668181419373,
+      0.7422021627426147
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9599,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9799625360306653,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 11.045,
+     "plan_seconds": 0.148,
+     "retrieve_seconds": 0.23,
+     "total_seconds": 11.425,
+     "episode": 2
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9599,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9202663698276224,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 10.735,
+     "plan_seconds": 0.137,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.874,
+     "episode": 2
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "similarities": [
+      0.7477215528488159,
+      0.7109641432762146,
+      0.7092838287353516
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9599,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9397010013685022,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3003,
+     "gen_seconds": 10.208,
+     "plan_seconds": 0.101,
+     "retrieve_seconds": 0.142,
+     "total_seconds": 10.453,
+     "episode": 2
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "similarities": [
+      0.7891988158226013,
+      0.7857272028923035,
+      0.7841984629631042
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9696,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9432146035404794,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 675,
+     "finish_reason": "stop",
+     "prompt_tokens": 2940,
+     "gen_seconds": 10.162,
+     "plan_seconds": 0.118,
+     "retrieve_seconds": 0.219,
+     "total_seconds": 10.501,
+     "episode": 2
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "similarities": [
+      0.6581311225891113,
+      0.6526391506195068,
+      0.6147370338439941
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9572,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 5,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9431045367567643,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 728,
+     "finish_reason": "stop",
+     "prompt_tokens": 3015,
+     "gen_seconds": 10.953,
+     "plan_seconds": 0.137,
+     "retrieve_seconds": 0.196,
+     "total_seconds": 11.289,
+     "episode": 2
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "similarities": [
+      0.6900210380554199,
+      0.6777443289756775,
+      0.6718317270278931
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9932,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9599,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9458957479444153,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3031,
+     "gen_seconds": 11.1,
+     "plan_seconds": 0.126,
+     "retrieve_seconds": 0.25,
+     "total_seconds": 11.479,
+     "episode": 2
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "init_state": 3,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 104.8,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8731073141098022,
+      0.8369725942611694,
+      0.8134135007858276
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9764,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9924,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9815,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9002581647275154,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 639,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 10.097,
+     "plan_seconds": 0.0,
+     "retrieve_seconds": 0.21,
+     "total_seconds": 10.309,
+     "episode": 3
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "similarities": [
+      0.7899088859558105,
+      0.7620843052864075,
+      0.7557480335235596
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9816,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9693,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9925,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9035083718408904,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 647,
+     "finish_reason": "stop",
+     "prompt_tokens": 2763,
+     "gen_seconds": 9.186,
+     "plan_seconds": 0.114,
+     "retrieve_seconds": 0.162,
+     "total_seconds": 9.463,
+     "episode": 3
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.7367593050003052,
+      0.7046992182731628,
+      0.668553352355957
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9599,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9572,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 5,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9373023192264867,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 729,
+     "finish_reason": "stop",
+     "prompt_tokens": 3009,
+     "gen_seconds": 11.262,
+     "plan_seconds": 0.122,
+     "retrieve_seconds": 0.215,
+     "total_seconds": 11.601,
+     "episode": 3
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.7914628982543945,
+      0.7397440075874329,
+      0.7143921852111816
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9617041536788276,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3019,
+     "gen_seconds": 10.028,
+     "plan_seconds": 0.116,
+     "retrieve_seconds": 0.11,
+     "total_seconds": 10.256,
+     "episode": 3
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.961206951108099,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 728,
+     "finish_reason": "stop",
+     "prompt_tokens": 3020,
+     "gen_seconds": 10.692,
+     "plan_seconds": 0.076,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.77,
+     "episode": 3
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9587765055268307,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 723,
+     "finish_reason": "stop",
+     "prompt_tokens": 3020,
+     "gen_seconds": 10.875,
+     "plan_seconds": 0.106,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.982,
+     "episode": 3
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9608227983768551,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3021,
+     "gen_seconds": 10.837,
+     "plan_seconds": 0.095,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.934,
+     "episode": 3
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9604531187323472,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 727,
+     "finish_reason": "stop",
+     "prompt_tokens": 3022,
+     "gen_seconds": 10.831,
+     "plan_seconds": 0.103,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.935,
+     "episode": 3
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9695,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9551733134331628,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3022,
+     "gen_seconds": 11.042,
+     "plan_seconds": 0.105,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 11.148,
+     "episode": 3
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "init_state": 4,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 103.0,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8946336507797241,
+      0.8623536825180054,
+      0.8562618494033813
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9764892657383382,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2791,
+     "gen_seconds": 9.695,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.238,
+     "total_seconds": 9.935,
+     "episode": 4
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9271432509386636,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2791,
+     "gen_seconds": 9.443,
+     "plan_seconds": 0.08,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 9.524,
+     "episode": 4
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.8077530860900879,
+      0.7745909094810486,
+      0.7297871708869934
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9136168902561764,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 726,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.872,
+     "plan_seconds": 0.075,
+     "retrieve_seconds": 0.055,
+     "total_seconds": 11.004,
+     "episode": 4
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.8082051277160645,
+      0.7161111235618591,
+      0.6297282576560974
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9406034071703419,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.736,
+     "plan_seconds": 0.122,
+     "retrieve_seconds": 0.214,
+     "total_seconds": 11.073,
+     "episode": 4
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "similarities": [
+      0.8443167805671692,
+      0.7490814924240112,
+      0.722324013710022
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9768,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9438749919190819,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 729,
+     "finish_reason": "stop",
+     "prompt_tokens": 2925,
+     "gen_seconds": 11.032,
+     "plan_seconds": 0.123,
+     "retrieve_seconds": 0.209,
+     "total_seconds": 11.366,
+     "episode": 4
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "similarities": [
+      0.7449564933776855,
+      0.7050516605377197,
+      0.67801833152771
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9696,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9191053463645019,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2973,
+     "gen_seconds": 9.65,
+     "plan_seconds": 0.095,
+     "retrieve_seconds": 0.168,
+     "total_seconds": 9.915,
+     "episode": 4
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "similarities": [
+      0.7364753484725952,
+      0.6812431812286377,
+      0.677370548248291
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9458094353856198,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 729,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 11.024,
+     "plan_seconds": 0.119,
+     "retrieve_seconds": 0.196,
+     "total_seconds": 11.34,
+     "episode": 4
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.933002708968189,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 10.621,
+     "plan_seconds": 0.123,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.746,
+     "episode": 4
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "similarities": [
+      0.7258908152580261,
+      0.6681877374649048,
+      0.6609727144241333
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9163474033190817,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3027,
+     "gen_seconds": 10.142,
+     "plan_seconds": 0.125,
+     "retrieve_seconds": 0.213,
+     "total_seconds": 10.482,
+     "episode": 4
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "init_state": 5,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 98.6,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8748455047607422,
+      0.8692445755004883,
+      0.819434404373169
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9772990949311684,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 8.871,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.2,
+     "total_seconds": 9.073,
+     "episode": 5
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9071438297013074,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 7.946,
+     "plan_seconds": 0.166,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 8.112,
+     "episode": 5
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.8405457735061646,
+      0.8358867168426514,
+      0.8151711821556091
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9182948163037083,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 726,
+     "finish_reason": "stop",
+     "prompt_tokens": 3026,
+     "gen_seconds": 10.696,
+     "plan_seconds": 0.121,
+     "retrieve_seconds": 0.215,
+     "total_seconds": 11.034,
+     "episode": 5
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.7453653812408447,
+      0.7367531657218933,
+      0.7210670113563538
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9664455200736333,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.816,
+     "plan_seconds": 0.125,
+     "retrieve_seconds": 0.202,
+     "total_seconds": 11.145,
+     "episode": 5
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9744400525598493,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 9.712,
+     "plan_seconds": 0.126,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 9.839,
+     "episode": 5
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9829713021081911,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 10.194,
+     "plan_seconds": 0.119,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.315,
+     "episode": 5
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9906,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9380916160546076,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 10.626,
+     "plan_seconds": 0.118,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.746,
+     "episode": 5
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "similarities": [
+      0.4854145348072052,
+      0.48382440209388733,
+      0.4671005308628082
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.956334202173144,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2848,
+     "gen_seconds": 10.303,
+     "plan_seconds": 0.116,
+     "retrieve_seconds": 0.213,
+     "total_seconds": 10.634,
+     "episode": 5
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9142768424160309,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2848,
+     "gen_seconds": 10.212,
+     "plan_seconds": 0.119,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.332,
+     "episode": 5
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "init_state": 6,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 94.4,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8713030219078064,
+      0.8665164113044739,
+      0.8041766881942749
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9924,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9602,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9764,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.8751995422756008,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 9.153,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.144,
+     "total_seconds": 9.3,
+     "episode": 6
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "similarities": [
+      0.8909415006637573,
+      0.8189219236373901,
+      0.7692821025848389
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9905,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9693,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9603,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.8990168315265419,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 627,
+     "finish_reason": "stop",
+     "prompt_tokens": 2775,
+     "gen_seconds": 9.122,
+     "plan_seconds": 0.13,
+     "retrieve_seconds": 0.218,
+     "total_seconds": 9.472,
+     "episode": 6
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.7120732665061951,
+      0.6812248826026917,
+      0.5810182690620422
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9569,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9606,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9167021199302803,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 698,
+     "finish_reason": "stop",
+     "prompt_tokens": 2970,
+     "gen_seconds": 9.928,
+     "plan_seconds": 0.151,
+     "retrieve_seconds": 0.23,
+     "total_seconds": 10.311,
+     "episode": 6
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.6978176832199097,
+      0.6471272706985474,
+      0.5957272052764893
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9569,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9606,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9612771474655719,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2970,
+     "gen_seconds": 10.448,
+     "plan_seconds": 0.13,
+     "retrieve_seconds": 0.221,
+     "total_seconds": 10.8,
+     "episode": 6
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9569,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9606,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9668338338333822,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2970,
+     "gen_seconds": 10.461,
+     "plan_seconds": 0.118,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.581,
+     "episode": 6
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9569,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9606,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9723029259783902,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 722,
+     "finish_reason": "stop",
+     "prompt_tokens": 2970,
+     "gen_seconds": 10.39,
+     "plan_seconds": 0.125,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.517,
+     "episode": 6
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9569,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9606,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9826207787537243,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2971,
+     "gen_seconds": 10.579,
+     "plan_seconds": 0.12,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 10.701,
+     "episode": 6
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9569,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9570,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9606,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9422063775567101,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2971,
+     "gen_seconds": 8.559,
+     "plan_seconds": 0.117,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 8.677,
+     "episode": 6
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "similarities": [
+      0.7335076332092285,
+      0.7016875743865967,
+      0.6737399101257324
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9356391130891019,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3025,
+     "gen_seconds": 7.041,
+     "plan_seconds": 0.07,
+     "retrieve_seconds": 0.055,
+     "total_seconds": 7.169,
+     "episode": 6
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "init_state": 7,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 69.4,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8446614742279053,
+      0.8378190994262695,
+      0.8355265855789185
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9815,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9748965724212426,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2791,
+     "gen_seconds": 6.786,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.095,
+     "total_seconds": 6.883,
+     "episode": 7
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9930,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9815,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.921767796279463,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2791,
+     "gen_seconds": 6.46,
+     "plan_seconds": 0.106,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.568,
+     "episode": 7
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.7532845735549927,
+      0.7485164403915405,
+      0.7430974245071411
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9927,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9599,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9661,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9265350736730763,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3014,
+     "gen_seconds": 7.019,
+     "plan_seconds": 0.077,
+     "retrieve_seconds": 0.162,
+     "total_seconds": 7.26,
+     "episode": 7
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.8976587653160095,
+      0.8365218639373779,
+      0.782390296459198
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9196541134219242,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 6.719,
+     "plan_seconds": 0.099,
+     "retrieve_seconds": 0.129,
+     "total_seconds": 6.95,
+     "episode": 7
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "similarities": [
+      0.6894270181655884,
+      0.6890747547149658,
+      0.6758997440338135
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9907,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9818,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9477364632886065,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 719,
+     "finish_reason": "stop",
+     "prompt_tokens": 2992,
+     "gen_seconds": 6.754,
+     "plan_seconds": 0.092,
+     "retrieve_seconds": 0.141,
+     "total_seconds": 6.99,
+     "episode": 7
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9907,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9818,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.956762538629879,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 724,
+     "finish_reason": "stop",
+     "prompt_tokens": 2992,
+     "gen_seconds": 6.664,
+     "plan_seconds": 0.072,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.738,
+     "episode": 7
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9907,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9818,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9748526372647154,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2993,
+     "gen_seconds": 6.92,
+     "plan_seconds": 0.074,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.996,
+     "episode": 7
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9907,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9818,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9688926335154916,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2993,
+     "gen_seconds": 6.637,
+     "plan_seconds": 0.137,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.776,
+     "episode": 7
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9907,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9818,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9465885464583889,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2994,
+     "gen_seconds": 6.652,
+     "plan_seconds": 0.091,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.745,
+     "episode": 7
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "init_state": 8,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 63.6,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.8698476552963257,
+      0.8653611540794373,
+      0.844215989112854
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9924,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9764,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9602,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.8560041328649511,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 648,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 5.552,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.151,
+     "total_seconds": 5.705,
+     "episode": 8
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "similarities": [
+      0.8388999700546265,
+      0.8365331292152405,
+      0.786845326423645
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9659,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9816,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9925,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 1,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.905871532333036,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 621,
+     "finish_reason": "stop",
+     "prompt_tokens": 2773,
+     "gen_seconds": 5.343,
+     "plan_seconds": 0.105,
+     "retrieve_seconds": 0.153,
+     "total_seconds": 5.602,
+     "episode": 8
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.9133990406990051,
+      0.778570294380188,
+      0.7634766101837158
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9766,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9572,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 5,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.950147512990218,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 600,
+     "finish_reason": "stop",
+     "prompt_tokens": 2996,
+     "gen_seconds": 5.94,
+     "plan_seconds": 0.093,
+     "retrieve_seconds": 0.136,
+     "total_seconds": 6.172,
+     "episode": 8
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9766,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 2,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9572,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 5,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9085500528677694,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 707,
+     "finish_reason": "stop",
+     "prompt_tokens": 2996,
+     "gen_seconds": 6.56,
+     "plan_seconds": 0.101,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.664,
+     "episode": 8
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "similarities": [
+      0.7299680709838867,
+      0.720206618309021,
+      0.6535413265228271
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9275197295361687,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 726,
+     "finish_reason": "stop",
+     "prompt_tokens": 3026,
+     "gen_seconds": 6.155,
+     "plan_seconds": 0.097,
+     "retrieve_seconds": 0.142,
+     "total_seconds": 6.395,
+     "episode": 8
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "similarities": [
+      0.8663824796676636,
+      0.8230544328689575,
+      0.7565157413482666
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9907,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9818,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9933,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9380485447592335,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 716,
+     "finish_reason": "stop",
+     "prompt_tokens": 2992,
+     "gen_seconds": 7.119,
+     "plan_seconds": 0.072,
+     "retrieve_seconds": 0.061,
+     "total_seconds": 7.254,
+     "episode": 8
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "similarities": [
+      0.8515486717224121,
+      0.8242076635360718,
+      0.8223679065704346
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9908,
+       "task_index": 39,
+       "episode": 1351,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9928,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9934,
+       "task_index": 39,
+       "episode": 1356,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9199903063932344,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 698,
+     "finish_reason": "stop",
+     "prompt_tokens": 2924,
+     "gen_seconds": 6.242,
+     "plan_seconds": 0.101,
+     "retrieve_seconds": 0.156,
+     "total_seconds": 6.501,
+     "episode": 8
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "similarities": [
+      0.8796573877334595,
+      0.8343411684036255,
+      0.7909365892410278
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9572,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 5,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9573,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 6,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.972721202876688,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2939,
+     "gen_seconds": 6.109,
+     "plan_seconds": 0.093,
+     "retrieve_seconds": 0.144,
+     "total_seconds": 6.348,
+     "episode": 8
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9926,
+       "task_index": 39,
+       "episode": 1355,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9572,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 5,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9573,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 6,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9790595579280981,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 653,
+     "finish_reason": "stop",
+     "prompt_tokens": 2939,
+     "gen_seconds": 5.304,
+     "plan_seconds": 0.095,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 5.4,
+     "episode": 8
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "init_state": 9,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 9,
+   "seconds": 61.6,
+   "retrieval": [
+    {
+     "t": 0,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 0,
+     "step": 0,
+     "plan": [
+      "grab the black bowl on the cabinet",
+      "place the black bowl on the plate",
+      "release the black bowl and move away"
+     ],
+     "plan_source": "episode 1290",
+     "similarities": [
+      0.9100024104118347,
+      0.8706103563308716,
+      0.8498022556304932
+     ],
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "first"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9794064060757295,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 5.76,
+     "plan_seconds": 0.001,
+     "retrieve_seconds": 0.139,
+     "total_seconds": 5.901,
+     "episode": 9
+    },
+    {
+     "t": 25,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 1,
+     "step": 25,
+     "planner_answer": "no",
+     "t_sub": "grab the black bowl on the cabinet",
+     "pointer": 0,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9692,
+       "task_index": 39,
+       "episode": 1312,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9567,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      },
+      {
+       "id": 9658,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 0,
+       "subtask": 0,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9060639887828094,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 650,
+     "finish_reason": "stop",
+     "prompt_tokens": 2797,
+     "gen_seconds": 5.194,
+     "plan_seconds": 0.101,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 5.296,
+     "episode": 9
+    },
+    {
+     "t": 50,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 2,
+     "step": 50,
+     "planner_answer": "yes",
+     "similarities": [
+      0.8335117101669312,
+      0.8020491003990173,
+      0.7796372175216675
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "t_sub",
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9309668956860644,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 723,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 6.241,
+     "plan_seconds": 0.124,
+     "retrieve_seconds": 0.151,
+     "total_seconds": 6.518,
+     "episode": 9
+    },
+    {
+     "t": 75,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 3,
+     "step": 75,
+     "planner_answer": "no",
+     "similarities": [
+      0.781646728515625,
+      0.7660832405090332,
+      0.7352119088172913
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9449549175709367,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 6.52,
+     "plan_seconds": 0.105,
+     "retrieve_seconds": 0.154,
+     "total_seconds": 6.78,
+     "episode": 9
+    },
+    {
+     "t": 100,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 4,
+     "step": 100,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9767,
+       "task_index": 39,
+       "episode": 1326,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9660,
+       "task_index": 39,
+       "episode": 1306,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9817,
+       "task_index": 39,
+       "episode": 1335,
+       "chunk": 2,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9387151194460671,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 3024,
+     "gen_seconds": 4.928,
+     "plan_seconds": 0.095,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 5.029,
+     "episode": 9
+    },
+    {
+     "t": 125,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 5,
+     "step": 125,
+     "planner_answer": "no",
+     "similarities": [
+      0.7132165431976318,
+      0.682675838470459,
+      0.6338849663734436
+     ],
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": true,
+     "retrieve_reason": [
+      "confidence"
+     ],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.946282254726402,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 715,
+     "finish_reason": "stop",
+     "prompt_tokens": 2940,
+     "gen_seconds": 6.565,
+     "plan_seconds": 0.093,
+     "retrieve_seconds": 0.17,
+     "total_seconds": 6.831,
+     "episode": 9
+    },
+    {
+     "t": 150,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 6,
+     "step": 150,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9590911200176313,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2941,
+     "gen_seconds": 6.015,
+     "plan_seconds": 0.091,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.108,
+     "episode": 9
+    },
+    {
+     "t": 175,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 7,
+     "step": 175,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9589010351327397,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 725,
+     "finish_reason": "stop",
+     "prompt_tokens": 2941,
+     "gen_seconds": 6.066,
+     "plan_seconds": 0.124,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 6.191,
+     "episode": 9
+    },
+    {
+     "t": 200,
+     "model": "r2",
+     "library": "train",
+     "planner": "vlm",
+     "query": 8,
+     "step": 200,
+     "planner_answer": "no",
+     "t_sub": "place the black bowl on the plate",
+     "pointer": 1,
+     "n_subtasks": 3,
+     "retrieved_now": false,
+     "retrieve_reason": [],
+     "threshold": 0.9448102162852622,
+     "retrieved": [
+      {
+       "id": 9605,
+       "task_index": 39,
+       "episode": 1296,
+       "chunk": 3,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9600,
+       "task_index": 39,
+       "episode": 1295,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      },
+      {
+       "id": 9571,
+       "task_index": 39,
+       "episode": 1290,
+       "chunk": 4,
+       "subtask": 1,
+       "split": "library"
+      }
+     ],
+     "confidence": 0.9323562517488644,
+     "repaired": false,
+     "readout": {
+      "n_ints": 175,
+      "n_steps_complete": 25,
+      "padded_steps": 0,
+      "clipped": 0,
+      "fallback": false,
+      "repaired": false
+     },
+     "n_tokens": 691,
+     "finish_reason": "stop",
+     "prompt_tokens": 2941,
+     "gen_seconds": 5.803,
+     "plan_seconds": 0.1,
+     "retrieve_seconds": 0.0,
+     "total_seconds": 5.904,
+     "episode": 9
+    }
+   ]
+  }
+ ],
+ "demo": {
+  "mode": "iv_client",
+  "cell": {
+   "model": "r2",
+   "library": "train",
+   "planner": "vlm"
+  },
+  "task_language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+  "task_index": 39,
+  "request_fields": [
+   "observation/image",
+   "observation/wrist_image",
+   "observation/state",
+   "prompt",
+   "suite",
+   "task_id",
+   "task_index",
+   "episode",
+   "step",
+   "query",
+   "cell",
+   "gt_subtask"
+  ],
+  "port": 8306,
+  "server": {
+   "models": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "checkpoints": {
+    "r1": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/policy/r1/step_4000",
+    "r2": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/policy/r2/step_4000",
+    "r3": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/policy/r3/step_4000"
+   },
+   "encoder": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/retriever/round_1",
+   "planner_model": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/models/Qwen3-VL-8B-Instruct",
+   "threshold": 0.65,
+   "thresholds": {
+    "r1": 0.65,
+    "r2": 0.9448102162852622,
+    "r3": 0.9062889431437331
+   },
+   "max_new_tokens": 890,
+   "planner_version": 2,
+   "prompt_system_sha256": "685284f47475aefb4b7be2794238a43c23c3fcc91b1694accc4b096a3ea7f343",
+   "iv_version": "iv_m3",
+   "gpu": "6",
+   "gpu_util": {
+    "policy": 0.14,
+    "planner": 0.24
+   },
+   "min_new_tokens": 0,
+   "names_sha256": "c36a697a3e3668647f262768ca40f53df62e9a70468a9c91124e0df91607775d",
+   "stats_sha256": "2536860f925483b2c839b4f837ad110f2f589f16f79ecb9270a38a2fa684d073"
+  },
+  "replan_steps": 25,
+  "send_raw_256": false,
+  "num_inferences": 90,
+  "episodes": 10,
+  "gt_events": []
+ },
+ "instruction": {
+  "condition": "true",
+  "prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+  "model_prompts": null
+ },
+ "args": {
+  "suite": "libero_spatial",
+  "task_ids": "9",
+  "exclude": "",
+  "num_trials": 10,
+  "init_offset": 0,
+  "replan_steps": 25,
+  "seed": 7,
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/eval/r2/train/vlm/libero_spatial",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0,
+  "instruction": "true",
+  "render": "colorspace_linear",
+  "port": 8306,
+  "model": "r2",
+  "library": "train",
+  "planner": "vlm",
+  "send_raw_256": false,
+  "server": {
+   "models": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "checkpoints": {
+    "r1": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/policy/r1/step_4000",
+    "r2": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/policy/r2/step_4000",
+    "r3": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/policy/r3/step_4000"
+   },
+   "encoder": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/retriever/round_1",
+   "planner_model": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/models/Qwen3-VL-8B-Instruct",
+   "threshold": 0.65,
+   "thresholds": {
+    "r1": 0.65,
+    "r2": 0.9448102162852622,
+    "r3": 0.9062889431437331
+   },
+   "max_new_tokens": 890,
+   "planner_version": 2,
+   "prompt_system_sha256": "685284f47475aefb4b7be2794238a43c23c3fcc91b1694accc4b096a3ea7f343",
+   "iv_version": "iv_m3",
+   "gpu": "6",
+   "gpu_util": {
+    "policy": 0.14,
+    "planner": 0.24
+   },
+   "min_new_tokens": 0,
+   "names_sha256": "c36a697a3e3668647f262768ca40f53df62e9a70468a9c91124e0df91607775d",
+   "stats_sha256": "2536860f925483b2c839b4f837ad110f2f589f16f79ecb9270a38a2fa684d073"
+  },
+  "checkpoint": null,
+  "server_iv_version": "iv_m3",
+  "iv_version": "iv_m3",
+  "layout_lib_version": "layout_m1",
+  "pb_code_version": "pc_b_m1-1-g35227af",
+  "client": "iv.eval_main (IvPolicy)",
+  "state_dtype": "float64 (obs_to_state_f64)",
+  "host_name": "t-20261202200040-r5hcz-worker-0",
+  "instruction_prompt": "pick up the black bowl on the wooden cabinet and place it on the plate",
+  "perturb": "none",
+  "layout_eval": "layout_m1"
+ }
+}

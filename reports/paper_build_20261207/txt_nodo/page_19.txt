@@ -1,0 +1,65 @@
+                                                                                    Context Is Used Only When It Is Needed
+                                                                                                                                ⋆
+                                                                                  Table 15. Parameter counts of CF (millions).
+          990
+          991                                              Component                                                  Parameters          Initialization / training
+          992
+          993                                              SigLIP So400m/14                                                   414.8       π0.5, trained
+          994                                              Wordembedding                                                      526.7       π0.5, trained
+          995                                              Context-expert layers (MLP 4096)                                   622.9       random, trained
+          996                                              Action expert                                                      427.9       π0.5, frozen
+                                                           LoRA                                                                22.1       random, trained
+          997                                              Image / state / action compressors                 71.4 / 35.9 / 35.9          random, trained
+          998                                              Flow-time MLP                                                         2.1      random, trained
+          999                                              Total (trainable)                                    2159.8 (1731.9)
+          1000
+          1001 Table 16. Component swaps: held-out successes out of 200 when the listed parts of the demonstration come from the paired task’s
+          1002        demonstration; in parentheses, episodes that completed the paired task instead (data of Figure 4).
+          1003                                                                                                         ⋆            ⋆
+          1004                                                                          Swappedparts               CF          CF +DS
+          1005                                                                          none                     138 (2)         145 (0)
+          1006                                                                          images                   131 (1)         141 (0)
+          1007                                                                          states                    97(8)          91(0)
+          1008                                                                          actions                   4 (14)         0 (46)
+                                                                                        states + actions          0 (45)         0 (46)
+          1009                                                                          all                       0 (46)         0 (47)
+          1010
+          1011
+          1012        F.7. Ofﬂine probes
+          1013        For each held-out task we take 8 frames from each of three robot demonstrations that are not the test demonstration (24
+          1014        query frames), predict an action chunk for every context variant with the same noise, and report the mean absolute change
+          1015        of the ﬁrst ﬁve predicted actions relative to the own demonstration, in environment units.
+          1016
+          1017        Over the ﬁve swap conditions and four tasks, the probe change correlates with the drop in closed-loop success (Spear-
+          1018        man 0.60 for CF⋆, 0.66 for CF⋆+DS); the probe’s increase in error correlates more strongly (0.81 and 0.71). For CF-P,
+          1019        swapping or removing the demonstration changes the predictions by at most 0.003, whereas CF-R, identical except for the
+          1020        initialization, changes by 0.06–0.14.
+          1021
+          1022        F.8. Pixel-only demonstrations
+          1023
+          1024                                                  Held-out tasks (no instruction)                                               Training tasks (no instruction)
+          1025                          100                                                                                  100
+                                                     demo of this task
+          1026                           80          demo of the paired task                                                  80
+          1027                                       no demo
+                                         60                                                                                   60
+          1028
+          1029                           40                                                                                   40
+                                      success (%)                                                                          success (%)
+          1030                           20                                                                                   20
+          1031                             0                                                                                    0
+                                                   human      human      robot          human      human      robot                   human    human    robot       human    human    robot
+          1032                                            +demo SigLIP                          +demo SigLIP                                +demo SigLIP                  +demo SigLIP
+          1033                                      random-init context expert            pretrained context expert                  random-init context expert     pretrained context expert
+          1034 Figure 6. Pixel-only demonstrations. Success without an instruction when the demonstration is a 16-frame video of the same task
+          1035 (green),ofthepairedtask(orange),orabsent(grey). Left: held-out tasks; right: training tasks. Models with two seeds are averaged (200
+          1036        episodes per seed).
+          1037
+          1038 All pixel-only models solve 94.5–99.0% of the training-task episodes when given the video and the instruction, so the
+          1039        held-out results are not caused by undertraining. With the top-camera video of a robot demonstration and no instruction,
+          1040 V-R solves 83/200 held-out episodes (41.5%, 95% CI 34.9–48.4%), against 2/200 with the paired task’s video and 0/200
+          1041 without a video (p = 1.9 × 10−22); the instruction alone gives 2/200. Shufﬂing the frames changes the prediction by less
+          1042        than 0.001, so the model reads the content of the frames rather than the motion. With egocentric human videos, the same
+          1043        architecture reads the video on training tasks (193 and 187 of 200 with the video against 0 and 97 without) but on held-out
+          1044
+                                                                                                                19

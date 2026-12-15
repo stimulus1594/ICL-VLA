@@ -1,0 +1,29 @@
+.....
+parameter counts (frozen, trainable) per part [dummy Gemma sizes, real SigLIP]:
+  action expert (LoRA)               frozen            0  trainable       32,256
+  action expert (base, frozen)       frozen      284,352  trainable            0
+  action in/out/time projections     frozen            0  trainable       12,512
+  compressors                        frozen            0  trainable       71,968
+  context expert                     frozen            0  trainable   16,630,336
+  siglip                             frozen  412,516,144  trainable            0
+.
+cf: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen     414.8M  trainable       0.0M
+
+b0: parameters (frozen, trainable)
+  action expert (base, frozen)       frozen       0.0M  trainable     427.9M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen       0.0M  trainable     414.8M
+.
+variant A: context-expert layers equal pi05_base: False | variant B: True
+.Step 0: grad_norm=3.8766, loss=2.2021, param_norm=478.9126
+Step 1: grad_norm=3.9407, loss=2.2149, param_norm=478.9126
+Step 2: grad_norm=4.2246, loss=2.4513, param_norm=478.9126
+..
+10 passed in 486.87s (0:08:06)

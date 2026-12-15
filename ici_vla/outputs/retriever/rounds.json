@@ -1,0 +1,76 @@
+{
+ "config": {
+  "pool": 64,
+  "n_neg": 15,
+  "tau": 0.07,
+  "global_batch": 128,
+  "lr": 1e-05,
+  "epochs_per_round": 2,
+  "max_rounds": 5,
+  "stop_change": 0.05,
+  "warmup_steps": 5,
+  "base": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/models/Qwen3-VL-Embedding-2B",
+  "anchors": 1321,
+  "library": 2640,
+  "val": 536,
+  "val_with_gt": 523
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "encoder": "raw",
+   "val": {
+    "recall@1": 0.20076481835564053,
+    "recall@5": 0.5946462715105163,
+    "n": 523
+   },
+   "positive_changed": null,
+   "anchors_short_of_15_same_key_negs": 142,
+   "anchors_without_same_key_in_pool": 21,
+   "mean_same_key_negs": 13.915215745647236,
+   "mine_seconds": 20.1,
+   "train_steps": 20,
+   "loss_first": 4.014895915985107,
+   "loss_last": 1.703797459602356,
+   "losses": [
+    4.014895915985107,
+    4.025404453277588,
+    3.635411262512207,
+    3.2583062648773193,
+    2.508366584777832,
+    2.6922202110290527,
+    2.484283924102783,
+    2.33426833152771,
+    2.2890625,
+    2.1697781085968018,
+    1.8165513277053833,
+    1.9156821966171265,
+    1.8516943454742432,
+    1.8258416652679443,
+    1.9426058530807495,
+    1.9360477924346924,
+    1.8481086492538452,
+    1.791296124458313,
+    1.7955175638198853,
+    1.703797459602356
+   ],
+   "train_seconds": 224.6
+  },
+  {
+   "round": 2,
+   "encoder": "round_1",
+   "val": {
+    "recall@1": 0.27915869980879543,
+    "recall@5": 0.7476099426386233,
+    "n": 523
+   },
+   "positive_changed": 0.015897047691143074,
+   "anchors_short_of_15_same_key_negs": 160,
+   "anchors_without_same_key_in_pool": 16,
+   "mean_same_key_negs": 13.888720666161998,
+   "mine_seconds": 19.0,
+   "stopped": true
+  }
+ ],
+ "final_encoder": "round_1"
+}

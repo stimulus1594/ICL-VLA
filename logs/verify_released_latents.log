@@ -1,0 +1,15 @@
+/high_perf_store3/users/fuhu/zero-wam/conda_envs/zero-wam/lib/python3.10/site-packages/torch/amp/autocast_mode.py:270: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn(
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+[verify] observation.images.cam_high: {'cosine': 0.999968, 'rel_l2': 0.0082, 'max_abs': 0.1172}
+[verify] observation.images.cam_left_wrist: {'cosine': 0.999902, 'rel_l2': 0.013669, 'max_abs': 0.1904}
+[verify] observation.images.cam_right_wrist: {'cosine': 0.99992, 'rel_l2': 0.013044, 'max_abs': 0.1953}
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:03<00:06,  3.13s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:07<00:03,  3.82s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:08<00:00,  2.55s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:08<00:00,  2.82s/it]
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/Zero-WAM/script/convert_robotwin_expert.py", line 476, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/Zero-WAM/script/convert_robotwin_expert.py", line 465, in main
+    verify_released(args.task_dir, args.episode, encoders)
+  File "/high_perf_store3/users/fuhu/zero-wam/Zero-WAM/script/convert_robotwin_expert.py", line 437, in verify_released
+    n = int((ref["local_instruction_emb"].float().abs().sum(-1) > 0).sum())
+KeyError: 'local_instruction_emb'

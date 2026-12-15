@@ -1,0 +1,1337 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/cf_official
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 34 items
+
+tests/test_server_demo.py asset_id:  physical-intelligence/libero
+assets.asset_id:  None
+repo_id:  physical-intelligence/libero
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+......FFFFFFFFFFFFFFFFFFFFFFFFFF{"S1": [3, 0], "S2": [3, 0], "O1": [3, 63], "O2": [3, 63], "TO1": [3, 63], "TO2": [0, 63]}
+..
+
+=================================== FAILURES ===================================
+________________________ test_chain_equals_official[S1] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S1'
+
+    @pytest.mark.parametrize("key", list(TASKS))
+    def test_chain_equals_official(env, key):
+        """Model inputs after the whole input chain (before Normalize): official chain vs DemoServer, no extension field
+        and demo_parts = own episode for every part."""
+        ti = TASKS[key]
+        ep = EPISODES[key]
+>       ref = env.official_chain(dict(request(ti)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_chain_equals_official[S2] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S2'
+
+    @pytest.mark.parametrize("key", list(TASKS))
+    def test_chain_equals_official(env, key):
+        """Model inputs after the whole input chain (before Normalize): official chain vs DemoServer, no extension field
+        and demo_parts = own episode for every part."""
+        ti = TASKS[key]
+        ep = EPISODES[key]
+>       ref = env.official_chain(dict(request(ti)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_chain_equals_official[O1] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O1'
+
+    @pytest.mark.parametrize("key", list(TASKS))
+    def test_chain_equals_official(env, key):
+        """Model inputs after the whole input chain (before Normalize): official chain vs DemoServer, no extension field
+        and demo_parts = own episode for every part."""
+        ti = TASKS[key]
+        ep = EPISODES[key]
+>       ref = env.official_chain(dict(request(ti)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_chain_equals_official[O2] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O2'
+
+    @pytest.mark.parametrize("key", list(TASKS))
+    def test_chain_equals_official(env, key):
+        """Model inputs after the whole input chain (before Normalize): official chain vs DemoServer, no extension field
+        and demo_parts = own episode for every part."""
+        ti = TASKS[key]
+        ep = EPISODES[key]
+>       ref = env.official_chain(dict(request(ti)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+_______________________ test_chain_equals_official[TO1] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'TO1'
+
+    @pytest.mark.parametrize("key", list(TASKS))
+    def test_chain_equals_official(env, key):
+        """Model inputs after the whole input chain (before Normalize): official chain vs DemoServer, no extension field
+        and demo_parts = own episode for every part."""
+        ti = TASKS[key]
+        ep = EPISODES[key]
+>       ref = env.official_chain(dict(request(ti)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+_______________________ test_chain_equals_official[TO2] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'TO2'
+
+    @pytest.mark.parametrize("key", list(TASKS))
+    def test_chain_equals_official(env, key):
+        """Model inputs after the whole input chain (before Normalize): official chain vs DemoServer, no extension field
+        and demo_parts = own episode for every part."""
+        ti = TASKS[key]
+        ep = EPISODES[key]
+>       ref = env.official_chain(dict(request(ti)))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[images-S1] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S1', cond = 'images'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[images-S2] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S2', cond = 'images'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[images-O1] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O1', cond = 'images'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[images-O2] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O2', cond = 'images'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[states-S1] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S1', cond = 'states'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[states-S2] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S2', cond = 'states'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[states-O1] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O1', cond = 'states'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[states-O2] _________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O2', cond = 'states'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[actions-S1] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S1', cond = 'actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[actions-S2] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S2', cond = 'actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[actions-O1] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O1', cond = 'actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+________________________ test_swapped_parts[actions-O2] ________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O2', cond = 'actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+____________________ test_swapped_parts[states_actions-S1] _____________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S1', cond = 'states_actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+____________________ test_swapped_parts[states_actions-S2] _____________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S2', cond = 'states_actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+____________________ test_swapped_parts[states_actions-O1] _____________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O1', cond = 'states_actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+____________________ test_swapped_parts[states_actions-O2] _____________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O2', cond = 'states_actions'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+__________________________ test_swapped_parts[all-S1] __________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S1', cond = 'all'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+__________________________ test_swapped_parts[all-S2] __________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'S2', cond = 'all'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+__________________________ test_swapped_parts[all-O1] __________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O1', cond = 'all'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+__________________________ test_swapped_parts[all-O2] __________________________
+
+env = namespace(so=<module 'serve_official' from '/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py'>,...wandb_enabled=True, policy_metadata=None, fsdp_devices=1, model_summary_json=None, assets_repo_override='ContextFlow'))
+key = 'O2', cond = 'all'
+
+    @pytest.mark.parametrize("key", list(PAIR))
+    @pytest.mark.parametrize("cond", list(CONDS))
+    def test_swapped_parts(env, key, cond):
+        ti, own, other = TASKS[key], EPISODES[key], EPISODES[PAIR[key]]
+        off_own, off_other = official_demo(env, ti), official_demo(env, TASKS[PAIR[key]])
+        parts = {p: (other if p in CONDS[cond] else own) for p in FIELD}
+        d = env.srv.build_demo(ti, {"task_index": ti, "split": "test", "prompt": "x", "demo_parts": parts})
+        for p, f in FIELD.items():
+            same(d[f], (off_other if p in CONDS[cond] else off_own)[f], f"{key} {cond} {p}")
+        assert d["source"]["images"] == parts["images"] and d["source"]["states"] == parts["states"]
+        assert d["source"]["actions"] == parts["actions"] and d["source"]["official"] is False
+        # through the chain: the model inputs carry the replaced parts
+>       out = env.srv.infer(request(ti, demo_parts=parts))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_server_demo.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lib/serve_official.py:240: in infer
+    out = self.policy.infer(obs)
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_server_demo.py:63: in <lambda>
+    fake.infer = lambda obs: {"actions": np.zeros((50, 7)), "inputs": fake._input_transform(dict(obs))}
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:98: in __call__
+    data = transform(data)
+           ^^^^^^^^^^^^^^^
+code_official/src/openpi/transforms.py:129: in __call__
+    return jax.tree.map(lambda k: flat_item[k], self.structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree.py:155: in map
+    return tree_util.tree_map(f, tree, *rest, is_leaf=is_leaf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in tree_map
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../conda_envs/openpi/lib/python3.11/site-packages/jax/_src/tree_util.py:358: in <genexpr>
+    return treedef.unflatten(f(*xs) for xs in zip(*all_leaves))
+                             ^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+k = 'image'
+
+>   return jax.tree.map(lambda k: flat_item[k], self.structure)
+                                  ^^^^^^^^^^^^
+E   KeyError: 'image'
+
+code_official/src/openpi/transforms.py:129: KeyError
+=============================== warnings summary ===============================
+tests/test_server_demo.py::test_default_equals_official[S1]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_server_demo.py::test_default_equals_official[S1]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_server_demo.py::test_default_equals_official[S1]
+  /high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/training/config_libero_test.py:102: PytestUnknownMarkWarning: Unknown pytest.mark.manual - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.manual
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_server_demo.py::test_chain_equals_official[S1] - KeyError: ...
+FAILED tests/test_server_demo.py::test_chain_equals_official[S2] - KeyError: ...
+FAILED tests/test_server_demo.py::test_chain_equals_official[O1] - KeyError: ...
+FAILED tests/test_server_demo.py::test_chain_equals_official[O2] - KeyError: ...
+FAILED tests/test_server_demo.py::test_chain_equals_official[TO1] - KeyError:...
+FAILED tests/test_server_demo.py::test_chain_equals_official[TO2] - KeyError:...
+FAILED tests/test_server_demo.py::test_swapped_parts[images-S1] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[images-S2] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[images-O1] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[images-O2] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[states-S1] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[states-S2] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[states-O1] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[states-O2] - KeyError: '...
+FAILED tests/test_server_demo.py::test_swapped_parts[actions-S1] - KeyError: ...
+FAILED tests/test_server_demo.py::test_swapped_parts[actions-S2] - KeyError: ...
+FAILED tests/test_server_demo.py::test_swapped_parts[actions-O1] - KeyError: ...
+FAILED tests/test_server_demo.py::test_swapped_parts[actions-O2] - KeyError: ...
+FAILED tests/test_server_demo.py::test_swapped_parts[states_actions-S1] - Key...
+FAILED tests/test_server_demo.py::test_swapped_parts[states_actions-S2] - Key...
+FAILED tests/test_server_demo.py::test_swapped_parts[states_actions-O1] - Key...
+FAILED tests/test_server_demo.py::test_swapped_parts[states_actions-O2] - Key...
+FAILED tests/test_server_demo.py::test_swapped_parts[all-S1] - KeyError: 'image'
+FAILED tests/test_server_demo.py::test_swapped_parts[all-S2] - KeyError: 'image'
+FAILED tests/test_server_demo.py::test_swapped_parts[all-O1] - KeyError: 'image'
+FAILED tests/test_server_demo.py::test_swapped_parts[all-O2] - KeyError: 'image'
+================== 26 failed, 8 passed, 3 warnings in 15.46s ===================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

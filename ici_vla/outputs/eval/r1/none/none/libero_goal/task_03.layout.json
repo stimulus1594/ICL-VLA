@@ -1,0 +1,1806 @@
+{
+ "suite": "libero_goal",
+ "task_id": 3,
+ "task_key": null,
+ "perturb": "none",
+ "layout_eval": "layout_m1",
+ "spec": {},
+ "rules": {
+  "min_center_dist": 0.08,
+  "min_footprint_gap": 0.01,
+  "lift_threshold": 0.05,
+  "direction_seed": 0,
+  "n_directions": 8,
+  "close": "first policy step whose gripper command (action[-1]) is > 0 after one <= 0",
+  "settled": "positions at the first policy step, after the 10 settle steps",
+  "target_old": "xy where the target settles without the perturbation (dry run of the settle steps on a copy of the simulation data; for none the settled xy itself)",
+  "target_new": "xy where the target settled (first policy step)",
+  "settle_tol": 0.01,
+  "max_rotation_deg": 30.0
+ },
+ "region_box": [
+  -0.21,
+  -0.06,
+  0.06,
+  0.25
+ ],
+ "table_box": [
+  -0.5,
+  -0.6,
+  0.5,
+  0.6
+ ],
+ "texture_colorspace": {
+  "auto": 2,
+  "linear": 16
+ },
+ "num_trials": 10,
+ "trials": [
+  {
+   "init_state": 0,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.0804,
+     0.01449,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.04881,
+     0.14788,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.21052,
+     -0.03543,
+     0.97
+    ],
+    "plate_1": [
+     0.03523,
+     -0.01196,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.08039,
+     0.01446,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.04881,
+     0.14788,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.21052,
+     -0.03543,
+     0.89888
+    ],
+    "plate_1": [
+     0.03524,
+     -0.01197,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 113,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.10348,
+     0.0424,
+     0.97134
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.03625,
+     "cream_cheese_1": 0.1188,
+     "wine_bottle_1": 0.13235,
+     "plate_1": 0.14899
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07995,
+    "finger_opening_min_next10": 0.01889
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.35729,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.00172,
+    "plate_1": 0.0
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 200,
+   "done": true
+  },
+  {
+   "init_state": 1,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.09733,
+     0.01062,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.043,
+     0.11406,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.1862,
+     -0.04282,
+     0.97
+    ],
+    "plate_1": [
+     0.05357,
+     -0.03,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.09732,
+     0.01058,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.043,
+     0.11406,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.1862,
+     -0.04282,
+     0.89888
+    ],
+    "plate_1": [
+     0.05358,
+     -0.03,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 118,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.09429,
+     0.06235,
+     0.91617
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.05198,
+     "cream_cheese_1": 0.07283,
+     "wine_bottle_1": 0.13968,
+     "plate_1": 0.17434
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07995,
+    "finger_opening_min_next10": 0.02614
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.32192,
+    "cream_cheese_1": 6e-05,
+    "wine_bottle_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 191,
+   "done": true
+  },
+  {
+   "init_state": 2,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.087,
+     0.00503,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.04443,
+     0.13871,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.18662,
+     -0.05572,
+     0.97
+    ],
+    "plate_1": [
+     0.05175,
+     -0.01851,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.08699,
+     0.00499,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.04443,
+     0.13871,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.18662,
+     -0.05572,
+     0.89888
+    ],
+    "plate_1": [
+     0.05175,
+     -0.01851,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 117,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.11399,
+     0.03173,
+     0.95133
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.03778,
+     "cream_cheese_1": 0.12761,
+     "wine_bottle_1": 0.11368,
+     "plate_1": 0.17319
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07999,
+    "finger_opening_min_next10": 0.02329
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 0.39678,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.03188,
+    "plate_1": 0.0
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 214,
+   "done": true
+  },
+  {
+   "init_state": 3,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.09369,
+     -0.00121,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.03571,
+     0.13438,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.20696,
+     -0.04678,
+     0.97
+    ],
+    "plate_1": [
+     0.04064,
+     -0.02888,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.09368,
+     -0.00125,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.03571,
+     0.13438,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.20696,
+     -0.04678,
+     0.89888
+    ],
+    "plate_1": [
+     0.04065,
+     -0.02889,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 118,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.13135,
+     0.02758,
+     0.95405
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.04668,
+     "cream_cheese_1": 0.14336,
+     "wine_bottle_1": 0.10605,
+     "plate_1": 0.18102
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07999,
+    "finger_opening_min_next10": 0.02816
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.29006,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.00278,
+    "plate_1": 0.0
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 176,
+   "done": true
+  },
+  {
+   "init_state": 4,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.09214,
+     -0.01417,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.04721,
+     0.14934,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.20779,
+     -0.04137,
+     0.97
+    ],
+    "plate_1": [
+     0.05192,
+     -0.03088,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.09213,
+     -0.0142,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.04721,
+     0.14934,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.20779,
+     -0.04137,
+     0.89888
+    ],
+    "plate_1": [
+     0.05193,
+     -0.03088,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 121,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.09872,
+     0.05901,
+     0.99395
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.07351,
+     "cream_cheese_1": 0.10398,
+     "wine_bottle_1": 0.14662,
+     "plate_1": 0.17543
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07995,
+    "finger_opening_min_next10": 0.0534
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 4e-05,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.01506,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 300,
+   "done": false
+  },
+  {
+   "init_state": 5,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.08187,
+     -0.00134,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.03182,
+     0.1363,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.20395,
+     -0.04971,
+     0.97
+    ],
+    "plate_1": [
+     0.06192,
+     -0.02691,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.08186,
+     -0.00138,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.03182,
+     0.1363,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.20395,
+     -0.04971,
+     0.89888
+    ],
+    "plate_1": [
+     0.06193,
+     -0.02692,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 127,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.09375,
+     0.02451,
+     0.91108
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.02879,
+     "cream_cheese_1": 0.1278,
+     "wine_bottle_1": 0.13287,
+     "plate_1": 0.16395
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07955,
+    "finger_opening_min_next10": 0.01018
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.3281,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 194,
+   "done": true
+  },
+  {
+   "init_state": 6,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.09773,
+     0.00424,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.04228,
+     0.11854,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.21096,
+     -0.06498,
+     0.97
+    ],
+    "plate_1": [
+     0.05249,
+     -0.01454,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.09772,
+     0.0042,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.04228,
+     0.11854,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.21096,
+     -0.06498,
+     0.89888
+    ],
+    "plate_1": [
+     0.0525,
+     -0.01455,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 120,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.09747,
+     0.07014,
+     0.92259
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.06594,
+     "cream_cheese_1": 0.07295,
+     "wine_bottle_1": 0.17646,
+     "plate_1": 0.17223
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07998,
+    "finger_opening_min_next10": 0.02869
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 0.24633,
+    "cream_cheese_1": 0.00049,
+    "wine_bottle_1": 0.0,
+    "plate_1": 0.00261
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 300,
+   "done": false
+  },
+  {
+   "init_state": 7,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.0959,
+     -0.00091,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.04751,
+     0.11221,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.20361,
+     -0.05843,
+     0.97
+    ],
+    "plate_1": [
+     0.04543,
+     -0.03403,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.09589,
+     -0.00094,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.04751,
+     0.11221,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.20361,
+     -0.05843,
+     0.89888
+    ],
+    "plate_1": [
+     0.04544,
+     -0.03404,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 124,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.1398,
+     0.05894,
+     0.94783
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.07507,
+     "cream_cheese_1": 0.10656,
+     "wine_bottle_1": 0.13359,
+     "plate_1": 0.20726
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.08037,
+    "finger_opening_min_next10": 0.06854
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 0.30714,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 206,
+   "done": true
+  },
+  {
+   "init_state": 8,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.079,
+     -0.01197,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.03337,
+     0.11661,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.18678,
+     -0.04012,
+     0.97
+    ],
+    "plate_1": [
+     0.03863,
+     -0.01558,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.07899,
+     -0.01201,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.03337,
+     0.11661,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.18678,
+     -0.04012,
+     0.89888
+    ],
+    "plate_1": [
+     0.03864,
+     -0.01558,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 111,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.12874,
+     0.06304,
+     0.94183
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.09167,
+     "cream_cheese_1": 0.10939,
+     "wine_bottle_1": 0.11831,
+     "plate_1": 0.18493
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07828,
+    "finger_opening_min_next10": 0.00802
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.01153,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.00047,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 300,
+   "done": false
+  },
+  {
+   "init_state": 9,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     -0.08581,
+     -0.01298,
+     0.97
+    ],
+    "cream_cheese_1": [
+     -0.06519,
+     0.12496,
+     0.935
+    ],
+    "wine_bottle_1": [
+     -0.20015,
+     -0.04341,
+     0.97
+    ],
+    "plate_1": [
+     0.04014,
+     -0.00933,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     -0.0858,
+     -0.01302,
+     0.89841
+    ],
+    "cream_cheese_1": [
+     -0.06519,
+     0.12496,
+     0.90892
+    ],
+    "wine_bottle_1": [
+     -0.20015,
+     -0.04341,
+     0.89888
+    ],
+    "plate_1": [
+     0.04015,
+     -0.00934,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -1e-05,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "wine_bottle_1": [
+     0.0,
+     -1e-05,
+     0.0,
+     1.0
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.002,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.001,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 112,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.12076,
+     0.07469,
+     0.93242
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.09591,
+     "cream_cheese_1": 0.07493,
+     "wine_bottle_1": 0.1423,
+     "plate_1": 0.18153
+    },
+    "nearest_object_now": "cream_cheese_1",
+    "finger_opening": 0.07663,
+    "finger_opening_min_next10": 0.01354
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.00788,
+    "cream_cheese_1": 0.0,
+    "wine_bottle_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 300,
+   "done": false
+  }
+ ],
+ "argv": [
+  "iv.eval_main",
+  "--perturb",
+  "none",
+  "--instruction",
+  "true",
+  "--render",
+  "colorspace_linear",
+  "--port",
+  "8306",
+  "--model",
+  "r1",
+  "--library",
+  "none",
+  "--planner",
+  "none",
+  "--suite",
+  "libero_goal",
+  "--task_ids",
+  "3",
+  "--exclude",
+  "",
+  "--num_trials",
+  "10",
+  "--init_offset",
+  "0",
+  "--seed",
+  "7",
+  "--replan_steps",
+  "25",
+  "--out_dir",
+  "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/eval/r1/none/none/libero_goal"
+ ],
+ "host": "t-20261202200040-r5hcz-worker-0",
+ "model_code": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/clones/pb_code",
+ "model_code_version": "pc_b_m1-1-g35227af",
+ "gpu": {
+  "CUDA_VISIBLE_DEVICES": "6",
+  "MUJOCO_EGL_DEVICE_ID": "6"
+ },
+ "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+ "time_utc": "2026-12-10 08:26:00"
+}

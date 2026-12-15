@@ -1,0 +1,71 @@
+{
+ "train_success_rate_by_type": {
+  "anchor": 0.6260416666666667,
+  "cross_demo": 0.2625,
+  "noise_sigma_0.05": 0.5395833333333333,
+  "noise_sigma_0.15": 0.465625,
+  "noise_sigma_0.35": 0.28125,
+  "single_dim_freeze": 0.3072916666666667
+ },
+ "notes": "M3 reference for the fork ranking: score every minhao continuation only by the training success rate of its\ncontinuation type (anchor, noise_sigma_*, single_dim_freeze, cross_demo). This uses the type label, which the critic\ndoes not see; it shows how much of the ranking is explained by the type of perturbation alone.\nAlso counts branch points with mixed outcomes and the share of (success, failure) pairs whose failure is the anchor.\nWrites outputs/eval/fork_rung_prior.json.\n",
+ "train": {
+  "branch_points": 960,
+  "mixed_outcome": 514,
+  "rung_prior_fork_rank": {
+   "value": 0.8560258829873281,
+   "ci95": [
+    0.8387440918848718,
+    0.8739269090944506
+   ],
+   "n_branch_points": 514,
+   "n_pairs": 3709
+  },
+  "share_pairs_failed_anchor": 0.029927204098139662,
+  "share_pairs_successful_anchor": 0.3596656780803451
+ },
+ "val": {
+  "branch_points": 120,
+  "mixed_outcome": 60,
+  "rung_prior_fork_rank": {
+   "value": 0.8266033254156769,
+   "ci95": [
+    0.7554973023828467,
+    0.8952618453865336
+   ],
+   "n_branch_points": 60,
+   "n_pairs": 421
+  },
+  "share_pairs_failed_anchor": 0.0332541567695962,
+  "share_pairs_successful_anchor": 0.37292161520190026
+ },
+ "test_seen": {
+  "branch_points": 120,
+  "mixed_outcome": 63,
+  "rung_prior_fork_rank": {
+   "value": 0.881104033970276,
+   "ci95": [
+    0.8346940390363988,
+    0.9229123170949322
+   ],
+   "n_branch_points": 63,
+   "n_pairs": 471
+  },
+  "share_pairs_failed_anchor": 0.03397027600849257,
+  "share_pairs_successful_anchor": 0.3375796178343949
+ },
+ "test_unseen": {
+  "branch_points": 300,
+  "mixed_outcome": 181,
+  "rung_prior_fork_rank": {
+   "value": 0.8239700374531835,
+   "ci95": [
+    0.7896723495027379,
+    0.8543992844109032
+   ],
+   "n_branch_points": 181,
+   "n_pairs": 1335
+  },
+  "share_pairs_failed_anchor": 0.033707865168539325,
+  "share_pairs_successful_anchor": 0.299625468164794
+ }
+}

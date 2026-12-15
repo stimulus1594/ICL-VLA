@@ -1,0 +1,126 @@
+2026-12-03 11:54:39 t-20261126023743-psnzm-worker-0 code_cf tests at demo_swap_m1-1-g9b92d51 (e71), libero_latent latent_m1.1-3-g855c36e
+.....
+parameter counts (frozen, trainable) per part [dummy Gemma sizes, real SigLIP]:
+  action expert (LoRA)               frozen            0  trainable       32,256
+  action expert (base, frozen)       frozen      284,352  trainable            0
+  action in/out/time projections     frozen            0  trainable       12,512
+  compressors                        frozen            0  trainable       71,968
+  context expert                     frozen            0  trainable   16,630,336
+  siglip                             frozen  412,516,144  trainable            0
+.
+cf: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen     414.8M  trainable       0.0M
+
+b0: parameters (frozen, trainable)
+  action expert (base, frozen)       frozen       0.0M  trainable     427.9M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen       0.0M  trainable     414.8M
+
+cf_a2_demo_siglip: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    1149.6M
+  demo siglip                        frozen       0.0M  trainable     414.8M
+  siglip                             frozen       0.0M  trainable     414.8M
+.
+variant A: context-expert layers equal pi05_base: False | variant B: True
+.Step 0: grad_norm=3.8766, loss=2.2021, param_norm=478.9126
+Step 1: grad_norm=3.9407, loss=2.2149, param_norm=478.9126
+Step 2: grad_norm=4.2246, loss=2.4513, param_norm=478.9126
+...
+max |grad| on demo_img: 1.667e+01
+..................[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+..............
+empty context vs B0 (fp32): loss max |diff| 4.77e-07, actions max |diff| 4.77e-07
+
+empty context vs B0 (fp32): loss max |diff| 1.43e-06, actions max |diff| 4.77e-07
+..Step 0: grad_norm=4.6690, loss=2.2026, param_norm=477.7921
+Step 1: grad_norm=5.5483, loss=2.2142, param_norm=477.7921
+Step 2: grad_norm=6.2177, loss=2.4525, param_norm=477.7921
+Step 0: grad_norm=nan, loss=nan, param_norm=nan
+Step 1: grad_norm=nan, loss=nan, param_norm=nan
+corrupted double-linked list
+Fatal Python error: Aborted
+
+Thread 0x00007f536b55e700 (most recent call first):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/concurrent/futures/thread.py", line 81 in _worker
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 982 in run
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 1045 in _bootstrap_inner
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 1002 in _bootstrap
+
+Thread 0x00007f538effd700 (most recent call first):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 331 in wait
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 629 in wait
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/tqdm/_monitor.py", line 60 in run
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 1045 in _bootstrap_inner
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 1002 in _bootstrap
+
+Thread 0x00007f608002d740 (most recent call first):
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/train.py", line 251 in main
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/tests/test_e71.py", line 412 in test_train_debug_e71
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/python.py", line 166 in pytest_pyfunc_call
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/python.py", line 1720 in runtest
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/runner.py", line 179 in pytest_runtest_call
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/runner.py", line 245 in <lambda>
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/runner.py", line 353 in from_call
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/runner.py", line 244 in call_and_report
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/runner.py", line 137 in runtestprotocol
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/main.py", line 396 in pytest_runtestloop
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/main.py", line 372 in _main
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/main.py", line 318 in wrap_session
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/main.py", line 365 in pytest_cmdline_main
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/config/__init__.py", line 199 in main
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/_pytest/config/__init__.py", line 223 in console_main
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+
+Extension modules: numpy.core._multiarray_umath, numpy.core._multiarray_tests, numpy.linalg._umath_linalg, numpy.fft._pocketfft_internal, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, yaml._yaml, numcodecs.compat_ext, numcodecs.blosc, numcodecs.zstd, numcodecs.lz4, numcodecs._shuffle, numcodecs.jenkins, google_crc32c._crc32c, numcodecs.vlen, numcodecs.fletcher32, msgpack._cmsgpack, markupsafe._speedups, charset_normalizer.md, charset_normalizer.cd, simplejson._speedups, requests.packages.charset_normalizer.md, requests.packages.chardet.md, requests.packages.charset_normalizer.cd, requests.packages.chardet.cd, psutil._psutil_linux, jaxlib.cpu_feature_guard, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, google._upb._message, regex._regex, PIL._imaging, sklearn.__check_build._check_build, _cyutility, scipy._cyutility, scipy._lib._ccallback_c, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.linalg._fblas, scipy.linalg._flapack, scipy.linalg.cython_lapack, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._batched_linalg, scipy.linalg._decomp_lu_cython, scipy.linalg._matfuncs_schur_sqrtm, scipy.linalg._matfuncs_expm, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg._decomp_update, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpacklib, scipy.sparse.linalg._propack, scipy.spatial._ckdtree, scipy._lib.messagestream, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy.spatial.transform._rotation_cy, scipy.spatial.transform._rigid_transform_cy, scipy.optimize._group_columns, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy._lib._uarray._uarray, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.optimize._direct, scipy.integrate._odepack, scipy.integrate._quadpack, scipy.integrate._vode, scipy.integrate._dop, scipy.interpolate._fitpack, scipy.interpolate._dfitpack, scipy.interpolate._dierckx, scipy.interpolate._ppoly, scipy.interpolate._interpnd, scipy.interpolate._rbfinterp_pythran, scipy.interpolate._rgi_cython, scipy.special.cython_special, scipy.stats._stats, scipy.stats._biasedurn, scipy.stats._stats_pythran, scipy.stats._levy_stable.levyst, scipy.stats._ansari_swilk_statistics, scipy.sparse.csgraph._tools, scipy.sparse.csgraph._shortest_path, scipy.sparse.csgraph._traversal, scipy.sparse.csgraph._min_spanning_tree, scipy.sparse.csgraph._flow, scipy.sparse.csgraph._matching, scipy.sparse.csgraph._reordering, scipy.stats._sobol, scipy.stats._qmc_cy, scipy.stats._rcont.rcont, scipy.stats._qmvnt_cy, scipy.ndimage._nd_image, scipy.ndimage._rank_filter_1d, _ni_label, scipy.ndimage._ni_label, pyarrow.lib, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pyarrow._compute, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, sklearn._cyutility, sklearn.utils._isfinite, sklearn.utils.sparsefuncs_fast, sklearn.utils.murmurhash, sklearn.utils._openmp_helpers, sklearn.metrics.cluster._expected_mutual_info_fast, sklearn.metrics._dist_metrics, sklearn.metrics._pairwise_distances_reduction._datasets_pair, sklearn.utils._cython_blas, sklearn.metrics._pairwise_distances_reduction._base, sklearn.metrics._pairwise_distances_reduction._middle_term_computer, sklearn.utils._heap, sklearn.utils._sorting, sklearn.metrics._pairwise_distances_reduction._argkmin, sklearn.metrics._pairwise_distances_reduction._argkmin_classmode, sklearn.utils._vector_sentinel, sklearn.metrics._pairwise_distances_reduction._radius_neighbors, sklearn.metrics._pairwise_distances_reduction._radius_neighbors_classmode, sklearn.metrics._pairwise_fast, sklearn.preprocessing._csr_polynomial_expansion, sklearn.preprocessing._target_encoder_fast, PIL._imagingft, av._core, av.logging, av.buffer, av.audio.format, av.error, av.dictionary, av.container.pyio, av.option, av.descriptor, av.format, av.index, av.utils, av.stream, av.container.streams, av.sidedata.encparams, av.sidedata.motionvectors, av.sidedata.sidedata, av.opaque, av.packet, av.container.input, av.container.output, av.container.core, av.codec.context, av.video.format, av.video.reformatter, av.plane, av.video.plane, av.video.frame, av.video.stream, av.codec.hwaccel, av.codec.codec, av.frame, av.audio.layout, av.audio.plane, av.audio.frame, av.audio.stream, av.filter.link, av.filter.context, av.filter.graph, av.filter.filter, av.filter.loudnorm, av.audio.resampler, av.audio.codeccontext, av.audio.fifo, av.bitstream, av.device, av.video.codeccontext, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h5py.h5ac, h5py.h5p, h5py.h5r, h5py._proxy, h5py._conv, h5py.h5z, h5py.h5a, h5py.h5d, h5py.h5ds, h5py.h5g, h5py.h5i, h5py.h5o, h5py.h5f, h5py.h5fd, h5py.h5pl, h5py.h5l, h5py._selector, pyarrow._parquet, pyarrow._fs, pyarrow._azurefs, pyarrow._hdfs, pyarrow._gcsfs, pyarrow._s3fs, multidict._multidict, yarl._quoting_c, propcache._helpers_c, aiohttp._http_writer, aiohttp._http_parser, aiohttp._websocket.mask, aiohttp._websocket.reader_c, frozenlist._frozenlist, xxhash._xxhash, pyarrow._json, sentencepiece._sentencepiece, OpenGL_accelerate.latebind, OpenGL_accelerate.errorchecker, OpenGL_accelerate.wrapper, OpenGL_accelerate.formathandler, OpenGL_accelerate.arraydatatype, numba.core.typeconv._typeconv, numba._helperlib, numba._dynfunc, numba._dispatcher, numba.core.runtime._nrt_python, numba.np.ufunc._internal, numba.experimental.jitclass._box, kiwisolver._cext (total: 296)
+scripts/e71_cf_tests.sh: line 10: 3541825 Aborted                 python -m pytest -s -p no:cacheprovider -q "${@:-contextflow/tests}"
+2026-12-03 12:10:45 exit 134

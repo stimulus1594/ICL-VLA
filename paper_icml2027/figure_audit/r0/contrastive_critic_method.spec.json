@@ -1,0 +1,345 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "contrastive_critic_method",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/critic/outputs/report/REPORT.md",
+      "evidence": "Robot implementation, inputs, losses, and handover readout"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/method.tex",
+      "evidence": "Contrastive objective and proposed human alignment"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/critic/outputs/eval/metrics.json",
+      "evidence": "Measured robot critic and baselines"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: A goal-conditioned contrastive score is trained on robot data.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. Robot-only evaluation; human alignment and online improvement remain untested.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x807",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Goal and current chunk",
+    "(b) Goal-conditioned score",
+    "(c) Robot-data supervision",
+    "Current images + actions",
+    "frozen SigLIP features\n16-step action chunk",
+    "Goal image",
+    "next subgoal frame\nrobot pixels masked",
+    "φ(o, a)",
+    "ψ(g)",
+    "Dot product",
+    "f = φᵀψ\ngoal score",
+    "Temporal InfoNCE",
+    "future frames + subgoal positives",
+    "Action contrast",
+    "same-state branched continuations",
+    "Success head",
+    "successful and failed trajectories",
+    "Robot critic: action-free handover readout  ·  human alignment and online action selection remain open"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "current",
+    "reading_order": [
+      "current",
+      "goal",
+      "state_encoder",
+      "goal_encoder",
+      "score",
+      "future",
+      "branches",
+      "success"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "current",
+        "label": "Current images + actions",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "Current images + actions",
+          "frozen SigLIP features\n16-step action chunk"
+        ]
+      },
+      {
+        "id": "goal",
+        "label": "Goal image",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "Goal image",
+          "next subgoal frame\nrobot pixels masked"
+        ]
+      },
+      {
+        "id": "state_encoder",
+        "label": "φ(o, a)",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "φ(o, a)"
+        ]
+      },
+      {
+        "id": "goal_encoder",
+        "label": "ψ(g)",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "ψ(g)"
+        ]
+      },
+      {
+        "id": "score",
+        "label": "Dot product",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "Dot product",
+          "f = φᵀψ\ngoal score"
+        ]
+      },
+      {
+        "id": "future",
+        "label": "Temporal InfoNCE",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "Temporal InfoNCE",
+          "future frames + subgoal positives"
+        ]
+      },
+      {
+        "id": "branches",
+        "label": "Action contrast",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "Action contrast",
+          "same-state branched continuations"
+        ]
+      },
+      {
+        "id": "success",
+        "label": "Success head",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ],
+        "visible_text": [
+          "Success head",
+          "successful and failed trajectories"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "current_to_state_encoder",
+        "from": "current",
+        "to": "state_encoder",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      },
+      {
+        "id": "goal_to_goal_encoder",
+        "from": "goal",
+        "to": "goal_encoder",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      },
+      {
+        "id": "state_encoder_to_score",
+        "from": "state_encoder",
+        "to": "score",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      },
+      {
+        "id": "goal_encoder_to_score",
+        "from": "goal_encoder",
+        "to": "score",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      },
+      {
+        "id": "score_to_future",
+        "from": "score",
+        "to": "future",
+        "kind": "advisory",
+        "direction": "forward",
+        "line": "dashed",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      },
+      {
+        "id": "score_to_branches",
+        "from": "score",
+        "to": "branches",
+        "kind": "advisory",
+        "direction": "forward",
+        "line": "dashed",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      },
+      {
+        "id": "state_encoder_to_success",
+        "from": "state_encoder",
+        "to": "success",
+        "kind": "advisory",
+        "direction": "forward",
+        "line": "dashed",
+        "label": "",
+        "evidence": [
+          "critic/outputs/report/REPORT.md",
+          "paper_icml2027/sections/method.tex",
+          "critic/outputs/eval/metrics.json"
+        ]
+      }
+    ],
+    "authority_boundaries": []
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "Robot-only evaluation; human alignment and online improvement remain untested."
+  ],
+  "forbidden_connections": [
+    "human alignment -> robot-only measured result",
+    "goal labels -> test-time score"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/contrastive_critic_method.png"
+}

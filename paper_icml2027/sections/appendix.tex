@@ -1,0 +1,629 @@
+\section{Proofs}
+\label{app:proofs}
+
+Write $Y=(x_\tau,\tau,o,\ell)$, so that $v^\star_C=\mathbb{E}[u\mid Y,C]$ and $v^\star_\varnothing=\mathbb{E}[u\mid Y]$, and let $\mathcal{L}^\star=\mathbb{E}\lVert u-v^\star_C\rVert^2$.
+
+\paragraph{\Cref{prop:necessity}.}
+For any predictor $v(Y,C)$, $\mathcal{L}(v)=\mathbb{E}\lVert v-v^\star_C\rVert^2+\mathcal{L}^\star$, because $\mathbb{E}[u-v^\star_C\mid Y,C]=0$ makes the cross term vanish; the minimum over all predictors is $\mathcal{L}^\star$.
+For a predictor $v(Y)$ that does not read $C$, the tower property $\mathbb{E}[v^\star_C\mid Y]=v^\star_\varnothing$ gives $\mathbb{E}\lVert v-v^\star_C\rVert^2=\mathbb{E}\lVert v-v^\star_\varnothing\rVert^2+\mathbb{E}\lVert v^\star_\varnothing-v^\star_C\rVert^2$, which is minimized by $v=v^\star_\varnothing$ with excess $\nec$. This proves (i).
+For (ii), $\tau$ and $\epsilon$ are drawn independently of $(A,C,O,\ell)$, so $A\perp C\mid(O,\ell)$ implies $(u,x_\tau,\tau)\perp C\mid(O,\ell)$ and hence $u\perp C\mid Y$. Then $v^\star_C=v^\star_\varnothing$ almost surely and $\nec=0$. For any $v(Y,C)$ with $\bar v=\mathbb{E}[v\mid Y]$,
+\[
+  \mathcal{L}(v)-\mathcal{L}^\star=\mathbb{E}\lVert v-v^\star_\varnothing\rVert^2=\mathbb{E}\lVert v-\bar v\rVert^2+\mathbb{E}\lVert \bar v-v^\star_\varnothing\rVert^2=\mathbb{E}\lVert v-\bar v\rVert^2+\mathcal{L}(\bar v)-\mathcal{L}^\star,
+\]
+where the cross term vanishes because $\mathbb{E}[v-\bar v\mid Y]=0$ and $\bar v-v^\star_\varnothing$ is a function of $Y$. \hfill$\square$
+
+\paragraph{Estimators.}
+On held-out validation samples with fixed $(\epsilon,\tau)$, $\hat\nec_{\text{pair}}=\hat{\mathcal{L}}(v_\varnothing)-\hat{\mathcal{L}}(v_C)$ for two models trained with and without the context on the same data; it estimates $\nec$ up to the optimization and capacity gaps of the two models. $\hat\nec_{\text{swap}}=\hat{\mathcal{L}}(v_C;C')-\hat{\mathcal{L}}(v_C;C)$ evaluates one model with the correct context $C$ and with the context $C'$ of another task or scene; it is zero for a model that ignores its context, whatever the necessity of the data.
+
+\paragraph{\Cref{prop:retries}.}
+Given the scene, attempts are independent Bernoulli($p_s$) trials. Let $m_j=\mathbb{E}[(1-p)^j]$. The probability of no success within $K$ attempts is $m_K$. The probability that attempts $1,\dots,k-1$ fail and attempt $k$ succeeds is $\mathbb{E}[p(1-p)^{k-1}]=m_{k-1}-m_k$, so $c_k=1-m_k/m_{k-1}$. By Cauchy--Schwarz,
+$m_k^2=\mathbb{E}\big[(1-p)^{\frac{k-1}{2}}(1-p)^{\frac{k+1}{2}}\big]^2\le m_{k-1}m_{k+1}$, hence $m_k/m_{k-1}\le m_{k+1}/m_k$ and $c_{k+1}\le c_k$. Equality requires $(1-p)^{(k+1)/2}=\lambda(1-p)^{(k-1)/2}$ almost surely, i.e.\ $1-p\in\{0,\lambda\}$ almost surely, which fails whenever $p$ takes two different values below 1 with positive probability.
+For $p\sim\mathrm{Beta}(\alpha,\beta)$, $\mathbb{E}[p^a(1-p)^b]=B(\alpha+a,\beta+b)/B(\alpha,\beta)$, so $c_k=B(\alpha+1,\beta+k-1)/B(\alpha,\beta+k-1)=\alpha/(\alpha+\beta+k-1)$ and $1-m_K=1-\prod_{j=0}^{K-1}(\beta+j)/(\alpha+\beta+j)$. We fit $(\alpha,\beta)$ by maximizing the Beta-binomial likelihood $\prod_s\binom{K}{x_s}B(x_s+\alpha,K-x_s+\beta)/B(\alpha,\beta)$ of the per-scene success counts $x_s$. \hfill$\square$
+
+\paragraph{\Cref{prop:latent}.}
+The prior over the correct goal is uniform. Whether an attempt executes its chosen goal does not depend on which goal is correct, so an attempt that fails to execute leaves the posterior unchanged, an executed wrong goal receives posterior zero, and the posterior remains uniform over the goals not yet ruled out; posterior sampling therefore chooses uniformly among them. With $m$ goals remaining, an attempt succeeds with probability $q/m$, rules out a goal with probability $q(m-1)/m$ and changes nothing with probability $1-q$; \texttt{scripts/latent\_reference.py} evaluates this recursion. For $N=2$, success within two attempts is $q/2+(q/2)\,q+(1-q)\,q/2=q$. Independent retries succeed with probability $q/N$ per attempt, independently, which gives $1-(1-q/N)^K$. \hfill$\square$
+
+The link to the trained policy is the result of DPT \citep{lee2023dpt}: when the targets are the actions of an expert $\pi^\star(a\mid o,z)$, the loss-minimizing history-conditioned model samples from $\int\pi^\star(a\mid o,z)\,p(z\mid H,o)\,dz$, i.e.\ it draws $z$ from its posterior and acts as the expert for that $z$. Within an attempt, the current observation is itself evidence about $z$, since the expert moves toward the true goal, which keeps successive action chunks consistent.
+
+\section{Data, Labels and Splits}
+\label{app:data}
+
+\paragraph{Subgoal labels on LIBERO.}
+For each of the 6,500 demonstrations of the 130 LIBERO tasks, we reset the environment with the demonstration's recorded model file, set the recorded simulator state at every step without replaying actions, and evaluate the BDDL goal predicates. Fixture poses are stored only in the model file, not in the state vector; without this reset, predicate checks on the same demonstrations gave different results from run to run. Every On/In predicate on a moved object is split into ``grasp X'' and ``place X on Y'', with the grasp detected from contacts of the gripper pads; Open, Close, TurnOn and TurnOff predicates are one subgoal each. Because BDDL goals do not always list every step (``open the drawer and put the bowl inside'' only requires the bowl to be in the drawer), state changes of drawers and switches are detected in addition. This gives 1 subgoal for 15 tasks, 2 for 96, 3 for 11 and 4 for 8. All 6,500 demonstrations reach the goal at some step, and 6,473 (99.6\%) still satisfy it at their last step.
+
+\paragraph{Subgoals of human demonstrations.}
+For LIBERO-Ego \citep{liberoego2026} we use the hand named as acting hand, detect pinches as pronounced dips of the distance between thumb tip and index tip, and align the resulting grasp and release events with the subgoal sequence of the task's robot demonstrations. 1,989 of the 2,000 human demonstrations (99.5\%) align. The videos are recorded at 62.5\,Hz; the critic and the policy use them at 10\,Hz.
+
+\paragraph{LIBERO-Latent.}
+\Cref{tab:latent_groups} lists the hidden-goal groups of L1. Every group uses the neutral instruction, the initial states of its tasks, and a success check that accepts only the hidden goal. The expert is B0 with the true instruction; B0 was trained on all ten LIBERO-Goal tasks. Further groups of the form ``same scene, same object, different goal'' are mined from LIBERO-90, with some groups kept for testing only. L2 rotates the translational part of every executed action by $R_z(\theta)$ with one $\theta$ per scene; the range of $\theta$ is chosen from the curve of B0's success against $|\theta|$, and test angles do not occur in training.
+
+\begin{table}[h]
+  \caption{Hidden-goal groups of L1 (all from LIBERO-Goal, which shares one scene across its ten tasks).}
+  \label{tab:latent_groups}
+  \centering\small
+  \begin{tabular}{@{}llcl@{}}
+    \toprule
+    Object & Candidate goals (LIBERO-Goal tasks) & $N$ & Use \\
+    \midrule
+    bowl & put the bowl on the stove / on top of the cabinet / on the plate & 3 & training and test \\
+    -- & turn on the stove / open the middle drawer of the cabinet & 2 & training and test \\
+    wine bottle & put the wine bottle on top of the cabinet / on the rack & 2 & test only \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Data sources.}
+Robot demonstrations: the original LIBERO demonstrations with simulator states \citep{liu2023libero} and LIBERO-Gen Combination \citep{patel2026bpp}. Human demonstrations: LIBERO-Ego (40 LIBERO tasks, 50 VR demonstrations each, with head-mounted video, 25 joints per hand and camera poses) and, on RoboTwin, the 994 generated human videos of HumanGen \citep{zhou2026zerowam}. Failures: libero\_failure \citep{gxllll2026failure}, 300 failed episodes of few-shot fine-tuned \pizero{} policies per LIBERO suite, without initial-state indices, which we recover by matching first frames; and the branched rollouts of \citet{minhao2026branch}, 10 LIBERO-Spatial tasks with 50 demonstrations, 3 branch points and 6 continuations each, labelled by success. Because LIBERO is not deterministic under action replay, we never reproduce an episode by replaying its actions, only by restoring simulator states.
+
+\paragraph{Detectable differences.}
+\label{app:power}
+\Cref{tab:power} gives the smallest difference in success that a two-sided exact McNemar test detects with 80\% power at $\alpha=0.05$, computed exactly by \texttt{scripts/mcnemar\_power.py}.
+
+\begin{table}[h]
+  \caption{Smallest detectable difference (percentage points) for $n$ paired episodes, by the fraction of discordant pairs.}
+  \label{tab:power}
+  \centering\small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Pairs & 20\% discordant & 30\% & 40\% \\
+    \midrule
+    150 & 11 & 13 & 15 \\
+    200 & 10 & 12 & 13 \\
+    500 & 6 & 8 & 9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Critic Evaluation (E1)}
+\label{app:critic}
+
+The critic and the baselines are trained on the training tasks only. Test sets: all \res{crit.n.unseen_demos} demonstrations of S1, S2, O1 and O2 and \res{crit.n.unseen_fail} failed policy episodes of these tasks \citep{gxllll2026failure} (held-out tasks), and demonstrations 45--49 of the training tasks (seen tasks). Readout thresholds were chosen on demonstrations 40--44 of the training tasks.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/contrastive_critic_method.pdf}
+  \caption{\textbf{Measured robot contrastive critic.} Frozen two-camera features and a 16-step action chunk feed the state--action encoder; a two-camera subgoal frame feeds the goal encoder. A scaled inner product supplies a reachability score, with future/subgoal contrast, same-state branch contrast and a separate success head. Boundary/progress evaluation masks actions and uses calibrated score handover. Human alignment and executor masking are proposed extensions, not components of this measured prototype.}
+  \label{fig:contrastive_method}
+\end{figure}
+
+\begin{table}[h]
+  \caption{\textbf{Critic (E1.1).} Boundary F1: subgoal boundaries matched one to one within $\pm5$ or $\pm10$ steps (20\,Hz), pooled over episodes. AUC: success against failure from the final progress. Branch: fraction of (successful, failed) continuation pairs of one branch point in which the successful one scores higher (ties count one half). $\rho$: Spearman correlation of predicted and label progress, mean over episodes. ``Perturbation type only'' scores each continuation by the training success rate of its perturbation type, a label the critic does not see. VLM critics and same-source rollouts: \cref{tab:vlm_critic}. Not run: human videos (LIBERO-Ego), the variant without masking and alignment.}
+  \label{tab:critic}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    & \multicolumn{5}{c}{Held-out tasks} & \multicolumn{2}{c}{Seen tasks} \\
+    \cmidrule(lr){2-6}\cmidrule(l){7-8}
+    Progress estimate & F1$_{\pm5}$ & F1$_{\pm10}$ & AUC & Branch & $\rho$ & F1$_{\pm5}$ & AUC \\
+    \midrule
+    \inputrows{generated/tab_critic.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{VLM critics (E1.3)}
+\label{app:vlm_critic}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/vlm_critic_method.pdf}
+  \caption{\textbf{VLM critics (E1.3).} (a) Task-completion and subgoal-completion queries from the same successful O1 rollout, using real recorded frames. (b) A VLM reads the visual query and produces the probability of \texttt{yes}. (c) Training-data variants and their held-out same-source rollout AUC: demonstrations alone, demonstrations plus external failures, or demonstrations with same-source rollouts and branched continuations; GRPO further adapts the last SFT variant. All training uses training tasks only.}
+  \label{fig:vlm_critic_method}
+\end{figure*}
+
+\begin{table*}[t]
+  \caption{\textbf{VLM critics (E1.3).} AUC of the last-frame success score; for held-out rollouts with its 95\% bootstrap interval. Rollouts: successes and failures of the same three policies in the same scenes; demos: demonstrations against another policy's failures (the test set of E1.1). Frame 0: AUC of the score at the first frame on the demos test, where nothing has happened yet; values far from 0.5 reveal the source. F1$_{\pm10}$: subgoal boundaries within $\pm10$ steps. Accepted: share of failed held-out rollouts (\%) scored at or above the success threshold chosen on validation rollouts, when another object ends in the goal region and otherwise. $^\dagger$Training data contain LIBERO demonstrations and failures.}
+  \label{tab:vlm_critic}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Rollouts, AUC} & \multicolumn{2}{c}{Demos, AUC} & \multicolumn{2}{c}{Boundary F1$_{\pm10}$} & \multicolumn{2}{c}{Accepted failures (\%)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+    Method & held-out & seen & held-out & frame 0 & demos & rollouts & other object & other \\
+    \midrule
+    \inputrows{generated/tab_vlm_critic.tex}
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\paragraph{Test sets.} The test set of E1.1 pairs the \res{vc.n.dgx_unseen_demos} demonstrations of the held-out tasks with another policy's failures \citep{gxllll2026failure}. For a test in which successes and failures share their source, we re-ran the held-out evaluations of B0 and of the \pizero{} baselines B32 and B36 (\cref{app:pi0}; several checkpoints and instruction conditions, 50 episodes each) and stored every frame, the simulator state and the subgoal labels: \res{vc.n.roll_unseen} episodes, of which \res{vc.n.roll_unseen_success} succeed. Rollouts of the same policies on the training tasks (\res{vc.n.roll_train} episodes) provide the training, validation and seen-task test data. A failure has another object in the goal region when, at its end, an object other than the target satisfies the goal predicate, e.g.\ the second black bowl on the plate in S1 and S2 or the cream cheese in the basket in O1.
+
+\paragraph{Queries and methods.} \Cref{fig:vlm_critic_method} shows the two queries. A success query shows eight top-camera frames from the start of the episode to step $t$, the wrist frame at $t$ and the instruction, and asks whether the task is completed now; the score is the probability of ``yes''. It is asked every 10 steps and at the last frame, whose score is the episode's. A subgoal query adds the last frame of the subgoal in a reference demonstration and the subgoal in words; boundaries are read out in order. Zero-shot VLMs and the fine-tuned models use the same prompts; the robot reward models RoboReward-8B, SOLE-R1-8B and Robometer-4B \citep{lee2026roboreward,schroeder2026soler1,liang2026robometer} use their own output formats. SFT fine-tunes Qwen3-VL-8B with LoRA of rank 64 for one epoch on 60k yes/no queries of the training tasks; the three variants differ only in their data: demonstrations alone, half of the negative success queries replaced by the failures of \citet{gxllll2026failure}, or demonstrations together with the same policies' training-task rollouts and the branched continuations of \citet{minhao2026branch}. GRPO samples eight answers per prompt and rewards the correct answer (1) and the answer format (0.1); it starts from the base model or from the last of these SFT models, runs 400 steps and keeps the checkpoint with the best validation AUC. Thresholds and the best VLM are chosen on validation rollouts of the training tasks.
+
+\paragraph{Results.} The source of the data, not reinforcement learning, decides the result: on held-out rollouts the same-source SFT model is \res{vc.d.sfts_sftx} above the model trained with the other policy's failures and \res{vc.d.sfts_sftdemo} above the one trained on demonstrations, while GRPO from the base model stays \res{vc.d.rlbase_sfts} below it. The critic's success head and the DGAC value separate demonstrations from failures almost perfectly but are near chance on same-source rollouts (\cref{tab:vlm_critic}). Failures with another object in the goal region remain the hardest negatives: \res{vc.n_fooled} of the \res{vc.n_methods} methods accept them more often than other failures, by at least 10 points. Used online, with the last-frame threshold applied every 10 steps, the GRPO critic fires during \res{vc.rl_sft.false_alarm}\% of the failed held-out rollouts and fires 10 or more steps early in \res{vc.rl_sft.early}\% of the successful ones; an online rule (e.g.\ consecutive detections or a higher threshold) has to be calibrated on validation before the critic ends attempts.
+
+\section{Learning from Earlier Attempts: Details (E5.1, E7.1)}
+\label{app:b}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/history_protocol_method.pdf}
+  \caption{\textbf{Shared-first-attempt history protocol.} H and R use the same trained checkpoint and share the first attempt. After a failure, both reset to the original initial state; H reads the latest failed trajectory and R receives empty history. Success within four attempts is paired by scene, with other-scene and own-success controls. The evaluated history is the full resampled trajectory, not the proposed compact summary.}
+  \label{fig:history_protocol}
+\end{figure}
+
+\begin{table}[h]
+  \caption{\textbf{All blocks of (B).} Success within $k$ attempts (\%) and the paired exact McNemar test of H against R within four attempts, by scene. L1 groups and L2 angles as in \cref{tab:latent_groups}; ordinary: LIBERO-90 tasks 6, 11, 12, 14, 29, 38, 43, 49, 59 and 77, initial states 30--49, which neither training nor the selection of the tasks used.}
+  \label{tab:b_full}
+  \centering\footnotesize
+  \begin{tabular}{@{}lrlrrrrr@{}}
+    \toprule
+    Block & Scenes & Branch & $k{=}1$ & $k{=}2$ & $k{=}3$ & $k{=}4$ & $p$ (H, R) \\
+    \midrule
+    \inputrows{generated/tab_b_full.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{Controls of (B).} Success of the second attempt (\%) in the scenes whose shared first attempt failed, by the context given to it: the scene's own failure (H), none (R), an attempt of another scene of the same group or task (other scene), and the successful attempt of the expert in the same scene (own success; L1 only).}
+  \label{tab:b_controls}
+  \centering\footnotesize
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Block & Scenes & H & R & Other scene & Own success \\
+    \midrule
+    \inputrows{generated/tab_b_controls.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Independent Retries on RoboTwin}
+\label{app:retry}
+
+The official Zero-WAM checkpoint \citep{zhou2026zerowam} was run on eight RoboTwin tasks with its human-video prompt, ten scenes per task and four independent attempts per scene. \Cref{tab:retry_tasks} gives per-task outcomes and the distance between failed end-effector paths, averaged over pairs of failed attempts of the same scene and of different scenes.
+
+\begin{table}[h]
+  \caption{Independent retries per task: successful attempts (of 40), scenes that always fail, have mixed outcomes, or always succeed (of 10), and mean distance between failed end-effector paths in the same scene and in different scenes.}
+  \label{tab:retry_tasks}
+  \centering\small
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Task & Successes & Always fail & Mixed & Always succeed & Same / other scene (cm) & Ratio \\
+    \midrule
+    beat\_block\_hammer & 16 & 1 & 9 & 0 & 6.5 / 18.7 & 0.35 \\
+    blocks\_ranking\_rgb & 11 & 3 & 7 & 0 & 13.2 / 21.1 & 0.63 \\
+    handover\_block & 2 & 8 & 2 & 0 & 15.6 / 15.8 & 0.99 \\
+    move\_can\_pot & 3 & 8 & 2 & 0 & 8.7 / 19.3 & 0.45 \\
+    place\_a2b\_left & 12 & 5 & 4 & 1 & 7.0 / 17.8 & 0.39 \\
+    place\_phone\_stand & 15 & 4 & 4 & 2 & 14.3 / 20.3 & 0.70 \\
+    place\_shoe & 12 & 3 & 7 & 0 & 11.0 / 19.5 & 0.56 \\
+    stack\_blocks\_two & 28 & 0 & 8 & 2 & 10.9 / 19.2 & 0.57 \\
+    \midrule
+    Total & 99 / 320 & 32 & 43 & 5 & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We also labelled the first unrecovered error of each of the 128 attempts in the 32 scenes that always fail, from keyframe sheets and, where needed, full-rate frames: placed at the goal but off target 44, empty grasp or object dropped on the way 35, object knocked over or pushed away while grasping 26, wrong object 13, wrong order or alignment in a multi-step task 8, unclear 2. In 15 of the 32 scenes all four attempts have the same label, and in 24 at least three. Some labels rest on keyframes only, so per-task counts may be off by one or two.
+
+\section{Diagnosis Details}
+\label{app:diagnosis}
+
+\subsection{Setup of the ContextFlow-style and pixel-only models}
+\label{app:setup}
+
+\paragraph{Tasks and data.}
+All diagnostic models use the ContextFlow split \citep{ding2026contextflow} of LIBERO (\cref{sec:protocol}). They are trained on the 36 training tasks (eight Spatial, eight Object, all ten Goal and all ten LIBERO-10 tasks; 1,516 robot demonstrations, 251,068 frames). S1 and S2 are paired, as are O1 and O2: within a pair the scenes contain the same kinds of objects and only the target differs. At test time every model receives one fixed demonstration per task, the LeRobot episode with the smallest index of that task.
+
+\paragraph{ContextFlow on \pifive{}.}
+We implement ContextFlow in openpi \citep{openpi2025} on the \pifive{} base model \citep{pi2025pi05}; the original uses \pizero{}, and no code was released. A context expert and an action expert share attention in every layer. A demonstration is compressed by three Perceiver-style compressors \citep{jaegle2021perceiver}: 8 frames from each of the two cameras, encoded by SigLIP \citep{zhai2023siglip} into 256 tokens per frame, become 32 tokens per camera, and 128 steps of proprioceptive state and 128 steps of action become 32 tokens each. The 128 demonstration tokens precede the current images and the instruction. The demonstration block attends only to itself, so its keys and values are computed once per episode; the current block attends to the demonstration, and the action tokens attend to everything. The action expert is \pifive{}'s Gemma-300M expert \citep{gemma2024} with LoRA (rank 32), trained with flow matching on 50-step chunks and sampled with 10 Euler steps. Training uses 20k steps with batch size 32, a cosine schedule from $2.5\times10^{-5}$ to $2.5\times10^{-6}$ and no EMA; the demonstration of a training sample is another episode of the same task, drawn at random.
+
+\paragraph{Models.}
+\Cref{tab:models} lists the variants. \cfr{} and \cfp{} differ only in the initialization of the context-expert layers (random or \pifive{}); both keep SigLIP frozen and give the robot state as discretized text, as \pifive{} does. \cfs{} follows the paper more closely: a random-initialized context expert with a 4096-wide MLP, SigLIP trained through the current images, and the state as a continuous token of the action expert. \cfsd{} adds a separate SigLIP for the demonstration frames, initialized from \pifive{} and trained through the demonstration. The pixel-only models \vr{} and \vp{} replace the demonstration by 16 frames compressed into 64 tokens, with no state or action; the instruction is dropped from half of the training samples. \vr{} uses the context expert and state input of \cfs{}, \vp{} those of \cfp{}. The video is the top-camera video of another robot demonstration of the same task (``robot'') or an egocentric human video of the same task from LIBERO-Ego (``human''); human videos of the held-out tasks are used only as test demonstrations. B0 is \pifive{} fine-tuned on the 36 training tasks with instructions only (30k steps), and B1 fine-tunes B0 for 100 steps on the test demonstration of each held-out task, with learning rate $2.5\times10^{-5}$ or, as in the paper, $2.5\times10^{-6}$.
+
+\begin{table}[h]
+  \caption{\textbf{Diagnostic models.} All share the \pifive{} action expert with LoRA and the training recipe above. $^{\dagger}$Encoded by a separate SigLIP.}
+  \label{tab:models}
+  \centering\small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Model & Context expert & Demonstration & Instruction dropped \\
+    \midrule
+    \cfr{} & random, MLP 16k & images + states + actions & no \\
+    \cfp{} & \pifive{} & images + states + actions & no \\
+    \cfs{} & random, MLP 4k & images + states + actions & no \\
+    \cfsd{} & random, MLP 4k & images$^{\dagger}$ + states + actions & no \\
+    \vr{} & random, MLP 4k & 16-frame video & 50\% \\
+    \vp{} & \pifive{} & 16-frame video & 50\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Diagnostics.}
+\emph{Component swaps} replace the images, the states, the actions, or several of them by those of the paired task's demonstration. Besides success we record whether the episode completed the \emph{paired} task (Object: the paired task's object is in the basket; Spatial: the non-target bowl is on the plate) and how high every movable object was lifted; lifting by at least 5\,cm counts as grasping. \emph{Offline probes} measure, on 24 frames per held-out task from robot demonstrations other than the test demonstration, the mean absolute change of the first five predicted actions when the context is altered, with fixed noise.
+
+\subsection{Held-out results of all diagnostic models}
+\label{app:repro}
+
+\begin{table}[h]
+  \caption{\textbf{Held-out LIBERO tasks.} Success in \% (50 episodes per task; totals as successes out of 200, with instruction). Paper rows are copied from \citet{ding2026contextflow} and use \pizero{}. ``Train'': four training tasks, 200 episodes.}
+  \label{tab:repro}
+  \centering\small
+  \begin{tabular}{@{}lcccccr@{}}
+    \toprule
+    Model & S1 & S2 & O1 & O2 & Total & Train \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Paper (\pizero{})}} \\
+    \pizero{}, instruction & 52 & 0 & 46 & 80 & 44.5\% & -- \\
+    \pizero{} fine-tuned on the demonstration & 94 & 32 & 80 & 84 & 72.5\% & -- \\
+    ContextFlow & 86 & 42 & 76 & 90 & 73.5\% & -- \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{Ours (\pifive{})}} \\
+    B0, instruction & 18 & 18 & 0 & 4 & 20/200 & 191 \\
+    B1, lr $2.5\times10^{-5}$ & 74 & 64 & 28 & 68 & 117/200 & -- \\
+    B1, lr $2.5\times10^{-6}$ & 42 & 100 & 98 & 90 & 165/200 & -- \\
+    \cfr{} & 0 & 0 & 26 & 42 & 34/200 & 167 \\
+    \cfp{} & 48 & 14 & 0 & 0 & 31/200 & 193 \\
+    \cfs{} & 70 & 60 & 50 & 96 & 138/200 & -- \\
+    \cfsd{} & 38 & 82 & 74 & 96 & 145/200 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The first reproductions \cfr{} and \cfp{} reach only 17\% and 15.5\% on held-out tasks although they solve 83.5\% and 96.5\% of the training-task episodes. The three changes of \cfs{} raise held-out success to 138/200 (69.0\%, 95\% CI 62.3--75.0\%), and \cfsd{} reaches 145/200 (72.5\%, 65.9--78.2\%). The difference between \cfs{} and \cfsd{} is not significant (41 against 34 discordant episodes, $p=0.49$), although single tasks move by 11 to 16 successes in opposite directions. Without instruction (c4), \cfr{} solves 38/200 and \cfp{} 45/200.
+
+\subsection{Implementation}
+\label{app:impl}
+
+\paragraph{Architecture.}
+All models are built on openpi's \pifive{} implementation in JAX \citep{openpi2025}, initialized from the \pifive{} base checkpoint. The context expert has the attention layout of Gemma 2B (18 layers, width 2048, 8 query heads, 1 key-value head, head dimension 256); the action expert is Gemma 300M (width 1024, MLP 4096) with adaptive RMS normalization for the flow time and LoRA of rank 32 ($\alpha=32$) on attention and MLP, with the base weights frozen. Compressors are Perceiver blocks of width 1024 with 16 heads (cross-attention, self-attention and MLP per layer), learned temporal position embeddings and a camera embedding; their outputs are projected to width 2048. Actions are predicted in chunks of 50 steps; only the first 7 action dimensions enter the loss.
+
+\begin{table}[h]
+  \caption{Parameter counts of \cfs{} (millions).}
+  \label{tab:params}
+  \centering\small
+  \begin{tabular}{@{}lrl@{}}
+    \toprule
+    Component & Parameters & Initialization / training \\
+    \midrule
+    SigLIP So400m/14 & 414.8 & \pifive{}, trained \\
+    Word embedding & 526.7 & \pifive{}, trained \\
+    Context-expert layers (MLP 4096) & 622.9 & random, trained \\
+    Action expert & 427.9 & \pifive{}, frozen \\
+    LoRA & 22.1 & random, trained \\
+    Image / state / action compressors & 71.4 / 35.9 / 35.9 & random, trained \\
+    Flow-time MLP & 2.1 & random, trained \\
+    \midrule
+    Total (trainable) & 2159.8 (1731.9) & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The separate demonstration SigLIP of \cfsd{} adds 414.8M trainable parameters. The pixel-only models have 1660.2M (\vr{}) and 3019.1M (\vp{}) trainable parameters; the separate SigLIP adds 414.8M.
+
+\paragraph{Training and cost.}
+20k steps, global batch 32 with FSDP over 4 GPUs (8 for \cfsd{}), AdamW with openpi's defaults and gradient clipping at 1.0, a cosine schedule with 1000 warm-up steps from $2.5\times10^{-5}$ to $2.5\times10^{-6}$, no EMA. For the pixel-only models the demonstration is drawn with a generator seeded by the training seed, epoch and frame index. B0 is trained for 30k steps with the same schedule stretched to 30k steps; B1 starts from B0 and trains for 100 steps on the single test demonstration with batch size 2 and a constant learning rate.
+On NVIDIA H20 GPUs, \cfs{} took 1.8\,s per step on 4 GPUs (10.2\,h), \cfsd{} 1.8--1.9\,s per step on 8 GPUs, \vr{} 3.3\,s per step on 4 GPUs (14.3\,GB peak memory per GPU) and \vp{} 4.35\,s per step (23.0\,GB); the separate demonstration SigLIP added no measurable time and 1.2--2.1\,GB per GPU. The latencies in \cref{sec:policy} were measured for the \cfr{} architecture with batch size 1 and 10 flow steps (median of 20 calls).
+
+\paragraph{Run names.}
+For traceability: \cfr{} \texttt{cf\_a}, \cfp{} \texttt{cf\_b}, \cfs{} \texttt{cf\_a2}, \cfsd{} \texttt{cf\_a2\_demo\_siglip}, \vr{} \texttt{vid\_a} (human) and \texttt{vid\_a\_robot} (robot), \vr{}+DS \texttt{vid\_a\_ds}, \vp{} \texttt{vid\_b} and \texttt{vid\_b\_robot}, \vp{}+DS \texttt{vid\_b\_ds}, B0 \texttt{b0}, B1 \texttt{b1} and \texttt{b1\_paper}. A variant of \cfs{} whose action expert is fully trained instead of LoRA-adapted (\texttt{cf\_a2\_full}) reached 91/200 (S1 14, S2 0, O1 36, O2 41).
+
+\subsection{Evaluation protocol}
+\label{app:protocol}
+
+\paragraph{Episodes and demonstrations.}
+Each task is evaluated from LIBERO's initial states 0--49 with environment seed 7, ten settling steps and replanning every 5 steps. Episodes end after 220 (Spatial), 280 (Object), 300 (Goal), 400 (LIBERO-90) or 520 (LIBERO-10) steps. Test demonstrations are LeRobot episodes 1278 (S1), 1280 (S2), 814 (O1) and 821 (O2); for the pixel-only models the robot video is the top camera of the same episode, and the human video is LIBERO-Ego's first video of the task. Demonstrations are sub-sampled at test time exactly as in training (8 frames per camera and 128 state and action steps for the ContextFlow models; 16 frames for the pixel-only models).
+
+\paragraph{Rendering.}
+Our MuJoCo version honours the sRGB tag of some LIBERO textures (for example the floor of LIBERO-Object) and renders them darker than the training data, which were rendered with all textures treated as linear. We patch the scene so that every file texture is linear. The fix is used for O1 and O2 for \cfs{} and \cfsd{} and for all tasks for the pixel-only models; B0, B1, \cfr{} and \cfp{} were evaluated without it. Re-evaluating them on O1 and O2 with the fix changed their results within noise: B0 0$\to$0 and 2$\to$4, B1 ($2.5\times10^{-5}$) 14$\to$11 and 34$\to$37, \cfr{} 13$\to$11 and 21$\to$25, \cfp{} 0$\to$1 and 0$\to$1.
+Every simulator evaluation added on 2026-12-07 (\cref{tab:layout,tab:b}, \cref{app:b,app:pi0}) uses the fix on every task; with it B0 solves \res{pi0.B0.S1}, \res{pi0.B0.S2}, \res{pi0.B0.O1} and \res{pi0.B0.O2}\% of S1, S2, O1 and O2 (\res{pi0.B0.all}\%, against 10.0\% in \cref{tab:a}).
+
+\paragraph{Determinism and statistics.}
+With the same code, checkpoint and protocol, re-running \cfs{} and \cfsd{} with their own demonstrations reproduced all 200 episode outcomes of each. Intervals are Wilson 95\% intervals \citep{wilson1927}; tests are two-sided exact McNemar tests \citep{mcnemar1947} on episodes paired by task and initial state (200 pairs per model, 400 when two seeds are pooled).
+
+\subsection{Run-to-run variation}
+\label{app:variance}
+Two trainings of \cfp{} with the same configuration and seed (one of them additionally kept an EMA of the weights, which does not change the updates of the raw weights we evaluate) reached 17/200 and 31/200 on the held-out tasks (S1: 5/50 against 24/50; $p=0.029$), presumably because GPU non-determinism makes the runs diverge. The two seeds of \vp{} differ by 20/200 in the main condition (22 against 42), and the two seeds of \vr{} by 97/200 in training-task success without any cue (0 against 97). Differences of this size between single runs should not be interpreted.
+
+\subsection{Component swaps}
+\label{app:swap}
+
+\begin{table}[h]
+  \caption{Component swaps: held-out successes out of 200 when the listed parts of the demonstration come from the paired task's demonstration; in parentheses, episodes that completed the paired task instead (data of \cref{fig:swap}).}
+  \label{tab:swap}
+  \centering\small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Swapped parts & \cfs{} & \cfsd{} \\
+    \midrule
+    none & 138 (2) & 145 (0) \\
+    images & 131 (1) & 141 (0) \\
+    states & 97 (8) & 91 (0) \\
+    actions & 4 (14) & 0 (46) \\
+    states + actions & 0 (45) & 0 (46) \\
+    all & 0 (46) & 0 (47) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{Component swaps per task: successes / completions of the paired task, out of 50 (with instruction).}
+  \label{tab:swap_tasks}
+  \centering\small
+  \begin{tabular}{@{}lcccc|cccc@{}}
+    \toprule
+    & \multicolumn{4}{c|}{\cfs{}} & \multicolumn{4}{c}{\cfsd{}} \\
+    Swapped & S1 & S2 & O1 & O2 & S1 & S2 & O1 & O2 \\
+    \midrule
+    none & 35/0 & 30/2 & 25/0 & 48/0 & 19/0 & 41/0 & 37/0 & 48/0 \\
+    images & 29/0 & 29/1 & 25/0 & 48/0 & 13/0 & 44/0 & 34/0 & 50/0 \\
+    states & 45/0 & 39/0 & 1/0 & 12/8 & 14/0 & 8/0 & 26/0 & 43/0 \\
+    actions & 0/0 & 0/0 & 0/0 & 4/14 & 0/0 & 0/0 & 0/0 & 0/46 \\
+    states + actions & 0/0 & 0/0 & 0/0 & 0/45 & 0/0 & 0/0 & 0/0 & 0/46 \\
+    all & 0/0 & 0/0 & 0/0 & 0/46 & 0/0 & 0/0 & 0/0 & 0/47 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Paired tests against the own demonstration (200 pairs): \cfs{} images $p=0.44$, states $p=4.6\times10^{-5}$, actions $p=9.2\times10^{-41}$, states + actions and all $p=5.7\times10^{-42}$; \cfsd{} images $p=0.65$, states $p=1.8\times10^{-10}$, actions, states + actions and all $p=4.5\times10^{-44}$. Swapping only the states has a partial and task-dependent effect: \cfsd{} drops to 91/200, and \cfs{} drops on the Object tasks while it improves on the Spatial tasks.
+
+\paragraph{What is grasped with swapped actions.}
+Objects lifted by at least 5\,cm in the 50 episodes with swapped actions: \cfs{}: S1 ramekin 35; S2 cookie box 38; O1 cream cheese 43, butter 7; O2 milk 38, tomato sauce 4. \cfsd{}: S1 target bowl 10; S2 cookie box 20; O1 cream cheese 45, butter 5; O2 milk 48. Averaged over the 50 initial states, the position of S1's bowl in the S1 scene is 0.1\,cm from the cookie box in the S2 scene, the position of O2's tomato sauce in the O2 scene is 0.1\,cm from the cream cheese in the O1 scene, and O1's milk stands at the same position (0.1\,cm) in both Object scenes, so following O1's actions in the O2 scene puts the milk into the basket and completes the paired task. S2's bowl has no counterpart in the S1 scene; the nearest object there, the plate, is 13.2\,cm away.
+
+\begin{table}[h]
+  \caption{Failures with the own demonstration, by what was lifted by at least 5\,cm: the paired task's object / only the target / a third object / nothing. With thresholds of 3 and 8\,cm the counts change by at most 5 (\cfs{}) and 1 (\cfsd{}).}
+  \label{tab:taxonomy}
+  \centering\small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Model & S1 & S2 & O1 & O2 & Total \\
+    \midrule
+    \cfs{} & 15: 0/14/0/1 & 20: 2/6/0/12 & 25: 0/11/1/13 & 2: 0/2/0/0 & 62: 2/33/1/26 \\
+    \cfsd{} & 31: 0/30/0/1 & 9: 0/9/0/0 & 13: 0/2/0/11 & 2: 0/1/0/1 & 55: 0/42/0/13 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Offline probes}
+\label{app:probes}
+For each held-out task we take 8 frames from each of three robot demonstrations that are not the test demonstration (24 query frames), predict an action chunk for every context variant with the same noise, and report the mean absolute change of the first five predicted actions relative to the own demonstration, in environment units.
+
+\begin{table}[h]
+  \caption{Probe: change of the first five predicted actions when parts of the demonstration are replaced (S1 / S2 / O1 / O2).}
+  \label{tab:probe_swap}
+  \centering\small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Replaced & \cfs{} & \cfsd{} \\
+    \midrule
+    images & .0006 / .0005 / .0004 / .0005 & .0056 / .0099 / .0014 / .0017 \\
+    states & .0241 / .0129 / .0306 / .0258 & .0047 / .0291 / .0098 / .0083 \\
+    actions & .1056 / .1010 / .0255 / .0245 & .0941 / .1142 / .0384 / .0397 \\
+    states + actions & .1142 / .1106 / .0522 / .0460 & .1073 / .1172 / .0464 / .0452 \\
+    all & .1142 / .1105 / .0521 / .0460 & .1081 / .1163 / .0464 / .0453 \\
+    no demonstration & .1191 / .1469 / .0936 / .0968 & .1329 / .2058 / .1436 / .1406 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Over the five swap conditions and four tasks, the probe change correlates with the drop in closed-loop success (Spearman 0.60 for \cfs{}, 0.66 for \cfsd{}); the probe's increase in error correlates more strongly (0.81 and 0.71). For \cfp{}, swapping or removing the demonstration changes the predictions by at most 0.003, whereas \cfr{}, identical except for the initialization, changes by 0.06--0.14.
+
+\begin{table}[h]
+  \caption{Probe for the pixel-only models, without instruction, averaged over the four held-out tasks: error with the matching and with the paired task's video, and change of the prediction when the video is replaced by the paired one, removed, temporally shuffled, or replaced by another video of the same task.}
+  \label{tab:probe_video}
+  \centering\small
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    Model & Video & Error (match) & Error (paired) & Paired & Removed & Shuffled & Same task \\
+    \midrule
+    \vr{} s42 & human & .1283 & .1272 & .0183 & .1994 & .0006 & .0052 \\
+    \vr{} s43 & human & .1144 & .1123 & .0285 & .0883 & .0005 & .0187 \\
+    \vr{}+DS & human & .1165 & .1190 & .0256 & .1477 & .0004 & .0016 \\
+    \vr{} & robot & .1156 & .1243 & .0317 & .1498 & .0005 & .0050 \\
+    \vp{} s42 & human & .1124 & .1122 & .0015 & .0569 & .0007 & .0015 \\
+    \vp{} s43 & human & .1036 & .1036 & .0010 & .0162 & .0010 & .0010 \\
+    \vp{}+DS & human & .1150 & .1144 & .0241 & .0969 & .0007 & .0132 \\
+    \vp{} & robot & .1185 & .1185 & .0041 & .0911 & .0007 & .0019 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Pixel-only demonstrations}
+\label{app:video}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/video_demos.pdf}
+  \caption{\textbf{Pixel-only demonstrations.} Success without an instruction when the demonstration is a 16-frame video of the same task (green), of the paired task (orange), or absent (grey). Left: held-out tasks; right: training tasks. Models with two seeds are averaged (200 episodes per seed).}
+  \label{fig:video}
+\end{figure}
+
+\begin{table}[h]
+  \caption{\textbf{Pixel-only demonstrations.} Successes out of 200. Held-out: with instruction and matching video (V+I), matching video only (V), paired task's video (P) and nothing (--). Train: matching video only and nothing. DS: separate demonstration SigLIP.}
+  \label{tab:video}
+  \centering\small
+  \begin{tabular}{@{}llcccc|cc@{}}
+    \toprule
+    & & \multicolumn{4}{c|}{Held-out} & \multicolumn{2}{c}{Train} \\
+    Model & Video & V+I & V & P & -- & V & -- \\
+    \midrule
+    \vr{} s42 & human & 1 & 2 & 9 & 0 & 193 & 0 \\
+    \vr{} s43 & human & 9 & 5 & 9 & 5 & 187 & 97 \\
+    \vr{}+DS & human & 18 & 16 & 5 & 3 & 185 & 6 \\
+    \vr{} & robot & 78 & \textbf{83} & 2 & 0 & 198 & 0 \\
+    \midrule
+    \vp{} s42 & human & 26 & 22 & 26 & 34 & 192 & 127 \\
+    \vp{} s43 & human & 42 & 42 & 39 & 51 & 198 & 190 \\
+    \vp{}+DS & human & 9 & 9 & 36 & 0 & 191 & 25 \\
+    \vp{} & robot & 6 & 5 & 4 & 8 & 191 & 50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All pixel-only models solve 94.5--99.0\% of the training-task episodes when given the video and the instruction, so the held-out results are not caused by undertraining. With the top-camera video of a robot demonstration and no instruction, \vr{} solves 83/200 held-out episodes (41.5\%, 95\% CI 34.9--48.4\%), against 2/200 with the paired task's video and 0/200 without a video ($p=1.9\times10^{-22}$); the instruction alone gives 2/200. Shuffling the frames changes the prediction by less than 0.001, so the model reads the content of the frames rather than the motion. With egocentric human videos, the same architecture reads the video on training tasks (193 and 187 of 200 with the video against 0 and 97 without) but on held-out tasks a matching video is not better than a mismatched one (two seeds pooled: 7/400 against 18/400, $p=0.027$ in favour of the mismatched video). Results also depend on which human video is shown: for \vr{} s43, two other videos of S1 give 31/50 and 39/50 instead of 4/50. \vp{} solves 64/400 held-out episodes with the matching video and 85/400 with nothing ($p=0.019$), and does not use robot videos either.
+
+LIBERO-Ego videos are 640$\times$480 at 62.5\,Hz (median length 4.3--5.1\,s on the held-out tasks). We use only the pixels: hand poses, head poses and calibration are not given to these models. From each video we take 16 frames at uniformly spaced indices, including the first and the last, and resize them with padding to 224$\times$224. A Perceiver (4 layers, 64 queries, 16 temporal embeddings) turns the 16 frames into 64 tokens. When the instruction is dropped during training (probability 0.5), the text is empty, exactly as at test time without instruction.
+
+\begin{table}[h]
+  \caption{Pixel-only models per held-out task (S1/S2/O1/O2, out of 50). V+I: matching video with instruction; V: matching video; P: paired task's video; --: nothing; V$_2$, V$_3$: the second and third human video of the task, without instruction.}
+  \label{tab:video_tasks}
+  \centering\small
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    Model & Video & V+I & V & P & -- & V$_2$ & V$_3$ \\
+    \midrule
+    \vr{} s42 & human & 0/1/0/0 & 0/2/0/0 & 9/0/0/0 & 0/0/0/0 & 0/1/0/0 & 0/0/0/0 \\
+    \vr{} s43 & human & 3/0/0/6 & 4/0/0/1 & 7/0/0/2 & 5/0/0/0 & 31/0/0/3 & 39/0/0/3 \\
+    \vr{}+DS & human & 15/1/0/2 & 14/1/0/1 & 4/0/0/1 & 3/0/0/0 & 12/2/0/2 & 15/0/0/2 \\
+    \vr{} & robot & 35/0/19/24 & 31/1/22/29 & 2/0/0/0 & 0/0/0/0 & -- & -- \\
+    \vp{} s42 & human & 22/0/0/4 & 13/1/0/8 & 16/1/0/9 & 22/0/0/12 & 10/1/0/6 & 17/1/0/8 \\
+    \vp{} s43 & human & 28/9/0/5 & 12/9/0/21 & 10/7/0/22 & 19/4/0/28 & 11/11/0/26 & 10/9/0/22 \\
+    \vp{}+DS & human & 6/2/0/1 & 7/1/0/1 & 34/1/0/1 & 0/0/0/0 & 35/0/0/1 & 27/1/0/1 \\
+    \vp{} & robot & 2/2/0/2 & 2/1/0/2 & 1/1/0/2 & 8/0/0/0 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Retrieval-based policies}
+\label{app:retrieval}
+Retrieval uses DINOv2 patch features of the top camera, pooled to an $8\times8$ grid, and exact L2 nearest neighbours; four retrieved (observation, action chunk) pairs form the context. Policies are trained on LIBERO-90 tasks 0--19 and evaluated on tasks 20--69 except 51 (49 tasks, 10 episodes each), retrieving from the task's own demonstrations. The RICL reproduction follows the original recipe on \pizero{}-FAST. The \pifive{} variants start from openpi's LIBERO checkpoint of \pifive{}, keep SigLIP frozen and train for 10k steps with batch size 16. v1 places the retrieved images and FAST-tokenized actions in the prefix; v2 additionally feeds the retrieved action chunks, as clean action tokens, to the action expert; v3 additionally drops the instruction from half of the training samples. The final training losses of v1 and v2 are 0.0059 and 0.0058: giving the action expert the retrieved actions did not make the training targets easier to predict. The nearest-neighbour action copy executes the action chunk that follows the nearest retrieved frame.
+
+\subsection{Indexing the demonstration}
+\label{app:index}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/demo_index_method.pdf}
+  \caption{\textbf{U/K/L/GL demonstration sampling.} Exact selected frame and state/action indices from the O1 support demonstration: uniform coverage, gripper-event keyframes, a local gripper-aligned window, and mixed global/local coverage. Each variant retains the 128-token context budget. Local phase alignment is a causal gripper/motion heuristic, not a VLM prediction; L/GL refresh the context at each replan.}
+  \label{fig:demo_index_method}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/demo_index.pdf}
+  \caption{\textbf{Which part of the demonstration enters the context.} (a) Frames and state/action steps that each index takes from the O1 robot demonstration; L and GL are re-taken at every replanning step around the demonstration step aligned with the current one (here 80). (b) Held-out success of \cfs{} with each index. (c) \pifive{} trained from the base checkpoint with the current subtask given: B no demonstration, R three random segments of the current subtask, K three retrieved segments, G the whole demonstration. Bars: first seed with Wilson 95\% intervals; diamonds: second seed. 200 episodes per bar.}
+  \label{fig:index}
+\end{figure*}
+
+\paragraph{Frames and steps of one demonstration (\cfs{}).} Only the index changes; the architecture, the data, the 20k training steps and the 128 context tokens are those of \cfs{}. U takes eight uniform frames and 128 uniform steps. K takes the first and the last frame and the frames at and 8 steps around each closing and opening of the gripper, with uniform steps. L takes eight frames, every 8 steps from $j-16$, and the 128 consecutive steps from $j-16$, where $j$ is the demonstration step aligned with the current step by the gripper phase; GL adds four such frames and 64 such steps to U. Of K, L and GL, the one with the most held-out successes without and after a 10\,cm shift on the first seed (K) was trained with a second seed. On both seeds K does not differ clearly from U without shift or after a 10\,cm shift (\cref{tab:index}); after a 5\,cm shift it is lower on the first seed (\res{ix.k_vs_u.seed42.held.shift5} points, $p=\res{ix.k_vs_u.seed42.held.shift5.p}$) and, pooled over both seeds, on the training tasks (\res{ix.k_vs_u.pooled.train.shift5} points, $p=\res{ix.k_vs_u.pooled.train.shift5.p}$). As for U (\cref{fig:swap}), K depends on the demonstrated actions and not on the images: with the paired task's actions it solves \res{ix.swap.ci_k.dact} and with its images \res{ix.swap.ci_k.dimg} of 200 held-out episodes (own demonstration: \res{ix.swap.ci_k.task}).
+
+\begin{table}[h]
+  \caption{\textbf{Demonstration index of \cfs{}.} Success (\%); held-out: S1, S2, O1, O2 (200 episodes; swap: O1, O2, 100); training: TO1 and TO2 (100). Replay executes the demonstrated actions without a model, open loop or aligned by the gripper phase.}
+  \label{tab:index}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    & & \multicolumn{4}{c}{Held-out} & \multicolumn{2}{c}{Training} \\
+    \cmidrule(lr){3-6}\cmidrule(l){7-8}
+    Index & Seed & none & 5\,cm & 10\,cm & swap & none & 10\,cm \\
+    \midrule
+    \inputrows{generated/tab_index.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/stage_method.pdf}
+  \caption{\textbf{Stage-conditioned retrieval of micro-demonstrations.} (a) Every 5 steps within each subtask of a library demonstration starts an entry with the first top and wrist frames, the first state and the next 25 actions. (b) At every replanning step, ICI-VLA's frozen RD-Encoder embeds the current frames, instruction, subtask (given by the simulator) and state, and K takes the three most similar entries of the same subtask type (R: three at random). (c) The segments, here those retrieved for a policy episode of TO2 at step 55, are compressed into the 128 context tokens of the \cfs{} architecture. Frames and actions are from the data.}
+  \label{fig:stage_method}
+\end{figure*}
+
+\paragraph{Segments retrieved from a library.} \Cref{fig:stage_method} shows the retrieval model. The episodes of the 36 training tasks are split as in ICI-VLA \citep{yang2026icivla}: the first ten of each task form the library, the following seven are kept for retrieval probes and validation, and the rest train the policies. Every 5 steps within each subtask of a library episode starts an entry: its first top and wrist frames, its first state and the next 25 actions. K ranks the library entries of the current subtask type by the cosine similarity of ICI-VLA's frozen RD-Encoder between the entry and the current observation, instruction, subtask and state, and takes the top three; R draws three entries of the same type at random; G takes one whole demonstration of the task (eight uniform frames, 128 steps), as \cfs{}; B masks the demonstration block. All four models start from the \pifive{} base checkpoint, receive the instruction and the current subtask in the prompt, are trained for 20k steps with batch size 32 on the same queries in the same order, and are evaluated with the subtask given by the simulator. At test time the library also holds the first demonstration of the held-out task, and K and R retrieve again at every replanning step. \Cref{tab:stage,tab:stage_pairs} give the results and the paired comparisons, with the decision rule fixed before the evaluation (a difference of at least 10 points with $p<0.01$ is higher or lower, below 5 points with $p\ge0.05$ no clear difference). K takes \res{sr.share.k}\% of its segments from the held-out task's demonstration, R \res{sr.share.r}\%. In diagnostics with the first seed, ten demonstrations of the held-out task in the library give K \res{sr.diag.k.L10.none}\% without shift (G: \res{sr.diag.g.L10.none}\%), retrieving only from the held-out task's demonstration \res{sr.diag.k.supp.none}\%, retrieving without the subtask filter \res{sr.diag.k.L1_nofilter.none}\%, and masking the retrieved segments \res{sr.diag.k.L1_nodemo.none}\%. Each segment shows only its first frame; multi-frame segments have not been evaluated. The image-swap result for K above belongs to the gripper-event index of \cfs{}, not to this retrieval model.
+
+\paragraph{Stage and task-selection qualifications.}
+Recorded-state and action-replay stage labels agree on \res{progress.stage.agreement.all}\% of frames and \res{progress.stage.agreement.boundary}\% near transitions. Simulator-assisted stage input is therefore neither autonomous prediction nor error-free ground truth. On fixed retrieval probes, the top entry comes from the query task in \res{progress.stage.same_task.K}\% of K queries versus \res{progress.stage.same_task.R}\% of random queries; K versus R changes task matching as well as motion similarity. Under object swaps, B/R successes occur only on O2, while all methods fail O1 on both seeds (\cref{tab:stage_swap_progress}); their aggregate success does not demonstrate general target-identity transfer.
+
+\paragraph{Planned temporal-image ablation.}
+\Cref{fig:micro_video} specifies the next comparison: F1 supplies the segment's initial image, REP3 repeats it at the nominal slots $[0,12,24]$, VID3 supplies the real images at those offsets, and VID8 supplies eight offsets. REP3 versus VID3 matches image count and nominal time encoding; VID8 changes compute and has no repeated-eight-frame control. The retriever, stage source, 25 actions, first state and 128-token budget are fixed. No verified F1/REP3/VID3/VID8 result is available, and historical retrieval K is not a result for retrained F1.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/micro_video_method.pdf}
+  \caption{\textbf{Planned multi-frame support segments.} Real frames from an allowed support segment illustrate the four input conditions. Numbers denote nominal image-time offsets; REP3 reads the same initial image three times while sharing VID3's time slots. Offset 24 is the available observation at that index, not necessarily an image after all 25 actions. Extra images come from the support demonstration, never the execution trajectory's future. No new success rate is claimed.}
+  \label{fig:micro_video}
+\end{figure}
+
+\begin{table}[h]
+  \caption{\textbf{Stage-retrieval swap test by task.} Successes out of 50; the apparent B/R advantage under swaps is entirely on O2. These are the same trials as the aggregate swap column of \cref{tab:stage}.}
+  \label{tab:stage_swap_progress}
+  \centering\small
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Model & Seed & O1 & O2 \\
+    \midrule
+    \inputrows{generated/tab_stage_swap_progress.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{Stage-conditioned retrieval.} Success (\%), held-out as in \cref{tab:index} with one demonstration of the held-out task in the library (B: none); training: TS1, TS2, TO1, TO2 (200 episodes).}
+  \label{tab:stage}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{@{}lllrrrrr@{}}
+    \toprule
+    & & & \multicolumn{4}{c}{Held-out} & Train \\
+    \cmidrule(lr){4-7}\cmidrule(l){8-8}
+    & Context & Seed & none & 5\,cm & 10\,cm & swap & none \\
+    \midrule
+    \inputrows{generated/tab_stage.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{Paired comparisons of the retrieval models.} Difference of held-out success (points) per seed and pooled over both seeds (400 pairs of task and initial state) with Newcombe's 95\% interval; two-sided exact McNemar $p$.}
+  \label{tab:stage_pairs}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{2.0pt}
+  \begin{tabular}{@{}llrrlll@{}}
+    \toprule
+    & Shift & Seed 1 & Seed 2 & Pooled [95\% CI] & $p$ & Result \\
+    \midrule
+    \inputrows{generated/tab_stage_pairs.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{LIBERO scene analysis}
+\label{app:scenes}
+We compare the BDDL definitions (fixtures, objects, regions and initial placements) of the LIBERO tasks (\cref{tab:scenes}).
+
+\begin{table}[h]
+  \caption{Distinct scene and initial-layout definitions per LIBERO suite, and training tasks whose scene identifies them.}
+  \label{tab:scenes}
+  \centering\small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Suite & Tasks & Distinct scene + layout & Training tasks & Identified by scene \\
+    \midrule
+    Spatial & 10 & 10 (same objects, own layout) & 8 & 8 \\
+    Object & 10 & 10 & 8 & 8 \\
+    Goal & 10 & 1 & 10 & 0 \\
+    LIBERO-10 & 10 & 9 (two tasks share one scene) & 10 & 8 \\
+    \midrule
+    Total & 40 & & 36 & 24 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Instruction-Only \pizero{} Baselines}
+\label{app:pi0}
+
+The ContextFlow paper reports 44.5\% on the four held-out tasks for \pizero{} fine-tuned on the training tasks and given only the instruction, and 63\% on O1 and O2; B0 (\pifive{}) solves \res{pi0.B0.all}\% and \res{pi0.B0.object}\%. To find where the gap comes from, we trained four \pizero{} models with the recipe of the paper (from \texttt{pi0\_base}, 30k steps, batch 32, full fine-tuning, no EMA): A32 and A40 with ContextFlow's code, on its 32 training tasks or on all 40, and B36 and B32 with our code, on B0's 36 training tasks or on ContextFlow's 32 (\cref{tab:pi0}). ContextFlow's split removes two tasks from each suite: besides the four held-out tasks, two LIBERO-10 tasks (``put the white mug on the plate and put the chocolate pudding to the right of the plate'', ``put both the alphabet soup and the tomato sauce in the basket'') and two LIBERO-Goal tasks (``put the bowl on the plate'', ``put the bowl on the stove''). The comparisons below were fixed before the evaluation: paired exact McNemar tests on the 100 Object episodes, a difference of at least 20 episodes with $p<0.01$ counting as higher, below 10 with $p\ge0.05$ as no clear difference.
+
+\begin{table}[h]
+  \caption{\textbf{Instruction-only baselines.} Success (\%) at step 29,999 with the true instruction, 50 episodes per task; Object: successes of 100 on O1 and O2, also at steps 10,000 and 20,000; training tasks: mean over TS1, TS2, TO1, TO2 (the training gate, at least 70\%). The paper's row is copied from its project page.}
+  \label{tab:pi0}
+  \centering\footnotesize
+  \begin{tabular}{@{}lllrrrrrrrrrr@{}}
+    \toprule
+    & & & Training & & & & & & \multicolumn{3}{c}{Object at step} & Training \\
+    \cmidrule(lr){10-12}
+    Model & Base & Code & tasks & S1 & S2 & O1 & O2 & All & 29,999 & 10,000 & 20,000 & tasks \\
+    \midrule
+    \inputrows{generated/tab_pi0.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The base model does not explain the gap: B36 and B0 differ only in it and solve \res{pi0.cmp.base.a} and \res{pi0.cmp.base.b} of 100 Object episodes ($p=\res{pi0.cmp.base.p}$). Neither does the code: A32 and B32 differ only in it (and in the normalization and image pipeline that come with it) and solve \res{pi0.cmp.code.a} and \res{pi0.cmp.code.b} ($p=\res{pi0.cmp.code.p}$). The training split does: B32 solves \res{pi0.cmp.split.a} and B36 \res{pi0.cmp.split.b} ($p=\res{pi0.cmp.split.p}$), although B32 trains on four tasks fewer. Neither \pizero{} trained without the held-out tasks reaches the paper's 63\% at step 29,999 (A32: \res{pi0.A32.object}, Wilson interval \res{pi0.A32.object.ci}\%; with ContextFlow's own evaluation client \res{pi0.A32.official_client.object}), but A32 reaches \res{pi0.A32.object.10000} at step 10,000 and B32 \res{pi0.B32.object.20000} at step 20,000: held-out success varies strongly between checkpoints, while A40, which trains on the held-out tasks, stays at \res{pi0.A40.object.10000}--\res{pi0.A40.object}. Each model was trained once.
+
+None of these policies finds the object named in the instruction. With ``pick up the butter and place it in the basket'' (a training task; the butter stands elsewhere in the O1 and O2 scenes), the first gripper closure of the four \pizero{} models is nearest the milk in \res{pi0.butter.near_milk.min}--\res{pi0.butter.near_milk.max} of 50 episodes in each scene, and the butter never ends in the basket. In the O1 scene the milk does in \res{pi0.butter.O1.min}--\res{pi0.butter.O1.max}\% of the episodes; for the three models that never saw O1 this is more often than with the true instruction (A32 \res{pi0.A32.butter.O1} against \res{pi0.A32.O1}\%, B32 \res{pi0.B32.butter.O1} against \res{pi0.B32.O1}\%, B36 \res{pi0.B36.butter.O1} against \res{pi0.B36.O1}\%). B0 puts the butter in the basket in \res{pi0.B0.butter_in_basket.O1}\% and \res{pi0.B0.butter_in_basket.O2}\% of the episodes. Without any instruction, B36 and B0 solve O2 in \res{pi0.B36.empty.O2}\% and \res{pi0.B0.empty.O2}\% of the episodes, against \res{pi0.B36.O2}\% and \res{pi0.B0.O2}\% with it.
+

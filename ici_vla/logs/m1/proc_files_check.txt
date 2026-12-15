@@ -1,0 +1,27 @@
+== Tue Dec  8 10:46:55 UTC 2026 fake: pids 412637 412734 
+  pid 412637 (python -m iv.fake_server --port 8121 ): 76 mapped/open paths, under the old shared dir: 0
+  TOTAL under /high_perf_store3/users/fuhu/shared: 0
+scripts/proc_files_check.sh: line 31: 413508: command not found
+== the run at 10:47 (vla0 instance) was broken by editing the script while it ran; redone below
+== Tue Dec  8 10:52:12 UTC 2026 fake: pids 414804 414898 
+  pid 414804 (python -m iv.fake_server --port 8131 ): 76 mapped/open paths, under the old shared dir: 0
+  TOTAL under /high_perf_store3/users/fuhu/shared: 0
+== the run at 10:50 was stopped (the script was rewritten while it ran); redone with the sampling version below
+== Tue Dec  8 10:53:36 UTC 2026 fake (server pid 416776, client pid 416872; client exit == task 06 0/2 (16.4s) pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate [cell {'model': 'fake', ')
+  pid 416776 (python -m iv.fake_server --port 8141 ): 66 distinct paths, under the old shared dir: 0
+  pid 416872 (python -m iv.eval_main --perturb none --instruction true --render colorspace_linear --port 8141 --mo): 224 distinct paths, under the old shared dir: 0
+  TOTAL under /high_perf_store3/users/fuhu/shared: 0
+== Tue Dec  8 10:54:26 UTC 2026 vla0 (server pid 417769, client pid 418301; client exit OpenGL.raw.EGL._errors.EGLError: <exception str() failed>)
+  pid 417769 (/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vla0/bin/python -m iv.vla0_server --port 8142 ): 227 distinct paths, under the old shared dir: 0
+  pid 418301 (python -m iv.eval_main --perturb none --instruction true --render colorspace_linear --port 8142 --mo): 224 distinct paths, under the old shared dir: 0
+  TOTAL under /high_perf_store3/users/fuhu/shared: 0
+== Tue Dec  8 17:16:19 UTC 2026 rerun of the vla0 (replan 8) and ivserver (full M4 server; the 10:54 attempt hit vLLM's memory-profiling assertion while the R3 training was loading on the same GPU) checks; GPUs 6, 7 shared with the R3 training
+== Tue Dec  8 17:29:28 UTC 2026 after the LR fix (iv/consts.py, env.sh -> $SH/datasets/libero_lerobot): all three checks again, now also counting paths under /high_perf_store3/users/fuhu/.cache (the old LeRobot symlink); GPUs 6, 7 shared with the R3 training
+== Tue Dec  8 17:29:54 UTC 2026 fake (server pid 550386, client pid 550654; client exit == task 06 0/2 (17.1s) pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate [cell {'model': 'fake', ')
+  pid 550386 (python -m iv.fake_server --port 8161 ): 66 distinct paths, under the old shared dir: 0, under /high_perf_store3/users/fuhu/.cache: 0
+  pid 550654 (python -m iv.eval_main --perturb none --instruction true --render colorspace_linear --port 8161 --mo): 224 distinct paths, under the old shared dir: 0, under /high_perf_store3/users/fuhu/.cache: 0
+  TOTAL under /high_perf_store3/users/fuhu/shared: 0; under /high_perf_store3/users/fuhu/.cache: 0
+== Tue Dec  8 17:34:50 UTC 2026 vla0 (server pid 552725, client pid 553231; client exit == task 06 2/2 (250.8s) pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate [cell {'model': 'vla0', )
+  pid 552725 (/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vla0/bin/python -m iv.vla0_server --port 8162 ): 227 distinct paths, under the old shared dir: 0, under /high_perf_store3/users/fuhu/.cache: 0
+  pid 553231 (python -m iv.eval_main --perturb none --instruction true --render colorspace_linear --port 8162 --mo): 224 distinct paths, under the old shared dir: 0, under /high_perf_store3/users/fuhu/.cache: 0
+  TOTAL under /high_perf_store3/users/fuhu/shared: 0; under /high_perf_store3/users/fuhu/.cache: 0

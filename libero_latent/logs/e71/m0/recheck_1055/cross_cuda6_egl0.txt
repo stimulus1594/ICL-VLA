@@ -1,0 +1,31 @@
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/render_check.py", line 69, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/render_check.py", line 47, in main
+    print("RESULT " + json.dumps(render_one()), flush=True)
+                                 ^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/render_check.py", line 28, in render_one
+    env = common.make_env(task, common.LIBERO_ENV_RESOLUTION, seed=7)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/libero_icl/common.py", line 70, in make_env
+    from libero.libero.envs import OffScreenRenderEnv
+  File "/high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/envs/__init__.py", line 1, in <module>
+    from .bddl_base_domain import TASK_MAPPING
+  File "/high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/envs/bddl_base_domain.py", line 3, in <module>
+    import robosuite.utils.transform_utils as T
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/__init__.py", line 1, in <module>
+    from robosuite.environments.base import make
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/environments/__init__.py", line 1, in <module>
+    from .base import REGISTERED_ENVS, MujocoEnv
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/environments/base.py", line 12, in <module>
+    from robosuite.utils.binding_utils import MjRenderContextOffscreen, MjSim
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/utils/binding_utils.py", line 33, in <module>
+    assert MUJOCO_EGL_DEVICE_ID.isdigit() and (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: MUJOCO_EGL_DEVICE_ID needs to be set to one of the device id specified in CUDA_VISIBLE_DEVICES

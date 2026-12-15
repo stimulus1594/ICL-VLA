@@ -1,0 +1,41 @@
+    PID    PGID     SID     ELAPSED COMMAND
+      1       1       1  6-04:04:05 /pause
+     99      99      99  6-04:01:52 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '   set -euo pipefail      ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline   LOG_DIR="$ROOT/logs"   PID_FILE="$LOG_DIR/keep_gpu_alive_8gpu.pid"      # ??????????????????????????????????????? mkdir -p ???????????????   [ -f "$ROOT/scripts/run_keep_gpu_alive_8gpu.sh" ] || { echo "not found: $ROOT/scripts/run_keep_gpu_alive_8gpu.sh" >&2; exit 1; }   mkdir -p "$LOG_DIR"   cd "$ROOT"      PID=$BASHPID   echo "$PID" | tee "$PID_FILE"      export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7   export KEEP_ALIVE_GPUS=all   export REQUIRE_GPUS=8   export UTIL=50   export INTERVAL=1.0   export MEMORY_GB=2.0   export AUTO_PAUSE=1   export AUTO_PAUSE_POLL_INTERVAL=2   export AUTO_RESUME_DELAY=30   export SKIP_DATASETS_INSTALL=1      echo "Launcher PID: $PID"   echo "Log: $LOG_DIR/keep_gpu_alive_8gpu.log"      # exec ?????? PID ????????????????????? Python ??????????????????????????????????????? worker???   # exec ????????? EXIT trap???????????????????????? PID ??????????????????????????????????????? pgrep???   exec bash "$ROOT/scripts/run_keep_gpu_alive_8gpu.sh" \       > "$LOG_DIR/keep_gpu_alive_8gpu.log" 2>&1   ' 
+    118      99      99  6-04:01:51 /ml_platform/bin/busybox tee -a /root/logs/syslog//stderr.log
+    119      99      99  6-04:01:51 /ml_platform/bin/busybox tee -a /root/logs/syslog//stdout.log
+    709      99      99  6-04:01:51 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/start_sshd
+    710      99      99  6-04:01:51 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/start_dns_cache
+    711      99      99  6-04:01:51 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '   set -euo pipefail      ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline   LOG_DIR="$ROOT/logs"   PID_FILE="$LOG_DIR/keep_gpu_alive_8gpu.pid"      # ??????????????????????????????????????? mkdir -p ???????????????   [ -f "$ROOT/scripts/run_keep_gpu_alive_8gpu.sh" ] || { echo "not found: $ROOT/scripts/run_keep_gpu_alive_8gpu.sh" >&2; exit 1; }   mkdir -p "$LOG_DIR"   cd "$ROOT"      PID=$BASHPID   echo "$PID" | tee "$PID_FILE"      export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7   export KEEP_ALIVE_GPUS=all   export REQUIRE_GPUS=8   export UTIL=50   export INTERVAL=1.0   export MEMORY_GB=2.0   export AUTO_PAUSE=1   export AUTO_PAUSE_POLL_INTERVAL=2   export AUTO_RESUME_DELAY=30   export SKIP_DATASETS_INSTALL=1      echo "Launcher PID: $PID"   echo "Log: $LOG_DIR/keep_gpu_alive_8gpu.log"      # exec ?????? PID ????????????????????? Python ??????????????????????????????????????? worker???   # exec ????????? EXIT trap???????????????????????? PID ??????????????????????????????????????? pgrep???   exec bash "$ROOT/scripts/run_keep_gpu_alive_8gpu.sh" \       > "$LOG_DIR/keep_gpu_alive_8gpu.log" 2>&1   ' 
+    713      99      99  6-04:01:51 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '   set -euo pipefail      ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline   LOG_DIR="$ROOT/logs"   PID_FILE="$LOG_DIR/keep_gpu_alive_8gpu.pid"      # ??????????????????????????????????????? mkdir -p ???????????????   [ -f "$ROOT/scripts/run_keep_gpu_alive_8gpu.sh" ] || { echo "not found: $ROOT/scripts/run_keep_gpu_alive_8gpu.sh" >&2; exit 1; }   mkdir -p "$LOG_DIR"   cd "$ROOT"      PID=$BASHPID   echo "$PID" | tee "$PID_FILE"      export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7   export KEEP_ALIVE_GPUS=all   export REQUIRE_GPUS=8   export UTIL=50   export INTERVAL=1.0   export MEMORY_GB=2.0   export AUTO_PAUSE=1   export AUTO_PAUSE_POLL_INTERVAL=2   export AUTO_RESUME_DELAY=30   export SKIP_DATASETS_INSTALL=1      echo "Launcher PID: $PID"   echo "Log: $LOG_DIR/keep_gpu_alive_8gpu.log"      # exec ?????? PID ????????????????????? Python ??????????????????????????????????????? worker???   # exec ????????? EXIT trap???????????????????????? PID ??????????????????????????????????????? pgrep???   exec bash "$ROOT/scripts/run_keep_gpu_alive_8gpu.sh" \       > "$LOG_DIR/keep_gpu_alive_8gpu.log" 2>&1   ' 
+    714      99      99  6-04:01:51 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/debug_server/daemon
+    716     716     716  6-04:01:51 python scripts/keep_gpu_alive_8gpu.py --gpus all --require-gpus 8 --util 50 --interval 1.0 --memory-gb 2.0 --mat-size 4096 --auto-pause --process-scope nvml --poll-interval 2 --resume-delay 30
+    717      99      99  6-04:01:51 sshd: /ml_platform/bin/sshd -D -f /root/.ssh/sshd_config -E /root/logs/syslog//sshd.log [listener] 0 of 10-100 startups
+    718      99      99  6-04:01:51 /ml_platform/bin/coredns --conf /root/.volc/dns_cache_config --quiet
+    772     772     772  6-04:01:50 bash /root/entrypoint.sh
+    781     772     772  6-04:01:50 /root/stack_trace_client auto_py_spy_dump
+    874     716     716  6-04:01:47 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.resource_tracker import main;main(57)
+ 739969  739969  739969    12:19:55 bash
+ 740020  740020  739969    12:19:48 tmux attach -t icl
+1829815 1829815 1829815       04:38 bash
+1829865 1829865 1829815       04:31 tmux attach -t icl
+1836887      99      99       00:05 sleep 5
+1836891      99      99       00:03 /ml_platform/bin/busybox sleep 10
+1836900      99      99       00:03 /ml_platform/bin/busybox sleep 5s
+1836905 1836905 1836905       00:01 /bin/bash -c set -e RR=/high_perf_store3/users/fuhu/zero-wam/ici_rr; RC=$RR/code mkdir -p $RC/logs/m0 mv $RR/m0_pre/* $RC/logs/m0/ && rmdir $RR/m0_pre { date -u; hostname; uname -a; } > $RC/logs/m0/host.txt { date -u; nvidia-smi; nvidia-smi --query-gpu=index,name,memory.total,memory.used,utilization.gpu,driver_version --format=csv; echo "compute apps:"; nvidia-smi --query-compute-apps=pid,process_name,gpu_uuid,used_memory --format=csv; } > $RC/logs/m0/gpus.txt { date -u; lscpu | grep -E "Model name|^CPU\(s\)"; free -g | head -2; cat /etc/os-release | grep PRETTY; df -h $RR | tail -1; } > $RC/logs/m0/machine.txt bash -c 'trap - CHLD; ps -eo pid,pgid,sid,etime,args' > $RC/logs/m0/ps.txt cat $RC/logs/m0/host.txt $RC/logs/m0/machine.txt; sed -n '/index, name/,$p' $RC/logs/m0/gpus.txt; ls $RC/logs/m0
+1836915     772     772       00:01 sleep 1
+1836927 1836905 1836905       00:00 bash -c trap - CHLD; ps -eo pid,pgid,sid,etime,args
+1836928 1836905 1836905       00:00 ps -eo pid,pgid,sid,etime,args
+2032432 2032432 2032432  2-05:38:04 bash
+2032536 2032536 2032432  2-05:37:45 python /high_perf_store3/users/fuhu/codex-proxy.py
+2032537 2032536 2032432  2-05:37:45 ssh -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -p 22 -D 127.0.0.1:1080 mi@10.62.16.61
+2032595 2032595 2032595  2-05:37:32 bash
+2294389 2294389 2032595  2-02:42:08 tmux new -s icl
+2294391 2294391 2294391  2-02:42:08 tmux new -s icl
+2294392 2294392 2294392  2-02:42:08 -bash
+2295006 2295006 2294392  2-02:41:51 /high_perf_store3/users/fuhu/.local/bin/kiro-cli
+2295379 2295006 2294392  2-02:41:51 /high_perf_store3/users/fuhu/.local/share/kiro-cli/bun --no-env-file --config=/high_perf_store3/users/fuhu/.local/share/kiro-cli/bunfig.toml /high_perf_store3/users/fuhu/.local/share/kiro-cli/tui.js
+2295615 2295615 2295615  2-02:41:51 /high_perf_store3/users/fuhu/.local/share/kiro-cli/node --experimental-wasm-modules /high_perf_store3/users/fuhu/.local/share/kiro-cli/kas/3.8.2-c988551671ef2ac9f33850f988b18c26160c8582fb08822bccee2834b1e3e48e/node_modules/@kiro/agent/dist/server/acp-server.js --transport=stdio --auth=acp-callback
+2984892 2984892 2984892  1-12:39:58 bash
+2984950 2984950 2984892  1-12:39:51 tmux attach -t icl
+4151929 4151929 4151929    21:07:24 bash
+4151984 4151984 4151929    21:07:15 tmux attach -t icl

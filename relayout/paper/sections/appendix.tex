@@ -1,0 +1,349 @@
+\section{Proofs}
+\label{app:proofs}
+
+\paragraph{Conditions.}
+(i) The expert's action chunk is $a=\pi^\star(s,z,m,\eta)$ with noise $\eta$ independent of $(o,C)$ given $(s,z,m)$.
+(ii) The observation is $o=O(s,z,\xi)$ with rendering noise $\xi$ independent of everything else given $(s,z)$.
+(iii) The flow-matching noise $\varepsilon$ and time $\tau$ are independent of everything else; $x_\tau$ and $u$ are functions of $(a,\varepsilon,\tau)$.
+Squared losses are finite.
+
+\paragraph{Variance decomposition.}
+For any measurable $f(x_\tau,\tau,s,C)$, $\mathcal{L}(f)=\E\|u-v^\star\|^2+\E\|v^\star-f\|^2$ because $u-v^\star$ is orthogonal to every square-integrable function of $(x_\tau,\tau,o,s,C)$, in particular to $v^\star-f$.
+The second term is minimised by the projection $f=\E[v^\star\mid x_\tau,\tau,s,C]=\E[u\mid x_\tau,\tau,s,C]$, which gives the two forms of $\NL$.
+
+\paragraph{\Cref{prop:coupled}.}
+Let $m=h(C)$ and $z=g(C)$. By (ii), $o=O(s,g(C),\xi)$ with $\xi$ independent of $(a,\varepsilon,\tau)$ given $(s,z)$, hence given $(s,C)$. By (i) and (iii) the conditional law of $(u,x_\tau,\tau)$ given $(s,C,o)$ equals its law given $(s,C)$. Therefore $v^\star=\E[u\mid x_\tau,\tau,o,s,C]=\E[u\mid x_\tau,\tau,s,C]$ almost surely and $\NL=0$. $\square$
+
+\paragraph{\Cref{prop:decoupled}.}
+Let $m=h(C)$, $z\perp C\mid m$, and $z=Z(o)$ for a measurable $Z$. The target sample $(s,a)$ is drawn from an episode in layout $z$, so $(s,a,z,o)\perp C\mid m$ and $\E[u\mid x_\tau,\tau,s,C]=\E[u\mid x_\tau,\tau,s,m]$. Because $o$ reveals $z$ and, by (ii), carries no other information about $(u,x_\tau)$ given $(s,z)$, $v^\star=\E[u\mid x_\tau,\tau,s,z,m]$. Substituting into the definition, $\NL=\E\|\E[u\mid x_\tau,\tau,s,z,m]-\E[u\mid x_\tau,\tau,s,m]\|^2=\E[\operatorname{Var}(\E[u\mid x_\tau,\tau,s,z,m]\mid x_\tau,\tau,s,m)]$. If this is positive, any $f$ that ignores $o$ has $\mathcal{L}(f)\ge\mathcal{L}(v^\star)+\NL>\mathcal{L}(v^\star)$, so every minimiser depends on $o$. $\square$
+
+\paragraph{Small jitter.}
+If $z=g(C)+\delta$ and $w(z)=\E[u\mid x_\tau,\tau,s,z,m]$ is $L$-Lipschitz in $z$, then $\E[u\mid x_\tau,\tau,s,C]$ is the conditional mean of $w(g(C)+\delta)$, and $\NL\le\E\|w(g(C)+\delta)-w(g(C))\|^2\le L^2\,\E\|\delta\|^2$.
+
+\paragraph{\Cref{prop:scene}.}
+Let $T=(x_\tau,\tau,u,o,s,\ell)$ with $T\perp C\mid m$ and $m=k(o,\ell)$. Because $m$ is a function of $(o,\ell)$, conditioning on $(x_\tau,\tau,o,s,\ell,C)$ is conditioning on $(x_\tau,\tau,o,s,\ell,m,C)$, and $T\perp C\mid m$ gives $\E[u\mid x_\tau,\tau,o,s,\ell,m,C]=\E[u\mid x_\tau,\tau,o,s,\ell,m]=\E[u\mid x_\tau,\tau,o,s,\ell]$. So $v^\star$ does not depend on $C$, and by the variance decomposition with $C$ in place of $o$, $\mathcal{N}_C=\E\|v^\star-\E[u\mid x_\tau,\tau,o,s,\ell]\|^2=0$. $\square$
+
+\paragraph{The linear-Gaussian model of \cref{sec:theory}.}
+In a linear-Gaussian model of one coordinate, let the target's position be $z\sim\mathcal{N}(0,1)$, let the demonstration give $d=z+\delta$ on coupled pairs (probability $1-p$) and an independent $d\sim\mathcal{N}(0,1)$ on decoupled ones, with jitter $\delta\sim\mathcal{N}(0,\sigma_\delta^2)$, and let the scene give $o=z+\epsilon$, where $\epsilon\sim\mathcal{N}(0,\sigma_o^2)$ is the error of reading the position from the image.
+\begin{proposition}[Weights of the least-squares policy]
+  \label{prop:linear}
+  The least-squares predictor of $z$ from $(d,o)$ is $\alpha d+\beta o$ with
+  $\alpha=(1-p)\sigma_o^2/D$, $\beta=\bigl(p(2-p)+(1-p)\sigma_\delta^2\bigr)/D$ and $D=(1+(1-p)\sigma_\delta^2)(1+\sigma_o^2)-(1-p)^2$.
+  With coupled pairs ($p=0$), $\alpha/\beta=\sigma_o^2/\sigma_\delta^2$; without jitter, $\beta>\alpha$ if and only if $p>p^\star=\bigl(2+\sigma_o^2-\sqrt{4+\sigma_o^4}\bigr)/2\approx\sigma_o^2/2$. After a shift the policy's reach lies a fraction $\alpha/(\alpha+\beta)$ of the way back to the demonstrated place.
+\end{proposition}
+\emph{Proof.}
+With $z,\delta,\epsilon$ and the independent $d$ of the decoupled pairs mutually independent and centred, $\E d^2=1+(1-p)\sigma_\delta^2$, $\E o^2=1+\sigma_o^2$, $\E do=\E dz=1-p$ and $\E oz=1$.
+The normal equations $\begin{pmatrix}1+(1-p)\sigma_\delta^2 & 1-p\\ 1-p & 1+\sigma_o^2\end{pmatrix}\begin{pmatrix}\alpha\\ \beta\end{pmatrix}=\begin{pmatrix}1-p\\ 1\end{pmatrix}$ give $\alpha=\bigl((1-p)(1+\sigma_o^2)-(1-p)\bigr)/D=(1-p)\sigma_o^2/D$ and $\beta=\bigl(1+(1-p)\sigma_\delta^2-(1-p)^2\bigr)/D$, with $D$ the determinant, positive whenever $\sigma_o>0$ or $p>0$.
+For $p=0$ the ratio is $\sigma_o^2/\sigma_\delta^2$. For $\sigma_\delta=0$, $\beta>\alpha$ if and only if $p(2-p)>(1-p)\sigma_o^2$, i.e.\ $p^2-(2+\sigma_o^2)p+\sigma_o^2<0$, whose root in $[0,1]$ is $p^\star$. (Least-squares fits to $2\cdot10^6$ samples of seven settings reproduce the weights to within 0.003; \texttt{paper/scripts/check\_linear\_model.py}.) $\square$
+
+\paragraph{Memorised and matched identity.}
+Score every object of a scene by a memorised cue $m=y+\mathbb{1}_R\,\eta$ and a matched cue $c=y+\epsilon$, where $y\in\{0,1\}$ marks the target among $n$ objects, $R$ is the event (probability $q$) that the pair is re-drawn, $\eta\sim\mathcal{N}(0,s^2)$ is how much re-drawing perturbs the cue ($s=0$: kept; $s\to\infty$: destroyed), and $\epsilon\sim\mathcal{N}(0,\sigma_c^2)$ is the error of comparing an object with the demonstrated one.
+\begin{proposition}[Memorised and matched identity]
+  \label{prop:idlinear}
+  The least-squares predictor of $y$ from $(m,c)$ has weights $\alpha_m=v\sigma_c^2/D$ on the memorised and $\alpha_c=q s^2 v/D$ on the matched cue, with $v=\frac1n(1-\frac1n)$ and $D=v\sigma_c^2+q s^2(v+\sigma_c^2)$; hence $\alpha_c/\alpha_m=q s^2/\sigma_c^2$.
+\end{proposition}
+A kept cue ($s=0$) leaves no weight on matching for any share $q$ of re-drawn pairs; weakening it moves weight to matching in proportion to $q s^2$, and a destroyed cue leaves matching alone for any $q>0$, the pattern of the two-dimensional model (\cref{sec:toy}). On an object that was never a target the memorised cue is silent, so only the matched weight can find it.
+
+\paragraph{\Cref{prop:idlinear}.}
+With $\eta$, $\epsilon$ and $R$ independent of $y$ and of each other, $\operatorname{Var}y=v$, $\operatorname{Var}m=v+qs^2$, $\operatorname{Var}c=v+\sigma_c^2$ and $\operatorname{Cov}(m,y)=\operatorname{Cov}(c,y)=\operatorname{Cov}(m,c)=v$. The normal equations of the regression with intercept, $\begin{pmatrix}v+qs^2 & v\\ v & v+\sigma_c^2\end{pmatrix}\begin{pmatrix}\alpha_m\\ \alpha_c\end{pmatrix}=\begin{pmatrix}v\\ v\end{pmatrix}$, give $\alpha_m=v\sigma_c^2/D$ and $\alpha_c=qs^2v/D$ with $D$ the determinant. (Fits to $2\cdot10^6$ samples of six settings agree to within 0.002; same script.) $\square$
+
+\section{Perturbation protocol}
+\label{app:protocol}
+
+Perturbations are applied by a wrapper around the unchanged evaluation script, after \texttt{set\_init\_state} and before the 10 settle steps, by setting the free joints of the moved objects (\texttt{set\_joint\_qpos}, as LIBERO places objects) followed by \texttt{sim.forward()}.
+Directions: one of eight (every $45^\circ$); the first direction is drawn from a generator seeded by the initial-state index, and directions are tried counter-clockwise until the spacing rule holds: every moved object's centre at least 8\,cm from every other movable object's centre, footprints (axis-aligned boxes of the collision geometry) at least 1\,cm apart, centres inside the bounding box of the task's placement regions, footprints on the table; and a dry run of the settle steps on a copy of the simulation must leave the moved objects within 1\,cm of their intended places, turned less than $30^\circ$, and the other objects where they settle without the perturbation.
+On Spatial tasks the bowl moves together with its reference object (S1: the cookie box under it; S2: the plate next to it).
+Swaps: O1 milk with tomato sauce, O2 tomato sauce with milk, TO1 orange juice with ketchup, TO2 ketchup with milk; each object keeps its height and orientation.
+The \emph{old} place of the target is where it settles without the perturbation, the \emph{new} place where it settles after it; the first closure is the first policy step whose gripper command changes from $\le0$ to $>0$ (robosuite closes on the sign of the command), and its end-effector position is read before that action.
+All models are evaluated with the texture colour space of the training frames (the evaluation renderer otherwise darkens some textures).
+
+\paragraph{Per-task results.}
+\Cref{tab:pertask} lists the successes per held-out task. Aggregates hide large per-task differences: the re-arranged data move successes between tasks under both pairing rules (S1 33 $\to$ 42 and S2 32 $\to$ 6 of 50 for \coupled{} against \cfs{}; on S2, where the bowl touches the plate, \coupled{} lifts the bowl in 40 episodes but raises the plate by more than 1\,cm in 43, against 9 for \cfs{}, and 29 of its 34 failures after lifting the bowl are among them), while the signature of replay, the loss to the old place after the shift, is set by the pairing rule (\cref{tab:main}).
+\begin{table}[h]
+  \caption{\textbf{Held-out successes per task} (of 50) unperturbed, after the 10\,cm shift and after the swap.}
+  \label{tab:pertask}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lcccc|cccc|cc}
+    \toprule
+    & \multicolumn{4}{c|}{none} & \multicolumn{4}{c|}{shift10} & \multicolumn{2}{c}{swap} \\
+    & S1 & S2 & O1 & O2 & S1 & S2 & O1 & O2 & O1 & O2 \\
+    \midrule
+    \inputtable{generated/pertask_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Editing the demonstration}
+\label{app:retarget}
+
+LIBERO-Object places the objects of all ten tasks on the same seven spots and every target on one of two of them (App.~\ref{app:slots}); the held-out targets sit on these two spots as well, each shared with four training tasks.
+A policy can therefore solve the held-out Object tasks by choosing between two motions it practised in training, and the instruction-only policy B0 does not need to recognise the new object to try: asked for the milk, it grasps the cream cheese on the other target spot in all 50 episodes.
+To test whether \cfs{} follows the demonstrated trajectory or this spot prior, we translate the test demonstration's states and actions with the objects (the transformation of \cref{sec:method}, with displacements read from the simulator) and leave its images unchanged (\cref{tab:retarget}).
+On Spatial tasks and after shifts \cfs{} follows the edited demonstration: success after the 10\,cm shift rises from 34.0\% to 49.5\% and the share of successes lost to the old place falls from 43\% to 19\%.
+After the swap on O2, the edited demonstration leads to the other target spot and \cfs{} follows it in 48 of 50 episodes (from 0); after the swap on O1 it leads to a spot where no training task had its target, and \cfs{} still reaches for the old spot in all 50 episodes. The released model behaves the same way (O2 swap: 47 of 50; O1 swap: 0, with the first grasp at the old spot in 49 episodes).
+The policy thus reproduces the demonstrated motion as long as it ends where training targets were.
+The policies do not replay uniformly: on S1, where the bowl moves together with the cookie box below it, \cfs{} keeps its success (33, 33 and 35 of 50 unperturbed and after the two shifts), while on S2 it falls from 32 to 3 and at its first grasp is nearest the other bowl in 35 of 50 episodes.
+
+\begin{table}[h]
+  \caption{\textbf{Editing the demonstration moves the robot.} \cfs{} and the released ContextFlow (run 1) on the held-out tasks with the test demonstration as recorded and with its trajectory translated to the objects' current places (oracle displacements; images unchanged). Success in \%, swap on O1 and O2.}
+  \label{tab:retarget}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & none & shift5 & shift10 & swap O1 & swap O2 & lost \\
+    \midrule
+    \inputtable{generated/retarget_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{The two target spots of LIBERO-Object}
+\label{app:slots}
+
+All ten LIBERO-Object tasks use the same seven placement regions (bddl files); the basket is always at $(0.00, 0.26)$ and the target always in one of two regions: A, centred at about $(-0.12,-0.24)$ (alphabet soup, butter, chocolate pudding, ketchup, milk) or B, at about $(0.05,-0.10)$ (bbq sauce, cream cheese, orange juice, salad dressing, tomato sauce). The held-out O1 (milk) uses A and O2 (tomato sauce) uses B. In the swap perturbations, the milk of O1 moves to $(-0.15, 0.06)$, a region that is never a target region, and the tomato sauce of O2 to region A; on the training tasks, the orange juice of TO1 moves from B to $(0.15,0.03)$ and the ketchup of TO2 from A to $(-0.20,-0.08)$.
+The re-arranged data put the targets of the Object training tasks on A, on B, near them after a shift, or after a swap on the other of the two or on $(-0.15,0.06)$ (each task's two swap partners stand there; \texttt{data/relayout\_v1/task\_*/plan.json}); no training pair, re-arranged or not, has a target on $(0.15,0.03)$ or $(-0.20,-0.08)$. The training-task swaps therefore test a target place outside the training data, for every policy we trained, while the held-out swaps (the milk to $(-0.15,0.06)$, the tomato sauce to A) stay within the places of the re-arranged data.
+B0 on the held-out tasks (instruction only, 50 episodes each): S1 9, S2 14, O1 0, O2 4; the object nearest the end-effector at the first gripper closure is the cream cheese (region B) in all 50 O1 episodes, the milk (region A) in 46 of 50 O2 episodes, and the other bowl in 42 (S1) and 37 (S2) episodes.
+
+\section{More unseen tasks}
+\label{app:more}
+
+\begin{table}[h]
+  \caption{\textbf{Scene versus demonstration.} The scene of a training task with the demonstration of another training task whose target is also in the scene, no instruction; first grasps (of 50) at the \emph{demo}nstrated object, at the \emph{scene}'s target, or at the object that now stands where the demonstrated object stood in its own scene (\emph{replay}). P1: orange-juice scene, chocolate-pudding demonstration; P2: ketchup scene, cream-cheese demonstration.}
+  \label{tab:probe}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  {%
+  \begin{tabular}{lccc|ccc}
+    \toprule
+    & \multicolumn{3}{c|}{P1} & \multicolumn{3}{c}{P2} \\
+    & demo & scene & replay & demo & scene & replay \\
+    \midrule
+    \inputtable{generated/probe_table.tex}
+    \bottomrule
+  \end{tabular}}
+  \vskip -0.1in
+\end{table}
+
+\begin{table}[h]
+  \caption{\textbf{Held-out objects, unperturbed.} Successes of 50 episodes and, in parentheses, first grasps at the target. O1, O2: the held-out Object tasks (the milk is only a distractor in training scenes; the tomato sauce is a distractor in Object scenes and one of the two targets of a LIBERO-10 training task). N1--N3: O1's scene with the new salad dressing, O2's scene with the macaroni and cheese or the popcorn, objects in no training scene (App.~\ref{app:more}).}
+  \label{tab:heldobj}
+  \centering
+  \small
+  \setlength{\tabcolsep}{3pt}
+  {%
+  \begin{tabular}{lccccc}
+    \toprule
+    & O1 & O2 & N1 & N2 & N3 \\
+    \midrule
+    \inputtable{generated/heldobj_table.tex}
+    \bottomrule
+  \end{tabular}}
+  \vskip -0.1in
+\end{table}
+
+\paragraph{Objects no policy has seen.}
+Three of LIBERO's HOPE objects appear in no scene of the 36 training tasks: the popcorn and the macaroni and cheese are in no LIBERO task, the new salad dressing only in LIBERO-90 scenes.
+We substitute each for the target of a held-out Object task and change nothing else: the bddl file of O1 or O2 with the object (and the noun of the instruction) replaced, the 50 initial states of that task (the new object takes the old one's free joint and drops by 1--2\,cm onto the floor during the settle steps), and the perturbations of O1 or O2 with the target renamed (swap partner: the tomato sauce in O1's scene, the milk in O2's).
+The demonstration is the LIBERO demonstration from which the test demonstration of O1 or O2 was regenerated, replayed in the substituted scene and kept because the new object ends in the basket; it therefore makes the same motion as O1's or O2's test demonstration and differs only in the object it picks up.
+Of seven substitutions we tried, three can be demonstrated this way (replaying 12 demonstrations of the scene's task: the new salad dressing in O1's scene 12/12, the macaroni and cheese 9/12 and the popcorn 6/12 in O2's; the popcorn and the macaroni in O1's scene 0/12, the cookie box 2/12, the new salad dressing in O2's 3/12): N1 (new salad dressing, O1's scene), N2 (macaroni and cheese, O2's scene) and N3 (popcorn, O2's scene), 50 episodes per task and condition.
+Open-loop replay of the demonstration solves 60.0\% of the unperturbed episodes, 18.0\% after the 5\,cm shift and none after the 10\,cm shift or the swap, where its first grasp is at the swap partner in all 150 episodes.
+
+\paragraph{Replacing a distractor.}
+D1 and D2 keep O1's task (the milk on spot A), initial states, perturbation specification and demonstrated motion, and replace the cream cheese, which stands on spot B, the target spot of its own training task, by the popcorn (in no LIBERO task) or by the bbq sauce (a training target whose own target spot is also B); the demonstration is O1's source demonstration replayed in the changed scene, kept because the milk ends in the basket. With an empty instruction, \oursheldshf{} at 10{,}000 steps grasps the object on spot B first in 26 (D1) and 33 (D2) of 50 episodes and the milk in 18 and 13, as in O1 (cream cheese 28, milk 12), while \cfs{} grasps the milk first in 49 and 45: what attracts the decoupled policy is the spot, not the cream cheese.
+
+\paragraph{LIBERO-90 living-room tasks.}
+LIBERO-90 tasks 46--54 ask to pick up one object and put it in the basket in the two living-room scenes of the LIBERO-10 training tasks 104 (alphabet soup and cream cheese into the basket), 105 (alphabet soup and tomato sauce) and 107 (cream cheese and butter); the scenes and their objects were seen in training, the single-object tasks were not, and the milk (task 52) is never a training target.
+Task 51 is left out because none of its 50 LIBERO demonstrations succeeds when replayed.
+The test demonstration is the first demonstration of the task that succeeds when replayed with the training-data protocol (demo\_0 in all eight).
+Shifts move the target alone; the swap partner is the nearest movable object whose swap meets the spacing rule and the settle check in at least 15 of the first 20 initial states (for tasks 47 and 48 the nearest one fails the settle check everywhere and the alphabet soup is used); the rules were met in 18--20 (shift5), 16--20 (shift10) and 15--20 (swap) of the first 20 initial states, and episodes that miss them use the fallback direction of the protocol.
+We run 20 episodes per task and condition (160 per condition).
+Open-loop replay solves 43.1\% of the unperturbed episodes, 7.5\% after the 5\,cm shift and none after the 10\,cm shift or the swap (first grasp at the swap partner in 156 of 160).
+Aggregate success hides what the policies do on these tasks: they perform the two-object LIBERO-10 training task of the scene. In the four tasks whose target belongs to no training task of the scene (the ketchup and the tomato sauce in scene 1, whose training task puts the alphabet soup and the cream cheese into the basket; the milk and the orange juice in scene 2, whose training tasks put the alphabet soup and the tomato sauce, or the cream cheese and the butter, into the basket), the first grasp is at an object of a training task of the scene in 67 of 80 episodes for \cfs{} (52 with an empty instruction) and in 75 and 80 for \oursapp{} with share 0.8 and \ourssame{}, both with an empty instruction; these lift both objects of such a task in 46, 51 and 52 episodes and the target at most once, while open-loop replay never grasps such an object first and solves 30. Their successes on the other four tasks come from targets that belong to the scene's training task: in task 47 (cream cheese) \ourssame{} lifts the alphabet soup and then the cream cheese in 19 of 20 episodes. Unlike on the held-out LIBERO tasks, whose scenes are new, here even the coupled \cfs{} does not replay the demonstration: in a training scene, a demonstration of another task loses to the task the scene was trained with.
+
+\begin{table}[h]
+  \caption{\textbf{Objects no policy has seen} (N1--N3: the scenes, initial states, perturbations and demonstrated motions of O1 and O2 with the target replaced by the new salad dressing, the macaroni and cheese or the popcorn; 150 episodes per condition; App.~\ref{app:more}). Success (\%); \emph{lost}: share of the unperturbed successes that fail after the 10\,cm shift with the first grasp nearer the old place; \emph{partner}: first grasps at the swap partner.}
+  \label{tab:novel}
+  \centering
+  \small
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc|cc}
+    \toprule
+    & none & shift5 & shift10 & swap & lost & partner \\
+    \midrule
+    \inputtable{generated/novel_table.tex}
+    \bottomrule
+  \end{tabular}}
+  \end{table}
+
+\begin{table}[h]
+  \caption{\textbf{Eight more unseen tasks} (LIBERO-90 46--54 without 51: one object into the basket in the living-room scenes of three LIBERO-10 training tasks; 160 episodes per condition; App.~\ref{app:more}). Columns as in \cref{tab:novel}.}
+  \label{tab:l90}
+  \centering
+  \small
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc|cc}
+    \toprule
+    & none & shift5 & shift10 & swap & lost & partner \\
+    \midrule
+    \inputtable{generated/l90_table.tex}
+    \bottomrule
+  \end{tabular}}
+  \end{table}
+
+\section{Replayability across datasets}
+\label{app:replayratio}
+In the policy's normalised action space, the nearest-state replay predictor of \cref{sec:theory} has error $0.124$ on ContextFlow's pairs of our 16 tasks, $0.190$ on our layout-decoupled pairs and $0.26$ for the task's mean chunk (20{,}000 samples each, 95\% intervals $\pm0.003$).
+On the LIBERO pairs of \cref{sec:theory}, decoupling also doubles the median distance between the target's state and the nearest state of the paired demonstration, from 2.9 to 5.7\,cm; in RoboTwin~2.0 and the real bimanual data, one demonstration of a task says little about the actions of another.
+For a dataset, we draw 2{,}000 target frames per task uniformly from at most 100 episodes per task and pair each with a random other episode of the same task, as ContextFlow's training does (for our 16 tasks, with the pairs of \cref{sec:method}).
+The observation-blind predictor takes the step of the paired episode whose proprioceptive state, standardised per dimension, is nearest the target's (LIBERO: end-effector position and the two finger joints; joint-space datasets: all joints) and outputs that episode's next half second of actions (10 steps at 20\,Hz, 15 at 30\,Hz); the context-free predictor outputs the task's mean chunk.
+Delta actions are compared as they are and absolute joint targets as offsets from the current state, each dimension standardised by its standard deviation over the sampled targets.
+\Cref{tab:replayratio} reports the ratio of the two mean squared errors with a bootstrap interval over tasks.
+Both errors contain the noise that no predictor can remove, so the ratio orders datasets but does not measure $\NL$ itself; within LIBERO the ordering matches the behaviour of the trained policies (\cref{sec:experiments}).
+\begin{table}[h]
+  \caption{\textbf{Observation-blind replay of a paired demonstration}, as a fraction of the error of the task's mean chunk (1: replay predicts no better than ignoring the demonstration). Action space and chunk length in steps.}
+  \label{tab:replayratio}
+  \centering
+  \small
+  \begin{tabular}{llcc}
+    \toprule
+    data & actions & ratio & 95\% interval \\
+    \midrule
+    \inputtable{generated/replay_ratio_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Retrieval policies on LIBERO-90}
+\label{app:retrieval}
+
+From our earlier experiments with retrieval-augmented \pifive{} (openpi, trained on LIBERO-Spatial/Object/Goal/10 and evaluated on LIBERO-90 tasks 20--69 without task 51, whose demonstrations cannot be replayed; 10 episodes per task): instruction-only \pifive{} 36.1\%; three retrieval-augmented variants trained with the task's nearest demonstration frames as context 36.3\%, 38.2\% and 39.4\% (paired McNemar against the instruction-only model $p=1.0$, $0.22$, $0.052$); executing the actions that follow the nearest retrieved frame, without a model, 62.0\%. Replacing the context by random frames or frames of another task changed the policies' predicted actions by at most 0.0011, against 0.19 for the copy rule, i.e.\ these policies do not read their context at all (context necessity near zero), while the copy rule shows that the context would have sufficed.
+
+\section{Training details}
+\label{app:training}
+
+All demonstration-conditioned models use the \cfs{} configuration of our openpi implementation: \pifive{}-base weights for the vision-language backbone (SigLIP So400m/14, trained) and the action expert (Gemma 300M, LoRA), a randomly initialised context expert with MLP width 4096 that shares attention with the action expert in every layer, Perceiver compressors (128 demonstration tokens from 8 frames of two cameras, 128 states and 128 actions, each resampled uniformly over the demonstration), the proprioceptive state as a continuous token, action chunks of 50 steps, flow matching with 10 Euler steps at inference, and the demonstration's key-value cache computed once per task.
+Training: 20{,}000 steps, batch 32, AdamW, cosine schedule (1{,}000 warm-up steps, peak $2.5\cdot10^{-5}$, final $2.5\cdot10^{-6}$), seed 42, FSDP over four H20 GPUs, about 1.8\,s per step (10\,h). Quantile normalisation of states and actions uses the statistics of the original training data for all models.
+Data: the 1{,}516 original LIBERO demonstrations of the 36 training tasks (251{,}068 frames); for \coupled{} and \ours{} also the 2{,}530 re-arranged demonstrations of 16 tasks, for \oursapp{} also the 1{,}368 episodes of the appearance groups (27--32 groups per task). A target frame is drawn uniformly over the original frames, which fixes each task's share; on the 16 tasks it is replaced by a re-arranged frame with probability $0.5$ (\oursapp{}: by an appearance-group frame with probability $0.4$, otherwise as for \ours{}). Averaged over every 2{,}000 steps, the training losses of \coupled{} and \ours{} differ by at most 0.6\% (e.g.\ 0.0757 and 0.0761 over steps 14k--16k), and both are 2--9\% above that of \cfs{} (0.0714), whose data contain no re-arranged episodes: the pairing rule changes what the policy does, not how well it fits the data.
+
+\section{Component swaps}
+\label{app:swaps}
+
+Each of the three parts of the demonstration input (8 frames, 128 states, 128 actions) comes from the task's own demonstration or from the paired held-out task's (S1$\leftrightarrow$S2, O1$\leftrightarrow$O2), 200 episodes per condition (for \cfs{} and \cfsd{}, Spatial tasks with the original renderer and Object tasks with the training texture colours, data of the earlier component-swap experiment; for the released ContextFlow, run 1, all tasks with the training texture colours). \emph{other}: the paired task's goal was reached instead. The released model depends on the demonstration's states and ignores its actions, the reverse of \cfs{}; both follow the trajectory they are given.
+
+\begin{center}
+  \small
+  \begin{tabular}{lcc|cc|cc}
+    \toprule
+    & \multicolumn{2}{c|}{\cfs{}} & \multicolumn{2}{c|}{\cfsd{}} & \multicolumn{2}{c}{released} \\
+    demonstration input & success & other & success & other & success & other \\
+    \midrule
+    \inputtable{generated/swaps_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{center}
+With the paired task's actions the policies perform the paired task's motion in the current scene: on O2 (tomato sauce) with O1's actions they put the milk, which stands where the milk stood in O1's demonstration (0.1\,cm apart), into the basket in 46 of 50 episodes (\cfsd{}).
+
+\section{Re-arranged demonstrations}
+\label{app:gen}
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/gen.pdf}
+  \vskip -0.05in
+  \caption{\textbf{Re-arranged demonstrations} of two training tasks (top: orange juice into the basket; bottom: the bowl next to the cookie box onto the plate). For each layout mode, the first frame and the frame at which the translated trajectory closes the gripper. Every kept episode was executed in simulation and succeeded.}
+  \label{fig:gen}
+\end{figure*}
+
+Modes per task, with successful episodes / attempted sources (sh: shift by the given cm, pl: place object moved, sw: swap with the named object); \emph{native}: source demonstrations whose original replay succeeds (only those are re-arranged).
+
+\begin{center}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lp{5.6cm}cp{8.2cm}}
+    \toprule
+    task & instruction & native & modes \\
+    \midrule
+    \inputtable{generated/gen_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{center}
+The executed action is $a_t=a^{\mathrm{src}}_t+\bigl(o(t{+}1)-o(t)+\kappa\,e_t\bigr)/G$ on the position part, where $o(t)$ is the offset schedule (zero to the target's displacement during the approach, constant through grasp and lift, to the place object's displacement during transport, with a small upward bump during lateral moves), $e_t$ the distance from the translated path and $G$ the controller's measured steady-state gain. Each task gets 2 to 6 modes, chosen among 16--45 candidates by the fraction of source demonstrations whose scene admits them, and every mode is applied to every admissible source (shift 84\%, place 81\%, swap 80\% of the attempts succeed). Constants: steady-state gain $G=0.0125$\,m per unit action and step (measured: $0.0127$), correction $\kappa=0.25$, lift threshold 4\,cm above the grasp height, approach ramp complete 8 steps before the first closure, transport ramp over the first 75\% of the transport, clearance bump $\min(4\,\text{cm}, 0.4\,|\Delta|)$. Tracking error at the first closure: median 0.18\,cm, 95th percentile 1.38\,cm.
+
+\section{Identity and shuffled-scene groups}
+\label{app:groups}
+
+Group data of the eight Object training tasks (the eight Spatial tasks use the appearance groups in every variant). \emph{Executions}: successful / attempted; a group is used if at least two of its three layouts succeed. \emph{Held-out cues}: group episodes whose target wears the texture of a held-out target (milk, tomato sauce), and episodes whose shared mesh, or whose target's mesh, is a held-out target's.
+
+\begin{center}
+  \small
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    groups & objects of a group & executions & groups & episodes & \multicolumn{2}{c}{held-out texture / mesh} \\
+    \midrule
+    \inputtable{generated/groups_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{center}
+Appearance and shape groups permute the textures of a scene's objects, so a training target sometimes wears a held-out target's texture; same-shape and spot-mate groups draw textures from the bank of LIBERO's HOPE objects without the three novel-object test objects, never giving the target a held-out target's texture. Scaling acts on the visual mesh, the collision boxes and the placement sites. In spot-mate groups the target takes the position, height and orientation of the donor task's target in the donor demonstration, the other instances its height and orientation. In shuffled-scene groups each replaced object keeps its $xy$ and takes the height and orientation that its category has in the training scenes. Natural-look (v9) and re-textured (v10) groups place objects in the same way and execute a spot-mate donor's demonstration; in re-textured groups every object wears a procedural texture map of its own with probability 0.5 (50\% of the objects) or a bank texture, distinct within the group, and in 110 of the 224 groups one distractor has the target's mesh.
+
+\section{Do the policies fit the group pairs?}
+\label{app:pairfit}
+
+For each of the eight Object training tasks we take up to ten groups of each kind used by \oursheldshf{} (identity groups with held-out cues, shuffled-scene groups), condition the policy on the group's episode in the original layout, and query it at 0, 1/4, 1/2 and 3/4 of the approach (the frames before the first gripper closure) of the group's episodes in its other layouts. All layouts of a group execute the same source demonstration, so the demonstration's own actions at the same fraction of its approach are what following the demonstrated place would do, and the queried episode's recorded actions are the expert in the current layout. We compare the summed translation of the first 20 predicted actions with both (environment units) and count, among the samples where the two references differ by more than 4.0 (half the median over swap samples), those nearer the demonstration. Instructions as in training (empty for identity groups); the last column empties the instruction of the shuffled-scene targets too.
+
+\begin{center}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    & \multicolumn{2}{c}{identity groups} & \multicolumn{3}{c}{shuffled-scene groups} \\
+    & shift & swap & shift & swap & swap, no instruction \\
+    \midrule
+    \inputtable{generated/pairfit_table.tex}
+    \bottomrule
+  \end{tabular}
+\end{center}
+\cfs{} follows the demonstration in 85--99\% of the swap samples; \oursheldshf{} follows it in 14--23\% and moves toward the target otherwise, which improves from 10{,}000 to 20{,}000 steps. Among the identity-group swap samples, those whose target wears the milk's or the tomato sauce's texture are nearer the demonstration in 13 and 9 of 48 (seeds 42 and 43), the others in 23 and 19 of 110. The policies without shuffled-scene training (\ours{}, \oursheld{}) never saw shuffled scenes and still move toward the target in most swap samples there.
+On identity groups whose objects wear procedural texture maps that no training pair contains (81\% of the objects; the rest bank textures), \oursheldshf{} is nearer the demonstration in 37 and 35 of 144 swap samples (seeds 42 and 43), about as often as on its own groups: matching covers randomised looks it never saw. On natural-look groups whose target category varies with the group (the v9 data, which these policies were not trained on), they are nearer the demonstration in 36 and 30 of 128 swap samples whose target is a training target's category, but in 6 and 7 of 10 whose target is the milk or the tomato sauce in its natural look: in natural scenes the policies find objects they have taken before, and go to the demonstrated place for an object whose natural look was never a target.
+On the re-textured natural-mesh groups of \oursrtx{} (natural meshes wearing procedural or bank textures, one distractor with the target's mesh in half of the groups), which none of these policies saw, \cfs{} is nearer the demonstration in 124 of 140 swap samples, \oursheldshf{} in 49 and \oursnat{} in 64 (70 at 10{,}000 steps): replacing half of the same-mesh groups by natural-look groups makes the policy follow the demonstrated place more often when the looks are new. On its own natural-look groups \oursnat{} is nearer the demonstration in 40 of 138 swap samples (52 at 10{,}000 steps), and \oursheldshf{}, not trained on them, in 42.
+
+\section{Two-dimensional model}
+\label{app:toy}
+
+\begin{figure*}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/toy_memory.pdf}
+  \vskip -0.1in
+  \caption{\textbf{Two-dimensional model: non-targets and scenes.} (a) Unseen-task success (unperturbed; mean over three or four seeds, whiskers: range) of decoupled policies with 40\% re-drawn pairs whose objects share one shape: random looks, shape from the training targets'; the same with the unseen tasks' objects absent from training; looks borrowed from other objects, never an unseen object's on a target; any borrowed look; additionally an unseen object's shape in 2\% of the re-drawn pairs; random looks, any shape. (b) Task-specific scenes, no instruction: a training task's scene in the layout of another training task's demonstration whose target is also in the scene, with a third object where the demonstrated object stood; first grasps at the demonstrated object, the scene's target or that third object, for coupled pairs, decoupled pairs, decoupled pairs with all training scenes shuffled, and decoupled pairs with 40\% re-drawn (keeping or not keeping the shape) (mean over two or three seeds).}
+  \label{fig:toymem}
+  \vskip -0.1in
+\end{figure*}
+
+\paragraph{Scene and expert.} The workspace is $[-0.8,0.8]\times[-0.3,0.8]$; four objects and a basket are placed uniformly with pairwise distances of at least 0.25; the agent starts at $(0,-0.8)$. The expert moves towards the target (or, holding it, towards the basket) with step $\min(0.06, d)$, closes the gripper when within 0.02 of the target and opens it when within 0.02 of the basket. A closure grasps an object within 0.06; an episode succeeds, and ends, when the target is released within 0.08 of the basket; at most 70 steps. Training states are taken on the expert path, half of them perturbed by $\mathcal{N}(0,0.03^2)$ and relabelled by the expert.
+
+\paragraph{Policy and training.} Tokens: 24 demonstration steps (state, action, normalised time and the colour of the held object, or a ``nothing'' token), five demonstration scene tokens and five current scene tokens (colour feature plus an MLP of the position), one state token; a 4-layer pre-norm transformer encoder (width 128, 4 heads) and an MLP head on the state token. Loss: squared error of the motion (scaled by $1/0.06^2$) plus squared error of the gripper command. AdamW, one-cycle schedule with peak $5\cdot10^{-4}$, batch 512, 30{,}000 steps. Colour features: a learned embedding; fixed random 32-dimensional vectors with a learned projection; or random vectors drawn per sample (training) and per episode (evaluation), shared by all tokens of the sample.
+
+\paragraph{Evaluation.} 500 closed-loop episodes per condition from a fixed generator, the same scenes for every model. The demonstration is the expert path in the demonstration's layout; the test layout is that layout with $\mathcal{N}(0,0.02^2)$ jitter per object, with the target moved by 0.3 in a random admissible direction (shift) or exchanged with a random distractor (swap).
+
+\begin{table}[h]
+  \caption{\textbf{Two-dimensional model.} Success (\%) of closed-loop episodes (500 per cell, mean of 2 or 3 seeds; $^{\pm}$: seeds differ by more than 10 points) on training tasks and unseen tasks (colours never targeted in training), and the share of first grasps nearer the demonstrated location after a shift on unseen tasks (\emph{old}). \emph{Fixed, 40\% re-drawn}: fixed colour features, replaced by per-sample random ones in 40\% of the training pairs; evaluated with the fixed features.}
+  \label{tab:toy}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.4pt}
+  \resizebox{0.6\linewidth}{!}{%
+  \begin{tabular}{llccc|ccc|c}
+    \toprule
+    colour & & \multicolumn{3}{c|}{training tasks} & \multicolumn{3}{c|}{unseen tasks} & \\
+    features & $p_{\mathrm{dec}}$ & none & shift & swap & none & shift & swap & old \\
+    \midrule
+    \inputtable{generated/toy_table.tex}
+    \bottomrule
+  \end{tabular}}
+\end{table}

@@ -1,0 +1,125 @@
+[2026-11-27 03:40:52] t-20261126001512-qkjhj-worker-0: stage train START
+[2026-11-27 03:40:52] pi05_libero_ricl_mix_ac_pd_ema_constlr/run1: training on t-20261126001512-qkjhj-worker-0
+[2026-11-27 10:49:48] pi05_libero_ricl_mix_ac_pd_ema_constlr/run1: training exited with 0
+[2026-11-27 10:49:48] t-20261126001512-qkjhj-worker-0: stage train DONE
+[2026-11-27 10:49:48] t-20261126001512-qkjhj-worker-0: stage raw START
+WARNING:absl:The transformations API will eventually be replaced by an upgraded design. The current API will not be removed until this point, but it will no longer be actively worked on.
+wrote the raw weights of /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi05_libero_ricl_mix_ac_pd_ema_constlr/run1/5000 to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi05_libero_ricl_mix_ac_pd_ema_constlr/run1_raw/5000
+WARNING:absl:The transformations API will eventually be replaced by an upgraded design. The current API will not be removed until this point, but it will no longer be actively worked on.
+wrote the raw weights of /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi05_libero_ricl_mix_ac_pd_ema_constlr/run1/9999 to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi05_libero_ricl_mix_ac_pd_ema_constlr/run1_raw/9999
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: stage raw DONE
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: stage eval START
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_ema_constlr_run1_task started (pid 2548144)
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt started (pid 2548160)
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random started (pid 2548176)
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task started (pid 2548192)
+[2026-11-27 10:50:19] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt started (pid 2548208)
+task                                       pi05_libero                     pi05_ricl_mix_ac_pd_run1_task                 pi05_ricl_mix_ac_pd_ema_run1_task             pi05_ricl_mix_ac_pd_ema_raw_run1_task         pi05_ricl_mix_ac_pd_ema_constlr_run1_task     pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task  pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random                                     knn_copy_task  prompt
+pi05_libero: 177/490 = 36.1% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 73.8%
+pi05_ricl_mix_ac_pd_run1_task: 193/490 = 39.4% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 80.0%
+pi05_ricl_mix_ac_pd_ema_run1_task: 186/490 = 38.0% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 77.5%
+pi05_ricl_mix_ac_pd_ema_raw_run1_task: 189/490 = 38.6% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 77.9%
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task: 185/490 = 37.8% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 74.2%
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task: 201/490 = 41.0% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 77.5%
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random: 177/490 = 36.1% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 72.9%
+knn_copy_task: 304/490 = 62.0% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 64.6%
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_run1_task: only-pi05_libero 22, only-pi05_ricl_mix_ac_pd_run1_task 38, exact p = 0.05189
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_ema_run1_task: only-pi05_libero 19, only-pi05_ricl_mix_ac_pd_ema_run1_task 28, exact p = 0.243
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_ema_raw_run1_task: only-pi05_libero 18, only-pi05_ricl_mix_ac_pd_ema_raw_run1_task 30, exact p = 0.1114
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_ema_constlr_run1_task: only-pi05_libero 30, only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task 38, exact p = 0.3961
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task: only-pi05_libero 21, only-pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task 45, exact p = 0.004272
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random: only-pi05_libero 24, only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random 24, exact p = 1
+McNemar pi05_libero vs knn_copy_task: only-pi05_libero 65, only-knn_copy_task 192, exact p = 9.755e-16
+pi05_ricl_mix_ac_pd_run1_task: on-policy same-task retrieval 100.0% of 124396 retrieved frames; normalized query distance median 0.696; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_run1_task: on-policy same-task retrieval 100.0% of 124492 retrieved frames; normalized query distance median 0.685; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_raw_run1_task: on-policy same-task retrieval 100.0% of 125252 retrieved frames; normalized query distance median 0.689; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task: on-policy same-task retrieval 100.0% of 122652 retrieved frames; normalized query distance median 0.672; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task: on-policy same-task retrieval 100.0% of 120332 retrieved frames; normalized query distance median 0.668; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random: on-policy same-task retrieval 100.0% of 126532 retrieved frames; normalized query distance median 0.997; mean interpolation weight 0.0000
+knn_copy_task: on-policy same-task retrieval 100.0% of 23919 retrieved frames; normalized query distance median 0.560; mean interpolation weight 1.0000
+task                  pi05_ricl_mix_ac_pd_run1_task_noprompt              pi05_ricl_mix_ac_pd_ema_run1_task_noprompt          pi05_ricl_mix_ac_pd_ema_raw_run1_task_noprompt      pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt  pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt  prompt
+pi05_ricl_mix_ac_pd_run1_task_noprompt: 140/490 = 28.6% over 49 tasks; on the 20 tasks where pi05_ricl_mix_ac_pd_run1_task_noprompt succeeds at least once: 70.0%
+pi05_ricl_mix_ac_pd_ema_run1_task_noprompt: 143/490 = 29.2% over 49 tasks; on the 20 tasks where pi05_ricl_mix_ac_pd_run1_task_noprompt succeeds at least once: 70.0%
+pi05_ricl_mix_ac_pd_ema_raw_run1_task_noprompt: 144/490 = 29.4% over 49 tasks; on the 20 tasks where pi05_ricl_mix_ac_pd_run1_task_noprompt succeeds at least once: 71.0%
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt: 161/490 = 32.9% over 49 tasks; on the 20 tasks where pi05_ricl_mix_ac_pd_run1_task_noprompt succeeds at least once: 71.5%
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt: 159/490 = 32.4% over 49 tasks; on the 20 tasks where pi05_ricl_mix_ac_pd_run1_task_noprompt succeeds at least once: 70.5%
+McNemar pi05_ricl_mix_ac_pd_run1_task_noprompt vs pi05_ricl_mix_ac_pd_ema_run1_task_noprompt: only-pi05_ricl_mix_ac_pd_run1_task_noprompt 14, only-pi05_ricl_mix_ac_pd_ema_run1_task_noprompt 17, exact p = 0.7201
+McNemar pi05_ricl_mix_ac_pd_run1_task_noprompt vs pi05_ricl_mix_ac_pd_ema_raw_run1_task_noprompt: only-pi05_ricl_mix_ac_pd_run1_task_noprompt 11, only-pi05_ricl_mix_ac_pd_ema_raw_run1_task_noprompt 15, exact p = 0.5572
+McNemar pi05_ricl_mix_ac_pd_run1_task_noprompt vs pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt: only-pi05_ricl_mix_ac_pd_run1_task_noprompt 16, only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt 37, exact p = 0.005486
+McNemar pi05_ricl_mix_ac_pd_run1_task_noprompt vs pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt: only-pi05_ricl_mix_ac_pd_run1_task_noprompt 23, only-pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt 42, exact p = 0.02481
+pi05_ricl_mix_ac_pd_run1_task_noprompt: on-policy same-task retrieval 100.0% of 133368 retrieved frames; normalized query distance median 0.724; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_run1_task_noprompt: on-policy same-task retrieval 100.0% of 133560 retrieved frames; normalized query distance median 0.717; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_raw_run1_task_noprompt: on-policy same-task retrieval 100.0% of 133032 retrieved frames; normalized query distance median 0.717; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt: on-policy same-task retrieval 100.0% of 128196 retrieved frames; normalized query distance median 0.698; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt: on-policy same-task retrieval 100.0% of 128200 retrieved frames; normalized query distance median 0.695; mean interpolation weight 0.0000
+[2026-11-27 13:46:57] t-20261126001512-qkjhj-worker-0: paired: raw weights (first) vs EMA weights of this run
+task  pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task      pi05_ricl_mix_ac_pd_ema_constlr_run1_task  prompt
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task: 201/490 = 41.0% over 49 tasks; on the 29 tasks where pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task succeeds at least once: 69.3%
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task: 185/490 = 37.8% over 49 tasks; on the 29 tasks where pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task succeeds at least once: 63.1%
+McNemar pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task vs pi05_ricl_mix_ac_pd_ema_constlr_run1_task: only-pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task 31, only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task 15, exact p = 0.0259
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task: on-policy same-task retrieval 100.0% of 120332 retrieved frames; normalized query distance median 0.668; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task: on-policy same-task retrieval 100.0% of 122652 retrieved frames; normalized query distance median 0.672; mean interpolation weight 0.0000
+task  pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt      pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt  prompt
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt: 159/490 = 32.4% over 49 tasks; on the 25 tasks where pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt succeeds at least once: 63.6%
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt: 161/490 = 32.9% over 49 tasks; on the 25 tasks where pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt succeeds at least once: 63.6%
+McNemar pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt vs pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt: only-pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt 22, only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt 24, exact p = 0.883
+pi05_ricl_mix_ac_pd_ema_constlr_raw_run1_task_noprompt: on-policy same-task retrieval 100.0% of 128200 retrieved frames; normalized query distance median 0.695; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_noprompt: on-policy same-task retrieval 100.0% of 128196 retrieved frames; normalized query distance median 0.698; mean interpolation weight 0.0000
+[2026-11-27 13:46:57] t-20261126001512-qkjhj-worker-0: paired: kNN (first) vs random retrieval, EMA weights
+task         pi05_ricl_mix_ac_pd_ema_constlr_run1_task  pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random  prompt
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task: 185/490 = 37.8% over 49 tasks; on the 27 tasks where pi05_ricl_mix_ac_pd_ema_constlr_run1_task succeeds at least once: 68.5%
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random: 177/490 = 36.1% over 49 tasks; on the 27 tasks where pi05_ricl_mix_ac_pd_ema_constlr_run1_task succeeds at least once: 65.6%
+McNemar pi05_ricl_mix_ac_pd_ema_constlr_run1_task vs pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random: only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task 35, only-pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random 27, exact p = 0.3742
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task: on-policy same-task retrieval 100.0% of 122652 retrieved frames; normalized query distance median 0.672; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_ema_constlr_run1_task_random: on-policy same-task retrieval 100.0% of 126532 retrieved frames; normalized query distance median 0.997; mean interpolation weight 0.0000
+[2026-11-27 13:46:58] t-20261126001512-qkjhj-worker-0: stage eval DONE
+[2026-11-27 13:46:58] t-20261126001512-qkjhj-worker-0: stage probe START
+pi05_ricl_mix_ac_pd_ema_constlr_5000_knn           mean MAE 0.1116 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_5000_knn_noprompt  mean MAE 0.1150 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_5000_other_task    mean MAE 0.1203 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_5000_other_task_noprompt mean MAE 0.1252 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_5000_random        mean MAE 0.1202 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_5000_random_noprompt mean MAE 0.1228 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_knn                mean MAE 0.1111 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_knn_noprompt       mean MAE 0.1131 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_other_task         mean MAE 0.1202 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_other_task_noprompt mean MAE 0.1227 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_random             mean MAE 0.1188 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_random_noprompt    mean MAE 0.1217 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_5000_knn       mean MAE 0.1113 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_5000_knn_noprompt mean MAE 0.1146 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_5000_other_task mean MAE 0.1190 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_5000_other_task_noprompt mean MAE 0.1238 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_5000_random    mean MAE 0.1193 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_5000_random_noprompt mean MAE 0.1231 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_knn            mean MAE 0.1115 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_knn_noprompt   mean MAE 0.1141 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_other_task     mean MAE 0.1221 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_other_task_noprompt mean MAE 0.1259 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_random         mean MAE 0.1211 over 49 tasks
+pi05_ricl_mix_ac_pd_ema_constlr_raw_random_noprompt mean MAE 0.1251 over 49 tasks
+[2026-11-27 13:56:43] t-20261126001512-qkjhj-worker-0: stage probe DONE
+[2026-11-27 13:56:43] t-20261126001512-qkjhj-worker-0: stage report START
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+wrote /high_perf_store3/users/fuhu/zero-wam/icl/report/REPORT.md, /high_perf_store3/users/fuhu/zero-wam/icl/report/index.html; 10 figures, 18 videos
+[2026-11-27 13:58:25] t-20261126001512-qkjhj-worker-0: report written to /high_perf_store3/users/fuhu/zero-wam/icl/report
+[2026-11-27 13:58:25] t-20261126001512-qkjhj-worker-0: stage report DONE
+[2026-11-27 13:58:25] t-20261126001512-qkjhj-worker-0: stage ricl START
+[2026-11-28 06:07:07] t-20261126001512-qkjhj-worker-0: stage ricl DONE

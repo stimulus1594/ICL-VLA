@@ -1,0 +1,27 @@
+\section{Introduction}
+\label{sec:intro}
+
+Vision-language-action (VLA) models such as \pizero{}, \pifive{} and OpenVLA \citep{black2024pi0,pi2025pi05,kim2024openvla} perform the tasks they were trained on when given an instruction, but a new task still requires collecting robot data and fine-tuning \citep{kim2025oft}.
+We want two abilities that remove this step.
+\textbf{(A)}~The policy watches \emph{one human demonstration} of a task it never saw in training and then performs the task, with no parameter update and no instruction.
+\textbf{(B)}~When an attempt fails, the policy tries again in the same scene, and later attempts use the \emph{history} of the earlier ones, so that they succeed more often than independent retries of the same policy.
+Both are in-context learning: the demonstration or the history is an input of the policy, and nothing is trained at test time.
+
+Our diagnosis finds weak or misleading context dependence (\cref{sec:diagnosis}). Retrieved context scores 39.4\% with nearest neighbours versus 38.0\% with random retrieval, while copying actions solves 62.0\%. Our ContextFlow reproduction \citep{ding2026contextflow} reaches 145/200 on held-out tasks but falls to 0/200 when only demonstrated actions are replaced; image replacement has no significant effect. The initial scene also identifies many training tasks. Such shortcuts agree with negative human-prompting results and the importance of task diversity \citep{zhou2026tttvla,patel2026bpp}.
+
+We argue that the cause lies in the training data.
+A flow-matching policy fits the conditional expectation of the action given its inputs. If the observation and the instruction already determine the action, this expectation does not depend on the context, and any use of the context adds loss (\cref{prop:necessity}).
+We call the loss that the best context-free predictor gives up the \emph{context necessity} of the training data. The argument covers histories as well: if the scene determines the expert's action, nothing in the earlier attempts helps to predict it.
+Our principle is that \emph{the context must be necessary}, and every experiment has controls that remove or mismatch the context.
+
+This motivates the training design in \cref{sec:method}: \emph{counterfactual context pairs}, with nearly identical observations but different demonstrations and target actions, and \emph{latent-variable tasks} whose hidden goal or action-frame rotation must be inferred from interaction history \citep{lee2023dpt}.
+Our completed experiments test the parts separately. Alternative demonstration indices do not remove action replay; a contrastive critic \citep{eysenbach2022crl} fails to transfer reliably to new tasks, whereas a VLM critic trained on same-source successes and failures reaches held-out rollout AUC \res{vc.rl_sft.roll} after GRPO. Earlier attempts help on hidden rotations, but the hidden-goal and ordinary-task controls limit the evidence for general self-improvement.
+The joint policy that uses a critic to summarize failures and watches once before trying up to four times remains a proposed integration (\cref{fig:method}).
+Evaluating this needs care, because independent retries alone raise cumulative success: for Zero-WAM on RoboTwin, from 33.8\% for one attempt to 60.0\% within four, as easy scenes succeed first (\cref{fig:retry}). We therefore compare with independent retries of the same model on the same scenes, and on the latent tasks with a Bayes-optimal reference.
+
+\noindent Our contributions are:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item \textbf{Diagnosis and evaluation.} Context necessity and two estimators of it, which account for the failures of retrieval-based and ContextFlow-style policies to read their context; a Beta-binomial reference and a paired protocol for multi-attempt evaluation.
+  \item \textbf{Building blocks and design.} Demonstration indexing, stage-conditioned retrieval, contrastive and VLM critics, and a proposed integration with counterfactual demonstration pairs and latent-variable tasks.
+  \item \textbf{Experiments and controls.} Layout perturbations and source-controlled critic evaluation on LIBERO, and paired history tests on LIBERO-Latent and ordinary tasks. Human-only adaptation with LIBERO-Ego \citep{liberoego2026} and compositional evaluation on LIBERO-Gen \citep{patel2026bpp} remain planned.
+\end{itemize}

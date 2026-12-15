@@ -1,0 +1,269 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "history_protocol_method",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/experiments.tex",
+      "evidence": "Shared-first-attempt and history controls"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/appendix.tex",
+      "evidence": "Scene-paired cumulative success evaluation"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: Compare history and independent retries after the same first failure.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. Measured E5.1/E7.1 histories use full most-recent failed trajectories, not compact summaries.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x807",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Shared first attempt",
+    "(b) Reset, then branch",
+    "(c) Paired evaluation",
+    "One initial state",
+    "same policy checkpoint",
+    "First failure",
+    "identical before branching",
+    "H: read the latest failure",
+    "reset to the original initial state",
+    "R: empty history",
+    "same trained model + independent retry",
+    "Controls: other scene / own success",
+    "Success within k",
+    "same scenes\nk = 1, 2, 3, 4",
+    "Evaluated context: 8 frames per camera + 128 resampled state/action steps from the most recent failed attempt"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "scene",
+    "reading_order": [
+      "scene",
+      "first_failure",
+      "history",
+      "independent",
+      "controls",
+      "success"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "scene",
+        "label": "One initial state",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "One initial state",
+          "same policy checkpoint"
+        ]
+      },
+      {
+        "id": "first_failure",
+        "label": "First failure",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "First failure",
+          "identical before branching"
+        ]
+      },
+      {
+        "id": "history",
+        "label": "H: read the latest failure",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "H: read the latest failure",
+          "reset to the original initial state"
+        ]
+      },
+      {
+        "id": "independent",
+        "label": "R: empty history",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "R: empty history",
+          "same trained model + independent retry"
+        ]
+      },
+      {
+        "id": "controls",
+        "label": "Controls: other scene / own success",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "Controls: other scene / own success"
+        ]
+      },
+      {
+        "id": "success",
+        "label": "Success within k",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "Success within k",
+          "same scenes\nk = 1, 2, 3, 4"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "scene_to_first_failure",
+        "from": "scene",
+        "to": "first_failure",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "first_failure_to_history",
+        "from": "first_failure",
+        "to": "history",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "first_failure_to_independent",
+        "from": "first_failure",
+        "to": "independent",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "history_to_success",
+        "from": "history",
+        "to": "success",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "independent_to_success",
+        "from": "independent",
+        "to": "success",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "paper_icml2027/sections/experiments.tex",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      }
+    ],
+    "authority_boundaries": [
+      "Only failures before the next attempt enter H; R uses the identical trained policy."
+    ]
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "Measured E5.1/E7.1 histories use full most-recent failed trajectories, not compact summaries."
+  ],
+  "forbidden_connections": [
+    "successful future attempt -> H context",
+    "different first attempts -> paired H/R comparison"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/history_protocol_method.png"
+}

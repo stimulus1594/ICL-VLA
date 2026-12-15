@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/pi0_check/A
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 6 items
+
+tests/test_configs.py .asset_id:  physical-intelligence/libero
+assets.asset_id:  None
+repo_id:  physical-intelligence/libero
+[exclude-by-task] kept 1350 episodes.
+asset_id:  physical-intelligence/libero
+assets.asset_id:  None
+repo_id:  physical-intelligence/libero
+pc_a32: 1350 episodes, 223060 frames, 32 tasks
+.pc_a40: train_episode None, dataset 1693 episodes, 273465 frames
+.pc_a32: differs from pi0_libero_without_delta only in ['assets_base_dir', 'checkpoint_base_dir', 'data.base_config.local_files_only', 'data.episode_json_path', 'data.remove_task_list', 'ema_decay', 'exp_name', 'keep_period', 'name', 'num_workers', 'wandb_enabled', 'weight_loader.params_path']
+.pc_a40: differs from pi0_libero_without_delta only in ['assets_base_dir', 'checkpoint_base_dir', 'data.base_config.local_files_only', 'ema_decay', 'exp_name', 'keep_period', 'name', 'num_workers', 'wandb_enabled', 'weight_loader.params_path']
+..
+
+=============================== warnings summary ===============================
+tests/test_configs.py::test_a32_train_episodes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_configs.py::test_a32_train_episodes
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_configs.py::test_a32_train_episodes
+  /high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/training/config_libero_test.py:102: PytestUnknownMarkWarning: Unknown pytest.mark.manual - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.manual
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 6 passed, 3 warnings in 5.35s =========================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

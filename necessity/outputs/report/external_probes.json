@@ -1,0 +1,2160 @@
+{
+ "time_utc": "2026-12-02 16:13:28",
+ "doc": "M3: copy the numbers of the existing offline probes that the report quotes (GOAL.md section 1, not recomputed)\ninto outputs/report/external_probes.json, with their source files, so that every number of the report is in a file\nunder necessity/outputs.\n\n  demo_swap action probe   demo_swap/outputs/probe/{cf_a2,cf_a2_demo_siglip}.json: MAE of the first 5 predicted\n                           actions (env units) with the task's demo (all_task), the paired task's demo (all_mm) and no\n                           demo, and the mean change of the prediction against all_task\n  video_icl probe          video_icl/outputs/eval/<model>/<seed>/probe.json: the same metrics for true / other_task /\n                           masked / shuffled / same_task_other, with and without the instruction\n  icl decay                outputs/icl_exploration_20261126/numbers.json gap_training/*: [error with random frames or\n                           another task's demo - error with kNN context, tasks where kNN is better, n tasks, p]\n\n  python necessity/scripts/quote_external.py   (no jax; PYTHONPATH must contain necessity/lib)\n",
+ "demo_swap_probe": {
+  "cf_a2_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/probe/cf_a2.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+   "metric": "first 5 predicted actions (7 dims, env units): mae = mean |pred - recorded|, change = mean |pred - pred(all_task)|, same noise for every variant",
+   "per_task": {
+    "S1": {
+     "all_task": {
+      "mae": 0.10321731554965179,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.13368420473610362,
+      "change": 0.11417808515640597
+     },
+     "no_demo": {
+      "mae": 0.14426426775753498,
+      "change": 0.11907314726461966
+     }
+    },
+    "S2": {
+     "all_task": {
+      "mae": 0.1561893643811345,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.17126361358289918,
+      "change": 0.11053755048972864
+     },
+     "no_demo": {
+      "mae": 0.18286552870025238,
+      "change": 0.14693233743309975
+     }
+    },
+    "O1": {
+     "all_task": {
+      "mae": 0.10664054471999407,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.12392716055425505,
+      "change": 0.052111729281023145
+     },
+     "no_demo": {
+      "mae": 0.13404075397799411,
+      "change": 0.09359943835685651
+     }
+    },
+    "O2": {
+     "all_task": {
+      "mae": 0.07825067771288256,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.09932992374524474,
+      "change": 0.04597657032233352
+     },
+     "no_demo": {
+      "mae": 0.13019348215311766,
+      "change": 0.09675912636642654
+     }
+    }
+   },
+   "mean_over_tasks": {
+    "all_task": {
+     "mae": 0.11107447559091574,
+     "change": 0.0
+    },
+    "all_mm": {
+     "mae": 0.13205122565462565,
+     "change": 0.08070098381237283
+    },
+    "no_demo": {
+     "mae": 0.14784100814722478,
+     "change": 0.11409101235525061
+    }
+   }
+  },
+  "cf_a2_demo_siglip_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/probe/cf_a2_demo_siglip.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+   "metric": "first 5 predicted actions (7 dims, env units): mae = mean |pred - recorded|, change = mean |pred - pred(all_task)|, same noise for every variant",
+   "per_task": {
+    "S1": {
+     "all_task": {
+      "mae": 0.10913191145906846,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.13081099201614657,
+      "change": 0.10807556643461187
+     },
+     "no_demo": {
+      "mae": 0.14865519603093466,
+      "change": 0.13290863359967867
+     }
+    },
+    "S2": {
+     "all_task": {
+      "mae": 0.14417384518310428,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.17930864837641516,
+      "change": 0.11626969588299592
+     },
+     "no_demo": {
+      "mae": 0.21090504371871552,
+      "change": 0.2057921001687646
+     }
+    },
+    "O1": {
+     "all_task": {
+      "mae": 0.10174309563202162,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.12090581050142646,
+      "change": 0.04641256902444487
+     },
+     "no_demo": {
+      "mae": 0.18231322088589272,
+      "change": 0.14362024671087661
+     }
+    },
+    "O2": {
+     "all_task": {
+      "mae": 0.0780041110701859,
+      "change": 0.0
+     },
+     "all_mm": {
+      "mae": 0.09836055578974386,
+      "change": 0.045313907496165484
+     },
+     "no_demo": {
+      "mae": 0.15195688201735416,
+      "change": 0.14060897255937257
+     }
+    }
+   },
+   "mean_over_tasks": {
+    "all_task": {
+     "mae": 0.10826324083609506,
+     "change": 0.0
+    },
+    "all_mm": {
+     "mae": 0.132346501670933,
+     "change": 0.07901793470955454
+    },
+    "no_demo": {
+     "mae": 0.17345758566322425,
+     "change": 0.1557324882596731
+    }
+   }
+  }
+ },
+ "video_probe": {
+  "vid_a_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/probe.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+   "demo_kind": "human",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.12952178543976817,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.12955368312153343,
+      "change": 0.017129474876431537
+     },
+     "masked": {
+      "mae": 0.21691818023100495,
+      "change": 0.1980398903445651
+     },
+     "shuffled": {
+      "mae": 0.1295232615278413,
+      "change": 0.00046335320651754347
+     },
+     "same_task_other": {
+      "mae": 0.1288016150938347,
+      "change": 0.004856041844808109
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.12833788183828196,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.1271746937224331,
+      "change": 0.01834546319544946
+     },
+     "masked": {
+      "mae": 0.21993455795260766,
+      "change": 0.19944506588702401
+     },
+     "shuffled": {
+      "mae": 0.12831610398522267,
+      "change": 0.000578315825653893
+     },
+     "same_task_other": {
+      "mae": 0.12771444596971074,
+      "change": 0.00523924466203122
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.14416563883423805,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.14400773216038942,
+       "change": 0.03105119530421992
+      },
+      "masked": {
+       "mae": 0.2603818007434408,
+       "change": 0.22224249318242073
+      },
+      "shuffled": {
+       "mae": 0.1441205022856593,
+       "change": 0.0004901226166111883
+      },
+      "same_task_other": {
+       "mae": 0.14401712206502756,
+       "change": 0.0024258953344542533
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1452670767903328,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.14388038233543435,
+       "change": 0.03186616367505243
+      },
+      "masked": {
+       "mae": 0.25672194454818964,
+       "change": 0.21222587395459414
+      },
+      "shuffled": {
+       "mae": 0.14501737679044405,
+       "change": 0.0007699519010202494
+      },
+      "same_task_other": {
+       "mae": 0.14530471277733645,
+       "change": 0.0025543797892169096
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.1661840040857593,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.16653759979332486,
+       "change": 0.03618374738531808
+      },
+      "masked": {
+       "mae": 0.25761203778286773,
+       "change": 0.24194156471639872
+      },
+      "shuffled": {
+       "mae": 0.16620441782288253,
+       "change": 0.0005137676816957537
+      },
+      "same_task_other": {
+       "mae": 0.16341297600107887,
+       "change": 0.015773905421762418
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.162806101453801,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.15963428389901915,
+       "change": 0.04015889433988681
+      },
+      "masked": {
+       "mae": 0.2594420164823532,
+       "change": 0.24515443667769432
+      },
+      "shuffled": {
+       "mae": 0.16302131038780013,
+       "change": 0.0006559827767584162
+      },
+      "same_task_other": {
+       "mae": 0.16033046032922962,
+       "change": 0.017211327232265223
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.11591120095302661,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11580691129590075,
+       "change": 0.0006940164845824862
+      },
+      "masked": {
+       "mae": 0.15493721359719834,
+       "change": 0.16338009728739658
+      },
+      "shuffled": {
+       "mae": 0.11596489325165749,
+       "change": 0.0004309758878662251
+      },
+      "same_task_other": {
+       "mae": 0.11604461803411444,
+       "change": 0.000588976781727979
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1137474838954707,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11360613287736972,
+       "change": 0.0007337628412642516
+      },
+      "masked": {
+       "mae": 0.16219329430411258,
+       "change": 0.16736078479637703
+      },
+      "shuffled": {
+       "mae": 0.11371906908849876,
+       "change": 0.0004531662161753047
+      },
+      "same_task_other": {
+       "mae": 0.11377615202218294,
+       "change": 0.0005879411522376662
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.09182629788604875,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.09186248923651874,
+       "change": 0.0005889403316056511
+      },
+      "masked": {
+       "mae": 0.19474166880051294,
+       "change": 0.1645954061920444
+      },
+      "shuffled": {
+       "mae": 0.09180323275116582,
+       "change": 0.00041854663989700686
+      },
+      "same_task_other": {
+       "mae": 0.09173174427511792,
+       "change": 0.0006353898412877849
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.09153086521352331,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.09157797577790916,
+       "change": 0.0006230319255943565
+      },
+      "masked": {
+       "mae": 0.20138097647577524,
+       "change": 0.17303916811943054
+      },
+      "shuffled": {
+       "mae": 0.09150665967414777,
+       "change": 0.00043416240866160177
+      },
+      "same_task_other": {
+       "mae": 0.09144645875009398,
+       "change": 0.0006033304744050838
+      }
+     }
+    }
+   }
+  },
+  "vid_a_s43": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/probe.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+   "demo_kind": "human",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.11254357311797018,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.1131307051400654,
+      "change": 0.025098346882562815
+     },
+     "masked": {
+      "mae": 0.12649134453386068,
+      "change": 0.07876632645881423
+     },
+     "shuffled": {
+      "mae": 0.11253892385866493,
+      "change": 0.00042110690113380167
+     },
+     "same_task_other": {
+      "mae": 0.1114014616662947,
+      "change": 0.01596748045752368
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.11435692167530458,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.112308437761385,
+      "change": 0.02847613663955902
+     },
+     "masked": {
+      "mae": 0.12947015243116766,
+      "change": 0.08826143426510194
+     },
+     "shuffled": {
+      "mae": 0.1143971976901715,
+      "change": 0.0004918284977672253
+     },
+     "same_task_other": {
+      "mae": 0.11069228798927118,
+      "change": 0.018720742707046156
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.12182506329069535,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11953215813264251,
+       "change": 0.037027080349313714
+      },
+      "masked": {
+       "mae": 0.13601677678525448,
+       "change": 0.07123235054314137
+      },
+      "shuffled": {
+       "mae": 0.12182496689880888,
+       "change": 0.00038662150169936166
+      },
+      "same_task_other": {
+       "mae": 0.11945495288819075,
+       "change": 0.04870312940329313
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.12321255619948109,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.12017861536393563,
+       "change": 0.038142019184306264
+      },
+      "masked": {
+       "mae": 0.13417302009960017,
+       "change": 0.07762947756176193
+      },
+      "shuffled": {
+       "mae": 0.12324838821465771,
+       "change": 0.00037685243114538025
+      },
+      "same_task_other": {
+       "mae": 0.11935082807516058,
+       "change": 0.048263651241237916
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.1251900491770357,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.12911217287182808,
+       "change": 0.058884780815181635
+      },
+      "masked": {
+       "mae": 0.1471255261761447,
+       "change": 0.11058420160164435
+      },
+      "shuffled": {
+       "mae": 0.12522255101551613,
+       "change": 0.00047921002927372075
+      },
+      "same_task_other": {
+       "mae": 0.12301188396910827,
+       "change": 0.013808329594515575
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1350247833567361,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1292534346381823,
+       "change": 0.0710285500002404
+      },
+      "masked": {
+       "mae": 0.16041606183474263,
+       "change": 0.13523892328764
+      },
+      "shuffled": {
+       "mae": 0.1349433233651022,
+       "change": 0.0005416073084537251
+      },
+      "same_task_other": {
+       "mae": 0.12364570400677621,
+       "change": 0.024541421977725502
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.10699069189528625,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.10708046363045771,
+       "change": 0.0023579466893958547
+      },
+      "masked": {
+       "mae": 0.11342491426815589,
+       "change": 0.0642925538122654
+      },
+      "shuffled": {
+       "mae": 0.10698409906278054,
+       "change": 0.0004332882332770775
+      },
+      "same_task_other": {
+       "mae": 0.10689662653021514,
+       "change": 0.0007665682120811349
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.10353013267740607,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1035231458178411,
+       "change": 0.0024712307640584186
+      },
+      "masked": {
+       "mae": 0.11210183411215742,
+       "change": 0.0685453920935591
+      },
+      "shuffled": {
+       "mae": 0.10373679843420784,
+       "change": 0.0006240541503454248
+      },
+      "same_task_other": {
+       "mae": 0.10405994943963985,
+       "change": 0.0014292275761060107
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.09616848810886343,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.0967980259253333,
+       "change": 0.002123579676360047
+      },
+      "masked": {
+       "mae": 0.10939816090588768,
+       "change": 0.06895619987820585
+      },
+      "shuffled": {
+       "mae": 0.09612407845755418,
+       "change": 0.00038530784028504667
+      },
+      "same_task_other": {
+       "mae": 0.09624238327766459,
+       "change": 0.0005918946202048877
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.09566021446759503,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.09627855522558093,
+       "change": 0.0022627466096309945
+      },
+      "masked": {
+       "mae": 0.11118969367817044,
+       "change": 0.07163194411744674
+      },
+      "shuffled": {
+       "mae": 0.09566028074671824,
+       "change": 0.0004248001011243711
+      },
+      "same_task_other": {
+       "mae": 0.09571267043550809,
+       "change": 0.0006486700331151951
+      }
+     }
+    }
+   }
+  },
+  "vid_a_ds_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/probe.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+   "demo_kind": "human",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.11794192896923049,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.12037939809185141,
+      "change": 0.025634376404620223
+     },
+     "masked": {
+      "mae": 0.16275814680072168,
+      "change": 0.13970495054187873
+     },
+     "shuffled": {
+      "mae": 0.11793816867672527,
+      "change": 0.00043533797997952206
+     },
+     "same_task_other": {
+      "mae": 0.11802175200621907,
+      "change": 0.0016847910189123165
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.116493488526127,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.118997933207235,
+      "change": 0.02555454050161643
+     },
+     "masked": {
+      "mae": 0.17117942202215394,
+      "change": 0.14772245249090096
+     },
+     "shuffled": {
+      "mae": 0.11649260945462932,
+      "change": 0.00042964204643188475
+     },
+     "same_task_other": {
+      "mae": 0.11655242595588787,
+      "change": 0.0016401744226944477
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.13068316566447416,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13718317123129964,
+       "change": 0.05910770544627061
+      },
+      "masked": {
+       "mae": 0.17178484797477722,
+       "change": 0.13688999662796655
+      },
+      "shuffled": {
+       "mae": 0.13068015221506357,
+       "change": 0.00042774843920293887
+      },
+      "same_task_other": {
+       "mae": 0.13097832320878902,
+       "change": 0.003602263328502886
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.12991691613569856,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13711209207152328,
+       "change": 0.059788486415830754
+      },
+      "masked": {
+       "mae": 0.17654816682140032,
+       "change": 0.14252656263609728
+      },
+      "shuffled": {
+       "mae": 0.12996268024047217,
+       "change": 0.0004396418832281294
+      },
+      "same_task_other": {
+       "mae": 0.1301987093562881,
+       "change": 0.003476090637074473
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.1346111266563336,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13780274304250875,
+       "change": 0.04222262468344221
+      },
+      "masked": {
+       "mae": 0.18409045040607452,
+       "change": 0.17070146619031826
+      },
+      "shuffled": {
+       "mae": 0.13464206146697202,
+       "change": 0.00046466906254257384
+      },
+      "same_task_other": {
+       "mae": 0.13461313877875605,
+       "change": 0.00222271446546074
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.13643947460999092,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.139235298614949,
+       "change": 0.04115699526543418
+      },
+      "masked": {
+       "mae": 0.192547295242548,
+       "change": 0.18342672598858675
+      },
+      "shuffled": {
+       "mae": 0.1364113356297215,
+       "change": 0.0004617129670805298
+      },
+      "same_task_other": {
+       "mae": 0.1363774398341775,
+       "change": 0.002192463151004631
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.12055343001460035,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.12050153113280733,
+       "change": 0.0005904435856791679
+      },
+      "masked": {
+       "mae": 0.13759444716076055,
+       "change": 0.1260305835554997
+      },
+      "shuffled": {
+       "mae": 0.1205602502450347,
+       "change": 0.0004147581227395373
+      },
+      "same_task_other": {
+       "mae": 0.12057169433683157,
+       "change": 0.0004331531041922669
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.11590822118644913,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11589154461398721,
+       "change": 0.0006135851581348106
+      },
+      "masked": {
+       "mae": 0.14273319331308207,
+       "change": 0.12704085651785135
+      },
+      "shuffled": {
+       "mae": 0.11590426958476503,
+       "change": 0.00040829246669697267
+      },
+      "same_task_other": {
+       "mae": 0.11586852045729756,
+       "change": 0.00041834158764686435
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.08591999354151388,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08603014696078996,
+       "change": 0.0006167319030888999
+      },
+      "masked": {
+       "mae": 0.15756284166127443,
+       "change": 0.1251977557937304
+      },
+      "shuffled": {
+       "mae": 0.08587021077983081,
+       "change": 0.0004341762954330382
+      },
+      "same_task_other": {
+       "mae": 0.08592385170049965,
+       "change": 0.00048103317749337293
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.08370934217236936,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08375279752848049,
+       "change": 0.0006590951670659706
+      },
+      "masked": {
+       "mae": 0.17288903271158537,
+       "change": 0.13789566482106844
+      },
+      "shuffled": {
+       "mae": 0.0836921523635586,
+       "change": 0.000408920868721907
+      },
+      "same_task_other": {
+       "mae": 0.08376503417578836,
+       "change": 0.00047380231505182263
+      }
+     }
+    }
+   }
+  },
+  "vid_a_robot_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/probe.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+   "demo_kind": "robot_video",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.11884795639586325,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.12642226804746315,
+      "change": 0.02951905232960901
+     },
+     "masked": {
+      "mae": 0.1723421044492473,
+      "change": 0.14412350890537104
+     },
+     "shuffled": {
+      "mae": 0.118823995309261,
+      "change": 0.0004600736021226718
+     },
+     "same_task_other": {
+      "mae": 0.11937617392201598,
+      "change": 0.0043789107664148706
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.115565973178794,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.12432572922746961,
+      "change": 0.03170510651640749
+     },
+     "masked": {
+      "mae": 0.1791174151779463,
+      "change": 0.14978981479847184
+     },
+     "shuffled": {
+      "mae": 0.11557028207850331,
+      "change": 0.0005406143691288889
+     },
+     "same_task_other": {
+      "mae": 0.11579090005640562,
+      "change": 0.005037059956218096
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.12801392562687397,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13519095055138072,
+       "change": 0.042109045782126486
+      },
+      "masked": {
+       "mae": 0.1723837008078893,
+       "change": 0.14083468820899725
+      },
+      "shuffled": {
+       "mae": 0.12800208510210118,
+       "change": 0.0004603076922649052
+      },
+      "same_task_other": {
+       "mae": 0.12803709413856268,
+       "change": 0.009431193039442102
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.12419597059488297,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13143705328305563,
+       "change": 0.04559798197199901
+      },
+      "masked": {
+       "mae": 0.18395065112660328,
+       "change": 0.14860836074997982
+      },
+      "shuffled": {
+       "mae": 0.12403762697552641,
+       "change": 0.0006104312694030037
+      },
+      "same_task_other": {
+       "mae": 0.12279741854096453,
+       "change": 0.011135051725432277
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.14650402668242654,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.14960729408388337,
+       "change": 0.03355496566897879
+      },
+      "masked": {
+       "mae": 0.2166472158084313,
+       "change": 0.17684118915349245
+      },
+      "shuffled": {
+       "mae": 0.14646235775823394,
+       "change": 0.0005427604179809956
+      },
+      "same_task_other": {
+       "mae": 0.14873199118301272,
+       "change": 0.006525281249196269
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1379306249630948,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.14543745263169208,
+       "change": 0.03682117831582824
+      },
+      "masked": {
+       "mae": 0.21816845486561456,
+       "change": 0.17682392057031393
+      },
+      "shuffled": {
+       "mae": 0.13813543428356448,
+       "change": 0.0007649241924809758
+      },
+      "same_task_other": {
+       "mae": 0.1403044283700486,
+       "change": 0.007525681406453562
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.11726267620300253,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1230541611245523,
+       "change": 0.020800668474597234
+      },
+      "masked": {
+       "mae": 0.14918225227544704,
+       "change": 0.13686728663742542
+      },
+      "shuffled": {
+       "mae": 0.11723421180310349,
+       "change": 0.0004409274794549371
+      },
+      "same_task_other": {
+       "mae": 0.1172639752427737,
+       "change": 0.000827885310476025
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.11798755646062394,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.12444692081771791,
+       "change": 0.02156863996060565
+      },
+      "masked": {
+       "mae": 0.1558930209527413,
+       "change": 0.14476143134136996
+      },
+      "shuffled": {
+       "mae": 0.11799426338014503,
+       "change": 0.0003892762773223997
+      },
+      "same_task_other": {
+       "mae": 0.11800156650133431,
+       "change": 0.000816780540238445
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.08361119707114995,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.09783666643003623,
+       "change": 0.021611529392733548
+      },
+      "masked": {
+       "mae": 0.1511552489052216,
+       "change": 0.121950871621569
+      },
+      "shuffled": {
+       "mae": 0.08359732657360534,
+       "change": 0.00039629881878984935
+      },
+      "same_task_other": {
+       "mae": 0.0834716351237148,
+       "change": 0.0007312834665450888
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.08214974069657426,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.09598149017741282,
+       "change": 0.022832625817197066
+      },
+      "masked": {
+       "mae": 0.158457533766826,
+       "change": 0.1289655465322236
+      },
+      "shuffled": {
+       "mae": 0.08211380367477734,
+       "change": 0.0003978257373091765
+      },
+      "same_task_other": {
+       "mae": 0.08206018681327502,
+       "change": 0.0006707261527481023
+      }
+     }
+    }
+   }
+  },
+  "vid_b_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/probe.json",
+   "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+   "demo_kind": "human",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.11163919448154046,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.11153194124926813,
+      "change": 0.001546595125849611
+     },
+     "masked": {
+      "mae": 0.1203642487137889,
+      "change": 0.058663117679922536
+     },
+     "shuffled": {
+      "mae": 0.11162324682421361,
+      "change": 0.0006607840359720286
+     },
+     "same_task_other": {
+      "mae": 0.11162883734990221,
+      "change": 0.0014533692883560434
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.1123687198269181,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.11215615556769384,
+      "change": 0.001497998193372041
+     },
+     "masked": {
+      "mae": 0.12044392875395714,
+      "change": 0.05686895855857681
+     },
+     "shuffled": {
+      "mae": 0.11237938814641286,
+      "change": 0.0006617924520166222
+     },
+     "same_task_other": {
+      "mae": 0.11231216182932256,
+      "change": 0.0015326204875236726
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.11120800565307339,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11088546536241968,
+       "change": 0.0019215250431443565
+      },
+      "masked": {
+       "mae": 0.12843359199663004,
+       "change": 0.061407969798892736
+      },
+      "shuffled": {
+       "mae": 0.11120479786768556,
+       "change": 0.0007399979986075778
+      },
+      "same_task_other": {
+       "mae": 0.1112177340934674,
+       "change": 0.0008655825622554403
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.11250521630669634,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11194242878506581,
+       "change": 0.0017972144996747375
+      },
+      "masked": {
+       "mae": 0.12998324694732824,
+       "change": 0.06167521940854689
+      },
+      "shuffled": {
+       "mae": 0.11245656836157043,
+       "change": 0.000758688311179867
+      },
+      "same_task_other": {
+       "mae": 0.11237781929473083,
+       "change": 0.0008947501834578967
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.1363836780656129,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1364051076428344,
+       "change": 0.002751756527383501
+      },
+      "masked": {
+       "mae": 0.1546397963538766,
+       "change": 0.0803831481995682
+      },
+      "shuffled": {
+       "mae": 0.13629280884439746,
+       "change": 0.0008119470524737457
+      },
+      "same_task_other": {
+       "mae": 0.13613363595989844,
+       "change": 0.00365352235288204
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.13711079590333006,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13710786037457487,
+       "change": 0.002654612083764126
+      },
+      "masked": {
+       "mae": 0.1529006683267653,
+       "change": 0.07611521752551198
+      },
+      "shuffled": {
+       "mae": 0.1371137162980934,
+       "change": 0.0007387427237214675
+      },
+      "same_task_other": {
+       "mae": 0.13687933787393072,
+       "change": 0.0038104407964662337
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.10940493534629543,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.10938417616610725,
+       "change": 0.000745018382682853
+      },
+      "masked": {
+       "mae": 0.1042723113981386,
+       "change": 0.0437811769079417
+      },
+      "shuffled": {
+       "mae": 0.10942779403800766,
+       "change": 0.000538050107328066
+      },
+      "same_task_other": {
+       "mae": 0.10950587534656127,
+       "change": 0.0006447286808300609
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1112194110173732,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11108294889951746,
+       "change": 0.0007574842832885528
+      },
+      "masked": {
+       "mae": 0.10560208139941096,
+       "change": 0.041263614393149815
+      },
+      "shuffled": {
+       "mae": 0.11125289214154084,
+       "change": 0.0005657354334592432
+      },
+      "same_task_other": {
+       "mae": 0.1112398049638917,
+       "change": 0.000722246495570289
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.08956015886118014,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08945301582571119,
+       "change": 0.000768080550187733
+      },
+      "masked": {
+       "mae": 0.09411129510651033,
+       "change": 0.0490801758132875
+      },
+      "shuffled": {
+       "mae": 0.08956758654676378,
+       "change": 0.0005531409854787247
+      },
+      "same_task_other": {
+       "mae": 0.08965810399968177,
+       "change": 0.0006496435574566325
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.0886394560802728,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08849138421161722,
+       "change": 0.0007826819067607479
+      },
+      "masked": {
+       "mae": 0.0932897183423241,
+       "change": 0.04842178290709853
+      },
+      "shuffled": {
+       "mae": 0.08869437578444679,
+       "change": 0.0005840033397059111
+      },
+      "same_task_other": {
+       "mae": 0.08875168518473704,
+       "change": 0.000703044474600271
+      }
+     }
+    }
+   }
+  },
+  "vid_b_s43": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/probe.json",
+   "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+   "demo_kind": "human",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.1038908480744188,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.10391766806909193,
+      "change": 0.0010202319657158418
+     },
+     "masked": {
+      "mae": 0.10512720362748951,
+      "change": 0.01781277567594467
+     },
+     "shuffled": {
+      "mae": 0.10381837528742228,
+      "change": 0.0010115471183477591
+     },
+     "same_task_other": {
+      "mae": 0.10391643806360662,
+      "change": 0.0010664530758125088
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.10359142066833253,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.10359138768399134,
+      "change": 0.001022266492024452
+     },
+     "masked": {
+      "mae": 0.10356693350089094,
+      "change": 0.016176769335288554
+     },
+     "shuffled": {
+      "mae": 0.10366676767201473,
+      "change": 0.001029016461567759
+     },
+     "same_task_other": {
+      "mae": 0.10361151839606464,
+      "change": 0.0009701987807299399
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.10759998795886834,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1077781164397796,
+       "change": 0.0010311216343931544
+      },
+      "masked": {
+       "mae": 0.11311473899210493,
+       "change": 0.02610089082736522
+      },
+      "shuffled": {
+       "mae": 0.10766719204063217,
+       "change": 0.0011343998618637368
+      },
+      "same_task_other": {
+       "mae": 0.10777358788376053,
+       "change": 0.0012280929828799951
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1093524678920706,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.10922680019090573,
+       "change": 0.0011954958257168375
+      },
+      "masked": {
+       "mae": 0.11443634051829576,
+       "change": 0.025000046705827117
+      },
+      "shuffled": {
+       "mae": 0.1094168541021645,
+       "change": 0.0012149824518322323
+      },
+      "same_task_other": {
+       "mae": 0.10950826806947589,
+       "change": 0.0011345833700033836
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.11970508828138311,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11978603154420853,
+       "change": 0.001236157630046364
+      },
+      "masked": {
+       "mae": 0.12233629698554675,
+       "change": 0.01971456503573184
+      },
+      "shuffled": {
+       "mae": 0.11960568294549982,
+       "change": 0.0011838986962781444
+      },
+      "same_task_other": {
+       "mae": 0.11974855807299416,
+       "change": 0.0012387226306600496
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.12002454573909442,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1201403687397639,
+       "change": 0.0012628616386791691
+      },
+      "masked": {
+       "mae": 0.12012436582396428,
+       "change": 0.016893233638256788
+      },
+      "shuffled": {
+       "mae": 0.12013734815021355,
+       "change": 0.0012098556229223807
+      },
+      "same_task_other": {
+       "mae": 0.12006360587353508,
+       "change": 0.001122216074387931
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.10494525140772264,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.10492193147850533,
+       "change": 0.0009125284389786733
+      },
+      "masked": {
+       "mae": 0.10492342865715425,
+       "change": 0.012236271558019022
+      },
+      "shuffled": {
+       "mae": 0.10481940341802935,
+       "change": 0.0009258767458959483
+      },
+      "same_task_other": {
+       "mae": 0.10494478753147025,
+       "change": 0.0008955498027110783
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.10573539417237043,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1058717545432349,
+       "change": 0.0008504208138523003
+      },
+      "masked": {
+       "mae": 0.10507702291943133,
+       "change": 0.010265816750082498
+      },
+      "shuffled": {
+       "mae": 0.10580899900135894,
+       "change": 0.0008888841427202957
+      },
+      "same_task_other": {
+       "mae": 0.10563481855206192,
+       "change": 0.0007921145006548613
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.08331306464970112,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08318459281387429,
+       "change": 0.0009011201594451753
+      },
+      "masked": {
+       "mae": 0.08013434987515211,
+       "change": 0.01319937528266261
+      },
+      "shuffled": {
+       "mae": 0.08318122274552782,
+       "change": 0.000802013169353207
+      },
+      "same_task_other": {
+       "mae": 0.08319881876620154,
+       "change": 0.0009034468869989117
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.07925327486979465,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.07912662726206084,
+       "change": 0.0007802876898495015
+      },
+      "masked": {
+       "mae": 0.07463000474187236,
+       "change": 0.012547980246987814
+      },
+      "shuffled": {
+       "mae": 0.07930386943432192,
+       "change": 0.000802343628796128
+      },
+      "same_task_other": {
+       "mae": 0.07923938108918567,
+       "change": 0.0008318811778735835
+      }
+     }
+    }
+   }
+  },
+  "vid_b_ds_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/probe.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+   "demo_kind": "human",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.11387736848943557,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.11342709604650736,
+      "change": 0.021416025466957457
+     },
+     "masked": {
+      "mae": 0.14158787904307246,
+      "change": 0.09725663483065242
+     },
+     "shuffled": {
+      "mae": 0.1139487501156206,
+      "change": 0.0007064163055474637
+     },
+     "same_task_other": {
+      "mae": 0.11135135317454115,
+      "change": 0.01315157495476645
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.11503243494856481,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.11439754493767396,
+      "change": 0.02412960124881162
+     },
+     "masked": {
+      "mae": 0.14138090257377675,
+      "change": 0.0968567846963803
+     },
+     "shuffled": {
+      "mae": 0.11499094295625885,
+      "change": 0.0007306977707533709
+     },
+     "same_task_other": {
+      "mae": 0.11199391794313367,
+      "change": 0.01321648279827059
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.11470495521401365,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.113102442274491,
+       "change": 0.03651327267289162
+      },
+      "masked": {
+       "mae": 0.16076048836112022,
+       "change": 0.10059878633668025
+      },
+      "shuffled": {
+       "mae": 0.11477126507088542,
+       "change": 0.0006906167436682153
+      },
+      "same_task_other": {
+       "mae": 0.10425621876493096,
+       "change": 0.025625341727087896
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.1187397347142299,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11230827573065956,
+       "change": 0.03978314273990691
+      },
+      "masked": {
+       "mae": 0.16173529283454022,
+       "change": 0.10226083810751636
+      },
+      "shuffled": {
+       "mae": 0.11880696828787525,
+       "change": 0.0006264315379667096
+      },
+      "same_task_other": {
+       "mae": 0.10741958161816001,
+       "change": 0.026073431130498648
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.13699301409845552,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13692162247995535,
+       "change": 0.046869017416611314
+      },
+      "masked": {
+       "mae": 0.17149631042654315,
+       "change": 0.11780054184297721
+      },
+      "shuffled": {
+       "mae": 0.13698443630710244,
+       "change": 0.0007709680370074542
+      },
+      "same_task_other": {
+       "mae": 0.13685694305847088,
+       "change": 0.025127506135807682
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.13722064703082046,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.141566866543144,
+       "change": 0.05426978296600282
+      },
+      "masked": {
+       "mae": 0.1713938512839377,
+       "change": 0.11586327229936917
+      },
+      "shuffled": {
+       "mae": 0.13717435766011477,
+       "change": 0.0009014066187470841
+      },
+      "same_task_other": {
+       "mae": 0.13631377493341765,
+       "change": 0.025476582600579906
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.11695618034961323,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11691841708185773,
+       "change": 0.0010544391128253967
+      },
+      "masked": {
+       "mae": 0.11924698793639739,
+       "change": 0.08796795884457727
+      },
+      "shuffled": {
+       "mae": 0.1169885815276454,
+       "change": 0.0005687404288134227
+      },
+      "same_task_other": {
+       "mae": 0.11700955925819774,
+       "change": 0.0006206623499262302
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.11693979737659295,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11692714916231732,
+       "change": 0.001091450874810107
+      },
+      "masked": {
+       "mae": 0.11853822786360979,
+       "change": 0.08732525104035933
+      },
+      "shuffled": {
+       "mae": 0.11689117116232713,
+       "change": 0.0005672849705054736
+      },
+      "same_task_other": {
+       "mae": 0.11699801729992032,
+       "change": 0.0005532837106632845
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.08685532429565986,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08676590234972537,
+       "change": 0.00122737266550151
+      },
+      "masked": {
+       "mae": 0.11484772944822907,
+       "change": 0.08265925229837497
+      },
+      "shuffled": {
+       "mae": 0.08705071755684912,
+       "change": 0.0007953400127007626
+      },
+      "same_task_other": {
+       "mae": 0.08728269161656499,
+       "change": 0.001232789606243993
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.08722956067261596,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08678788831457496,
+       "change": 0.001374028414526644
+      },
+      "masked": {
+       "mae": 0.11385623831301928,
+       "change": 0.08197777733827631
+      },
+      "shuffled": {
+       "mae": 0.08709127471471827,
+       "change": 0.0008276679557942165
+      },
+      "same_task_other": {
+       "mae": 0.08724429792103668,
+       "change": 0.0007626337513405209
+      }
+     }
+    }
+   }
+  },
+  "vid_b_robot_s42": {
+   "source": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/probe.json",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+   "demo_kind": "robot_video",
+   "mean_over_tasks": {
+    "with": {
+     "true": {
+      "mae": 0.11971058483080317,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.1198229729294932,
+      "change": 0.0037774440625071293
+     },
+     "masked": {
+      "mae": 0.13592136988881975,
+      "change": 0.08824131810494389
+     },
+     "shuffled": {
+      "mae": 0.11978990595283298,
+      "change": 0.0007537321307609091
+     },
+     "same_task_other": {
+      "mae": 0.11980795405300645,
+      "change": 0.001716672485296537
+     }
+    },
+    "without": {
+     "true": {
+      "mae": 0.11848327872576192,
+      "change": 0.0
+     },
+     "other_task": {
+      "mae": 0.11846274360626315,
+      "change": 0.004088660836714553
+     },
+     "masked": {
+      "mae": 0.13768365614426634,
+      "change": 0.09111814792656028
+     },
+     "shuffled": {
+      "mae": 0.1184407699717364,
+      "change": 0.0006708692831125518
+     },
+     "same_task_other": {
+      "mae": 0.11845085593328501,
+      "change": 0.001852976655451736
+     }
+    }
+   },
+   "per_task": {
+    "S1": {
+     "with": {
+      "true": {
+       "mae": 0.13251246574024358,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.13268527202308178,
+       "change": 0.003527650963709069
+      },
+      "masked": {
+       "mae": 0.15476745987931886,
+       "change": 0.08225409872829914
+      },
+      "shuffled": {
+       "mae": 0.13266040508945784,
+       "change": 0.0008335192542290315
+      },
+      "same_task_other": {
+       "mae": 0.13298107900967202,
+       "change": 0.002592266862241862
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.12752152793109417,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.12811634875833988,
+       "change": 0.003804865938339693
+      },
+      "masked": {
+       "mae": 0.154160862788558,
+       "change": 0.08026574831455946
+      },
+      "shuffled": {
+       "mae": 0.1273639559124907,
+       "change": 0.0007353114936753021
+      },
+      "same_task_other": {
+       "mae": 0.12785486162950596,
+       "change": 0.002670656229990224
+      }
+     }
+    },
+    "S2": {
+     "with": {
+      "true": {
+       "mae": 0.15131610135237375,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.1505728877770404,
+       "change": 0.005348199837802288
+      },
+      "masked": {
+       "mae": 0.15455123595893383,
+       "change": 0.10856019441659252
+      },
+      "shuffled": {
+       "mae": 0.1513402578420937,
+       "change": 0.0009856898553456024
+      },
+      "same_task_other": {
+       "mae": 0.15134191295752922,
+       "change": 0.0023826697603605376
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.15153385295222202,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.14938899936775366,
+       "change": 0.0066675752847610665
+      },
+      "masked": {
+       "mae": 0.16003794812907776,
+       "change": 0.12159984263901909
+      },
+      "shuffled": {
+       "mae": 0.15152741859977445,
+       "change": 0.000835177316427386
+      },
+      "same_task_other": {
+       "mae": 0.15092878974974155,
+       "change": 0.003157030208967626
+      }
+     }
+    },
+    "O1": {
+     "with": {
+      "true": {
+       "mae": 0.1110778075332443,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11177721184988816,
+       "change": 0.002235180322410694
+      },
+      "masked": {
+       "mae": 0.10475483847161134,
+       "change": 0.06895418170218666
+      },
+      "shuffled": {
+       "mae": 0.11109711315172414,
+       "change": 0.0005081772627211952
+      },
+      "same_task_other": {
+       "mae": 0.11123963181550305,
+       "change": 0.0007042013130558189
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.11101783431756,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.11147399890857439,
+       "change": 0.002200313378125429
+      },
+      "masked": {
+       "mae": 0.10529822623357177,
+       "change": 0.06852915626950562
+      },
+      "shuffled": {
+       "mae": 0.11104274696360032,
+       "change": 0.0004791402758807332
+      },
+      "same_task_other": {
+       "mae": 0.11104398057796061,
+       "change": 0.0006599074634626353
+      }
+     }
+    },
+    "O2": {
+     "with": {
+      "true": {
+       "mae": 0.08393596469735105,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08425652006796251,
+       "change": 0.003998745126106466
+      },
+      "masked": {
+       "mae": 0.12961194524541497,
+       "change": 0.09319679757269721
+      },
+      "shuffled": {
+       "mae": 0.08406184772805621,
+       "change": 0.0006875421507478071
+      },
+      "same_task_other": {
+       "mae": 0.08366919242932151,
+       "change": 0.0011875520055279292
+      }
+     },
+     "without": {
+      "true": {
+       "mae": 0.08385989970217149,
+       "change": 0.0
+      },
+      "other_task": {
+       "mae": 0.08487162739038467,
+       "change": 0.0036818887456320226
+      },
+      "masked": {
+       "mae": 0.13123758742585778,
+       "change": 0.094077844483157
+      },
+      "shuffled": {
+       "mae": 0.08382895841108014,
+       "change": 0.0006338480464667858
+      },
+      "same_task_other": {
+       "mae": 0.08397579177593191,
+       "change": 0.000924312719386459
+      }
+     }
+    }
+   }
+  }
+ },
+ "icl_gap_training": {
+  "source": "/high_perf_store3/users/fuhu/zero-wam/outputs/icl_exploration_20261126/numbers.json",
+  "fields": "[gap, tasks where kNN is better, n tasks, sign-test p]",
+  "values": {
+   "gap_training/v2/random/1000": [
+    0.0103,
+    39,
+    49,
+    3.845911694355664e-05
+   ],
+   "gap_training/v2/random/2000": [
+    0.006,
+    35,
+    49,
+    0.003801654409748778
+   ],
+   "gap_training/v2/random/5000": [
+    0.004,
+    35,
+    49,
+    0.003801654409748778
+   ],
+   "gap_training/v2/random/10000": [
+    0.0024,
+    27,
+    49,
+    0.5681724128491652
+   ],
+   "gap_training/v3，带指令/random/5000": [
+    0.0033,
+    35,
+    49,
+    0.003801654409748778
+   ],
+   "gap_training/v3，带指令/random/10000": [
+    0.0023,
+    34,
+    49,
+    0.009399241523873059
+   ],
+   "gap_training/v3，只给示范/random/5000": [
+    0.005,
+    34,
+    49,
+    0.009399241523873059
+   ],
+   "gap_training/v3，只给示范/random/10000": [
+    0.0029,
+    32,
+    49,
+    0.04438416098714981
+   ],
+   "gap_training/v2/other_task/1000": [
+    0.0081,
+    38,
+    49,
+    0.00014197068519905542
+   ],
+   "gap_training/v2/other_task/2000": [
+    0.0036,
+    35,
+    49,
+    0.003801654409748778
+   ],
+   "gap_training/v2/other_task/5000": [
+    0.0028,
+    33,
+    49,
+    0.021294114141387155
+   ],
+   "gap_training/v2/other_task/10000": [
+    0.0008,
+    27,
+    49,
+    0.5681724128491652
+   ],
+   "gap_training/v3，带指令/other_task/5000": [
+    0.0047,
+    36,
+    49,
+    0.001402688503695515
+   ],
+   "gap_training/v3，带指令/other_task/10000": [
+    0.0036,
+    33,
+    49,
+    0.021294114141387155
+   ],
+   "gap_training/v3，只给示范/other_task/5000": [
+    0.0077,
+    38,
+    49,
+    0.00014197068519905542
+   ],
+   "gap_training/v3，只给示范/other_task/10000": [
+    0.005,
+    39,
+    49,
+    3.845911694355664e-05
+   ]
+  }
+ }
+}

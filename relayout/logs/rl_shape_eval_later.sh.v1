@@ -1,0 +1,16 @@
+#!/bin/bash
+# GPUs 0-3 after rl_mate (2026-12-03 01:00 decision, PROGRESS.md): rl_shape's final evaluation (formerly
+# scripts/chain_after_rl_shape.sh: layout cells with and without instruction, R9, R8), then logs/after_shape_next.sh (the
+# R9 / R8 cells of the earlier models, B1, re-test, then the rl_dec seed-43 training).
+RL=/high_perf_store3/users/fuhu/zero-wam/relayout
+ts() { date -u '+%F %T'; }
+cells22() { M=$1; C=""; for P in none shift10 shift5; do for T in libero_spatial:3 libero_spatial:8 libero_object:7 libero_object:5; do C="$C $M:$P:$T"; done; [ $P = shift10 ] && C="$C $M:swap:libero_object:7 $M:swap:libero_object:5"; done; for T in libero_object:9 libero_object:4; do for P in none shift5 shift10 swap; do C="$C $M:$P:$T"; done; done; echo $C; }
+echo "$(ts) $(hostname) rl_shape evaluation"
+CELLS="$(cells22 rl_shape_np) $(cells22 rl_shape)" GPUS="0 1 2 3" PER_GPU=4 bash $RL/scripts/run_cells.sh
+CELLS="$(bash $RL/scripts/novel_cells.sh rl_shape_np rl_shape)" GPUS="0 1 2 3" PER_GPU=4 N=50 OUT=$RL/outputs/eval_novel \
+  LD=$RL/logs/eval_novel bash $RL/scripts/run_cells.sh
+CELLS="$(bash $RL/scripts/l90_cells.sh rl_shape_np)" GPUS="0 1 2 3" PER_GPU=4 N=20 OUT=$RL/outputs/eval_l90 \
+  LD=$RL/logs/eval_l90 bash $RL/scripts/run_cells.sh
+bash $RL/scripts/reports_r8r9.sh "rl_shape evaluated: layout cells with and without instruction, R9, R8 (auto: logs/rl_shape_eval_later.sh, $(hostname))"
+echo "$(ts) rl_shape evaluated"
+bash $RL/logs/after_shape_next.sh

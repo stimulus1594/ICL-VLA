@@ -1,0 +1,182 @@
+{
+ "suite": "libero_goal",
+ "task_id": 1,
+ "task_name": "put_the_bowl_on_the_stove",
+ "task_language": "put the bowl on the stove",
+ "prompt": "put the bowl on the plate",
+ "num_trials": 2,
+ "init_states": [
+  35,
+  36
+ ],
+ "attempts": 1,
+ "num_success": 2,
+ "num_success_by_attempt": [
+  2
+ ],
+ "num_success_within_k": 2,
+ "branch_success_by_attempt": null,
+ "seconds": 29.6,
+ "policy": "contextflow",
+ "config": "b0",
+ "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999",
+ "env_seed": 7,
+ "replan_steps": 5,
+ "max_steps": 300,
+ "num_steps_wait": 10,
+ "seed_formula": "attempt 1: the evaluation's own policy random stream (not re-seeded); attempt k >= 2: jax.random.key(10_000_000 * SUITE_CODE[suite] + 100_000 * task_id + 100 * init_state + k), SUITE_CODE libero_spatial 1, libero_object 2, libero_goal 3, libero_10 4, libero_90 5",
+ "render": "colorspace_linear",
+ "texture_colorspace": {
+  "auto": 2,
+  "linear": 16
+ },
+ "multi_attempt": {
+  "attempts": 1,
+  "save_states": true,
+  "branches": false,
+  "history": "previous",
+  "stop_hook": null,
+  "l1_group": "bowl",
+  "l1_instruction": "plate",
+  "l1_judge": "hidden",
+  "l1_hidden": "fixed:plate",
+  "theta": null,
+  "compensate": false,
+  "save_context": true
+ },
+ "latent_l1": {
+  "group": "bowl",
+  "role": "train_test",
+  "suite": "libero_goal",
+  "scene_task_id": 1,
+  "scene_task_name": "put_the_bowl_on_the_stove",
+  "instruction": "plate",
+  "prompt": "put the bowl on the plate",
+  "judge": "hidden",
+  "hidden_rule": "fixed:plate",
+  "candidates": [
+   {
+    "key": "stove",
+    "language": "put the bowl on the stove",
+    "task_id": 1,
+    "task_name": "put_the_bowl_on_the_stove",
+    "goal": [
+     [
+      "on",
+      "akita_black_bowl_1",
+      "flat_stove_1_cook_region"
+     ]
+    ]
+   },
+   {
+    "key": "cabinet",
+    "language": "put the bowl on top of the cabinet",
+    "task_id": 4,
+    "task_name": "put_the_bowl_on_top_of_the_cabinet",
+    "goal": [
+     [
+      "on",
+      "akita_black_bowl_1",
+      "wooden_cabinet_1_top_side"
+     ]
+    ]
+   },
+   {
+    "key": "plate",
+    "language": "put the bowl on the plate",
+    "task_id": 8,
+    "task_name": "put_the_bowl_on_the_plate",
+    "goal": [
+     [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ]
+    ]
+   }
+  ]
+ },
+ "latent_l2": null,
+ "libero_latent_version": "e51_train_m1",
+ "model_code": "/high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/code_cf",
+ "model_code_version": "e51_train_m1",
+ "time_utc": "2026-12-05 08:07:31",
+ "argv": [
+  "multi_attempt",
+  "--l1_group",
+  "bowl",
+  "--l1_instruction",
+  "plate",
+  "--l1_judge",
+  "hidden",
+  "--l1_hidden",
+  "fixed:plate",
+  "--attempts",
+  "1",
+  "--save_states",
+  "1",
+  "--save_context",
+  "1",
+  "--policy",
+  "contextflow",
+  "--config",
+  "b0",
+  "--checkpoint",
+  "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999",
+  "--suite",
+  "libero_goal",
+  "--task_ids",
+  "1",
+  "--exclude",
+  "",
+  "--num_trials",
+  "2",
+  "--init_offset",
+  "35",
+  "--seed",
+  "7",
+  "--replan_steps",
+  "5",
+  "--out_dir",
+  "/high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/outputs/smoke_e51t/e51t_or/l1h_bowl_plate/libero_goal"
+ ],
+ "host": "t-20261129233922-d9r42-worker-0",
+ "gpu": {
+  "CUDA_VISIBLE_DEVICES": "7",
+  "MUJOCO_EGL_DEVICE_ID": "7",
+  "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.18"
+ },
+ "args": {
+  "policy": "contextflow",
+  "config": "b0",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999",
+  "suite": "libero_goal",
+  "task_ids": "1",
+  "exclude": "",
+  "num_trials": 2,
+  "init_offset": 35,
+  "replan_steps": 5,
+  "seed": 7,
+  "buffer": "task",
+  "buffer_task_ids": null,
+  "buffer_eps": 20,
+  "retrieval": "knn",
+  "interp": "default",
+  "num_retrieved": null,
+  "demo": "task",
+  "demo_images": "task",
+  "demo_state": "task",
+  "demo_actions": "task",
+  "no_prompt": 0,
+  "norm": "config",
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/outputs/smoke_e51t/e51t_or/l1h_bowl_plate/libero_goal",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0
+ },
+ "trials": [
+{"init_state":35,"attempts":[{"attempt":1,"branch":null,"policy_seed":null,"history_len":0,"success":true,"steps":76,"num_inferences":16,"seconds":15.5,"ended_by":"success","np_rng_before_reset":"f54c969d0f62620f","scene":"5c057b02decd18f7","first_close":{"step":36,"eef":[-0.12094,0.02712,0.91573]},"eef_path":[[-0.22339,-0.00249,1.15132],[-0.22324,-0.00241,1.15084],[-0.22188,-0.00219,1.15021],[-0.21885,-0.00175,1.14952],[-0.21433,-0.00101,1.14859],[-0.20835,8e-05,1.14737],[-0.20046,0.00089,1.14611],[-0.1913,0.00145,1.14497],[-0.18141,0.00237,1.14385],[-0.17104,0.00372,1.14256],[-0.16043,0.00554,1.14099],[-0.1498,0.00814,1.13829],[-0.13924,0.01141,1.13454],[-0.12885,0.01487,1.13018],[-0.11878,0.0182,1.12525],[-0.10935,0.02107,1.11964],[-0.10111,0.02285,1.11354],[-0.09409,0.02398,1.10707],[-0.08834,0.02515,1.09994],[-0.084,0.0264,1.09198],[-0.08102,0.02759,1.08309],[-0.07922,0.02819,1.07348],[-0.07844,0.02828,1.06326],[-0.07862,0.0282,1.05251],[-0.07974,0.02795,1.04127],[-0.08166,0.0276,1.02961],[-0.08394,0.02745,1.01821],[-0.08676,0.02759,1.00712],[-0.0902,0.02786,0.99608],[-0.09411,0.02807,0.98508],[-0.09845,0.02811,0.97416],[-0.10277,0.02791,0.96333],[-0.10694,0.02771,0.95274],[-0.11105,0.02754,0.94259],[-0.11495,0.02728,0.93291],[-0.11855,0.02692,0.92366],[-0.12094,0.02712,0.91573],[-0.12131,0.02761,0.91136],[-0.1211,0.02772,0.91036],[-0.12065,0.02807,0.91111],[-0.1199,0.02817,0.91202],[-0.11926,0.02813,0.91329],[-0.11879,0.02806,0.9148],[-0.11855,0.02754,0.91641],[-0.11839,0.02733,0.9182],[-0.11819,0.02724,0.92031],[-0.11798,0.0272,0.9232],[-0.11756,0.02744,0.92726],[-0.1171,0.02775,0.93262],[-0.11647,0.02807,0.93946],[-0.11537,0.02841,0.94766],[-0.11331,0.02883,0.95705],[-0.11017,0.02974,0.96719],[-0.10591,0.03111,0.9777],[-0.10046,0.03269,0.98842],[-0.09369,0.03412,0.99908],[-0.08508,0.03498,1.00888],[-0.07508,0.03539,1.01769],[-0.06428,0.03564,1.02602],[-0.05288,0.03574,1.0337],[-0.04125,0.03578,1.04035],[-0.02934,0.03523,1.04576],[-0.01736,0.03447,1.0494],[-0.00541,0.03365,1.05053],[0.00626,0.03242,1.04875],[0.01714,0.03089,1.0442],[0.02716,0.02976,1.03802],[0.03566,0.02902,1.03058],[0.04229,0.02839,1.02193],[0.04736,0.02785,1.01254],[0.05113,0.02725,1.0026],[0.05391,0.02663,0.99295],[0.05564,0.02599,0.98378],[0.05624,0.02551,0.97474],[0.05584,0.02523,0.96584],[0.05464,0.02519,0.9572],[0.05295,0.02559,0.94929],[0.05084,0.026,0.94236]],"l1":{"hidden":"plate","goal_first_step":{"stove":null,"cabinet":null,"plate":76},"goal_at_start":{"stove":false,"cabinet":false,"plate":false},"selected":"plate","selected_tie":null,"env_done_first_step":null,"satisfied_at_end":{"stove":false,"cabinet":false,"plate":true},"outcome":"success"},"num_saved_states":78}],"states_file":"task_01_states/init_35.npz"},
+{"init_state":36,"attempts":[{"attempt":1,"branch":null,"policy_seed":null,"history_len":0,"success":true,"steps":75,"num_inferences":16,"seconds":11.4,"ended_by":"success","np_rng_before_reset":"7694c207bc6a5604","scene":"1bb2e56d022b2c9a","first_close":{"step":34,"eef":[-0.10717,0.02544,0.94411]},"eef_path":[[-0.21346,-0.00481,1.16337],[-0.21357,-0.0047,1.16298],[-0.21281,-0.00419,1.16229],[-0.21036,-0.00289,1.16127],[-0.20591,-0.00061,1.15974],[-0.19964,0.00254,1.15771],[-0.19154,0.00531,1.15522],[-0.18207,0.00749,1.15224],[-0.17169,0.00979,1.14898],[-0.16075,0.01229,1.14554],[-0.14939,0.01487,1.14192],[-0.13776,0.01674,1.13874],[-0.12599,0.01789,1.13613],[-0.11417,0.01874,1.13348],[-0.10247,0.01929,1.13029],[-0.0912,0.01957,1.12601],[-0.08143,0.0199,1.11938],[-0.0731,0.02041,1.1109],[-0.06619,0.02104,1.10164],[-0.06079,0.02164,1.09187],[-0.05711,0.02221,1.08166],[-0.05499,0.02251,1.07113],[-0.05413,0.02252,1.06045],[-0.05453,0.0225,1.04975],[-0.05614,0.02236,1.03913],[-0.05887,0.022,1.02861],[-0.06256,0.02224,1.01823],[-0.06706,0.02306,1.00808],[-0.07225,0.02387,0.99827],[-0.07788,0.02459,0.98887],[-0.08373,0.02524,0.97993],[-0.08954,0.02566,0.97072],[-0.09542,0.02576,0.96126],[-0.10134,0.02566,0.95234],[-0.10717,0.02544,0.94411],[-0.11283,0.02509,0.93654],[-0.11819,0.02499,0.92963],[-0.12293,0.025,0.92372],[-0.12706,0.0249,0.91894],[-0.13003,0.02521,0.91586],[-0.13123,0.02514,0.91499],[-0.13142,0.02471,0.91569],[-0.13141,0.02419,0.91727],[-0.13137,0.0237,0.91947],[-0.13127,0.02325,0.92289],[-0.13069,0.02302,0.92818],[-0.12977,0.02293,0.93472],[-0.12845,0.0229,0.94253],[-0.1263,0.02295,0.95179],[-0.1229,0.02301,0.96208],[-0.11808,0.02298,0.97278],[-0.11183,0.02286,0.98354],[-0.10446,0.02209,0.99416],[-0.09621,0.02045,1.00439],[-0.08728,0.01816,1.01414],[-0.0779,0.01548,1.02338],[-0.06808,0.01246,1.03202],[-0.0581,0.00927,1.03979],[-0.04807,0.00607,1.04659],[-0.03798,0.00285,1.05229],[-0.02788,-0.0004,1.05654],[-0.01723,-0.00268,1.05837],[-0.00631,-0.0038,1.05737],[0.00439,-0.00435,1.0539],[0.01447,-0.00449,1.04777],[0.02326,-0.00448,1.03943],[0.02994,-0.00447,1.03072],[0.03494,-0.00415,1.02217],[0.03865,-0.00362,1.01295],[0.04078,-0.00312,1.00307],[0.0411,-0.00264,0.99307],[0.03951,-0.0021,0.9833],[0.03655,-0.00143,0.97406],[0.03276,-0.00075,0.96539],[0.02861,-0.0002,0.95728],[0.02463,0.00024,0.94986],[0.02135,0.0007,0.94327]],"l1":{"hidden":"plate","goal_first_step":{"stove":null,"cabinet":null,"plate":75},"goal_at_start":{"stove":false,"cabinet":false,"plate":false},"selected":"plate","selected_tie":null,"env_done_first_step":null,"satisfied_at_end":{"stove":false,"cabinet":false,"plate":true},"outcome":"success"},"num_saved_states":77}],"states_file":"task_01_states/init_36.npz"}
+]
+}

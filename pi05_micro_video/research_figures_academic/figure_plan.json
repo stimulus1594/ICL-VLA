@@ -1,0 +1,243 @@
+{
+  "schema": "academic-figure/FigurePlan@1",
+  "source_revision": "344406aee313ef874c495003cc7a060b5f9ff7a9",
+  "venue": null,
+  "sources": [
+    "/high_perf_store3/users/fuhu/zero-wam/pi05_micro_video/research_figures/REPORT.md",
+    "/high_perf_store3/users/fuhu/zero-wam/pi05_micro_video/research_figures/numbers.json",
+    "/high_perf_store3/users/fuhu/zero-wam/pi05_micro_video/GOAL.md",
+    "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/GOAL.md",
+    "/high_perf_store3/users/fuhu/zero-wam/pi05_micro_video/research_figures_academic/semantic_architecture.json"
+  ],
+  "figures": [
+    {
+      "priority": "must",
+      "authority_boundaries": [
+        "oracle_stage是模拟器辅助条件，不表示自主阶段识别或绝对正确标签。",
+        "支持示范后续观测可读取；当前执行回合的未来观测、未来动作不可作为检索输入。",
+        "G与K是独立训练的对照模型，不是同一策略的两路融合。",
+        "拟议多帧图像采样位于检索之后；额外画面只进入策略。"
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "新增过程画面已提高成功率",
+        "缺少过程画面是G/K差距的唯一原因",
+        "K必然在同任务中检索",
+        "示范动作序列没有时间信息",
+        "G和K共享一套已训练权重",
+        "VID8收益可独自归因于时间内容",
+        "交换任务泛化已经解决",
+        "示范分支stop_gradient意味着整个SigLIP被冻结"
+      ],
+      "aspect_ratio": "16:9",
+      "final_width_mm": 183,
+      "style_profile_hint": null,
+      "reference_assets": [],
+      "open_questions": [
+        "style_selection=pending"
+      ],
+      "confidence": "high",
+      "review_status": "pending",
+      "figure_id": "fig1_background",
+      "figure_type": "Concept/Motivation",
+      "communication_goal": "理解示范条件ICL的目标：支持示范提供任务信息，当前观测决定在变化场景中的动作。",
+      "claim_scope": [
+        "前轮G在原布局与位移下高于K；不推出单一成因。"
+      ],
+      "hero_element": "固定支持示范与变化执行场景之间的适应问题",
+      "required_nodes": [
+        "global_support",
+        "micro_support",
+        "current_query",
+        "action_expert",
+        "environment"
+      ],
+      "required_connections": [
+        "current_query -> action_expert: executed",
+        "action_expert -> environment: executed"
+      ],
+      "forbidden_connections": [
+        "global_support -> cosine_ranker",
+        "global_support -> micro_support"
+      ]
+    },
+    {
+      "priority": "must",
+      "authority_boundaries": [
+        "oracle_stage是模拟器辅助条件，不表示自主阶段识别或绝对正确标签。",
+        "支持示范后续观测可读取；当前执行回合的未来观测、未来动作不可作为检索输入。",
+        "G与K是独立训练的对照模型，不是同一策略的两路融合。",
+        "拟议多帧图像采样位于检索之后；额外画面只进入策略。"
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "新增过程画面已提高成功率",
+        "缺少过程画面是G/K差距的唯一原因",
+        "K必然在同任务中检索",
+        "示范动作序列没有时间信息",
+        "G和K共享一套已训练权重",
+        "VID8收益可独自归因于时间内容",
+        "交换任务泛化已经解决",
+        "示范分支stop_gradient意味着整个SigLIP被冻结"
+      ],
+      "aspect_ratio": "16:9",
+      "final_width_mm": 183,
+      "style_profile_hint": null,
+      "reference_assets": [],
+      "open_questions": [
+        "style_selection=pending"
+      ],
+      "confidence": "high",
+      "review_status": "pending",
+      "figure_id": "fig2_motivation",
+      "figure_type": "Concept/Motivation",
+      "communication_goal": "把检索相关性、视觉过程信息和视觉计算量三个因素分离。",
+      "claim_scope": [
+        "局部片段当前仅起始画面，动作仍有时序。",
+        "VID3对REP3是新增时间内容的核心对照。"
+      ],
+      "hero_element": "重复起始画面与真实三个时间位置的内容差异",
+      "required_nodes": [
+        "global_support",
+        "micro_support",
+        "image_compressor"
+      ],
+      "required_connections": [],
+      "forbidden_connections": [
+        "planned_middle_end_images -> rd_encoder"
+      ]
+    },
+    {
+      "priority": "must",
+      "authority_boundaries": [
+        "oracle_stage是模拟器辅助条件，不表示自主阶段识别或绝对正确标签。",
+        "支持示范后续观测可读取；当前执行回合的未来观测、未来动作不可作为检索输入。",
+        "G与K是独立训练的对照模型，不是同一策略的两路融合。",
+        "拟议多帧图像采样位于检索之后；额外画面只进入策略。"
+      ],
+      "secondary_context": [],
+      "forbidden_claims": [
+        "新增过程画面已提高成功率",
+        "缺少过程画面是G/K差距的唯一原因",
+        "K必然在同任务中检索",
+        "示范动作序列没有时间信息",
+        "G和K共享一套已训练权重",
+        "VID8收益可独自归因于时间内容",
+        "交换任务泛化已经解决",
+        "示范分支stop_gradient意味着整个SigLIP被冻结"
+      ],
+      "aspect_ratio": "16:9",
+      "final_width_mm": 183,
+      "style_profile_hint": null,
+      "reference_assets": [],
+      "open_questions": [
+        "style_selection=pending"
+      ],
+      "confidence": "high",
+      "review_status": "pending",
+      "figure_id": "fig3_method",
+      "figure_type": "Overall Framework",
+      "communication_goal": "看清已实现检索与压缩路径，以及拟议多帧输入在何处替换起始图像。",
+      "claim_scope": [
+        "只改变支持图像时间维，固定检索、状态、动作和128示范令牌。",
+        "训练同查询同ID，闭环分叉后ID可不同。"
+      ],
+      "hero_element": "检索之后的图像采样与分模态压缩",
+      "required_nodes": [
+        "current_query",
+        "stage_adapter",
+        "support_library",
+        "stage_filter",
+        "rd_encoder",
+        "cosine_ranker",
+        "micro_support",
+        "support_vision",
+        "image_compressor",
+        "state_compressor",
+        "action_compressor",
+        "demo_prefix",
+        "current_tokens",
+        "continuous_state",
+        "context_expert",
+        "action_expert",
+        "action_block",
+        "environment"
+      ],
+      "required_connections": [
+        "environment -> current_query: feedback",
+        "environment -> stage_adapter: feedback",
+        "stage_adapter -> stage_filter: executed",
+        "stage_adapter -> rd_encoder: executed",
+        "support_library -> stage_filter: executed",
+        "current_query -> rd_encoder: executed",
+        "rd_encoder -> cosine_ranker: executed",
+        "stage_filter -> cosine_ranker: executed",
+        "cosine_ranker -> micro_support: executed",
+        "micro_support -> support_vision: executed",
+        "support_vision -> image_compressor: executed",
+        "micro_support -> state_compressor: executed",
+        "micro_support -> action_compressor: executed",
+        "image_compressor -> demo_prefix: executed",
+        "state_compressor -> demo_prefix: executed",
+        "action_compressor -> demo_prefix: executed",
+        "current_query -> current_tokens: executed",
+        "stage_adapter -> current_tokens: executed",
+        "current_query -> continuous_state: executed",
+        "continuous_state -> action_expert: executed",
+        "demo_prefix -> context_expert: executed",
+        "current_tokens -> context_expert: executed",
+        "context_expert -> action_expert: executed",
+        "action_expert -> action_block: executed",
+        "action_block -> environment: executed"
+      ],
+      "forbidden_connections": [
+        "planned_middle_end_images -> rd_encoder",
+        "current_tokens -> demo_prefix",
+        "future_current_images -> rd_encoder"
+      ]
+    },
+    {
+      "priority": "must",
+      "authority_boundaries": [
+        "oracle_stage是模拟器辅助条件，不表示自主阶段识别或绝对正确标签。",
+        "支持示范后续观测可读取；当前执行回合的未来观测、未来动作不可作为检索输入。",
+        "G与K是独立训练的对照模型，不是同一策略的两路融合。",
+        "拟议多帧图像采样位于检索之后；额外画面只进入策略。"
+      ],
+      "secondary_context": [
+        "独立历史CF*动作/图像替换，不与PSR混合统计。"
+      ],
+      "forbidden_claims": [
+        "新增过程画面已提高成功率",
+        "缺少过程画面是G/K差距的唯一原因",
+        "K必然在同任务中检索",
+        "示范动作序列没有时间信息",
+        "G和K共享一套已训练权重",
+        "VID8收益可独自归因于时间内容",
+        "交换任务泛化已经解决",
+        "示范分支stop_gradient意味着整个SigLIP被冻结"
+      ],
+      "aspect_ratio": "16:9",
+      "final_width_mm": 183,
+      "style_profile_hint": null,
+      "reference_assets": [],
+      "open_questions": [
+        "style_selection=pending"
+      ],
+      "confidence": "high",
+      "review_status": "pending",
+      "figure_id": "fig4_results",
+      "figure_type": "Comparison/Ablation",
+      "communication_goal": "比较B/G/R/K两个种子的实际结果，区分历史证据和未完成的多帧检验。",
+      "claim_scope": [
+        "四方法双种子共5600次主评测。",
+        "交换成功的B/R仅来自O2；O1所有方法各种子均零。",
+        "新多帧方案未发现评测产物。"
+      ],
+      "hero_element": "相同评测协议下各方法与种子的实测成功次数",
+      "required_nodes": [],
+      "required_connections": [],
+      "forbidden_connections": []
+    }
+  ]
+}

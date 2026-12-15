@@ -1,0 +1,187 @@
+{
+ "planted_check": {
+  "time_utc_start": "2026-12-09 14:39:02",
+  "time_utc_end": "2026-12-09 14:39:04",
+  "queue_pid": 1877473,
+  "samples": 2,
+  "interval_s": 2.0,
+  "prefixes": {
+   "iv0": "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/iv0",
+   "old": "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/old",
+   "lerobot": "/high_perf_store3/users/fuhu/.cache/huggingface/lerobot"
+  },
+  "n_processes": 4,
+  "n_engine_core": 0,
+  "n_violations": 4,
+  "n_home_cache_paths": 0,
+  "ok": false,
+  "processes": [
+   {
+    "pid": 1877473,
+    "how": "session of run_queue",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py que",
+    "samples": 2,
+    "max_fds": 3,
+    "max_maps": 64,
+    "n_iv0_read_only_paths": 1,
+    "iv0_read_only_examples": [
+     "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/iv0/ro.txt"
+    ],
+    "n_home_cache_paths": 0,
+    "violations": []
+   },
+   {
+    "pid": 1877474,
+    "how": "process group 1877474 (server)",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py ser",
+    "samples": 2,
+    "max_fds": 4,
+    "max_maps": 65,
+    "n_iv0_read_only_paths": 0,
+    "iv0_read_only_examples": [],
+    "n_home_cache_paths": 0,
+    "violations": [
+     {
+      "kind": "write-mode fd under $IV0",
+      "path": "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/iv0/w.txt",
+      "flags": "0o2100001"
+     },
+     {
+      "kind": "write-mode fd under $IV0",
+      "path": "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/iv0/m.bin",
+      "flags": "0o2100002"
+     },
+     {
+      "kind": "rw-s map under $IV0",
+      "path": "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/iv0/m.bin",
+      "perms": "rw-s"
+     }
+    ]
+   },
+   {
+    "pid": 1877475,
+    "how": "session of run_queue",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py cli",
+    "samples": 2,
+    "max_fds": 4,
+    "max_maps": 65,
+    "n_iv0_read_only_paths": 1,
+    "iv0_read_only_examples": [
+     "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/iv0/m2.bin"
+    ],
+    "n_home_cache_paths": 0,
+    "violations": []
+   },
+   {
+    "pid": 1877476,
+    "how": "process group 1877474 (server)",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py eng",
+    "samples": 2,
+    "max_fds": 2,
+    "max_maps": 64,
+    "n_iv0_read_only_paths": 0,
+    "iv0_read_only_examples": [],
+    "n_home_cache_paths": 0,
+    "violations": [
+     {
+      "kind": "old dir / lerobot cache (fd)",
+      "path": "/high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/old/x.txt",
+      "flags": "0o2100000"
+     }
+    ]
+   }
+  ]
+ },
+ "real_prefix_check": {
+  "time_utc_start": "2026-12-09 14:39:04",
+  "time_utc_end": "2026-12-09 14:39:04",
+  "queue_pid": 1877473,
+  "samples": 1,
+  "interval_s": 0.0,
+  "prefixes": {
+   "iv0": "/high_perf_store3/users/fuhu/zero-wam/ici_vla",
+   "old": "/high_perf_store3/users/fuhu/shared",
+   "lerobot": "/high_perf_store3/users/fuhu/.cache/huggingface/lerobot"
+  },
+  "n_processes": 4,
+  "n_engine_core": 0,
+  "n_violations": 0,
+  "n_home_cache_paths": 0,
+  "ok": true,
+  "processes": [
+   {
+    "pid": 1877473,
+    "how": "session of run_queue",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py que",
+    "samples": 1,
+    "max_fds": 3,
+    "max_maps": 64,
+    "n_iv0_read_only_paths": 1,
+    "iv0_read_only_examples": [
+     "/high_perf_store3/users/fuhu/zero-wam/ici_vla/data/stats.json"
+    ],
+    "n_home_cache_paths": 0,
+    "violations": []
+   },
+   {
+    "pid": 1877474,
+    "how": "process group 1877474 (server)",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py ser",
+    "samples": 1,
+    "max_fds": 4,
+    "max_maps": 65,
+    "n_iv0_read_only_paths": 0,
+    "iv0_read_only_examples": [],
+    "n_home_cache_paths": 0,
+    "violations": []
+   },
+   {
+    "pid": 1877475,
+    "how": "session of run_queue",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py cli",
+    "samples": 1,
+    "max_fds": 4,
+    "max_maps": 65,
+    "n_iv0_read_only_paths": 0,
+    "iv0_read_only_examples": [],
+    "n_home_cache_paths": 0,
+    "violations": []
+   },
+   {
+    "pid": 1877476,
+    "how": "process group 1877474 (server)",
+    "comm": "python3",
+    "cmd": "/root/miniconda3/bin/python3 /high_perf_store3/users/fuhu/zero-wam/ici_rr/code/.cache/tmp/proc_selftest/fake_tree.py eng",
+    "samples": 1,
+    "max_fds": 2,
+    "max_maps": 64,
+    "n_iv0_read_only_paths": 0,
+    "iv0_read_only_examples": [],
+    "n_home_cache_paths": 0,
+    "violations": []
+   }
+  ]
+ },
+ "found_kinds": [
+  "old dir / lerobot cache (fd)",
+  "rw-s map under $IV0",
+  "write-mode fd under $IV0",
+  "write-mode fd under $IV0"
+ ],
+ "expected_kinds": [
+  "old dir / lerobot cache (fd)",
+  "rw-s map under $IV0",
+  "write-mode fd under $IV0",
+  "write-mode fd under $IV0"
+ ],
+ "n_processes_found": 4,
+ "real_iv0_read_only_seen": true,
+ "pass": true
+}

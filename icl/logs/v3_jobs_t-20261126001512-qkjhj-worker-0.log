@@ -1,0 +1,78 @@
+[2026-11-25 18:25:43] t-20261126001512-qkjhj-worker-0: stage wait_v2 START
+[2026-11-25 18:25:43] t-20261126001512-qkjhj-worker-0: stage wait_v2 DONE
+[2026-11-25 18:25:43] t-20261126001512-qkjhj-worker-0: stage train START
+[2026-11-25 18:25:43] pi05_libero_ricl_mix_ac_pd/run1: training on t-20261126001512-qkjhj-worker-0
+[2026-11-25 18:32:34] t-20261126001512-qkjhj-worker-0: stage wait_v2 START
+[2026-11-25 18:32:34] t-20261126001512-qkjhj-worker-0: stage wait_v2 DONE
+[2026-11-25 18:32:34] t-20261126001512-qkjhj-worker-0: stage train START
+[2026-11-25 18:32:34] pi05_libero_ricl_mix_ac_pd/run1: training on t-20261126001512-qkjhj-worker-0
+Terminated
+[2026-11-25 18:43:23] pi05_libero_ricl_mix_ac_pd/run1: training exited with 143
+[2026-11-25 18:43:23] t-20261126001512-qkjhj-worker-0: no final checkpoint /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi05_libero_ricl_mix_ac_pd/run1/9999, stopping
+[2026-11-25 18:44:03] t-20261126001512-qkjhj-worker-0: v3 training deferred: next to the 16 v2 evaluation processes it ran at ~30 s/step (alone ~2.5 s/step); it starts when no libero_icl eval/probe process runs
+[2026-11-25 19:51:04] t-20261126001512-qkjhj-worker-0: no evaluation or probe running, starting scripts/v3_jobs.sh with STAGES="train eval probe report"
+[2026-11-25 19:51:04] t-20261126001512-qkjhj-worker-0: stage train START
+[2026-11-25 19:51:04] pi05_libero_ricl_mix_ac_pd/run1: training on t-20261126001512-qkjhj-worker-0
+[2026-11-26 03:03:36] pi05_libero_ricl_mix_ac_pd/run1: training exited with 0
+[2026-11-26 03:03:36] t-20261126001512-qkjhj-worker-0: stage train DONE
+[2026-11-26 03:03:36] t-20261126001512-qkjhj-worker-0: stage eval START
+[2026-11-26 03:03:36] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_run1_task started (pid 531946)
+[2026-11-26 03:03:36] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_run1_task_noprompt started (pid 531959)
+[2026-11-26 03:03:36] t-20261126001512-qkjhj-worker-0: eval pi05_ricl_mix_ac_pd_run1_task_random started (pid 531972)
+task                             pi05_libero                 pi05_ricl_mix_run1_task              pi05_ricl_mix_ac_run1_task           pi05_ricl_mix_ac_pd_run1_task  pi05_ricl_mix_ac_pd_run1_task_noprompt    pi05_ricl_mix_ac_pd_run1_task_random                           knn_copy_task  prompt
+pi05_libero: 177/490 = 36.1% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 73.8%
+pi05_ricl_mix_run1_task: 178/490 = 36.3% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 71.2%
+pi05_ricl_mix_ac_run1_task: 187/490 = 38.2% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 75.0%
+pi05_ricl_mix_ac_pd_run1_task: 193/490 = 39.4% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 80.0%
+pi05_ricl_mix_ac_pd_run1_task_noprompt: 140/490 = 28.6% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 58.3%
+pi05_ricl_mix_ac_pd_run1_task_random: 186/490 = 38.0% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 77.5%
+knn_copy_task: 304/490 = 62.0% over 49 tasks; on the 24 tasks where pi05_libero succeeds at least once: 64.6%
+McNemar pi05_libero vs pi05_ricl_mix_run1_task: only-pi05_libero 21, only-pi05_ricl_mix_run1_task 22, exact p = 1
+McNemar pi05_libero vs pi05_ricl_mix_ac_run1_task: only-pi05_libero 22, only-pi05_ricl_mix_ac_run1_task 32, exact p = 0.2203
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_run1_task: only-pi05_libero 22, only-pi05_ricl_mix_ac_pd_run1_task 38, exact p = 0.05189
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_run1_task_noprompt: only-pi05_libero 56, only-pi05_ricl_mix_ac_pd_run1_task_noprompt 19, exact p = 2.243e-05
+McNemar pi05_libero vs pi05_ricl_mix_ac_pd_run1_task_random: only-pi05_libero 21, only-pi05_ricl_mix_ac_pd_run1_task_random 30, exact p = 0.2624
+McNemar pi05_libero vs knn_copy_task: only-pi05_libero 65, only-knn_copy_task 192, exact p = 9.755e-16
+pi05_ricl_mix_run1_task: on-policy same-task retrieval 100.0% of 126292 retrieved frames; normalized query distance median 0.671; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_run1_task: on-policy same-task retrieval 100.0% of 125676 retrieved frames; normalized query distance median 0.675; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_run1_task: on-policy same-task retrieval 100.0% of 124396 retrieved frames; normalized query distance median 0.696; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_run1_task_noprompt: on-policy same-task retrieval 100.0% of 133368 retrieved frames; normalized query distance median 0.724; mean interpolation weight 0.0000
+pi05_ricl_mix_ac_pd_run1_task_random: on-policy same-task retrieval 100.0% of 125452 retrieved frames; normalized query distance median 1.000; mean interpolation weight 0.0000
+knn_copy_task: on-policy same-task retrieval 100.0% of 23919 retrieved frames; normalized query distance median 0.560; mean interpolation weight 1.0000
+[2026-11-26 05:26:37] t-20261126001512-qkjhj-worker-0: stage eval DONE
+[2026-11-26 05:26:37] t-20261126001512-qkjhj-worker-0: stage probe START
+pi05_ricl_mix_ac_pd_5000_knn         mean MAE 0.1181 over 49 tasks
+pi05_ricl_mix_ac_pd_5000_knn_noprompt mean MAE 0.1191 over 49 tasks
+pi05_ricl_mix_ac_pd_5000_other_task  mean MAE 0.1228 over 49 tasks
+pi05_ricl_mix_ac_pd_5000_other_task_noprompt mean MAE 0.1268 over 49 tasks
+pi05_ricl_mix_ac_pd_5000_random      mean MAE 0.1214 over 49 tasks
+pi05_ricl_mix_ac_pd_5000_random_noprompt mean MAE 0.1241 over 49 tasks
+pi05_ricl_mix_ac_pd_knn              mean MAE 0.1185 over 49 tasks
+pi05_ricl_mix_ac_pd_knn_noprompt     mean MAE 0.1203 over 49 tasks
+pi05_ricl_mix_ac_pd_other_task       mean MAE 0.1221 over 49 tasks
+pi05_ricl_mix_ac_pd_other_task_noprompt mean MAE 0.1254 over 49 tasks
+pi05_ricl_mix_ac_pd_random           mean MAE 0.1208 over 49 tasks
+pi05_ricl_mix_ac_pd_random_noprompt  mean MAE 0.1233 over 49 tasks
+[2026-11-26 05:32:54] t-20261126001512-qkjhj-worker-0: stage probe DONE
+[2026-11-26 05:32:54] t-20261126001512-qkjhj-worker-0: stage report START
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1792, 526) to (1792, 528) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+WARNING:imageio_ffmpeg:IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (896, 516) to (896, 520) to ensure video compatibility with most codecs and players. To prevent resizing, make your input image divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+wrote /high_perf_store3/users/fuhu/zero-wam/icl/report/REPORT.md, /high_perf_store3/users/fuhu/zero-wam/icl/report/index.html; 10 figures, 18 videos
+[2026-11-26 05:34:31] t-20261126001512-qkjhj-worker-0: report written to /high_perf_store3/users/fuhu/zero-wam/icl/report
+[2026-11-26 05:34:31] t-20261126001512-qkjhj-worker-0: stage report DONE

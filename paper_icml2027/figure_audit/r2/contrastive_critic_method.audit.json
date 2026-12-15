@@ -1,0 +1,179 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "contrastive_critic_method",
+  "render_revision": "r2",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/contrastive_critic_method.png",
+  "image_sha256": "d9cbc38ffab428716d75e21cc5a67bdd03aa4d269f30d1d1f7d9f4d175beae56",
+  "spec_sha256": "399a8881769b4904f090ad0ae20404b677737e743f039133fc5c3fac4392912c",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened the exact final PNG at original resolution using view_image. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+  },
+  "nodes": [
+    {
+      "id": "current",
+      "status": "pass",
+      "evidence": "Inspected Current images + actions in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "goal",
+      "status": "pass",
+      "evidence": "Inspected Goal image in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "state_encoder",
+      "status": "pass",
+      "evidence": "Inspected φ(o, a) in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "goal_encoder",
+      "status": "pass",
+      "evidence": "Inspected ψ(g) in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "score",
+      "status": "pass",
+      "evidence": "Inspected Scaled score in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "future",
+      "status": "pass",
+      "evidence": "Inspected Temporal InfoNCE in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "branches",
+      "status": "pass",
+      "evidence": "Inspected Action contrast in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "success",
+      "status": "pass",
+      "evidence": "Inspected Success head in the original-resolution diagram; matches the declared semantic unit. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    }
+  ],
+  "edges": [
+    {
+      "id": "current_to_state_encoder",
+      "from": "current",
+      "to": "state_encoder",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from current to state_encoder; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "goal_to_goal_encoder",
+      "from": "goal",
+      "to": "goal_encoder",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from goal to goal_encoder; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "state_encoder_to_score",
+      "from": "state_encoder",
+      "to": "score",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from state_encoder to score; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "goal_encoder_to_score",
+      "from": "goal_encoder",
+      "to": "score",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from goal_encoder to score; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "score_to_future",
+      "from": "score",
+      "to": "future",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the dashed route from score to future; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "score_to_branches",
+      "from": "score",
+      "to": "branches",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the dashed route from score to branches; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "state_encoder_to_success",
+      "from": "state_encoder",
+      "to": "success",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the dashed route from state_encoder to success; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    },
+    {
+      "id": "goal_encoder_to_success",
+      "from": "goal_encoder",
+      "to": "success",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the dashed route from goal_encoder to success; arrowhead enters the declared target. Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "Left images/actions and two-camera goal feed separate encoders, solid routes enter the scaled score, and dashed routes reach temporal/action supervision and the two-input success head. No masking claim remains. Scanned for additional arrowheads and forbidden oracle/future-data shortcuts; none observed."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Compared the full declared text inventory against the original PNG and its live-text SVG; labels, symbols, numbers, and planned/measured wording match. No missing or malformed glyphs observed."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "Final cleaned PNG decodes normally with opaque white outer canvas and white inter-panel space. Metadata cleaned before binding its SHA256."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Inspected all panels at original resolution and at 6.9-inch print width. Primary labels remain readable, text stays inside the canvas, and arrowheads do not cover labels."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "User-selected technical vector style is retained: thin semantic borders, aligned panels, upright sans-serif text, light fills, no shadows, and explicit directed routes."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "Color roles are reinforced by component names, solid/dashed route styles, and distinct image/marker shapes; all scientific conclusions remain textual."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": []
+}

@@ -1,0 +1,187 @@
+{
+ "args": {
+  "p_dec": 1.0,
+  "sigma": 0.02,
+  "eval_sigma": 0.02,
+  "steps": 10000,
+  "batch": 512,
+  "lr": 0.0005,
+  "seed": 1,
+  "n_eval": 500,
+  "eval_every": 10000,
+  "baselines": false,
+  "features": "fixmix",
+  "mix_prob": 0.4,
+  "instr": "none",
+  "instr_drop": 0.0,
+  "shape": false,
+  "shape_same": false,
+  "shape_same_target": false,
+  "held_absent": false,
+  "shape_same_pool": "all",
+  "shape_jitter": 0.0,
+  "shape_same_held_p": 0.0,
+  "redraw": "random",
+  "bank_target_train": false,
+  "bank_tint": 0.0,
+  "task_scenes": true,
+  "probe": true,
+  "scene_shuffle": 1.0,
+  "n_train_colors": 8,
+  "n_held_colors": 4,
+  "device": "cpu",
+  "threads": 6,
+  "out": "runs/pr2mix0.4shuf1.0_s1_10k.json"
+ },
+ "log": [
+  {
+   "step": 500,
+   "loss": 0.2822962999343872
+  },
+  {
+   "step": 1000,
+   "loss": 0.2323690950870514
+  },
+  {
+   "step": 1500,
+   "loss": 0.1153208315372467
+  },
+  {
+   "step": 2000,
+   "loss": 0.11548105627298355
+  },
+  {
+   "step": 2500,
+   "loss": 0.06166056543588638
+  },
+  {
+   "step": 3000,
+   "loss": 0.08140337467193604
+  },
+  {
+   "step": 3500,
+   "loss": 0.0659024640917778
+  },
+  {
+   "step": 4000,
+   "loss": 0.05357803776860237
+  },
+  {
+   "step": 4500,
+   "loss": 0.024686861783266068
+  },
+  {
+   "step": 5000,
+   "loss": 0.04397514462471008
+  },
+  {
+   "step": 5500,
+   "loss": 0.03683972358703613
+  },
+  {
+   "step": 6000,
+   "loss": 0.019287075847387314
+  },
+  {
+   "step": 6500,
+   "loss": 0.0051617869175970554
+  },
+  {
+   "step": 7000,
+   "loss": 0.03608514741063118
+  },
+  {
+   "step": 7500,
+   "loss": 0.013960389420390129
+  },
+  {
+   "step": 8000,
+   "loss": 0.003347253194078803
+  },
+  {
+   "step": 8500,
+   "loss": 0.006284103728830814
+  },
+  {
+   "step": 9000,
+   "loss": 0.004119556862860918
+  },
+  {
+   "step": 9500,
+   "loss": 0.005282457452267408
+  },
+  {
+   "step": 10000,
+   "loss": 0.005871518049389124
+  }
+ ],
+ "evals": [
+  {
+   "step": 10000,
+   "train_tasks/none": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": null,
+    "nearer_new": null,
+    "picked_target_first": 1.0
+   },
+   "train_tasks/shift": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 1.0
+   },
+   "train_tasks/swap": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 1.0,
+    "picked_partner_first": 0.0,
+    "partner_in_basket": 0.0
+   },
+   "held_tasks/none": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": null,
+    "nearer_new": null,
+    "picked_target_first": 1.0,
+    "picked_mate_first": 0.0
+   },
+   "held_tasks/shift": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 1.0,
+    "picked_mate_first": 0.0
+   },
+   "held_tasks/swap": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 1.0,
+    "picked_partner_first": 0.0,
+    "partner_in_basket": 0.0,
+    "picked_mate_first": 0.0
+   },
+   "probe": {
+    "demo_target": 1.0,
+    "scene_target": 0.0,
+    "demo_position": 0.0,
+    "other": 0.0,
+    "none": 0.0
+   },
+   "probe_sl": {
+    "demo_target": 1.0,
+    "scene_target": 0.0,
+    "demo_position": 0.0,
+    "other": 0.0,
+    "none": 0.0
+   }
+  }
+ ],
+ "seconds": 5122.5
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "policy_cache_method",
+  "render_revision": "r2",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/policy_cache_method.png",
+  "image_sha256": "3c9d9c2b5f614a7ba23ab4d18bc22e0a734bb6269cbca621dd77bd1a3d99a7f6",
+  "spec_sha256": "9191a089dbb7d589bbaf0433900b4c1dc8d9c250701ae393094e02384e9a0709",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened the exact final PNG at original resolution using view_image. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+  },
+  "nodes": [
+    {
+      "id": "demonstration",
+      "status": "pass",
+      "evidence": "Inspected Demonstration block in the original-resolution diagram; matches the declared semantic unit. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "history",
+      "status": "pass",
+      "evidence": "Inspected History summaries in the original-resolution diagram; matches the declared semantic unit. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "context_expert",
+      "status": "pass",
+      "evidence": "Inspected Context expert in the original-resolution diagram; matches the declared semantic unit. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "cache",
+      "status": "pass",
+      "evidence": "Inspected Keys / values in the original-resolution diagram; matches the declared semantic unit. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "current",
+      "status": "pass",
+      "evidence": "Inspected Current input in the original-resolution diagram; matches the declared semantic unit. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "action_expert",
+      "status": "pass",
+      "evidence": "Inspected π₀.₅ action expert in the original-resolution diagram; matches the declared semantic unit. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    }
+  ],
+  "edges": [
+    {
+      "id": "demonstration_to_context_expert",
+      "from": "demonstration",
+      "to": "context_expert",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from demonstration to context_expert; arrowhead enters the declared target. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "history_to_context_expert",
+      "from": "history",
+      "to": "context_expert",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the dashed route from history to context_expert; arrowhead enters the declared target. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "context_expert_to_cache",
+      "from": "context_expert",
+      "to": "cache",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from context_expert to cache; arrowhead enters the declared target. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "cache_to_action_expert",
+      "from": "cache",
+      "to": "action_expert",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from cache to action_expert; arrowhead enters the declared target. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    },
+    {
+      "id": "current_to_action_expert",
+      "from": "current",
+      "to": "action_expert",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from current to action_expert; arrowhead enters the declared target. The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "The fixed demonstration and dashed proposed summaries enter the context expert; keys/values flow to the action expert and the current-input branch flows downward to it. No reverse edge enters the cache. Scanned for additional arrowheads and forbidden oracle/future-data shortcuts; none observed."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Compared the full declared text inventory against the original PNG and its live-text SVG; labels, symbols, numbers, and planned/measured wording match. No missing or malformed glyphs observed."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "Final cleaned PNG decodes normally with opaque white outer canvas and white inter-panel space. Metadata cleaned before binding its SHA256."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Inspected all panels at original resolution and at 6.9-inch print width. Primary labels remain readable, text stays inside the canvas, and arrowheads do not cover labels."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "User-selected technical vector style is retained: thin semantic borders, aligned panels, upright sans-serif text, light fills, no shadows, and explicit directed routes."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "Color roles are reinforced by component names, solid/dashed route styles, and distinct image/marker shapes; all scientific conclusions remain textual."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": []
+}

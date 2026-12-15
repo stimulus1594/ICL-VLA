@@ -1,0 +1,9 @@
+== Wed Dec  9 14:23:44 UTC 2026 cross test: CUDA_VISIBLE_DEVICES vs MUJOCO_EGL_DEVICE_ID (render_check --child)
+CUDA=0 EGL=2     print("RESULT " + json.dumps(render_one()), flush=True)
+CUDA=2 EGL=0     print("RESULT " + json.dumps(render_one()), flush=True)
+CUDA=0 EGL=5     print("RESULT " + json.dumps(render_one()), flush=True)
+CUDA=5 EGL=0     print("RESULT " + json.dumps(render_one()), flush=True)
+CUDA=2 EGL=2 RESULT {"top_std": 50.26, "wrist_std": 63.3, "top_mean": 119.52, "wrist_mean": 123.69, "top_sum": 17991081, "wrist_sum": 18619063}
+CUDA=5 EGL=5 RESULT {"top_std": 50.26, "wrist_std": 63.3, "top_mean": 119.52, "wrist_mean": 123.69, "top_sum": 17990819, "wrist_sum": 18618263}
+CUDA=0 EGL=0 RESULT {"top_std": 50.26, "wrist_std": 63.29, "top_mean": 119.51, "wrist_mean": 123.68, "top_sum": 17989059, "wrist_sum": 18617173}
+CUDA=unset EGL=2 RESULT {"top_std": 50.26, "wrist_std": 63.3, "top_mean": 119.5, "wrist_mean": 123.68, "top_sum": 17988025, "wrist_sum": 18617478}

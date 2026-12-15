@@ -1,0 +1,45 @@
+#!/bin/bash
+# GPUs 0-3 after the rl_dec seed-43 evaluation. Rewritten 2026-12-02 21:45 (PLAN.md 8.2): rl_app's seed 43 carries no
+# information any more (rl_app and rl_app8 did not transfer). Decision on the results available then (reports regenerated
+# first): if the shape groups transfer to the held-out Object tasks (rl_shape or rl_shape_np: O1+O2 unperturbed >= 25/100)
+# and the same-shape groups do not, train rl_shape's second seed; otherwise train rl_same8 (same-shape groups, share 0.8:
+# the dose of the matching pressure, useful whether rl_same transferred or not), evaluated by chain_after_rl_same8.sh.
+RL=/high_perf_store3/users/fuhu/zero-wam/relayout
+ts() { date -u '+%F %T'; }
+bash $RL/scripts/reports_r8r9.sh "reports regenerated before the GPU 0-3 decision (auto: logs/next_after_rl_dec_s43.sh, $(hostname))"
+source $RL/env.sh
+best() { python - "$@" <<PY
+import json, sys
+t = json.load(open("$RL/outputs/report/layout_tables.json"))["tables"]
+b = 0
+for m in sys.argv[1:]:
+    a = t.get(f"{m}|held|none")
+    if a:
+        b = max(b, a["per_task"].get("O1", 0) + a["per_task"].get("O2", 0))
+print(b)
+PY
+}
+SH=$(best rl_shape rl_shape_np); SA=$(best rl_same rl_same_np); MA=$(best rl_mate rl_mate_np)
+# 2026-12-03 01:00 revision: the spot-mate groups (rl_mate) first
+if [ "$MA" -ge 25 ]; then CHOICE=rl_mate_s43
+elif [ "$SA" -ge 25 ]; then CHOICE=rl_same8
+elif [ "$SH" -ge 25 ]; then CHOICE=rl_shape_s43
+else CHOICE=rl_same_ni; fi
+echo "- $(ts) decision on GPUs 0-3 (logs/next_after_rl_dec_s43.sh): O1+O2 unperturbed best rl_mate $MA/100, rl_same $SA/100, rl_shape $SH/100 -> $CHOICE" >> $RL/PROGRESS.md
+echo "$(ts) rl_shape $SH, rl_same $SA -> $CHOICE"
+if [ $CHOICE = rl_mate_s43 ]; then
+  bash $RL/scripts/train_eval.sh rl_mate s43 43 "0 1 2 3" >> $RL/logs/train_eval_rl_mate_s43.log 2>&1
+elif [ $CHOICE = rl_same_ni ]; then
+  bash $RL/scripts/train_eval.sh rl_same_ni run - "0 1 2 3" >> $RL/logs/train_eval_rl_same_ni.log 2>&1
+elif [ $CHOICE = rl_shape_s43 ]; then
+  cells22() { M=$1; C=""; for P in none shift10 shift5; do for T in libero_spatial:3 libero_spatial:8 libero_object:7 libero_object:5; do C="$C $M:$P:$T"; done; [ $P = shift10 ] && C="$C $M:swap:libero_object:7 $M:swap:libero_object:5"; done; for T in libero_object:9 libero_object:4; do for P in none shift5 shift10 swap; do C="$C $M:$P:$T"; done; done; echo $C; }
+  GPUS=0,1,2,3 bash $RL/logs/launch_rl_shape_s43.sh
+  sleep 120
+  ALL=$(grep -m1 '^ALL=' $RL/scripts/reports_r8r9.sh | cut -d= -f2)
+  REPORT_MODELS=$ALL EXP=s43 PIDF=$RL/logs/train_rl_shape_s43.pid PER_GPU=4 bash $RL/scripts/after_final.sh rl_shape "0 1 2 3" \
+    "$(cells22 rl_shape_s43_np) $(cells22 rl_shape_s43)" "final (rl_shape seed 43, with and without instruction)" >> $RL/logs/after_rl_shape_s43.log 2>&1
+else
+  GPUS=0,1,2,3 bash $RL/logs/launch_rl_same8.sh
+  sleep 120
+  bash $RL/scripts/chain_after_rl_same8.sh >> $RL/logs/chain_after_rl_same8.log 2>&1
+fi

@@ -1,0 +1,200 @@
+{
+ "cells": {
+  "k2_O2": {
+   "result": "/high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/eval/smoke/k2/libero_object/task_05.json",
+   "reference": "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/eval/b0h/none/libero_object/task_05.json",
+   "problems": [],
+   "trials": [
+    {
+     "init_state": 0,
+     "attempt1": [
+      false,
+      280,
+      56
+     ],
+     "standard_eval": [
+      false,
+      280,
+      56
+     ],
+     "equal": true,
+     "attempt2": [
+      false,
+      280,
+      56
+     ],
+     "attempt2_path_differs": true,
+     "same_scene": true
+    },
+    {
+     "init_state": 1,
+     "attempt1": [
+      true,
+      253,
+      51
+     ],
+     "standard_eval": [
+      true,
+      253,
+      51
+     ],
+     "equal": true,
+     "attempt2": [
+      false,
+      280,
+      56
+     ],
+     "attempt2_path_differs": true,
+     "same_scene": true
+    },
+    {
+     "init_state": 2,
+     "attempt1": [
+      false,
+      280,
+      56
+     ],
+     "standard_eval": [
+      false,
+      280,
+      56
+     ],
+     "equal": true,
+     "attempt2": [
+      false,
+      280,
+      56
+     ],
+     "attempt2_path_differs": true,
+     "same_scene": true
+    },
+    {
+     "init_state": 3,
+     "attempt1": [
+      false,
+      280,
+      56
+     ],
+     "standard_eval": [
+      false,
+      280,
+      56
+     ],
+     "equal": true,
+     "attempt2": [
+      false,
+      280,
+      56
+     ],
+     "attempt2_path_differs": true,
+     "same_scene": true
+    },
+    {
+     "init_state": 4,
+     "attempt1": [
+      false,
+      280,
+      56
+     ],
+     "standard_eval": [
+      false,
+      280,
+      56
+     ],
+     "equal": true,
+     "attempt2": [
+      false,
+      280,
+      56
+     ],
+     "attempt2_path_differs": true,
+     "same_scene": true
+    }
+   ],
+   "attempt1_equals_standard": true,
+   "attempt2_not_identical": true,
+   "ok": true
+  },
+  "l1_bowl_empty": {
+   "problems": [],
+   "prompt": "",
+   "judge": "any",
+   "records": [
+    {
+     "selected": "plate",
+     "goal_first_step": {
+      "stove": null,
+      "cabinet": null,
+      "plate": 137
+     },
+     "goal_at_start": {
+      "stove": false,
+      "cabinet": false,
+      "plate": false
+     },
+     "outcome": "success",
+     "hidden": "stove"
+    },
+    {
+     "selected": "plate",
+     "goal_first_step": {
+      "stove": null,
+      "cabinet": null,
+      "plate": 69
+     },
+     "goal_at_start": {
+      "stove": false,
+      "cabinet": false,
+      "plate": false
+     },
+     "outcome": "success",
+     "hidden": "cabinet"
+    }
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  "l2_t45": {
+   "problems": [],
+   "l2": {
+    "theta_deg": 45.0,
+    "compensate": false,
+    "max_compensation_error": null,
+    "clipped_steps": 0
+   },
+   "success": true,
+   "steps": 142,
+   "latent_l2": {
+    "theta_abs_deg": 45.0,
+    "compensate": false,
+    "sign_rule": "+theta for even init states, -theta for odd ones",
+    "executed": "action[:3] -> R_z(theta) action[:3] in env.step; rotation and gripper unchanged",
+    "compensation": null
+   },
+   "ok": true
+  },
+  "l2_t45c": {
+   "problems": [],
+   "l2": {
+    "theta_deg": 45.0,
+    "compensate": true,
+    "max_compensation_error": 1.1102230246251565e-16,
+    "clipped_steps": 0
+   },
+   "success": true,
+   "steps": 107,
+   "latent_l2": {
+    "theta_abs_deg": 45.0,
+    "compensate": true,
+    "sign_rule": "+theta for even init states, -theta for odd ones",
+    "executed": "action[:3] -> R_z(theta) action[:3] in env.step; rotation and gripper unchanged",
+    "compensation": "policy action[:3] -> R_z(-theta) action[:3] before env.step"
+   },
+   "ok": true
+  }
+ },
+ "ok": true
+}

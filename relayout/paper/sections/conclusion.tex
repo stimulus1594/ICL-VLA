@@ -1,0 +1,7 @@
+\section{Limitations and conclusion}
+\label{sec:conclusion}
+
+All experiments are in simulation, and only the 16 training tasks whose layouts can be changed by moving free objects get re-arranged demonstrations; these translate the source path, so they cover displacements without rotation and need a simulator to verify success. Real-robot data would need another source of layout variation, such as demonstrations of a task recorded in different arrangements, which the pairing rule would use directly.
+The held-out evaluation has four tasks and three substituted objects; \coupled{}, \ours{}, \oursheldshf{} and \oursnat{} have two training seeds and the other policies one, and after a swap the policies still locate most held-out objects by place.
+
+The standard test of in-context imitation, a new task in the layout distribution of its demonstration, rewards replay. Whether a policy grounds the demonstrated task and object in the current scene, rather than in the training tasks' objects, scenes or places, is decided by its training pairs, and moving and swapping objects shows which.

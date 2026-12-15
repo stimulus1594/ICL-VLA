@@ -1,0 +1,68 @@
+2026-12-03 12:47:06 t-20261126023743-psnzm-worker-0 GPU 0: python -m contextflow.e71_step0 --data libero4 --out /high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/report/e71_step0_libero4.json; code_cf e71_m1, libero_latent e71_m1
+{
+ "what": "GOAL_e71.md section 1.2 step-0 check: E7.1 structure with the empty context vs B0 (same inputs, noise, time)",
+ "data": {
+  "source": "CFDataset libero4 (251068 frames), indices [0, 8099, 16198, 24297, 32396, 40495, 48594, 56693, 64791, 72890, 80989, 89088, 97187, 105286, 113385, 121484, 129583, 137682, 145781, 153880, 161979, 170078, 178177, 186276, 194374, 202473, 210572, 218671, 226770, 234869, 242968, 251067]"
+ },
+ "n": 32,
+ "host": "t-20261126023743-psnzm-worker-0",
+ "gpu": "0",
+ "jax_devices": [
+  "cuda:0"
+ ],
+ "code_cf": "e71_m1",
+ "b0_params": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/b0/run/29999/params",
+ "e71_model": "ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', paligemma_variant='gemma_2b', action_expert_variant='gemma_300m', pi05=True, discrete_state_input=True, pytorch_compile_mode='max-autotune', use_demo=True, ctx_init='pretrained', freeze_siglip=False, loss_dims=7, state_dim=8, env_action_dim=7, demo_frames=8, demo_steps=128, num_queries=32, comp_width=1024, comp_heads=16, img_layers=4, vec_layers=2, continuous_state=False, demo_siglip=False)",
+ "dtype": "bfloat16",
+ "loss_b0_mean": 0.025986061786438766,
+ "loss_e71_mean": 0.025986061786438766,
+ "baseline_b0_16_vs_32": {
+  "loss": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0
+  },
+  "actions": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0
+  }
+ },
+ "e71_vs_b0_all": {
+  "loss": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0
+  },
+  "actions": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0
+  }
+ },
+ "e71_vs_b0_first_half": {
+  "loss": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0
+  },
+  "actions": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0
+  }
+ },
+ "control_e71_with_context_vs_b0": {
+  "loss": {
+   "max_abs": 8.305445225909352,
+   "mean_abs": 1.5846092571493728
+  },
+  "actions": {
+   "max_abs": 1.8620712161064148,
+   "mean_abs": 0.16912539789367828
+  },
+  "context_episode": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_100/ep_00"
+ },
+ "seconds": 101.7,
+ "ratio_to_baseline": {
+  "loss": null,
+  "actions": null
+ },
+ "criterion": "max |E7.1 - B0| <= 10 x max |B0 batch 16 - B0 batch 32| for the loss and the actions",
+ "ok": true
+}
+2026-12-03 12:48:55 exit 0

@@ -1,0 +1,2405 @@
+{
+ "host": "t-20261129233922-d9r42-worker-0",
+ "time_utc": "2026-12-02 16:13:28",
+ "doc": "M3: recount c1 and c3 of every model on the held-out tasks from the closed-loop result files (GOAL.md section 1)\n-> outputs/report/closed_loop.json and closed_loop.md.\n\nFor each result directory and held-out task (S1 libero_spatial 3, S2 libero_spatial 8, O1 libero_object 7,\nO2 libero_object 5) the successes are counted from the per-trial records of <dir>/<suite>/task_<NN>.json, and the\nfile is checked: 50 trials with init states 0..49, seed 7, the run's config and final checkpoint, and the demo mode /\ninstruction setting the condition stands for. The counts are compared with GOAL.md's table and with the table.md of\nthe video result directories.\n\n  python necessity/scripts/closed_loop.py     (no jax; PYTHONPATH must contain necessity/lib)\n",
+ "runs": {
+  "cf_a_s42": {
+   "paper": "CF-R",
+   "config": "cf_a",
+   "seed": "s42",
+   "note": "with instruction",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c1",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c1/libero_spatial/task_03.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c1/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c1/libero_object/task_07.json",
+      "success": 13,
+      "trials": 50,
+      "num_success_field": 13,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c1/libero_object/task_05.json",
+      "success": 21,
+      "trials": 50,
+      "num_success_field": 21,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 34,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c3",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c3/libero_spatial/task_03.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c3/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c3/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a/c3/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 0,
+    "n": 200
+   },
+   "c1_total": 34,
+   "c3_total": 0,
+   "c1_minus_c3": 34,
+   "goal_table": [
+    34,
+    0
+   ],
+   "matches_goal_table": true,
+   "table_md": null,
+   "appendix_tab_video": null,
+   "problems": []
+  },
+  "cf_b_s42": {
+   "paper": "CF-P",
+   "config": "cf_b",
+   "seed": "s42",
+   "note": "with instruction",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c1",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c1/libero_spatial/task_03.json",
+      "success": 24,
+      "trials": 50,
+      "num_success_field": 24,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c1/libero_spatial/task_08.json",
+      "success": 7,
+      "trials": 50,
+      "num_success_field": 7,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c1/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c1/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 31,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c3",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c3/libero_spatial/task_03.json",
+      "success": 24,
+      "trials": 50,
+      "num_success_field": 24,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c3/libero_spatial/task_08.json",
+      "success": 3,
+      "trials": 50,
+      "num_success_field": 3,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c3/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_b/c3/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_b/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 27,
+    "n": 200
+   },
+   "c1_total": 31,
+   "c3_total": 27,
+   "c1_minus_c3": 4,
+   "goal_table": [
+    31,
+    27
+   ],
+   "matches_goal_table": true,
+   "table_md": null,
+   "appendix_tab_video": null,
+   "problems": []
+  },
+  "cf_a2_s42": {
+   "paper": "CF*",
+   "config": "cf_a2",
+   "seed": "s42",
+   "note": "with instruction; demo_swap run, S1 and S2 rendered without the colour-space fix (original rendering)",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_task",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_task/libero_spatial/task_03.json",
+      "success": 35,
+      "trials": 50,
+      "num_success_field": 35,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1278,
+       "frames": 8,
+       "parts": {
+        "images": "task",
+        "state": "task",
+        "actions": "task"
+       },
+       "part_episodes": {
+        "images": 1278,
+        "state": 1278,
+        "actions": 1278
+       }
+      },
+      "render": "default",
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_task/libero_spatial/task_08.json",
+      "success": 30,
+      "trials": 50,
+      "num_success_field": 30,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1280,
+       "frames": 8,
+       "parts": {
+        "images": "task",
+        "state": "task",
+        "actions": "task"
+       },
+       "part_episodes": {
+        "images": 1280,
+        "state": 1280,
+        "actions": 1280
+       }
+      },
+      "render": "default",
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_task/libero_object/task_07.json",
+      "success": 25,
+      "trials": 50,
+      "num_success_field": 25,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 814,
+       "frames": 8,
+       "parts": {
+        "images": "task",
+        "state": "task",
+        "actions": "task"
+       },
+       "part_episodes": {
+        "images": 814,
+        "state": 814,
+        "actions": 814
+       }
+      },
+      "render": "colorspace_linear",
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_task/libero_object/task_05.json",
+      "success": 48,
+      "trials": 50,
+      "num_success_field": 48,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 821,
+       "frames": 8,
+       "parts": {
+        "images": "task",
+        "state": "task",
+        "actions": "task"
+       },
+       "part_episodes": {
+        "images": 821,
+        "state": 821,
+        "actions": 821
+       }
+      },
+      "render": "colorspace_linear",
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 138,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_mm",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_mm/libero_spatial/task_03.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1278,
+       "frames": 8,
+       "parts": {
+        "images": "mismatch",
+        "state": "mismatch",
+        "actions": "mismatch"
+       },
+       "part_episodes": {
+        "images": 1280,
+        "state": 1280,
+        "actions": 1280
+       }
+      },
+      "render": "default",
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_mm/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1280,
+       "frames": 8,
+       "parts": {
+        "images": "mismatch",
+        "state": "mismatch",
+        "actions": "mismatch"
+       },
+       "part_episodes": {
+        "images": 1278,
+        "state": 1278,
+        "actions": 1278
+       }
+      },
+      "render": "default",
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_mm/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 814,
+       "frames": 8,
+       "parts": {
+        "images": "mismatch",
+        "state": "mismatch",
+        "actions": "mismatch"
+       },
+       "part_episodes": {
+        "images": 821,
+        "state": 821,
+        "actions": 821
+       }
+      },
+      "render": "colorspace_linear",
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/eval/cf_a2/all_mm/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 821,
+       "frames": 8,
+       "parts": {
+        "images": "mismatch",
+        "state": "mismatch",
+        "actions": "mismatch"
+       },
+       "part_episodes": {
+        "images": 814,
+        "state": 814,
+        "actions": 814
+       }
+      },
+      "render": "colorspace_linear",
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 0,
+    "n": 200
+   },
+   "c1_total": 138,
+   "c3_total": 0,
+   "c1_minus_c3": 138,
+   "goal_table": [
+    138,
+    0
+   ],
+   "matches_goal_table": true,
+   "table_md": null,
+   "appendix_tab_video": null,
+   "problems": []
+  },
+  "cf_a2_demo_siglip_s42": {
+   "paper": "CF*+DS",
+   "config": "cf_a2_demo_siglip",
+   "seed": "s42",
+   "note": "with instruction",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/task",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/task/libero_spatial/task_03.json",
+      "success": 19,
+      "trials": 50,
+      "num_success_field": 19,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/task/libero_spatial/task_08.json",
+      "success": 41,
+      "trials": 50,
+      "num_success_field": 41,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/task/libero_object/task_07.json",
+      "success": 37,
+      "trials": 50,
+      "num_success_field": 37,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/task/libero_object/task_05.json",
+      "success": 48,
+      "trials": 50,
+      "num_success_field": 48,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 145,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/mismatch",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/mismatch/libero_spatial/task_03.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/mismatch/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/mismatch/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_demo_siglip_19999/mismatch/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+      "demo": {
+       "mode": "mismatch",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 0,
+    "n": 200
+   },
+   "c1_total": 145,
+   "c3_total": 0,
+   "c1_minus_c3": 145,
+   "goal_table": [
+    145,
+    0
+   ],
+   "matches_goal_table": true,
+   "table_md": null,
+   "appendix_tab_video": null,
+   "problems": []
+  },
+  "cf_a2_full_s42": {
+   "paper": "CF* (full action expert)",
+   "config": "cf_a2_full",
+   "seed": "s42",
+   "note": "with instruction; c3 not measured",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_full_19999/task",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_full_19999/task/libero_spatial/task_03.json",
+      "success": 14,
+      "trials": 50,
+      "num_success_field": 14,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_full/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1278,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_full_19999/task/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_full/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 1280,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_full_19999/task/libero_object/task_07.json",
+      "success": 36,
+      "trials": 50,
+      "num_success_field": 36,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_full/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 814,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/eval/cf_a2_full_19999/task/libero_object/task_05.json",
+      "success": 41,
+      "trials": 50,
+      "num_success_field": 41,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_full/run/19999",
+      "demo": {
+       "mode": "task",
+       "lerobot_episode": 821,
+       "frames": 8
+      },
+      "render": null,
+      "entry": null,
+      "host": null,
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 91,
+    "n": 200
+   },
+   "c3": null,
+   "c1_total": 91,
+   "c3_total": null,
+   "c1_minus_c3": null,
+   "goal_table": [
+    91,
+    null
+   ],
+   "matches_goal_table": true,
+   "table_md": null,
+   "appendix_tab_video": null,
+   "problems": []
+  },
+  "vid_a_s42": {
+   "paper": "V-R, human video",
+   "config": "vid_a",
+   "seed": "s42",
+   "note": "no instruction; h4 = the task's video, h5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h4/libero_spatial/task_03.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h4/libero_spatial/task_08.json",
+      "success": 2,
+      "trials": 50,
+      "num_success_field": 2,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h4/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 2,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h5/libero_spatial/task_03.json",
+      "success": 9,
+      "trials": 50,
+      "num_success_field": 9,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h5/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s42/held/h5/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 9,
+    "n": 200
+   },
+   "c1_total": 2,
+   "c3_total": 9,
+   "c1_minus_c3": -7,
+   "goal_table": [
+    2,
+    9
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    2,
+    9
+   ],
+   "appendix_tab_video": {
+    "V+I": 1,
+    "V": 2,
+    "P": 9,
+    "none": 0,
+    "train_V": 193,
+    "train_none": 0
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_a_s43": {
+   "paper": "V-R, human video",
+   "config": "vid_a",
+   "seed": "s43",
+   "note": "no instruction; h4 = the task's video, h5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h4/libero_spatial/task_03.json",
+      "success": 4,
+      "trials": 50,
+      "num_success_field": 4,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h4/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h4/libero_object/task_05.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 5,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h5/libero_spatial/task_03.json",
+      "success": 7,
+      "trials": 50,
+      "num_success_field": 7,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h5/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a/s43/held/h5/libero_object/task_05.json",
+      "success": 2,
+      "trials": 50,
+      "num_success_field": 2,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261126001512-qkjhj-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 9,
+    "n": 200
+   },
+   "c1_total": 5,
+   "c3_total": 9,
+   "c1_minus_c3": -4,
+   "goal_table": [
+    5,
+    9
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    5,
+    9
+   ],
+   "appendix_tab_video": {
+    "V+I": 9,
+    "V": 5,
+    "P": 9,
+    "none": 5,
+    "train_V": 187,
+    "train_none": 97
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_a_ds_s42": {
+   "paper": "V-R+DS",
+   "config": "vid_a_ds",
+   "seed": "s42",
+   "note": "no instruction; h4 = the task's video, h5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h4/libero_spatial/task_03.json",
+      "success": 14,
+      "trials": 50,
+      "num_success_field": 14,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h4/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h4/libero_object/task_05.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 16,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h5/libero_spatial/task_03.json",
+      "success": 4,
+      "trials": 50,
+      "num_success_field": 4,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h5/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held/h5/libero_object/task_05.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 5,
+    "n": 200
+   },
+   "c1_total": 16,
+   "c3_total": 5,
+   "c1_minus_c3": 11,
+   "goal_table": [
+    16,
+    5
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    16,
+    5
+   ],
+   "appendix_tab_video": {
+    "V+I": 18,
+    "V": 16,
+    "P": 5,
+    "none": 3,
+    "train_V": 185,
+    "train_none": 6
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_a_robot_s42": {
+   "paper": "V-R, robot video",
+   "config": "vid_a_robot",
+   "seed": "s42",
+   "note": "no instruction; r4 = the task's video, r5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r4/libero_spatial/task_03.json",
+      "success": 31,
+      "trials": 50,
+      "num_success_field": 31,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 1278,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_135/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r4/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 1280,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_136/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r4/libero_object/task_07.json",
+      "success": 22,
+      "trials": 50,
+      "num_success_field": 22,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 814,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_125/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r4/libero_object/task_05.json",
+      "success": 29,
+      "trials": 50,
+      "num_success_field": 29,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 821,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_128/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 83,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r5/libero_spatial/task_03.json",
+      "success": 2,
+      "trials": 50,
+      "num_success_field": 2,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 1280,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_136/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r5/libero_spatial/task_08.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 1278,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_135/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 821,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_128/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_robot/s42/held/r5/libero_object/task_05.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 814,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_125/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 2,
+    "n": 200
+   },
+   "c1_total": 83,
+   "c3_total": 2,
+   "c1_minus_c3": 81,
+   "goal_table": [
+    83,
+    2
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    83,
+    2
+   ],
+   "appendix_tab_video": {
+    "V+I": 78,
+    "V": 83,
+    "P": 2,
+    "none": 0,
+    "train_V": 198,
+    "train_none": 0
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_b_s42": {
+   "paper": "V-P, human video",
+   "config": "vid_b",
+   "seed": "s42",
+   "note": "no instruction; h4 = the task's video, h5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h4/libero_spatial/task_03.json",
+      "success": 13,
+      "trials": 50,
+      "num_success_field": 13,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h4/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h4/libero_object/task_05.json",
+      "success": 8,
+      "trials": 50,
+      "num_success_field": 8,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 22,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h5/libero_spatial/task_03.json",
+      "success": 16,
+      "trials": 50,
+      "num_success_field": 16,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h5/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s42/held/h5/libero_object/task_05.json",
+      "success": 9,
+      "trials": 50,
+      "num_success_field": 9,
+      "checkpoint": "../outputs/checkpoints/vid_b/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s42/19999",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 26,
+    "n": 200
+   },
+   "c1_total": 22,
+   "c3_total": 26,
+   "c1_minus_c3": -4,
+   "goal_table": [
+    22,
+    26
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    22,
+    26
+   ],
+   "appendix_tab_video": {
+    "V+I": 26,
+    "V": 22,
+    "P": 26,
+    "none": 34,
+    "train_V": 192,
+    "train_none": 127
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_b_s43": {
+   "paper": "V-P, human video",
+   "config": "vid_b",
+   "seed": "s43",
+   "note": "no instruction; h4 = the task's video, h5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h4/libero_spatial/task_03.json",
+      "success": 12,
+      "trials": 50,
+      "num_success_field": 12,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h4/libero_spatial/task_08.json",
+      "success": 9,
+      "trials": 50,
+      "num_success_field": 9,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h4/libero_object/task_05.json",
+      "success": 21,
+      "trials": 50,
+      "num_success_field": 21,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 42,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h5/libero_spatial/task_03.json",
+      "success": 10,
+      "trials": 50,
+      "num_success_field": 10,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h5/libero_spatial/task_08.json",
+      "success": 7,
+      "trials": 50,
+      "num_success_field": 7,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b/s43/held/h5/libero_object/task_05.json",
+      "success": 22,
+      "trials": 50,
+      "num_success_field": 22,
+      "checkpoint": "../outputs/checkpoints/vid_b/s43/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233922-d9r42-worker-0",
+      "checkpoint_resolved": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b/s43/19999",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 39,
+    "n": 200
+   },
+   "c1_total": 42,
+   "c3_total": 39,
+   "c1_minus_c3": 3,
+   "goal_table": [
+    42,
+    39
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    42,
+    39
+   ],
+   "appendix_tab_video": {
+    "V+I": 42,
+    "V": 42,
+    "P": 39,
+    "none": 51,
+    "train_V": 198,
+    "train_none": 190
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_b_ds_s42": {
+   "paper": "V-P+DS",
+   "config": "vid_b_ds",
+   "seed": "s42",
+   "note": "no instruction; h4 = the task's video, h5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h4/libero_spatial/task_03.json",
+      "success": 7,
+      "trials": 50,
+      "num_success_field": 7,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h4/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h4/libero_object/task_05.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 9,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h5/libero_spatial/task_03.json",
+      "success": 34,
+      "trials": 50,
+      "num_success_field": 34,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task08/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task08/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h5/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_spatial/task03/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_spatial/task03/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task05/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task05/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held/h5/libero_object/task_05.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999",
+      "demo": {
+       "mode": "human_mismatch",
+       "demo_index": 0,
+       "ego_video": "libero_object/task07/demo_00",
+       "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames/libero_object/task07/demo_00.npz",
+       "frames": 16,
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129224425-xl5lq-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 36,
+    "n": 200
+   },
+   "c1_total": 9,
+   "c3_total": 36,
+   "c1_minus_c3": -27,
+   "goal_table": [
+    9,
+    36
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    9,
+    36
+   ],
+   "appendix_tab_video": {
+    "V+I": 9,
+    "V": 9,
+    "P": 36,
+    "none": 0,
+    "train_V": 191,
+    "train_none": 25
+   },
+   "matches_appendix": true,
+   "problems": []
+  },
+  "vid_b_robot_s42": {
+   "paper": "V-P, robot video",
+   "config": "vid_b_robot",
+   "seed": "s42",
+   "note": "no instruction; r4 = the task's video, r5 = the paired held-out task's video",
+   "c1": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r4",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r4/libero_spatial/task_03.json",
+      "success": 2,
+      "trials": 50,
+      "num_success_field": 2,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 1278,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_135/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r4/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 1280,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_136/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r4/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 814,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_125/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r4/libero_object/task_05.json",
+      "success": 2,
+      "trials": 50,
+      "num_success_field": 2,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video",
+       "lerobot_episode": 821,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_128/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 5,
+    "n": 200
+   },
+   "c3": {
+    "dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r5",
+    "tasks": {
+     "S1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r5/libero_spatial/task_03.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 1280,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_136/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "S2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r5/libero_spatial/task_08.json",
+      "success": 1,
+      "trials": 50,
+      "num_success_field": 1,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 1278,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_135/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O1": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r5/libero_object/task_07.json",
+      "success": 0,
+      "trials": 50,
+      "num_success_field": 0,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 821,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_128/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     },
+     "O2": {
+      "file": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_robot/s42/held/r5/libero_object/task_05.json",
+      "success": 2,
+      "trials": 50,
+      "num_success_field": 2,
+      "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_robot/s42/19999",
+      "demo": {
+       "mode": "robot_video_mismatch",
+       "lerobot_episode": 814,
+       "camera": "top_image",
+       "frames": 16,
+       "episode_dir": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/libero4/task_125/ep_00",
+       "no_prompt": true
+      },
+      "render": null,
+      "entry": "cf_colorspace_eval",
+      "host": "t-20261129233914-d5f44-worker-0",
+      "problems": []
+     }
+    },
+    "problems": [],
+    "total": 4,
+    "n": 200
+   },
+   "c1_total": 5,
+   "c3_total": 4,
+   "c1_minus_c3": 1,
+   "goal_table": [
+    5,
+    4
+   ],
+   "matches_goal_table": true,
+   "table_md": [
+    5,
+    4
+   ],
+   "appendix_tab_video": {
+    "V+I": 6,
+    "V": 5,
+    "P": 4,
+    "none": 8,
+    "train_V": 191,
+    "train_none": 50
+   },
+   "matches_appendix": true,
+   "problems": []
+  }
+ }
+}

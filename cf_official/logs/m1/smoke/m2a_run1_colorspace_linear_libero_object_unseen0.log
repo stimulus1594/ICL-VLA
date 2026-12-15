@@ -1,0 +1,80 @@
+2026-12-02 17:44:47 t-20261126001512-qkjhj-worker-0 start m2a run1_colorspace_linear libero_object_unseen0 on GPU 0 port 8100, CO 
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+INFO:root:Held-out tasks: 8
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+INFO:root:Task suite: libero_object
+INFO:root:Found 2 unseen tasks in suite: [5, 7]
+INFO:root:Waiting for server at ws://127.0.0.1:8100...
+  0%|          | 0/1 [00:00<?, ?it/s][Warning]: datasets path /high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/third_party/libero/libero/libero/../datasets does not exist!
+/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/third_party/libero/libero/libero/benchmark/__init__.py:164: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  init_states = torch.load(init_states_path)
+[Warning]: datasets path /high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/third_party/libero/libero/libero/../datasets does not exist!
+
+  0%|          | 0/2 [00:00<?, ?it/s][AINFO:root:
+Task: pick up the tomato sauce and place it in the basket
+INFO:root:Starting episode 1...
+[m2a_client] episode 0 success frames 128
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 1
+INFO:root:# successes: 1 (100.0%)
+
+ 50%|█████     | 1/2 [00:16<00:16, 16.14s/it][AINFO:root:
+Task: pick up the tomato sauce and place it in the basket
+INFO:root:Starting episode 2...
+[m2a_client] episode 1 success frames 224
+INFO:root:Success: True
+INFO:root:# episodes completed so far: 2
+INFO:root:# successes: 2 (100.0%)
+
+100%|██████████| 2/2 [00:30<00:00, 15.34s/it][A100%|██████████| 2/2 [00:30<00:00, 15.46s/it]
+INFO:root:Current task success rate: 1.0
+INFO:root:Current total success rate: 1.0
+100%|██████████| 1/1 [00:32<00:00, 32.40s/it]100%|██████████| 1/1 [00:32<00:00, 32.40s/it]
+INFO:root:Average success on UNSEEN tasks: 1.000 (1 tasks)
+INFO:root:Total success rate: 1.0
+INFO:root:Total episodes: 2
+INFO:root:Results saved to /high_perf_store3/users/fuhu/zero-wam/cf_official/outputs/smoke/m2a/run1_colorspace_linear/libero_object_unseen0.json
+[m2a_client] wrote /high_perf_store3/users/fuhu/zero-wam/cf_official/outputs/smoke/m2a/run1_colorspace_linear/libero_object_unseen0.episodes.json (2 episodes)
+Exception ignored in: <function MjRenderContext.__del__ at 0x7fbcece08860>
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "src/errorchecker.pyx", line 59, in OpenGL_accelerate.errorchecker._ErrorChecker.glCheckError
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x7fbc11b71fd0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x7fbcee8da060>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x7fbcee8da060>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x7fbcee8d9f40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x7fbcece08720>
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "src/errorchecker.pyx", line 59, in OpenGL_accelerate.errorchecker._ErrorChecker.glCheckError
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x7fbc11b71fd0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x7fbcee8da060>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x7fbcee8da060>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x7fbcee8d9f40>,
+	),
+	result = 0
+)
+2026-12-02 17:45:52 exit 0

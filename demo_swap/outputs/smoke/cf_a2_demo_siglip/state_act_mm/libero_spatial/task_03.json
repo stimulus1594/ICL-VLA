@@ -1,0 +1,86 @@
+{
+ "suite": "libero_spatial",
+ "task_id": 3,
+ "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+ "prompt": "pick up the black bowl on the cookie box and place it on the plate",
+ "num_trials": 1,
+ "num_success": 0,
+ "seconds": 18.8,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": false,
+   "steps": 220,
+   "num_inferences": 44,
+   "seconds": 16.8,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.0,
+   "max_lift_other": 0.0,
+   "max_lift_objects": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.02921
+   }
+  }
+ ],
+ "demo": {
+  "mode": "task",
+  "lerobot_episode": 1278,
+  "frames": 8,
+  "parts": {
+   "images": "task",
+   "state": "mismatch",
+   "actions": "mismatch"
+  },
+  "part_episodes": {
+   "images": 1278,
+   "state": 1280,
+   "actions": 1280
+  }
+ },
+ "other_task": {
+  "goal": [
+   "on",
+   "akita_black_bowl_2",
+   "plate_1"
+  ],
+  "target": "akita_black_bowl_1",
+  "other": "akita_black_bowl_2"
+ },
+ "render": "default",
+ "code_version": "808064f",
+ "args": {
+  "policy": "contextflow",
+  "config": "cf_a2_demo_siglip",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2_demo_siglip/run/19999",
+  "suite": "libero_spatial",
+  "task_ids": "3",
+  "exclude": "",
+  "num_trials": 1,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "buffer": "task",
+  "buffer_task_ids": null,
+  "buffer_eps": 20,
+  "retrieval": "knn",
+  "interp": "default",
+  "num_retrieved": null,
+  "demo": "task",
+  "demo_images": "task",
+  "demo_state": "mismatch",
+  "demo_actions": "mismatch",
+  "no_prompt": 0,
+  "norm": "config",
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/demo_swap/outputs/smoke/cf_a2_demo_siglip/state_act_mm/libero_spatial",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0
+ }
+}

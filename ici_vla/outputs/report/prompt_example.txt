@@ -1,0 +1,33 @@
+# policy-split query 0: episode 207, frame 0; demos 206, 1213, 254 (micro-demo ids). Each <|vision_start|><|image_pad|><|vision_end|> becomes 49 visual tokens of a 224x224 image in the processor.
+<|im_start|>system
+Analyze the input images and predict robot actions for the next 25 timesteps. Each action has 7 dimensions. Output a single sequence of 175 integers (0-1000 each), representing the 25 timesteps sequentially. Provide only space separated numbers. Nothing else. Before the current observation you are given 3 demonstrations retrieved from a library; each shows a task, a subtask, an observation, the robot state and the next 25 actions that were executed from there.<|im_end|>
+<|im_start|>user
+Demonstration 1.
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+Subtask: grab the white mug on the right
+Observation (top camera, wrist camera):<|vision_start|><|image_pad|><|vision_end|><|vision_start|><|image_pad|><|vision_end|>
+State: 611 440 489 840 506 514 919 75
+Actions: 500 380 500 429 481 530 0 500 366 500 436 481 522 0 500 354 500 436 481 512 0 500 346 500 438 481 505 0 500 334 500 442 481 499 0 499 320 500 449 481 495 0 491 304 500 451 481 495 0 480 287 500 449 481 495 0 476 283 500 443 481 495 0 471 271 500 445 481 495 0 467 269 497 447 481 499 0 467 286 480 440 481 509 0 464 306 464 436 481 522 0 463 331 437 435 481 544 0 474 366 406 438 481 566 0 486 396 370 447 481 584 0 493 423 340 451 481 602 0 493 429 320 458 481 608 0 481 420 310 468 481 608 0 423 389 286 488 481 603 0 391 373 273 493 481 605 0 374 374 263 484 481 612 0 366 394 256 472 481 620 0 356 414 249 465 481 632 0 340 441 237 459 481 646 0
+
+Demonstration 2.
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+Subtask: grab the white mug on the right
+Observation (top camera, wrist camera):<|vision_start|><|image_pad|><|vision_end|><|vision_start|><|image_pad|><|vision_end|>
+State: 616 452 496 840 506 515 919 75
+Actions: 509 471 477 426 481 495 0 516 471 477 426 481 495 0 523 473 479 426 481 495 0 527 473 483 426 481 495 0 534 473 489 426 484 495 0 534 470 490 426 491 495 0 529 450 491 426 497 495 0 514 426 490 426 485 495 0 500 370 464 426 481 495 0 500 341 447 426 481 495 0 500 299 431 451 481 495 0 500 246 400 491 481 488 0 500 241 384 495 481 488 0 500 224 369 496 481 491 0 499 197 353 511 481 491 0 481 191 343 518 481 494 0 464 200 334 514 481 495 0 433 207 314 511 481 495 0 394 223 299 505 481 495 0 353 264 279 486 475 495 0 320 333 267 452 478 495 0 304 381 256 433 481 519 0 296 479 241 426 481 569 0 293 500 234 426 481 606 0 290 509 234 426 481 633 0
+
+Demonstration 3.
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+Subtask: grab the white mug on the right
+Observation (top camera, wrist camera):<|vision_start|><|image_pad|><|vision_end|><|vision_start|><|image_pad|><|vision_end|>
+State: 600 455 485 840 506 515 919 75
+Actions: 496 370 444 426 481 495 0 491 366 446 426 481 495 0 491 369 449 426 481 495 0 490 369 454 426 481 495 0 494 357 456 426 481 495 0 496 344 456 426 481 495 0 499 329 451 426 481 495 0 494 289 434 426 475 495 0 500 253 393 426 420 495 0 500 247 384 426 405 495 0 500 223 367 435 395 502 0 500 220 357 440 393 508 0 497 214 340 447 395 517 0 459 214 326 452 396 524 0 393 249 291 458 408 553 0 379 269 271 458 411 569 0 371 296 250 459 417 584 0 366 330 221 454 423 608 0 351 366 203 443 429 625 0 336 369 194 447 429 628 0 324 369 187 449 420 628 0 320 379 183 445 417 632 0 320 386 180 443 415 635 0 321 391 180 435 414 638 0 327 400 177 431 414 642 0
+
+Current observation.
+Task: put the white mug on the left plate and put the yellow and white mug on the right plate
+Subtask: grab the white mug on the right
+Observation (top camera, wrist camera):<|vision_start|><|image_pad|><|vision_end|><|vision_start|><|image_pad|><|vision_end|>
+State: 608 440 496 840 506 514 919 75
+Actions:<|im_end|>
+<|im_start|>assistant
+500 496 500 426 481 495 0 500 493 500 426 481 495 0 500 494 500 426 481 495 0 500 487 500 426 481 495 0 500 444 500 426 481 495 0 484 346 480 426 482 495 0 491 297 469 426 481 495 0 500 249 446 436 481 495 0 500 214 421 454 481 495 0 500 204 413 459 481 495 0 500 193 411 468 481 495 0 500 187 410 472 481 495 0 500 199 409 465 481 495 0 500 230 389 445 481 495 0 500 243 379 438 470 495 0 500 260 361 426 454 501 0 500 284 347 426 441 511 0 500 306 334 426 433 524 0 500 317 326 426 426 531 0 487 324 314 426 426 538 0 476 337 301 426 427 544 0 457 374 280 426 433 563 0 444 383 266 426 436 570 0 424 391 253 426 433 582 0 410 393 241 426 436 589 0<|im_end|>

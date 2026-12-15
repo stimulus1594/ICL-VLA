@@ -1,0 +1,1668 @@
+{
+ "suite": "libero_object",
+ "task_id": 5,
+ "task_key": "O2",
+ "perturb": "swap",
+ "layout_eval": "layout_m1",
+ "spec": {
+  "suite": "libero_object",
+  "task_id": 5,
+  "target": "tomato_sauce_1",
+  "group": [
+   "tomato_sauce_1"
+  ],
+  "reference": null,
+  "swap": "milk_1"
+ },
+ "rules": {
+  "min_center_dist": 0.08,
+  "min_footprint_gap": 0.01,
+  "lift_threshold": 0.05,
+  "direction_seed": 0,
+  "n_directions": 8,
+  "close": "first policy step whose gripper command (action[-1]) is > 0 after one <= 0",
+  "settled": "positions at the first policy step, after the 10 settle steps",
+  "target_old": "xy where the target settles without the perturbation (dry run of the settle steps on a copy of the simulation data; for none the settled xy itself)",
+  "target_new": "xy where the target settled (first policy step)",
+  "settle_tol": 0.01,
+  "max_rotation_deg": 30.0
+ },
+ "region_box": [
+  -0.225,
+  -0.265,
+  0.175,
+  0.27
+ ],
+ "table_box": null,
+ "texture_colorspace": {
+  "auto": 2,
+  "linear": 12
+ },
+ "num_trials": 4,
+ "trials": [
+  {
+   "init_state": 0,
+   "perturb": "swap",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": 0.21797,
+   "directions_tried": 1,
+   "condition_met": true,
+   "fallback": false,
+   "swap": [
+    "tomato_sauce_1",
+    "milk_1"
+   ],
+   "spacing": {
+    "min_center_dist": 0.1118,
+    "min_center_dist_object": "orange_juice_1",
+    "min_footprint_gap": 0.0471,
+    "min_footprint_gap_object": "orange_juice_1",
+    "in_range": true,
+    "on_table": null,
+    "ok": true
+   },
+   "settle_check": {
+    "ok": true,
+    "err_xy": 0.0,
+    "err_z": 0.0,
+    "rotation_deg": 0.37817,
+    "err_unmoved": 0.0,
+    "predicted_xy": {
+     "tomato_sauce_1": [
+      -0.1173,
+      -0.23938
+     ],
+     "milk_1": [
+      0.05,
+      -0.1
+     ]
+    }
+   },
+   "tried": [
+    {
+     "direction": null,
+     "spacing_ok": true,
+     "settle_ok": true,
+     "min_center_dist": 0.1118,
+     "min_footprint_gap": 0.0471,
+     "settle_err_xy": 0.0,
+     "settle_err_unmoved": 0.0
+    }
+   ],
+   "moved": {
+    "tomato_sauce_1": {
+     "xy_before": [
+      0.05,
+      -0.1
+     ],
+     "xy_set": [
+      -0.11754,
+      -0.23944
+     ],
+     "displacement": [
+      -0.16754,
+      -0.13944
+     ]
+    },
+    "milk_1": {
+     "xy_before": [
+      -0.11754,
+      -0.23944
+     ],
+     "xy_set": [
+      0.05,
+      -0.1
+     ],
+     "displacement": [
+      0.16754,
+      0.13944
+     ]
+    }
+   },
+   "target": "tomato_sauce_1",
+   "reference": null,
+   "partner": "milk_1",
+   "pos_before": {
+    "tomato_sauce_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "basket_1": [
+     -0.00223,
+     0.26361,
+     0.035
+    ],
+    "milk_1": [
+     -0.11754,
+     -0.23944,
+     0.035
+    ],
+    "butter_1": [
+     -0.14573,
+     0.06332,
+     -0.005
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.035
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "bbq_sauce_1": [
+     -0.19526,
+     -0.07402,
+     0.035
+    ]
+   },
+   "quat_before": {
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": {
+    "tomato_sauce_1": [
+     0.05024,
+     -0.09994
+    ],
+    "basket_1": [
+     -0.00223,
+     0.26359
+    ],
+    "milk_1": [
+     -0.11754,
+     -0.23944
+    ],
+    "butter_1": [
+     -0.14573,
+     0.06332
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03
+    ],
+    "bbq_sauce_1": [
+     -0.19526,
+     -0.07402
+    ]
+   },
+   "pos_settled": {
+    "tomato_sauce_1": [
+     -0.1173,
+     -0.23938,
+     0.03839
+    ],
+    "basket_1": [
+     -0.00223,
+     0.26359,
+     -0.00458
+    ],
+    "milk_1": [
+     0.05,
+     -0.1,
+     0.06974
+    ],
+    "butter_1": [
+     -0.14573,
+     0.06332,
+     0.0087
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.06974
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.01307
+    ],
+    "bbq_sauce_1": [
+     -0.19526,
+     -0.07402,
+     0.05463
+    ]
+   },
+   "quat_settled": {
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "tilt_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "target_xy_old": [
+    0.05024,
+    -0.09994
+   ],
+   "target_xy_new": [
+    -0.1173,
+    -0.23938
+   ],
+   "first_close": {
+    "step": 55,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.10846,
+     -0.24134,
+     0.08993
+    ],
+    "dist_target_old": 0.21255,
+    "dist_target_new": 0.00906,
+    "dist_objects_now": {
+     "tomato_sauce_1": 0.00592,
+     "basket_1": 0.51598,
+     "milk_1": 0.21233,
+     "butter_1": 0.30693,
+     "orange_juice_1": 0.21251,
+     "chocolate_pudding_1": 0.37473,
+     "bbq_sauce_1": 0.18849
+    },
+    "nearest_object_now": "tomato_sauce_1",
+    "finger_opening": 0.07328,
+    "finger_opening_min_next10": 0.01623
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "tomato_sauce_1": 0.00885,
+    "basket_1": 0.00013,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "orange_juice_1": {
+     "predicate": [
+      "in",
+      "orange_juice_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "chocolate_pudding_1": {
+     "predicate": [
+      "in",
+      "chocolate_pudding_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "bbq_sauce_1": {
+     "predicate": [
+      "in",
+      "bbq_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false,
+   "swap_partner_in_basket": false,
+   "swap_partner_in_basket_step": null
+  },
+  {
+   "init_state": 1,
+   "perturb": "swap",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": 0.21471,
+   "directions_tried": 1,
+   "condition_met": true,
+   "fallback": false,
+   "swap": [
+    "tomato_sauce_1",
+    "milk_1"
+   ],
+   "spacing": {
+    "min_center_dist": 0.1118,
+    "min_center_dist_object": "orange_juice_1",
+    "min_footprint_gap": 0.0471,
+    "min_footprint_gap_object": "orange_juice_1",
+    "in_range": true,
+    "on_table": null,
+    "ok": true
+   },
+   "settle_check": {
+    "ok": true,
+    "err_xy": 0.0,
+    "err_z": 0.0,
+    "rotation_deg": 0.37817,
+    "err_unmoved": 0.0,
+    "predicted_xy": {
+     "tomato_sauce_1": [
+      -0.11664,
+      -0.23504
+     ],
+     "milk_1": [
+      0.05,
+      -0.1
+     ]
+    }
+   },
+   "tried": [
+    {
+     "direction": null,
+     "spacing_ok": true,
+     "settle_ok": true,
+     "min_center_dist": 0.1118,
+     "min_footprint_gap": 0.0471,
+     "settle_err_xy": 0.0,
+     "settle_err_unmoved": 0.0
+    }
+   ],
+   "moved": {
+    "tomato_sauce_1": {
+     "xy_before": [
+      0.05,
+      -0.1
+     ],
+     "xy_set": [
+      -0.11688,
+      -0.2351
+     ],
+     "displacement": [
+      -0.16688,
+      -0.1351
+     ]
+    },
+    "milk_1": {
+     "xy_before": [
+      -0.11688,
+      -0.2351
+     ],
+     "xy_set": [
+      0.05,
+      -0.1
+     ],
+     "displacement": [
+      0.16688,
+      0.1351
+     ]
+    }
+   },
+   "target": "tomato_sauce_1",
+   "reference": null,
+   "partner": "milk_1",
+   "pos_before": {
+    "tomato_sauce_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "basket_1": [
+     -0.00969,
+     0.2714,
+     0.035
+    ],
+    "milk_1": [
+     -0.11688,
+     -0.2351,
+     0.035
+    ],
+    "butter_1": [
+     -0.14938,
+     0.05868,
+     -0.005
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.035
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "bbq_sauce_1": [
+     -0.19153,
+     -0.08483,
+     0.035
+    ]
+   },
+   "quat_before": {
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": {
+    "tomato_sauce_1": [
+     0.05024,
+     -0.09994
+    ],
+    "basket_1": [
+     -0.00969,
+     0.27138
+    ],
+    "milk_1": [
+     -0.11688,
+     -0.2351
+    ],
+    "butter_1": [
+     -0.14938,
+     0.05868
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03
+    ],
+    "bbq_sauce_1": [
+     -0.19153,
+     -0.08483
+    ]
+   },
+   "pos_settled": {
+    "tomato_sauce_1": [
+     -0.11664,
+     -0.23504,
+     0.03839
+    ],
+    "basket_1": [
+     -0.00969,
+     0.27138,
+     -0.00458
+    ],
+    "milk_1": [
+     0.05,
+     -0.1,
+     0.06974
+    ],
+    "butter_1": [
+     -0.14938,
+     0.05868,
+     0.0087
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.06974
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.01307
+    ],
+    "bbq_sauce_1": [
+     -0.19153,
+     -0.08483,
+     0.05463
+    ]
+   },
+   "quat_settled": {
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "tilt_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "target_xy_old": [
+    0.05024,
+    -0.09994
+   ],
+   "target_xy_new": [
+    -0.11664,
+    -0.23504
+   ],
+   "first_close": {
+    "step": 55,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.10829,
+     -0.2414,
+     0.08947
+    ],
+    "dist_target_old": 0.21247,
+    "dist_target_new": 0.0105,
+    "dist_objects_now": {
+     "tomato_sauce_1": 0.0045,
+     "basket_1": 0.52217,
+     "milk_1": 0.21225,
+     "butter_1": 0.30288,
+     "orange_juice_1": 0.21236,
+     "chocolate_pudding_1": 0.37466,
+     "bbq_sauce_1": 0.17732
+    },
+    "nearest_object_now": "tomato_sauce_1",
+    "finger_opening": 0.07341,
+    "finger_opening_min_next10": 0.01758
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "tomato_sauce_1": 0.0087,
+    "basket_1": 2e-05,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "orange_juice_1": {
+     "predicate": [
+      "in",
+      "orange_juice_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "chocolate_pudding_1": {
+     "predicate": [
+      "in",
+      "chocolate_pudding_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "bbq_sauce_1": {
+     "predicate": [
+      "in",
+      "bbq_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false,
+   "swap_partner_in_basket": false,
+   "swap_partner_in_basket_step": null
+  },
+  {
+   "init_state": 2,
+   "perturb": "swap",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": 0.22069,
+   "directions_tried": 1,
+   "condition_met": true,
+   "fallback": false,
+   "swap": [
+    "tomato_sauce_1",
+    "milk_1"
+   ],
+   "spacing": {
+    "min_center_dist": 0.1118,
+    "min_center_dist_object": "orange_juice_1",
+    "min_footprint_gap": 0.0471,
+    "min_footprint_gap_object": "orange_juice_1",
+    "in_range": true,
+    "on_table": null,
+    "ok": true
+   },
+   "settle_check": {
+    "ok": true,
+    "err_xy": 0.0,
+    "err_z": 0.0,
+    "rotation_deg": 0.37817,
+    "err_unmoved": 0.0,
+    "predicted_xy": {
+     "tomato_sauce_1": [
+      -0.12304,
+      -0.2366
+     ],
+     "milk_1": [
+      0.05,
+      -0.1
+     ]
+    }
+   },
+   "tried": [
+    {
+     "direction": null,
+     "spacing_ok": true,
+     "settle_ok": true,
+     "min_center_dist": 0.1118,
+     "min_footprint_gap": 0.0471,
+     "settle_err_xy": 0.0,
+     "settle_err_unmoved": 0.0
+    }
+   ],
+   "moved": {
+    "tomato_sauce_1": {
+     "xy_before": [
+      0.05,
+      -0.1
+     ],
+     "xy_set": [
+      -0.12328,
+      -0.23666
+     ],
+     "displacement": [
+      -0.17328,
+      -0.13666
+     ]
+    },
+    "milk_1": {
+     "xy_before": [
+      -0.12328,
+      -0.23666
+     ],
+     "xy_set": [
+      0.05,
+      -0.1
+     ],
+     "displacement": [
+      0.17328,
+      0.13666
+     ]
+    }
+   },
+   "target": "tomato_sauce_1",
+   "reference": null,
+   "partner": "milk_1",
+   "pos_before": {
+    "tomato_sauce_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "basket_1": [
+     0.00435,
+     0.26949,
+     0.035
+    ],
+    "milk_1": [
+     -0.12328,
+     -0.23666,
+     0.035
+    ],
+    "butter_1": [
+     -0.14652,
+     0.05914,
+     -0.005
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.035
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "bbq_sauce_1": [
+     -0.19717,
+     -0.0814,
+     0.035
+    ]
+   },
+   "quat_before": {
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": {
+    "tomato_sauce_1": [
+     0.05024,
+     -0.09994
+    ],
+    "basket_1": [
+     0.00435,
+     0.26947
+    ],
+    "milk_1": [
+     -0.12328,
+     -0.23666
+    ],
+    "butter_1": [
+     -0.14652,
+     0.05914
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03
+    ],
+    "bbq_sauce_1": [
+     -0.19717,
+     -0.0814
+    ]
+   },
+   "pos_settled": {
+    "tomato_sauce_1": [
+     -0.12304,
+     -0.2366,
+     0.03839
+    ],
+    "basket_1": [
+     0.00435,
+     0.26947,
+     -0.00458
+    ],
+    "milk_1": [
+     0.05,
+     -0.1,
+     0.06974
+    ],
+    "butter_1": [
+     -0.14652,
+     0.05914,
+     0.0087
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.06974
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.01307
+    ],
+    "bbq_sauce_1": [
+     -0.19717,
+     -0.0814,
+     0.05463
+    ]
+   },
+   "quat_settled": {
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "tilt_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "target_xy_old": [
+    0.05024,
+    -0.09994
+   ],
+   "target_xy_new": [
+    -0.12304,
+    -0.2366
+   ],
+   "first_close": {
+    "step": 55,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.12011,
+     -0.24657,
+     0.05998
+    ],
+    "dist_target_old": 0.22476,
+    "dist_target_new": 0.0104,
+    "dist_objects_now": {
+     "tomato_sauce_1": 0.0104,
+     "basket_1": 0.53084,
+     "milk_1": 0.22454,
+     "butter_1": 0.30685,
+     "orange_juice_1": 0.22498,
+     "chocolate_pudding_1": 0.38659,
+     "bbq_sauce_1": 0.18227
+    },
+    "nearest_object_now": "tomato_sauce_1",
+    "finger_opening": 0.07979,
+    "finger_opening_min_next10": 0.0662
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "tomato_sauce_1": 0.1739,
+    "basket_1": 0.00261,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "lifted": [
+    "tomato_sauce_1"
+   ],
+   "goal_predicates": {
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "orange_juice_1": {
+     "predicate": [
+      "in",
+      "orange_juice_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "chocolate_pudding_1": {
+     "predicate": [
+      "in",
+      "chocolate_pudding_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "bbq_sauce_1": {
+     "predicate": [
+      "in",
+      "bbq_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false,
+   "swap_partner_in_basket": false,
+   "swap_partner_in_basket_step": null
+  },
+  {
+   "init_state": 3,
+   "perturb": "swap",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": 0.22104,
+   "directions_tried": 1,
+   "condition_met": true,
+   "fallback": false,
+   "swap": [
+    "tomato_sauce_1",
+    "milk_1"
+   ],
+   "spacing": {
+    "min_center_dist": 0.1118,
+    "min_center_dist_object": "orange_juice_1",
+    "min_footprint_gap": 0.0471,
+    "min_footprint_gap_object": "orange_juice_1",
+    "in_range": true,
+    "on_table": null,
+    "ok": true
+   },
+   "settle_check": {
+    "ok": true,
+    "err_xy": 0.0,
+    "err_z": 0.0,
+    "rotation_deg": 0.37817,
+    "err_unmoved": 0.0,
+    "predicted_xy": {
+     "tomato_sauce_1": [
+      -0.11944,
+      -0.2416
+     ],
+     "milk_1": [
+      0.05,
+      -0.1
+     ]
+    }
+   },
+   "tried": [
+    {
+     "direction": null,
+     "spacing_ok": true,
+     "settle_ok": true,
+     "min_center_dist": 0.1118,
+     "min_footprint_gap": 0.0471,
+     "settle_err_xy": 0.0,
+     "settle_err_unmoved": 0.0
+    }
+   ],
+   "moved": {
+    "tomato_sauce_1": {
+     "xy_before": [
+      0.05,
+      -0.1
+     ],
+     "xy_set": [
+      -0.11968,
+      -0.24166
+     ],
+     "displacement": [
+      -0.16968,
+      -0.14166
+     ]
+    },
+    "milk_1": {
+     "xy_before": [
+      -0.11968,
+      -0.24166
+     ],
+     "xy_set": [
+      0.05,
+      -0.1
+     ],
+     "displacement": [
+      0.16968,
+      0.14166
+     ]
+    }
+   },
+   "target": "tomato_sauce_1",
+   "reference": null,
+   "partner": "milk_1",
+   "pos_before": {
+    "tomato_sauce_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "basket_1": [
+     0.01245,
+     0.27472,
+     0.035
+    ],
+    "milk_1": [
+     -0.11968,
+     -0.24166,
+     0.035
+    ],
+    "butter_1": [
+     -0.1537,
+     0.05773,
+     -0.005
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.035
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "bbq_sauce_1": [
+     -0.19873,
+     -0.08083,
+     0.035
+    ]
+   },
+   "quat_before": {
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": {
+    "tomato_sauce_1": [
+     0.05024,
+     -0.09994
+    ],
+    "basket_1": [
+     0.01245,
+     0.2747
+    ],
+    "milk_1": [
+     -0.11968,
+     -0.24166
+    ],
+    "butter_1": [
+     -0.1537,
+     0.05773
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03
+    ],
+    "bbq_sauce_1": [
+     -0.19873,
+     -0.08083
+    ]
+   },
+   "pos_settled": {
+    "tomato_sauce_1": [
+     -0.11944,
+     -0.2416,
+     0.03839
+    ],
+    "basket_1": [
+     0.01245,
+     0.2747,
+     -0.00458
+    ],
+    "milk_1": [
+     0.05,
+     -0.1,
+     0.06974
+    ],
+    "butter_1": [
+     -0.1537,
+     0.05773,
+     0.0087
+    ],
+    "orange_juice_1": [
+     0.1,
+     -0.2,
+     0.06974
+    ],
+    "chocolate_pudding_1": [
+     0.15,
+     0.03,
+     0.01307
+    ],
+    "bbq_sauce_1": [
+     -0.19873,
+     -0.08083,
+     0.05463
+    ]
+   },
+   "quat_settled": {
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "bbq_sauce_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "tilt_deg": {
+    "tomato_sauce_1": 0.378,
+    "basket_1": 0.275,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "target_xy_old": [
+    0.05024,
+    -0.09994
+   ],
+   "target_xy_new": [
+    -0.11944,
+    -0.2416
+   ],
+   "first_close": {
+    "step": 55,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.1072,
+     -0.25045,
+     0.08973
+    ],
+    "dist_target_old": 0.2178,
+    "dist_target_new": 0.0151,
+    "dist_objects_now": {
+     "tomato_sauce_1": 0.00847,
+     "basket_1": 0.5386,
+     "milk_1": 0.21759,
+     "butter_1": 0.31166,
+     "orange_juice_1": 0.21325,
+     "chocolate_pudding_1": 0.38053,
+     "bbq_sauce_1": 0.19274
+    },
+    "nearest_object_now": "tomato_sauce_1",
+    "finger_opening": 0.07304,
+    "finger_opening_min_next10": 0.01411
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "tomato_sauce_1": 0.0085,
+    "basket_1": 0.00049,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "orange_juice_1": {
+     "predicate": [
+      "in",
+      "orange_juice_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "chocolate_pudding_1": {
+     "predicate": [
+      "in",
+      "chocolate_pudding_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "bbq_sauce_1": {
+     "predicate": [
+      "in",
+      "bbq_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false,
+   "swap_partner_in_basket": false,
+   "swap_partner_in_basket_step": null
+  }
+ ],
+ "argv": [
+  "layout_eval",
+  "--perturb",
+  "swap",
+  "--policy",
+  "track",
+  "--locate",
+  "dino",
+  "--suite",
+  "libero_object",
+  "--task_ids",
+  "5",
+  "--exclude",
+  "",
+  "--num_trials",
+  "4",
+  "--init_offset",
+  "0",
+  "--seed",
+  "7",
+  "--replan_steps",
+  "5",
+  "--out_dir",
+  "/high_perf_store3/users/fuhu/zero-wam/relayout/outputs/smoke/track_dino/swap/libero_object"
+ ],
+ "host": "t-20261129224425-xl5lq-worker-0",
+ "model_code": "/high_perf_store3/users/fuhu/zero-wam/relayout/code",
+ "model_code_version": "5be1dfb-dirty",
+ "gpu": {
+  "CUDA_VISIBLE_DEVICES": "7",
+  "MUJOCO_EGL_DEVICE_ID": "7"
+ },
+ "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+ "time_utc": "2026-12-01 22:34:54"
+}

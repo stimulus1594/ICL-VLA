@@ -1,0 +1,2144 @@
+{
+ "suite": "libero_spatial",
+ "task_id": 4,
+ "task_key": null,
+ "perturb": "none",
+ "layout_eval": "layout_m1",
+ "spec": {},
+ "rules": {
+  "min_center_dist": 0.08,
+  "min_footprint_gap": 0.01,
+  "lift_threshold": 0.05,
+  "direction_seed": 0,
+  "n_directions": 8,
+  "close": "first policy step whose gripper command (action[-1]) is > 0 after one <= 0",
+  "settled": "positions at the first policy step, after the 10 settle steps",
+  "target_old": "xy where the target settles without the perturbation (dry run of the settle steps on a copy of the simulation data; for none the settled xy itself)",
+  "target_new": "xy where the target settled (first policy step)",
+  "settle_tol": 0.01,
+  "max_rotation_deg": 30.0
+ },
+ "region_box": [
+  -0.21,
+  -0.08,
+  0.21,
+  0.33
+ ],
+ "table_box": [
+  -0.5,
+  -0.6,
+  0.5,
+  0.6
+ ],
+ "texture_colorspace": {
+  "auto": 2,
+  "linear": 14
+ },
+ "num_trials": 10,
+ "trials": [
+  {
+   "init_state": 0,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.08513,
+     -0.12995,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.01752,
+     -0.27746,
+     1.23152
+    ],
+    "cookies_1": [
+     0.07277,
+     0.0408,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.20236,
+     0.19182,
+     0.97
+    ],
+    "plate_1": [
+     0.05507,
+     0.20967,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.08515,
+     -0.13,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.01754,
+     -0.27755,
+     1.1264
+    ],
+    "cookies_1": [
+     0.07277,
+     0.0408,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.20236,
+     0.19183,
+     0.89934
+    ],
+    "plate_1": [
+     0.05507,
+     0.20967,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 50,
+    "command": 1.0,
+    "eef_xyz": [
+     0.05363,
+     -0.05969,
+     1.19932
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.07705,
+     "akita_black_bowl_2": 0.22083,
+     "cookies_1": 0.1023,
+     "glazed_rim_porcelain_ramekin_1": 0.35888,
+     "plate_1": 0.26936
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07974,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.00306
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 1,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.08669,
+     -0.14317,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.01377,
+     -0.28339,
+     1.23152
+    ],
+    "cookies_1": [
+     0.07978,
+     0.01624,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.18679,
+     0.1928,
+     0.97
+    ],
+    "plate_1": [
+     0.06426,
+     0.19689,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.08671,
+     -0.14322,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.01379,
+     -0.28349,
+     1.1264
+    ],
+    "cookies_1": [
+     0.07978,
+     0.01624,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.18679,
+     0.19281,
+     0.89934
+    ],
+    "plate_1": [
+     0.06426,
+     0.19689,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 70,
+    "command": 1.0,
+    "eef_xyz": [
+     0.06283,
+     -0.07547,
+     1.13049
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.06174,
+     "akita_black_bowl_2": 0.21372,
+     "cookies_1": 0.09326,
+     "glazed_rim_porcelain_ramekin_1": 0.36645,
+     "plate_1": 0.27236
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.0734,
+    "finger_opening_min_next10": 0.02784
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.01225
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 2,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.09002,
+     -0.13344,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     -0.00268,
+     -0.29159,
+     1.23152
+    ],
+    "cookies_1": [
+     0.07241,
+     0.03915,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.20238,
+     0.18809,
+     0.97
+    ],
+    "plate_1": [
+     0.04656,
+     0.1877,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.09004,
+     -0.13349,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     -0.00266,
+     -0.29169,
+     1.1264
+    ],
+    "cookies_1": [
+     0.07241,
+     0.03915,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.20238,
+     0.18809,
+     0.89934
+    ],
+    "plate_1": [
+     0.04657,
+     0.18769,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 66,
+    "command": 1.0,
+    "eef_xyz": [
+     0.02686,
+     -0.0983,
+     1.12846
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.07241,
+     "akita_black_bowl_2": 0.19563,
+     "cookies_1": 0.1448,
+     "glazed_rim_porcelain_ramekin_1": 0.36684,
+     "plate_1": 0.28667
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07987,
+    "finger_opening_min_next10": 0.00883
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 3,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.08158,
+     -0.14292,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.05159,
+     -0.25729,
+     1.23152
+    ],
+    "cookies_1": [
+     0.06451,
+     0.04241,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.20645,
+     0.18731,
+     0.97
+    ],
+    "plate_1": [
+     0.07442,
+     0.2143,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.08159,
+     -0.14297,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.05162,
+     -0.25738,
+     1.1264
+    ],
+    "cookies_1": [
+     0.06451,
+     0.04241,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.20645,
+     0.18731,
+     0.89934
+    ],
+    "plate_1": [
+     0.07443,
+     0.21429,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 50,
+    "command": 1.0,
+    "eef_xyz": [
+     0.03293,
+     -0.08365,
+     1.20102
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.07673,
+     "akita_black_bowl_2": 0.17473,
+     "cookies_1": 0.12996,
+     "glazed_rim_porcelain_ramekin_1": 0.36156,
+     "plate_1": 0.30082
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07974,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.01417
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 4,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.0926,
+     -0.13087,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.02922,
+     -0.25961,
+     1.23152
+    ],
+    "cookies_1": [
+     0.0772,
+     0.03064,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.211,
+     0.2035,
+     0.97
+    ],
+    "plate_1": [
+     0.0529,
+     0.20217,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.09262,
+     -0.13093,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.02924,
+     -0.25971,
+     1.1264
+    ],
+    "cookies_1": [
+     0.0772,
+     0.03064,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.211,
+     0.2035,
+     0.89934
+    ],
+    "plate_1": [
+     0.05291,
+     0.20217,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 70,
+    "command": 1.0,
+    "eef_xyz": [
+     0.04546,
+     -0.11032,
+     1.09858
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.05627,
+     "akita_black_bowl_2": 0.15027,
+     "cookies_1": 0.14449,
+     "glazed_rim_porcelain_ramekin_1": 0.40528,
+     "plate_1": 0.31257
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.06347,
+    "finger_opening_min_next10": 0.00984
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 0.1365,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.01589
+   },
+   "lifted": [
+    "akita_black_bowl_1"
+   ],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 5,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.07898,
+     -0.15732,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     -0.00248,
+     -0.27537,
+     1.23152
+    ],
+    "cookies_1": [
+     0.06367,
+     0.01514,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.21011,
+     0.21042,
+     0.97
+    ],
+    "plate_1": [
+     0.07079,
+     0.19481,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.0817,
+     -0.15015,
+     1.06664
+    ],
+    "akita_black_bowl_2": [
+     -0.00246,
+     -0.27546,
+     1.1264
+    ],
+    "cookies_1": [
+     0.06367,
+     0.01514,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.21011,
+     0.21042,
+     0.89934
+    ],
+    "plate_1": [
+     0.0708,
+     0.19481,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.71523,
+     -0.06122,
+     0.06348,
+     0.6933
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 10.275,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 10.119,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 75,
+    "command": 1.0,
+    "eef_xyz": [
+     0.05916,
+     -0.07997,
+     1.12976
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.0735,
+     "akita_black_bowl_2": 0.20496,
+     "cookies_1": 0.09522,
+     "glazed_rim_porcelain_ramekin_1": 0.39602,
+     "plate_1": 0.27503
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07599,
+    "finger_opening_min_next10": 0.01371
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.02291
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 6,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.0911,
+     -0.14546,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.03397,
+     -0.30787,
+     1.23152
+    ],
+    "cookies_1": [
+     0.0744,
+     0.03314,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.19942,
+     0.20111,
+     0.97
+    ],
+    "plate_1": [
+     0.05985,
+     0.20942,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.09111,
+     -0.14552,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.03399,
+     -0.30796,
+     1.1264
+    ],
+    "cookies_1": [
+     0.0744,
+     0.03314,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.19942,
+     0.20111,
+     0.89934
+    ],
+    "plate_1": [
+     0.05986,
+     0.20941,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 65,
+    "command": 1.0,
+    "eef_xyz": [
+     0.01864,
+     -0.09896,
+     1.12627
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.08588,
+     "akita_black_bowl_2": 0.20956,
+     "cookies_1": 0.14339,
+     "glazed_rim_porcelain_ramekin_1": 0.37094,
+     "plate_1": 0.31112
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.08032,
+    "finger_opening_min_next10": 0.00904
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 7,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.09455,
+     -0.14295,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.02625,
+     -0.30029,
+     1.23152
+    ],
+    "cookies_1": [
+     0.07281,
+     0.03535,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.18783,
+     0.21333,
+     0.97
+    ],
+    "plate_1": [
+     0.07185,
+     0.20745,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.09456,
+     -0.143,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.02627,
+     -0.30038,
+     1.1264
+    ],
+    "cookies_1": [
+     0.07281,
+     0.03535,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.18783,
+     0.21334,
+     0.89934
+    ],
+    "plate_1": [
+     0.07186,
+     0.20745,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 50,
+    "command": 1.0,
+    "eef_xyz": [
+     0.02684,
+     -0.08917,
+     1.15735
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.08651,
+     "akita_black_bowl_2": 0.21121,
+     "cookies_1": 0.13274,
+     "glazed_rim_porcelain_ramekin_1": 0.37094,
+     "plate_1": 0.30001
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07974,
+    "finger_opening_min_next10": 0.00357
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "akita_black_bowl_1": 0.01206,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 8,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.0768,
+     -0.14651,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     0.02633,
+     -0.27047,
+     1.23152
+    ],
+    "cookies_1": [
+     0.06665,
+     0.0321,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.21317,
+     0.1905,
+     0.97
+    ],
+    "plate_1": [
+     0.07159,
+     0.20134,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.07682,
+     -0.14656,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     0.02635,
+     -0.27056,
+     1.1264
+    ],
+    "cookies_1": [
+     0.06665,
+     0.0321,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.21317,
+     0.1905,
+     0.89934
+    ],
+    "plate_1": [
+     0.0716,
+     0.20134,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 62,
+    "command": 1.0,
+    "eef_xyz": [
+     0.04681,
+     -0.08391,
+     1.1306
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.06641,
+     "akita_black_bowl_2": 0.18777,
+     "cookies_1": 0.1177,
+     "glazed_rim_porcelain_ramekin_1": 0.37801,
+     "plate_1": 0.28632
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.08012,
+    "finger_opening_min_next10": 0.0127
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  },
+  {
+   "init_state": 9,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "akita_black_bowl_1": [
+     0.09637,
+     -0.14545,
+     1.15063
+    ],
+    "akita_black_bowl_2": [
+     -0.01045,
+     -0.28455,
+     1.23152
+    ],
+    "cookies_1": [
+     0.0637,
+     0.01612,
+     0.97
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.21404,
+     0.21267,
+     0.97
+    ],
+    "plate_1": [
+     0.06248,
+     0.20366,
+     0.97
+    ]
+   },
+   "quat_before": {
+    "akita_black_bowl_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "akita_black_bowl_1": [
+     0.09637,
+     -0.14561,
+     1.06256
+    ],
+    "akita_black_bowl_2": [
+     -0.01043,
+     -0.28464,
+     1.1264
+    ],
+    "cookies_1": [
+     0.0637,
+     0.01612,
+     0.90939
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     -0.21404,
+     0.21267,
+     0.89934
+    ],
+    "plate_1": [
+     0.06248,
+     0.20366,
+     0.90251
+    ]
+   },
+   "quat_settled": {
+    "akita_black_bowl_1": [
+     0.71032,
+     -0.0,
+     0.0,
+     0.70388
+    ],
+    "akita_black_bowl_2": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "cookies_1": [
+     0.70711,
+     0.0,
+     -0.0,
+     0.70711
+    ],
+    "glazed_rim_porcelain_ramekin_1": [
+     0.70711,
+     -0.0,
+     0.0,
+     0.70711
+    ],
+    "plate_1": [
+     0.70711,
+     -1e-05,
+     1e-05,
+     0.70711
+    ]
+   },
+   "rotation_deg": {
+    "akita_black_bowl_1": 0.521,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "tilt_deg": {
+    "akita_black_bowl_1": 0.0,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.002
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 36,
+    "command": 1.0,
+    "eef_xyz": [
+     0.03868,
+     -0.10791,
+     1.09597
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "akita_black_bowl_1": 0.08387,
+     "akita_black_bowl_2": 0.18343,
+     "cookies_1": 0.12652,
+     "glazed_rim_porcelain_ramekin_1": 0.40822,
+     "plate_1": 0.31247
+    },
+    "nearest_object_now": "akita_black_bowl_1",
+    "finger_opening": 0.07314,
+    "finger_opening_min_next10": 0.0082
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "akita_black_bowl_1": 0.00352,
+    "akita_black_bowl_2": 0.0,
+    "cookies_1": 0.0,
+    "glazed_rim_porcelain_ramekin_1": 0.0,
+    "plate_1": 0.00168
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "akita_black_bowl_1": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_1",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "akita_black_bowl_2": {
+     "predicate": [
+      "on",
+      "akita_black_bowl_2",
+      "plate_1"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 220,
+   "done": false
+  }
+ ],
+ "argv": [
+  "iv.eval_main",
+  "--perturb",
+  "none",
+  "--instruction",
+  "true",
+  "--render",
+  "colorspace_linear",
+  "--port",
+  "8306",
+  "--model",
+  "r3",
+  "--library",
+  "train",
+  "--planner",
+  "vlm",
+  "--suite",
+  "libero_spatial",
+  "--task_ids",
+  "4",
+  "--exclude",
+  "",
+  "--num_trials",
+  "10",
+  "--init_offset",
+  "0",
+  "--seed",
+  "7",
+  "--replan_steps",
+  "25",
+  "--out_dir",
+  "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/eval/r3/train/vlm/libero_spatial"
+ ],
+ "host": "t-20261202200040-r5hcz-worker-0",
+ "model_code": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/clones/pb_code",
+ "model_code_version": "pc_b_m1-1-g35227af",
+ "gpu": {
+  "CUDA_VISIBLE_DEVICES": "6",
+  "MUJOCO_EGL_DEVICE_ID": "6"
+ },
+ "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+ "time_utc": "2026-12-10 08:57:59"
+}

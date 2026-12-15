@@ -1,0 +1,118 @@
+# 2026-12-01 15:30:27 UTC t-20261129233922-d9r42-worker-0
+Tue Dec  1 15:30:28 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.261.03             Driver Version: 535.261.03   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA H20                     On  | 00000000:65:02.0 Off |                    0 |
+| N/A   28C    P0              72W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   1  NVIDIA H20                     On  | 00000000:65:03.0 Off |                    0 |
+| N/A   30C    P0              72W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   2  NVIDIA H20                     On  | 00000000:67:02.0 Off |                    0 |
+| N/A   30C    P0              74W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   3  NVIDIA H20                     On  | 00000000:67:03.0 Off |                    0 |
+| N/A   28C    P0              75W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   4  NVIDIA H20                     On  | 00000000:69:02.0 Off |                    0 |
+| N/A   28C    P0              72W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   5  NVIDIA H20                     On  | 00000000:69:03.0 Off |                    0 |
+| N/A   30C    P0              75W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   6  NVIDIA H20                     On  | 00000000:6B:02.0 Off |                    0 |
+| N/A   29C    P0              73W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+|   7  NVIDIA H20                     On  | 00000000:6B:03.0 Off |                    0 |
+| N/A   28C    P0              75W / 500W |      3MiB / 97871MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+# compute apps
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+
+# memory per GPU
+index, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, 3 MiB, 97871 MiB, 0 %
+1, 3 MiB, 97871 MiB, 0 %
+2, 3 MiB, 97871 MiB, 0 %
+3, 3 MiB, 97871 MiB, 0 %
+4, 3 MiB, 97871 MiB, 0 %
+5, 3 MiB, 97871 MiB, 0 %
+6, 3 MiB, 97871 MiB, 0 %
+7, 3 MiB, 97871 MiB, 0 %
+
+# processes (/proc/<pid>/cmdline; ps is broken in this container: 'Signal 17 (CHLD) caught by ps')
+1 /pause
+99 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '
+  set -euo pipefail
+  
+  ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline
+  LOG_DIR="$
+118 /ml_platform/bin/busybox tee -a /root/logs/syslog//stderr.log
+119 /ml_platform/bin/busybox tee -a /root/logs/syslog//stdout.log
+131 bash /root/entrypoint.sh
+736 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/start_sshd
+737 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/start_dns_cache
+738 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '
+  set -euo pipefail
+  
+  ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline
+  LOG_DIR="$
+740 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/entrypoint.sh   bash -lc '
+  set -euo pipefail
+  
+  ROOT=/high_perf_store3/evad-autolabeling/fuhu/spatialforcing_openpi_sf_offline
+  LOG_DIR="$
+741 /ml_platform/bin/bash /ml_platform/customtask/entrypoint/utils/debug_server/daemon
+743 python scripts/keep_gpu_alive_8gpu.py --gpus all --require-gpus 8 --util 50 --interval 1.0 --memory-gb 2.0 --mat-size 4096 --auto-pause --process-scope nvml --poll-interval 2 --resume-delay 30
+744 sshd: /ml_platform/bin/sshd -D -f /root/.ssh/sshd_config -E /root/logs/syslog//sshd.log [listener] 0 of 10-100 startups
+745 /ml_platform/bin/coredns --conf /root/.volc/dns_cache_config --quiet
+875 /root/stack_trace_client auto_py_spy_dump
+892 /root/miniconda3/envs/spatialforcing-jax/bin/python -c from multiprocessing.resource_tracker import main;main(57)
+158741 bash
+158859 python /high_perf_store3/users/fuhu/codex-proxy.py
+158860 ssh -NT -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -p 22 -D 127.0.0.1:1080 mi@10.62.16.61
+159410 bash
+159527 tmux new -s icl
+159529 tmux new -s icl
+159530 -bash
+160144 /high_perf_store3/users/fuhu/.local/bin/kiro-cli
+160522 /high_perf_store3/users/fuhu/.local/share/kiro-cli/bun --no-env-file --config=/high_perf_store3/users/fuhu/.local/share/kiro-cli/bunfig.toml /high_perf_store3/users/fuhu/.local/share/kiro-cli/tui.js
+160941 /high_perf_store3/users/fuhu/.local/share/kiro-cli/node --experimental-wasm-modules /high_perf_store3/users/fuhu/.local/share/kiro-cli/kas/3.6.2-c95451899ccee192c571b3885c689bac58ae8a7f4f361999a632dd3
+640167 bash
+640246 tmux attach -t icl
+2272329 bash
+2272919 tmux attach -t icl
+3347162 bash
+3347750 tmux attach -t icl
+3401851 /ml_platform/bin/busybox sleep 10
+3401857 sleep 5
+3401871 /ml_platform/bin/busybox sleep 5s
+3401873 sleep 1
+3401874 /bin/bash -c cd /high_perf_store3/users/fuhu/zero-wam/layout_test; python3 - <<'EOF' > /tmp/proc_m0.txt
+import os
+for p in sorted((int(x) for x in os.listdir('/proc') if x.isdigit())):
+    try:
+      
+3401875 python3 -

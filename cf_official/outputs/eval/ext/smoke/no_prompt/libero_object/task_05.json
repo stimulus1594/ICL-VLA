@@ -1,0 +1,160 @@
+{
+ "suite": "libero_object",
+ "task_id": 5,
+ "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+ "prompt": "pick up the tomato sauce and place it in the basket",
+ "num_trials": 1,
+ "num_success": 1,
+ "seconds": 15.8,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": true,
+   "steps": 157,
+   "num_inferences": 32,
+   "seconds": 14.5,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.24777,
+   "max_lift_other": 0.0,
+   "max_lift_objects": {
+    "tomato_sauce_1": 0.24777,
+    "basket_1": 0.0,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   }
+  }
+ ],
+ "demo": {
+  "mode": "official_server",
+  "task_key": "O2",
+  "task_index": 28,
+  "lerobot_episode": 821,
+  "condition": "task",
+  "demo_parts": null,
+  "expected_part_episodes": {
+   "images": 821,
+   "states": 821,
+   "actions": 821
+  },
+  "part_episodes": {
+   "images": 821,
+   "states": 821,
+   "actions": 821
+  },
+  "server_sources": {
+   "{\"actions\": 821, \"images\": 821, \"official\": true, \"states\": 821, \"task_index\": 28}": 32
+  },
+  "num_inferences": 32,
+  "port": 8301,
+  "server": {
+   "mode": "demo_server",
+   "run": "run1",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/core/checkpoints/ContextFlow/ContextFlow_run1/19999",
+   "manifest_sha256": "15a3f781802880a6463ad65ab802637ee4329a9c4c6bdb71a10960cd1a3c206a",
+   "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+   "co_version": "official_m1",
+   "host": "t-20261126001512-qkjhj-worker-0",
+   "port": 8301,
+   "pid": 167188,
+   "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python",
+   "lerobot": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/lib/python3.11/site-packages/lerobot/__init__.py",
+   "config": "ContextFlow",
+   "policy_local_files_only": true,
+   "inference_dtype": "float32",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "JAX_DEFAULT_MATMUL_PRECISION": "float32",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "JAX_PLATFORMS": null,
+    "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/.cache/jax/t-20261126001512-qkjhj-worker-0",
+    "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/lib:/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/core/lib:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src",
+    "HF_LEROBOT_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/lerobot",
+    "LEROBOT_HOME": null,
+    "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/hf_datasets",
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi",
+    "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/.cache",
+    "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/.cache/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "extension": {
+    "module": "serve_ext",
+    "fields": [
+     "demo_arrays",
+     "demo_off"
+    ]
+   },
+   "ext_fields": [
+    "demo_arrays",
+    "demo_off",
+    "demo_parts"
+   ],
+   "transforms": [
+    "InjectDefaultPrompt",
+    "_InjectHook",
+    "CustomLeRobotLiberoIncontextInputs",
+    "_PostInputsHook",
+    "Normalize",
+    "InjectDefaultPrompt",
+    "ResizeImages",
+    "TokenizePrompt"
+   ]
+  },
+  "ext_mode": "no_prompt"
+ },
+ "other_task": {
+  "goal": [
+   "in",
+   "milk_1",
+   "basket_1_contain_region"
+  ],
+  "target": "tomato_sauce_1",
+  "other": "milk_1"
+ },
+ "render": "colorspace_linear",
+ "code_version": "demo_swap_m1",
+ "args": {
+  "suite": "libero_object",
+  "task_ids": "5",
+  "exclude": "",
+  "num_trials": 1,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/cf_official/outputs/eval/ext/smoke/no_prompt/libero_object",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0,
+  "condition": "no_prompt",
+  "ext_flags": {
+   "mode": "no_prompt",
+   "demo_episode": null
+  },
+  "ext_version": "c806f20",
+  "ext_core_version": "official_m1",
+  "relayout_code_version": null,
+  "demo_parts": "task",
+  "render": "colorspace_linear",
+  "port": 8301,
+  "run": "run1",
+  "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/cf_official/ext/core/checkpoints/ContextFlow/ContextFlow_run1/19999",
+  "checkpoint_manifest_sha256": "15a3f781802880a6463ad65ab802637ee4329a9c4c6bdb71a10960cd1a3c206a",
+  "server_co_version": "official_m1",
+  "co_version": "official_m1",
+  "layout_lib_version": "layout_m1",
+  "client": "official_eval (OfficialPolicy)",
+  "state_dtype": "float64 (obs_to_state_f64)",
+  "perturb": "none",
+  "layout_eval": "layout_m1"
+ }
+}

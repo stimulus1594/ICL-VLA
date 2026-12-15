@@ -1,0 +1,191 @@
+{
+ "methods": {
+  "time": {
+   "calibration": {
+    "mode": "time",
+    "param": null
+   },
+   "seen": {
+    "boundary_f1@10": {
+     "value": 0.8066590995081347,
+     "ci95": [
+      0.7868290381276052,
+      0.8275146079582764
+     ],
+     "tp_fp_fn": [
+      1066,
+      254,
+      257
+     ],
+     "n_episodes": 630
+    },
+    "boundary_f1@5": {
+     "value": 0.6454786227771472,
+     "ci95": [
+      0.62365408529003,
+      0.6671872101168052
+     ],
+     "tp_fp_fn": [
+      853,
+      467,
+      470
+     ],
+     "n_episodes": 630
+    },
+    "auc_final_progress": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "n_success": 180,
+     "n_failure": 226
+    },
+    "progress_spearman_mean": {
+     "value": 0.9996644441779327,
+     "ci95": [
+      0.99963102868855,
+      0.9996955053888541
+     ],
+     "n": 630
+    },
+    "progress_spearman_pooled": 0.9795806770027051,
+    "fork_rank": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "n_branch_points": 63,
+     "n_pairs": 471
+    },
+    "stuck_flag_rate": {
+     "success": 0.0,
+     "failure": 0.0
+    },
+    "first_frame_progress_auc": 0.5
+   },
+   "unseen": {
+    "boundary_f1@10": {
+     "value": 0.9175,
+     "ci95": [
+      0.89,
+      0.9425
+     ],
+     "tp_fp_fn": [
+      367,
+      33,
+      33
+     ],
+     "n_episodes": 200
+    },
+    "boundary_f1@5": {
+     "value": 0.8025,
+     "ci95": [
+      0.765,
+      0.84
+     ],
+     "tp_fp_fn": [
+      321,
+      79,
+      79
+     ],
+     "n_episodes": 200
+    },
+    "auc_final_progress": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "n_success": 200,
+     "n_failure": 152
+    },
+    "progress_spearman_mean": {
+     "value": 0.9995884657201257,
+     "ci95": [
+      0.9995352987699208,
+      0.9996371667002647
+     ],
+     "n": 200
+    },
+    "progress_spearman_pooled": 0.980295663969675,
+    "fork_rank": {
+     "value": 0.5,
+     "ci95": [
+      0.5,
+      0.5
+     ],
+     "n_branch_points": 181,
+     "n_pairs": 1335
+    },
+    "stuck_flag_rate": {
+     "success": 0.0,
+     "failure": 0.0
+    },
+    "first_frame_progress_auc": 0.5
+   },
+   "val": {
+    "boundary_f1@10": null,
+    "auc_final_progress": 0.5,
+    "fork_rank": 0.5
+   },
+   "unseen_per_task": {
+    "S1": {
+     "boundary_f1@10": 0.97,
+     "boundary_f1@5": 0.83,
+     "auc_final_progress": 0.5,
+     "n_success": 50,
+     "n_failure": 27
+    },
+    "S2": {
+     "boundary_f1@10": 0.88,
+     "boundary_f1@5": 0.69,
+     "auc_final_progress": 0.5,
+     "n_success": 50,
+     "n_failure": 32
+    },
+    "O1": {
+     "boundary_f1@10": 0.96,
+     "boundary_f1@5": 0.92,
+     "auc_final_progress": 0.5,
+     "n_success": 50,
+     "n_failure": 74
+    },
+    "O2": {
+     "boundary_f1@10": 0.86,
+     "boundary_f1@5": 0.77,
+     "auc_final_progress": 0.5,
+     "n_success": 50,
+     "n_failure": 19
+    }
+   },
+   "model_dir": null,
+   "seconds": 0.8
+  }
+ },
+ "test_sets": {
+  "cal_demos": 630,
+  "seen_demos": 630,
+  "unseen_demos": 200,
+  "seen_auc_pos": 180,
+  "seen_auc_neg": 226,
+  "unseen_auc_pos": 200,
+  "unseen_auc_neg": 152,
+  "cal_auc_neg": 217,
+  "seen_groups": 120,
+  "unseen_groups": 300,
+  "cal_groups": 120
+ },
+ "protocol": {
+  "goal_frames": "subtask end frames of the task's lowest-numbered other hdf5 demo (demo 0; demo 1 for demo 0)",
+  "calibration": "thresholds chosen to maximise pooled boundary F1 (+-10 steps) on demos 40-44 of the training tasks (role val), never on test data",
+  "boundary_f1": "pooled over episodes, one-to-one greedy matching within +-10 / +-5 steps (20 Hz)",
+  "auc": "seen: demos 45-49 vs held-out gxllll failures (rank % 5 == 0) of the 36 training tasks that have failures; unseen: all 50 demos vs all gxllll failures of S1, S2, O1, O2",
+  "fork_rank": "fraction of (successful, failed) continuation pairs of one minhao branch point where the successful one scores higher, ties 0.5; seen: demos 45-49 of the 8 training spatial tasks, unseen: S1, S2",
+  "progress_spearman": "per-episode Spearman of predicted and label progress (mean), and pooled over all frames",
+  "ci95": "bootstrap over episodes (F1, Spearman), over successes and failures separately (AUC), over branch points (fork ranking), 1000 resamples",
+  "action_readout": "progress, boundaries and AUC read the critic with the action input masked (the 'no action' flag it is trained with); critic@act reads it with the recorded action chunks. Fork ranking always uses the action chunks."
+ },
+ "code_version": "ce9b4df"
+}

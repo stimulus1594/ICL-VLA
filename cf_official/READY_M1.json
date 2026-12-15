@@ -1,0 +1,103 @@
+{
+ "written_utc": "2026-12-02 17:49:50",
+ "host": "t-20261126001512-qkjhj-worker-0",
+ "tag": "official_m1",
+ "commit": "176de5b83e2e95382f78ffd514bdc211a4bb2bb7",
+ "versions": {
+  "code_official": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+  "code_official_libero_submodule": "f78abd68ee283de9f9be3c8f7e2a9ad60246e95c",
+  "code_cf": {
+   "tag": "demo_swap_m1",
+   "commit": "808064fe71a21cb921ab0f3dcf39995e52386c11",
+   "path": "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_cf"
+  },
+  "layout_lib": {
+   "tag": "layout_m1",
+   "commit": "5d22a59d36930b696377c75496705edb6e49cf4c",
+   "path": "/high_perf_store3/users/fuhu/zero-wam/cf_official/layout_lib"
+  }
+ },
+ "environments": {
+  "official_server": {
+   "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python",
+   "env_script": "/high_perf_store3/users/fuhu/zero-wam/cf_official/env_server.sh",
+   "notes": "PYTHONPATH = code_official/src + code_official/packages/openpi-client/src (add $CO/lib or the extension's lib in front); LEROBOT_HOME unset (lerobot @6674e368 then reads ~/.cache/huggingface/lerobot read-only, see PROGRESS.md M0); JAX_DEFAULT_MATMUL_PRECISION=float32; HF_HUB_OFFLINE=1, HF_DATASETS_OFFLINE=1, HF_DATASETS_CACHE=$CO/.cache/hf_datasets; JAX_COMPILATION_CACHE_DIR=$CO/.cache/jax/<hostname>"
+  },
+  "official_client": {
+   "python": "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python",
+   "env_script": "/high_perf_store3/users/fuhu/zero-wam/cf_official/env_official_client.sh",
+   "notes": "no separate Python 3.8 env: main_incontext.py runs in our conda env via lib/m2a_client.py; PYTHONPATH code_official/src, code_official/third_party/libero, code_official/packages/openpi-client/src, $CO/lib, embodied_icl; LEROBOT_HOME=$CO/.cache/lerobot (tasks.jsonl); LIBERO_CONFIG_PATH=$CO/.cache/libero_config_official; TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1"
+  },
+  "our_client": {
+   "python": "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python",
+   "env_script": "/high_perf_store3/users/fuhu/zero-wam/cf_official/env_client.sh",
+   "notes": "PYTHONPATH $CO/code_cf, icl/openpi (src, openpi-client), shared LIBERO, $CO/layout_lib/lib, $CO/lib, embodied_icl; JAX_PLATFORMS=cpu (model runs in the server); HF_HUB_OFFLINE=1; caches under $CO/.cache"
+  }
+ },
+ "commands": {
+  "server": "source $CO/env_server.sh; cd <scratch dir>; PYTHONPATH=$CO/lib:$PYTHONPATH XLA_PYTHON_CLIENT_MEM_FRACTION=0.25 CUDA_VISIBLE_DEVICES=<gpu> $SERVER_PY -m serve_official --run <run1|run2|run3> --port <port>   # ready when the log has '[serve_official] serving'; binds 127.0.0.1",
+  "official_server_m2a": "same with --official (code_official/scripts/serve_policy.py via runpy, offline config only; ready at 'Creating server'; binds 0.0.0.0)",
+  "client": "source $CO/env_client.sh; cd $CO/code_cf; CUDA_VISIBLE_DEVICES=<gpu> MUJOCO_EGL_DEVICE_ID=<gpu> python -m official_eval --perturb <none|shift5|shift10|swap> --demo_parts <task|images|states|actions|states_actions|all> --render <colorspace_linear|default> --port <port> --run <run> --suite <suite> --task_ids <id> --exclude '' --num_trials 50 --init_offset 0 --seed 7 --replan_steps 5 --out_dir <dir>",
+  "official_client_m2a": "source $CO/env_official_client.sh; CUDA_VISIBLE_DEVICES=<gpu> MUJOCO_EGL_DEVICE_ID=<gpu> python -m m2a_client --render <colorspace_linear|default> --keep_videos 5 -- --host 127.0.0.1 --port <port> --task-suite-name <suite> --num-trials-per-task 50 [--unseen-task-index k] --results-out-path <json> --video-out-path <dir>",
+  "cell": "bash $CO/scripts/eval_cell.sh RUN COND SUITE TASK_ID GPU SLOT NUM_TRIALS OUT_ROOT LOG_DIR  (fresh server per cell, port 8100 + 10*GPU + SLOT)",
+  "float32": "JAX_DEFAULT_MATMUL_PRECISION=float32 (env_server.sh) and inference_dtype float32 (serve_official / --policy.inference_dtype=float32)",
+  "offline": "policy_local_files_only=True by dataclasses.replace of the config object in the server process; HF_HUB_OFFLINE=1, HF_DATASETS_OFFLINE=1"
+ },
+ "checkpoints": {
+  "run1": {
+   "path": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run1/19999",
+   "manifest": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/MANIFEST_ContextFlow_run1.txt",
+   "manifest_sha256": "15a3f781802880a6463ad65ab802637ee4329a9c4c6bdb71a10960cd1a3c206a"
+  },
+  "run2": {
+   "path": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run2/19999",
+   "manifest": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/MANIFEST_ContextFlow_run2.txt",
+   "manifest_sha256": "d37baa15e0195b55fc7b61e30fae5a3bde11c666cedc1f816c218d5cf94d1e1b"
+  },
+  "run3": {
+   "path": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run3/19999",
+   "manifest": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/MANIFEST_ContextFlow_run3.txt",
+   "manifest_sha256": "9cc7419d8c5cce2af00d07ef6ffd7a9ff67ff9ac247b5c79d169136a15d4d433"
+  }
+ },
+ "request_fields": {
+  "official (main_incontext.py)": {
+   "observation/image": "uint8 224x224x3, agentview rotated 180 degrees, resize_with_pad",
+   "observation/wrist_image": "uint8 224x224x3, same processing",
+   "observation/state": "float64 (8,): eef pos (3), axis-angle (3), finger qpos (2)",
+   "prompt": "task language (str)",
+   "task_index": "int, LeRobot meta/tasks.jsonl index of the language",
+   "split": "'test' (demo = the task's first LeRobot episode, cached)"
+  },
+  "demo_parts": "optional dict {'images': ep, 'states': ep, 'actions': ep} of LeRobot episode_index; missing parts = own demo; each part cut by the official load_incontext_demonstration",
+  "response": "{'actions': float (50, 7), 'demo_source': {'task_index', 'images', 'states', 'actions', 'official': bool, ...}} (the official serve_policy.py returns only 'actions')"
+ },
+ "extension_points": {
+  "server_build_demo": {
+   "where": "lib/serve_official.py, DemoServer.build_demo (attribute, default DemoServer.build_demo_default)",
+   "signature": "build_demo(task_index: int, request: dict) -> dict",
+   "request": "{'task_index', 'split', 'prompt', <extension fields present in the request>}",
+   "returns": "{'dem_prompt_images': {'image': uint8 (8,256,256,3), 'wrist_image': ...}, 'dem_prompt_states': torch (128, 8), 'dem_prompt_actions': torch (128, 7), 'selected_episode': int32 (1,), 'source': dict (sent back as demo_source), 'post_inputs': None or fn(data) -> data applied right after CustomLeRobotLiberoIncontextInputs (masks dem_prompt_images_mask / dem_prompt_all_states_mask / dem_prompt_all_actions_mask exist there) and before Normalize}",
+   "related": "DemoServer.ext_fields (set of accepted extra request fields; unknown fields are rejected), DemoServer.demo_key(task_index, request) (default: canonical form of the extension fields, arrays by sha1; cache key = (task_index, demo_key)), DemoServer.load_episode(ep) (official demo of one episode), DemoServer.dataset (the official CustomLeRobotDataset); serve_official.main(argv, setup=fn) calls fn(server) before serving"
+  },
+  "client_request": {
+   "where": "lib/official_client.py, OfficialPolicy(request_fn=...) (attribute request_fn, default official_client.default_request)",
+   "signature": "request_fn(policy: OfficialPolicy, image, wrist, state, language) -> dict",
+   "related": "OfficialPolicy.check_source(src) (overridable check of the server's demo_source), official_eval.main(argv, make_policy=fn) with fn(known_args, eval_args) -> policy"
+  }
+ },
+ "measured": {
+  "server_gpu_memory_mib": 16796,
+  "client_gpu_memory": "none (JAX on CPU; EGL rendering only)",
+  "pairs_per_gpu": 3,
+  "xla_python_client_mem_fraction": 0.25,
+  "server_start_s": 20,
+  "first_inference_s": 9.1,
+  "inference_s": 0.15,
+  "trial_s_with_3_pairs_per_gpu": {
+   "success": "8-16",
+   "timeout_280_steps": 23
+  },
+  "source": "logs/m1/smoke (gpu_mem.csv, *.server.log), outputs/smoke, outputs/report/gpu_load_m0.json"
+ }
+}

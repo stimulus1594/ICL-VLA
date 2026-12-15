@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0 -- /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python
+rootdir: /high_perf_store3/users/fuhu/zero-wam/necessity
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collecting ... collected 11 items
+
+tests/test_loss.py::test_noise_keys_depend_only_on_qid PASSED
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train] PASSED
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-held] PASSED
+tests/test_loss.py::test_masked_demo_content_irrelevant[cf_a_s42-train] PASSED
+tests/test_loss.py::test_masked_demo_content_irrelevant[cf_a_s42-held] PASSED
+tests/test_loss.py::test_vmap_equals_direct_call[cf_a_s42] query 0 key 0: direct 0.201464 vmapped 0.201131 relative difference 1.65e-03; direct with key 1: 0.219536 (9.14e-02)
+query 0 key 7: direct 0.132571 vmapped 0.132278 relative difference 2.21e-03; direct with key 0: 0.201464 (5.22e-01)
+query 5 key 0: direct 0.118898 vmapped 0.118942 relative difference 3.74e-04; direct with key 1: 0.060361 (4.93e-01)
+query 5 key 7: direct 0.085332 vmapped 0.085158 relative difference 2.04e-03; direct with key 0: 0.118898 (3.95e-01)
+PASSED
+tests/test_loss.py::test_repeat_bitwise[cf_b_s42-train] PASSED
+tests/test_loss.py::test_repeat_bitwise[cf_b_s42-held] PASSED
+tests/test_loss.py::test_masked_demo_content_irrelevant[cf_b_s42-train] PASSED
+tests/test_loss.py::test_masked_demo_content_irrelevant[cf_b_s42-held] PASSED
+tests/test_loss.py::test_vmap_equals_direct_call[cf_b_s42] query 0 key 0: direct 0.138121 vmapped 0.138265 relative difference 1.04e-03; direct with key 1: 0.122636 (1.13e-01)
+query 0 key 7: direct 0.071296 vmapped 0.071365 relative difference 9.70e-04; direct with key 0: 0.138121 (9.36e-01)
+query 5 key 0: direct 0.249138 vmapped 0.250591 relative difference 5.83e-03; direct with key 1: 0.040530 (8.43e-01)
+query 5 key 7: direct 0.070737 vmapped 0.070530 relative difference 2.93e-03; direct with key 0: 0.249138 (2.52e+00)
+PASSED
+
+=============================== warnings summary ===============================
+tests/test_loss.py: 34 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+tests/test_loss.py: 1324 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 11 passed, 1360 warnings in 263.25s (0:04:23) =================

@@ -1,0 +1,92 @@
+2026-12-03 17:49:22 waiting for /high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/checkpoints/e71_h/run/5000/_CHECKPOINT_METADATA
+2026-12-03 21:43:22 t-20261126023743-psnzm-worker-0 GPU 4: python -m contextflow.e71_probe --step 5000 --out /high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/report/e71_probe_5000.json; code_cf e71_m1, libero_latent e71_m1-7-g9698bee
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/e71_probe.py", line 166, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/libero_latent/code_cf/contextflow/e71_probe.py", line 138, in main
+    losses[kind][s: s + len(chunk)] = l
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (32,50) into shape (32,)
+2026-12-03 21:44:06 exit 1
+2026-12-03 21:45:59 t-20261126023743-psnzm-worker-0 GPU 4: python -m contextflow.e71_probe --step 5000 --out /high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/report/e71_probe_5000.json; code_cf e71_m1-1-ga05e24a, libero_latent e71_m1-7-g9698bee
+32/5993 frames (55s)
+672/5993 frames (681s)
+2026-12-04 01:54:59 t-20261126023743-psnzm-worker-0 GPU 2: python -m contextflow.e71_probe --step 5000 --out /high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/report/e71_probe_5000.json; code_cf e71_m1-1-ga05e24a, libero_latent e71_m1-7-g9698bee
+32/5993 frames (39s)
+672/5993 frames (323s)
+1312/5993 frames (1131s)
+1952/5993 frames (2042s)
+2592/5993 frames (2986s)
+3232/5993 frames (3980s)
+3872/5993 frames (4648s)
+4512/5993 frames (5022s)
+5152/5993 frames (5306s)
+5792/5993 frames (5590s)
+{
+ "what": "GOAL_e71.md section 1.4 offline probe",
+ "config": "e71_h",
+ "step": 5000,
+ "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/libero_latent/outputs/checkpoints/e71_h/run/5000/params",
+ "host": "t-20261126023743-psnzm-worker-0",
+ "gpu": "2",
+ "code_cf": "e71_m1-1-ga05e24a",
+ "val_scenes": 30,
+ "mixed_val_scenes": 12,
+ "frames": 5993,
+ "frames_without_b": 0,
+ "mean_loss": {
+  "a": 0.07410088331588006,
+  "b": 0.07409848386759567,
+  "c": 0.07339037785313099
+ },
+ "b_minus_a": {
+  "mean": -2.399448284394279e-06,
+  "ci95_scene_bootstrap": [
+   -1.3245470167507315e-05,
+   7.489371015975344e-06
+  ],
+  "frames": 5993,
+  "scenes": 12,
+  "per_scene_mean": {
+   "6/28": 2.8896094783245894e-05,
+   "6/29": -1.6199760234280234e-05,
+   "14/29": -5.349769682080404e-05,
+   "29/28": -1.6914590361036225e-05,
+   "29/29": -2.7984046619558514e-07,
+   "38/29": 1.7591032242219082e-05,
+   "49/29": 2.2903239955027955e-05,
+   "59/27": 1.0718346464790281e-05,
+   "59/28": -8.298473984175736e-06,
+   "59/29": -1.626765017728908e-05,
+   "77/28": -3.6505804159193717e-06,
+   "77/29": -4.206211911526839e-06
+  }
+ },
+ "c_minus_a": {
+  "mean": -0.0007105054627490679,
+  "ci95_scene_bootstrap": [
+   -0.0011056433687503923,
+   -0.00043171366185189313
+  ],
+  "frames": 5993,
+  "scenes": 12,
+  "per_scene_mean": {
+   "6/28": -0.0014142520213331587,
+   "6/29": -0.00039816212386104276,
+   "14/29": -0.002311024391839819,
+   "29/28": -0.0011052472924619262,
+   "29/29": -0.0003787570649500641,
+   "38/29": -0.0019371774486490693,
+   "49/29": -0.0007827898206530672,
+   "59/27": -0.0004131740109614739,
+   "59/28": -0.0004028433634990276,
+   "59/29": -0.0005771273896481575,
+   "77/28": -0.00012456100318922826,
+   "77/29": -1.1058955296504185e-05
+  }
+ },
+ "seconds": 5690.9
+}
+2026-12-04 03:29:58 exit 0

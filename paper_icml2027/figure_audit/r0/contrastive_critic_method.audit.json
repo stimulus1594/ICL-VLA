@@ -1,0 +1,177 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "contrastive_critic_method",
+  "render_revision": "r0",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figure_audit/r0/contrastive_critic_method.png",
+  "image_sha256": "df3d2f1c663e7297254cca1a5373dbfb72315c2cc4fbe7b115f4d182fe7b3202",
+  "spec_sha256": "2702ce3a9192a60654e705192c942bc438b4c8edffff7cf07b2d110498dd6a17",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Inspected the original-resolution snapshot before its documented correction. The robot prototype was labeled as masking executor pixels; the success head lacked its goal-trunk input and its route crossed the goal encoder label."
+  },
+  "nodes": [
+    {
+      "id": "current",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "goal",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "state_encoder",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "goal_encoder",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "score",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "future",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "branches",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "success",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    }
+  ],
+  "edges": [
+    {
+      "id": "current_to_state_encoder",
+      "from": "current",
+      "to": "state_encoder",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "goal_to_goal_encoder",
+      "from": "goal",
+      "to": "goal_encoder",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "state_encoder_to_score",
+      "from": "state_encoder",
+      "to": "score",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "goal_encoder_to_score",
+      "from": "goal_encoder",
+      "to": "score",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "score_to_future",
+      "from": "score",
+      "to": "future",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "score_to_branches",
+      "from": "score",
+      "to": "branches",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    {
+      "id": "state_encoder_to_success",
+      "from": "state_encoder",
+      "to": "success",
+      "kind": "advisory",
+      "direction": "forward",
+      "line": "dashed",
+      "label": "",
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "fail",
+      "evidence": "The robot prototype was labeled as masking executor pixels; the success head lacked its goal-trunk input and its route crossed the goal encoder label."
+    },
+    "visible_text": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "background": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "layout": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "style_fidelity": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    },
+    "accessibility": {
+      "status": "unverified",
+      "evidence": "pending visual inspection"
+    }
+  },
+  "pass": false,
+  "defects": [
+    {
+      "check": "semantic_topology",
+      "severity": "major",
+      "observed": "The robot prototype was labeled as masking executor pixels; the success head lacked its goal-trunk input and its route crossed the goal encoder label.",
+      "expected": "Evidence-grounded labels and clear text/route separation.",
+      "evidence": "Original-resolution view_image review recorded during the current update.",
+      "edit_instruction": "Remove the unimplemented masking label, show learned scale, and route both trunk inputs to the success head clear of text."
+    }
+  ],
+  "targeted_edit": "Remove the unimplemented masking label, show learned scale, and route both trunk inputs to the success head clear of text.",
+  "semantic_edits_used": 0,
+  "semantic_edits_remaining": 2,
+  "residual_risks": []
+}

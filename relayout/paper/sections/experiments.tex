@@ -1,0 +1,88 @@
+\section{Experiments}
+\label{sec:experiments}
+
+We test the predictions of \cref{sec:theory} in a model small enough to train many times, then in LIBERO.
+
+\subsection{A two-dimensional model}
+\label{sec:toy}
+
+\paragraph{Setup.}
+Four objects with distinct colours (from a palette of 12) and a basket lie at random positions in the plane; the task is to put the object of a given colour into the basket, and the expert moves straight to it, grasps it, carries it straight to the basket and releases it.
+A transformer (4 layers, width 128) reads the demonstration (24 resampled states and actions, each with the colour of the object held at that step, and the demonstration's first scene), the current scene and the current state, and regresses the next action.
+Eight colours are targets in training; the other four appear only as distractors and are the unseen tasks.
+With probability $p_{\mathrm{dec}}$ the demonstration's layout is drawn independently of the target's (decoupled); otherwise it equals the target's up to a jitter of 0.02 (coupled; the workspace is $1.6\times1.1$).
+Colours are a learned embedding, fixed random features, or random features drawn anew in every episode, which can be matched but not memorised; \emph{re-drawn} pairs use per-pair features in a share of the training pairs. Objects can also carry a fixed shape feature, and tasks a fixed scene (each unseen task's scene shares three of its four colours with a training task's).
+We run 500 closed-loop episodes per condition: the demonstration's layout up to jitter (none), the target moved by 0.3 (shift), or the target exchanged with a distractor (swap); App.~\ref{app:toy} has the details.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/toy.pdf}
+  \vskip -0.1in
+  \caption{\textbf{Two-dimensional model, unseen tasks.} (a) Per-episode colour features, varying the share of decoupled pairs. (b) Per-episode features, coupled pairs, varying the training jitter between demonstration and target layout (test jitter 0.02). (c) Learned features, decoupled pairs, varying the number of training target colours (8 held out). (d) The runs of (a) (filled) and (b) (open) against the loss of the image-blind nearest-state replay predictor on their training pairs, computed without training. (e) Fixed features, 40\% of the decoupled pairs re-drawn, and a fixed shape feature that the re-drawn pairs keep, perturb by noise of 0.7, 1.5 or 2.9 times the median distance between two shapes, or replace by one shape for all objects (10{,}000 steps). Lines: mean over up to three seeds; bands: range.}
+  \label{fig:toy}
+  \vskip -0.1in
+\end{figure*}
+
+\paragraph{Replay and grounding.}
+Coupled pairs produce replay: after a shift or a swap almost no episode succeeds, and 77--92\% of first grasps on unseen tasks after a shift go to the demonstrated location (means over three seeds; \cref{tab:toy} in App.~\ref{app:toy}).
+Decoupled pairs produce grounding: from $p_{\mathrm{dec}}=0.5$ on, every training-task episode succeeds whether the target stays, moves or swaps.
+Below $p_{\mathrm{dec}}=0.25$ the policies follow a moved target in 30--77\% of unseen-task episodes but solve at most 6\% of swaps, the pattern of \cfs{} (\cref{fig:toy}a); larger jitter within coupled pairs has the same effect (\cref{fig:toy}b).
+Both ways of loosening the coupling fall on one curve against the loss of the image-blind replay predictor on the training pairs (\cref{fig:toy}d): below 0.5 no policy solves more than 6\% of swaps, from 0.83 on every policy solves at least 90\%.
+
+\paragraph{Identity.}
+With learned or fixed colour features the decoupled policies solve at most 1\% of unseen-task episodes; re-drawing 40\% (three seeds) or 10\% (one seed) of the pairs lets them solve all, with fixed features at test time, while re-drawing without decoupling leaves replay intact (0\% after a shift).
+Re-drawing must reach every cue: with a fixed shape that re-drawing keeps, the decoupled policies solve at most 7\% (two seeds, up to 30{,}000 steps), and weakening the kept cue restores transfer by degrees (\cref{fig:toy}e).
+It must also let the unseen tasks' cues be targets' cues, since an object seen in training only as a distractor is avoided (App.~\ref{app:toy}, \cref{fig:toymem}a): when re-drawn pairs never dress a target in an unseen object's look, the rule of our LIBERO texture bank, the policies solve no unseen task in three seeds, and 74--95\% once an unseen object's shape is the shared shape in 2\% of the re-drawn pairs.
+
+\paragraph{Task-specific scenes.}
+With a fixed scene per task and fixed features, decoupled policies solve no unseen task, and 29--59\% of their first grasps go to the target of the training task whose scene shares three colours with the unseen one; re-drawing 40\% of the pairs restores 99--100\%. Shuffling the scenes instead (fixed features, random distractors in 40\% or all of the training scenes) leaves the unseen tasks at 0\% but makes every probe episode follow the demonstration (six runs): the scene shortcut and the identity shortcut are separate, and each goes with its own change to the pairs.
+In the probe of \cref{sec:libero} (\cref{fig:toymem}b), coupled policies grasp the object now where the demonstrated object stood, decoupled ones split between the demonstrated object (27--69\%) and the scene's target (18--54\%), and with every cue re-drawn they pick the demonstrated object (97--100\%).
+
+\subsection{LIBERO}
+\label{sec:libero}
+
+\begin{table}[t]
+  \caption{\textbf{Effect of the pairing rule.} Same architecture, recipe, steps and evaluation demonstration; \coupled{} and \ours{} also see the same targets and re-arranged data. Held-out tasks as in \cref{tab:replay}; \emph{train}: training tasks TO1 and TO2 (100 episodes per condition).}
+  \label{tab:main}
+  \centering
+  \small
+  \setlength{\tabcolsep}{2.6pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{lcccc|c|cc}
+    \toprule
+    & \multicolumn{5}{c|}{held-out} & \multicolumn{2}{c}{train} \\
+    & none & shift5 & shift10 & swap & lost & shift10 & swap \\
+    \midrule
+    \inputtable{generated/main_table.tex}
+    \bottomrule
+  \end{tabular}}
+  \vskip -0.1in
+\end{table}
+
+\paragraph{Decoupled pairs remove replay.}
+On the training tasks TO1 and TO2, whose test perturbations differ from the displacements and swap partners of the re-arranged data, \ours{} keeps its success after the 10\,cm shift (96 of 100, against 28 for \cfs{} and 74 for the instruction-only B0; paired $p=7\cdot10^{-21}$ against \cfs{}), and every first grasp goes to the new place (\cref{tab:main}).
+The pairing rule, not the data, makes the difference: \coupled{}, trained on the same targets and re-arranged episodes with coupled pairs, does not differ from \cfs{} in aggregate (training tasks after the 10\,cm shift: 40 against 28 of 100, $p=0.096$; held-out unperturbed: 133 against 138 of 200, $p=0.64$; per task in App.~\ref{app:protocol}) and loses 35\% of its held-out successes to the old place; of the 60 training-task episodes after the shift that only one of \coupled{} and \ours{} solves, \ours{} solves 58 ($p=3\cdot10^{-15}$). Second training seeds of both give 92 against 21 of 100, and \ours{} solves 72 of the 73 discordant episodes ($p=2\cdot10^{-20}$).
+On the held-out tasks, \ours{} keeps 73\% of its unperturbed successes after the shift (\cfs{}: 38\%, paired by initial state) and loses 17\% to the old place (\cfs{}: 43\%).
+It still reads the demonstration: masking it leaves 17 of 200 held-out successes, and with the paired task's demonstration it lifts that task's target, the ramekin, in 43 of 50 S1 episodes.
+
+\paragraph{Two shortcuts take the place of replay.}
+On the held-out Object tasks \ours{} solves no episode: asked for the tomato sauce it grasps the butter in all 50 episodes, asked for the milk the cream cheese in 47, both training targets, also after shifts and swaps (held-out success 69.0\% $\to$ 29.5\%, paired $p=5\cdot10^{-14}$).
+The scene of O1 shares five of its six objects with that of the cream-cheese task, the scene of O2 five with that of the butter task, and no other training scene shares more than four; by \cref{prop:scene}, decoupled pairs in such task-specific scenes leave the demonstration nothing to say.
+In the probe of \cref{tab:probe} (App.~\ref{app:more}) the scene of one training task comes with no instruction and the demonstration of another training task whose target also stands in the scene: the decoupled policies without shuffled scenes do the scene's task in 27 to 50 of 50 episodes and pick the demonstrated object in at most 2, while \cfs{} and \coupled{} first close the gripper on the object now standing where the demonstrated object stood (42 to 50). The pairing rule switches the policy from replaying the demonstration to reading the task from the scene; on LIBERO-Spatial, whose tasks share one scene, \ours{} does read the demonstration (the ramekin above).
+Swaps remain hard on the training tasks (7 of 100): an object on one of the two spots where every Object target stood in the original data is still grasped in most episodes (App.~\ref{app:slots}).
+
+\paragraph{Identity groups.}
+Removing memorisable cues one by one changes the held-out Object tasks little (\cref{tab:heldobj} in App.~\ref{app:more}): with appearance groups (\oursapp{}), which keep every object's shape, or same-shape groups (\ourssame{}), which leave only the look, the first grasp in O1 and O2 is at the cream cheese or the butter in 39 to 50 of 50 episodes and at the milk or the tomato sauce in at most 2, while the policies keep following a shifted target on the training tasks (83 and 90 of 100).
+A never-seen object in the milk's place is grasped first by \ours{} and \oursapp{} in 16 to 40 of 50 episodes, the milk in at most 4: training shows the milk only as a distractor, the condition under which the two-dimensional model avoids an object (\cref{fig:toymem}a).
+\paragraph{Held-out cues and shuffled scenes.}
+Letting group targets wear the held-out targets' textures and meshes and shuffling the scenes (\oursheldshf{}) removes the shortcut of O2's scene (\cref{tab:heldobj} in App.~\ref{app:more}): the policies of two training seeds grasp the tomato sauce first in 49 and 50 of 50 O2 episodes and solve 43 and 50, where every decoupled policy without both changes grasps it first in at most one, and after the 10\,cm shift they solve 78 and 88 of the 150 episodes with never-seen objects (N1--N3; \cfs{}: 47; \cref{tab:novel}).
+Held-out success returns to 62.0\% and 55.5\% (\cfs{}: 69.0\%; \oursheld{}: 26.5\%), and after the 10\,cm shift it is 56.0\% and 46.5\%, against 34.0\% for \cfs{}, with 14\% and 11\% of the unperturbed successes lost to the old place (\cfs{}: 43\%; \cref{tab:main}); in the probe the policies no longer do the scene's task (2--7 of 50).
+They still locate a held-out object by place, not by identity: in the probe they go to the demonstrated spot (26--44 of 50), and after a swap the first grasp is at the object now on the target's old spot in 62 and 75 of the 100 O1 and O2 episodes (2 and 6 successes).
+The pairs do not leave position informative: 41\% of the Object-task group pairs involve a swap, and offline, conditioned on a group's demonstration, the policies move toward the target rather than the demonstrated place in 77--86\% of the swap samples (\cfs{}: 1--15\%), also with an empty instruction or a held-out target's texture on the target (App.~\ref{app:pairfit}).
+No Object-task pair shows the milk or the tomato sauce as a target in its natural look, and for that look they fall back on the demonstrated place, offline as well.
+
+\paragraph{Natural-look groups.}
+With half of its identity groups replaced by natural-look groups, in which the milk and the tomato sauce are targets in their natural look (\cref{sec:method}), \oursnat{} solves 22 and 10 of the 100 held-out swaps for two training seeds (20 and 15 with an empty instruction), where every earlier policy solves at most 6 at the end of training (\cref{tab:main}); against \oursheldshf{} of the same seed the discordant episodes are 21 against 1 ($p=10^{-5}$) and 6 against 2 ($p=0.29$). Raising the share of group pairs with a swap from 41\% to 70\% with the earlier groups leaves 5 and 4 of 100 at 10{,}000 steps.
+The gain is small and uneven: the O2 swap is solved in 20 and 4 of 50 episodes, after the swap of O1, whose milk is also a natural-look target in these groups, the first grasp is at the tomato sauce now on the milk's spot in 26 and 34 of 50, and after the swaps of N1--N3, whose objects no pair shows, at the swap partner in 125 and 123 of 150 (4 successes for each seed; \cref{tab:novel}).
+Matching also fades with training: at 10{,}000 steps the first seed solves 33 of the O2 swaps (first grasp at the tomato sauce in 44), and the appearance-group policy 9 of the 100 held-out swaps, which it loses by 20{,}000 steps.
+\pending{v10 \oursrtx{}: re-textured natural-mesh groups}

@@ -1,0 +1,48 @@
+[chain] Tue Dec  8 10:55:41 UTC 2026 train r3 attempt 1
+[chain] Wed Dec  9 05:08:50 UTC 2026 val r3
+[queue] 8 servers ready; 8 cells to run
+[queue] cell 6 r3 train vlm libero_spatial 6: done (rc 0, 200.2 s, attempt 1)
+[queue] cell 7 r3 train vlm libero_spatial 4: done (rc 0, 205.2 s, attempt 1)
+[queue] cell 4 r3 train vlm libero_object 9: done (rc 0, 215.2 s, attempt 1)
+[queue] cell 2 r3 train vlm libero_goal 8: done (rc 0, 230.2 s, attempt 1)
+[queue] cell 5 r3 train vlm libero_object 4: done (rc 0, 240.2 s, attempt 1)
+[queue] cell 3 r3 train vlm libero_goal 9: done (rc 0, 250.2 s, attempt 1)
+[queue] cell 1 r3 train vlm libero_10 6: done (rc 0, 410.4 s, attempt 1)
+[queue] cell 0 r3 train vlm libero_10 4: done (rc 0, 415.4 s, attempt 1)
+[queue] finished: {'done': 8, 'failed': 0}
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/scripts/val_summary.py", line 60, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/scripts/val_summary.py", line 35, in main
+    tasks[f"{r['suite']}/{r['task_id']}"] = {"success": r["num_success"], "trials": r["num_trials"],
+KeyError: 'num_success'
+[chain] Wed Dec  9 05:29:00 UTC 2026 train r1 attempt 1
+[chain] Wed Dec  9 09:33:39 UTC 2026 val r1
+[queue] 8 servers ready; 8 cells to run
+[queue] cell 6 r1 none none libero_spatial 6: done (rc 0, 125.1 s, attempt 1)
+[queue] cell 7 r1 none none libero_spatial 4: done (rc 0, 160.1 s, attempt 1)
+[queue] cell 4 r1 none none libero_object 9: done (rc 0, 170.2 s, attempt 1)
+[queue] cell 2 r1 none none libero_goal 8: done (rc 0, 175.2 s, attempt 1)
+[queue] cell 3 r1 none none libero_goal 9: done (rc 0, 205.2 s, attempt 1)
+[queue] cell 5 r1 none none libero_object 4: done (rc 0, 220.2 s, attempt 1)
+[queue] cell 1 r1 none none libero_10 6: done (rc 0, 250.2 s, attempt 1)
+[queue] cell 0 r1 none none libero_10 4: done (rc 0, 295.3 s, attempt 1)
+[queue] finished: {'done': 8, 'failed': 0}
+r1 {'files': 8, 'trials': 40, 'success': 19, 'rate': 0.475, 'queries': 426, 'repaired_queries': 0}
+[chain] Wed Dec  9 09:40:35 UTC 2026 train r2 attempt 1
+[chain] Thu Dec 10 03:52:45 UTC 2026 val r2
+[queue] 8 servers ready; 8 cells to run
+[queue] cell 6 r2 train vlm libero_spatial 6: done (rc 0, 200.2 s, attempt 1)
+[queue] cell 7 r2 train vlm libero_spatial 4: done (rc 0, 205.2 s, attempt 1)
+[queue] cell 4 r2 train vlm libero_object 9: done (rc 0, 235.2 s, attempt 1)
+[queue] cell 5 r2 train vlm libero_object 4: done (rc 0, 245.2 s, attempt 1)
+[queue] cell 2 r2 train vlm libero_goal 8: done (rc 0, 250.2 s, attempt 1)
+[queue] cell 3 r2 train vlm libero_goal 9: done (rc 0, 250.2 s, attempt 1)
+[queue] cell 0 r2 train vlm libero_10 4: done (rc 0, 410.4 s, attempt 1)
+[queue] cell 1 r2 train vlm libero_10 6: done (rc 0, 415.4 s, attempt 1)
+[queue] finished: {'done': 8, 'failed': 0}
+r2 {'files': 8, 'trials': 40, 'success': 1, 'rate': 0.025, 'queries': 537, 'repaired_queries': 0, 'n_confidences': 537, 'frac_below_0_65': 0.0, 'median_confidence': 0.9448102162852622, 'threshold': 0.9448102162852622, 'threshold_rule': '0.65 if 10%-90% of the val queries are below 0.65, else the median of the val confidences'}
+r3 {'files': 8, 'trials': 40, 'success': 3, 'rate': 0.075, 'queries': 528, 'repaired_queries': 1, 'n_confidences': 528, 'frac_below_0_65': 0.0, 'median_confidence': 0.9062889431437331, 'threshold': 0.9062889431437331, 'threshold_rule': '0.65 if 10%-90% of the val queries are below 0.65, else the median of the val confidences'}
+r1 {'files': 8, 'trials': 40, 'success': 19, 'rate': 0.475, 'queries': 426, 'repaired_queries': 0}
+r2 {'files': 8, 'trials': 40, 'success': 1, 'rate': 0.025, 'queries': 537, 'repaired_queries': 0, 'n_confidences': 537, 'frac_below_0_65': 0.0, 'median_confidence': 0.9448102162852622, 'threshold': 0.9448102162852622, 'threshold_rule': '0.65 if 10%-90% of the val queries are below 0.65, else the median of the val confidences'}
+[chain] Thu Dec 10 04:17:37 UTC 2026 M3 chain done

@@ -1,0 +1,116 @@
+.....F....F....F                                                         [100%]
+=================================== FAILURES ===================================
+____________________ test_vmap_equals_direct_call[cf_a_s42] ____________________
+
+lm = <nec.loss.LossModel object at 0x7f0d5c46d290>
+
+    def test_vmap_equals_direct_call(lm):
+        """nec.loss's value for (query, key) vs model.compute_loss(key, obs[None], actions[None]) called on its own."""
+        g = QS["groups"][_gid("held")]
+        cond = "correct" if lm.kind is not None else "model"
+        u = Unit(g["gid"], cond, True)
+        keys, cur, act, demo = lm.batch_inputs([u])
+        vm = lm.run_batch(keys, cur, act, demo)[0]  # [8, K]
+        graphdef = lm.graphdef
+    
+        @jax.jit
+        def direct(state, key, c, a, d):
+            model = nnx.merge(graphdef, state)
+            obs = CFObservation.from_dict(jax.tree.map(lambda x: x[None], {**c, **d}))
+            return model.compute_loss(key, obs, a[None], train=False).mean()
+    
+        d1 = jax.tree.map(lambda x: x[0], demo) if demo else {}
+        for j in (0, 5):
+            for k in (0, 7):
+                c1 = jax.tree.map(lambda x: x[0, j], cur)
+                v = float(direct(lm.state, keys[0, j, k], c1, act[0, j], d1))
+>               assert abs(v - vm[j, k]) <= 2e-3 * abs(v) + 1e-5, (j, k, v, vm[j, k])
+E               AssertionError: (0, 7, 0.13257098197937012, 0.13227765)
+E               assert 0.0002933293581008911 <= ((0.002 * 0.13257098197937012) + 1e-05)
+E                +  where 0.0002933293581008911 = abs((0.13257098197937012 - 0.13227765))
+E                +  and   0.13257098197937012 = abs(0.13257098197937012)
+
+tests/test_loss.py:91: AssertionError
+____________________ test_vmap_equals_direct_call[cf_b_s42] ____________________
+
+lm = <nec.loss.LossModel object at 0x7f0a8458c710>
+
+    def test_vmap_equals_direct_call(lm):
+        """nec.loss's value for (query, key) vs model.compute_loss(key, obs[None], actions[None]) called on its own."""
+        g = QS["groups"][_gid("held")]
+        cond = "correct" if lm.kind is not None else "model"
+        u = Unit(g["gid"], cond, True)
+        keys, cur, act, demo = lm.batch_inputs([u])
+        vm = lm.run_batch(keys, cur, act, demo)[0]  # [8, K]
+        graphdef = lm.graphdef
+    
+        @jax.jit
+        def direct(state, key, c, a, d):
+            model = nnx.merge(graphdef, state)
+            obs = CFObservation.from_dict(jax.tree.map(lambda x: x[None], {**c, **d}))
+            return model.compute_loss(key, obs, a[None], train=False).mean()
+    
+        d1 = jax.tree.map(lambda x: x[0], demo) if demo else {}
+        for j in (0, 5):
+            for k in (0, 7):
+                c1 = jax.tree.map(lambda x: x[0, j], cur)
+                v = float(direct(lm.state, keys[0, j, k], c1, act[0, j], d1))
+>               assert abs(v - vm[j, k]) <= 2e-3 * abs(v) + 1e-5, (j, k, v, vm[j, k])
+E               AssertionError: (5, 0, 0.2491379827260971, 0.2505905)
+E               assert 0.001452520489692688 <= ((0.002 * 0.2491379827260971) + 1e-05)
+E                +  where 0.001452520489692688 = abs((0.2491379827260971 - 0.2505905))
+E                +  and   0.2491379827260971 = abs(0.2491379827260971)
+
+tests/test_loss.py:91: AssertionError
+___________________ test_vmap_equals_direct_call[cf_a2_s42] ____________________
+
+lm = <nec.loss.LossModel object at 0x7f0a845d3e10>
+
+    
+    def test_vmap_equals_direct_call(lm):
+        """nec.loss's value for (query, key) vs model.compute_loss(key, obs[None], actions[None]) called on its own."""
+        g = QS["groups"][_gid("held")]
+        cond = "correct" if lm.kind is not None else "model"
+        u = Unit(g["gid"], cond, True)
+        keys, cur, act, demo = lm.batch_inputs([u])
+        vm = lm.run_batch(keys, cur, act, demo)[0]  # [8, K]
+        graphdef = lm.graphdef
+    
+        @jax.jit
+        def direct(state, key, c, a, d):
+            model = nnx.merge(graphdef, state)
+            obs = CFObservation.from_dict(jax.tree.map(lambda x: x[None], {**c, **d}))
+            return model.compute_loss(key, obs, a[None], train=False).mean()
+    
+        d1 = jax.tree.map(lambda x: x[0], demo) if demo else {}
+        rel = []
+        for j in (0, 5):
+            for k in (0, 7):
+>               c1 = jax.tree.map(lambda x: x[0, j], cur)
+E               AssertionError: (0, 7, 0.09816820919513702, 0.097860195)
+E               assert 0.000308014452457428 <= ((0.002 * 0.09816820919513702) + 1e-05)
+E                +  where 0.000308014452457428 = abs((0.09816820919513702 - 0.097860195))
+E                +  and   0.09816820919513702 = abs(0.09816820919513702)
+
+tests/test_loss.py:91: AssertionError
+=============================== warnings summary ===============================
+tests/test_loss.py: 51 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+tests/test_loss.py: 1986 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_loss.py::test_vmap_equals_direct_call[cf_a_s42] - Assertion...
+FAILED tests/test_loss.py::test_vmap_equals_direct_call[cf_b_s42] - Assertion...
+FAILED tests/test_loss.py::test_vmap_equals_direct_call[cf_a2_s42] - Assertio...
+3 failed, 13 passed, 2039 warnings in 367.36s (0:06:07)

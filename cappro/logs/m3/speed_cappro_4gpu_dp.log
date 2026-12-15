@@ -1,0 +1,176 @@
+INFO:2026-12-02 18:50:44,447:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+18:50:44.447 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (942003:xla_bridge.py:925)
+INFO:2026-12-02 18:50:44,448:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+18:50:44.448 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (942003:xla_bridge.py:925)
+18:50:44.449 [I] Running on: t-20261202200040-r5hcz-worker-0, config cappro_l36/speed_4gpu_dp, 4 devices (942003:cappro_train.py:192)
+18:50:44.734 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f820195ca50> (942003:base_pytree_checkpoint_handler.py:334)
+18:50:44.735 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f820195ca50> (942003:base_pytree_checkpoint_handler.py:334)
+18:50:44.735 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (942003:multihost.py:390)
+18:50:44.735 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x7f8190071890>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd708e50>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd70a790>}, handler_registry=None (942003:checkpoint_manager.py:620)
+18:50:44.735 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x7f8190071890>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (942003:composite_checkpoint_handler.py:234)
+18:50:44.735 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd708e50>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (942003:composite_checkpoint_handler.py:234)
+18:50:44.735 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd70a790>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (942003:composite_checkpoint_handler.py:234)
+18:50:44.735 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f81e6b27910>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (942003:composite_checkpoint_handler.py:234)
+18:50:44.735 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f8190071890>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f8190071890>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd708e50>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd708e50>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd70a790>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f81dd70a790>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f81e6b27910>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f81e6b27910>}). (942003:composite_checkpoint_handler.py:502)
+18:50:44.736 [I] orbax-checkpoint version: 0.11.13                                                (942003:abstract_checkpointer.py:35)
+18:50:44.736 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x7f81900baf20> timeout: 7200 secs and primary_host=0 for async checkpoint writes (942003:async_checkpointer.py:170)
+18:50:44.736 [I] Found 0 checkpoint steps in /high_perf_store3/users/fuhu/zero-wam/cappro/checkpoints/cappro_l36/speed_4gpu_dp (942003:checkpoint_manager.py:1701)
+18:50:44.736 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=10000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/high_perf_store3/users/fuhu/zero-wam/cappro/checkpoints/cappro_l36/speed_4gpu_dp: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x7f8190071510> (942003:checkpoint_manager.py:801)
+18:50:45.294 [I] dataset: 1516 episodes, 251068 frames, 36 tasks, video True, captions True, seed 42 (942003:cappro_train.py:77)
+18:51:55.381 [I] Initialized data loader:
+[0].images['base_0_rgb']: (32, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (32, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (32, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (32,)@bool
+[0].image_masks['left_wrist_0_rgb']: (32,)@bool
+[0].image_masks['right_wrist_0_rgb']: (32,)@bool
+[0].state: (32, 32)@float32
+[0].tokenized_prompt: (32, 128)@int32
+[0].tokenized_prompt_mask: (32, 128)@bool
+[0].support_images: (32, 8, 224, 224, 3)@float32
+[0].support_image_mask: (32, 8)@bool
+[0].support_frame_progress: (32, 8)@float32
+[0].chunk_progress: (32, 1)@float32
+[0].caption_input_tokens: (32, 96)@int32
+[0].caption_input_mask: (32, 96)@bool
+[0].caption_target_tokens: (32, 96)@int32
+[0].caption_loss_mask: (32, 96)@bool
+[0].caption_hand_side_mask: (32, 96)@bool
+[1]: (32, 50, 32)@float32 (942003:cappro_train.py:209)
+18:51:56.556 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f820195ca50> (942003:base_pytree_checkpoint_handler.py:334)
+18:51:56.575 [I] Restoring checkpoint from /high_perf_store3/users/fuhu/shared/models/pi05_base/params. (942003:checkpointer.py:298)
+18:52:04.292 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 1.6 GiB/s (total bytes: 12.5 GiB) (time elapsed: 7 seconds) (per-host) (942003:base_pytree_checkpoint_handler.py:114)
+18:52:04.292 [I] Finished restoring checkpoint in 7.72 seconds from /high_perf_store3/users/fuhu/shared/models/pi05_base/params. (942003:checkpointer.py:309)
+18:52:04.877 [I] from pi05_base: 51 tensors (trainable {'PaliGemma/img': 23, 'action_in_proj': 2, 'action_out_proj': 2, 'time_mlp_in': 2, 'time_mlp_out': 2}, frozen {'PaliGemma/llm': 20}); new (random init): 33 tensors {'PaliGemma/llm (LoRA, VLM)': 10, 'PaliGemma/llm (LoRA, action expert)': 10, 'caption_action_gate': 1, 'caption_query_tokens': 1, 'support_grid_coord_proj': 2, 'support_grid_mlp_in': 2, 'support_grid_mlp_out': 2, 'support_progress_mlp_in': 2, 'support_progress_mlp_out': 2, 'support_role_embeddings': 1}: ['PaliGemma/llm/layers/attn/attn_vec_einsum/lora_a', 'PaliGemma/llm/layers/attn/attn_vec_einsum/lora_b', 'PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_a', 'PaliGemma/llm/layers/attn/attn_vec_einsum_1/lora_b', 'PaliGemma/llm/layers/attn/kv_einsum/lora_a', 'PaliGemma/llm/layers/attn/kv_einsum/lora_b', 'PaliGemma/llm/layers/attn/kv_einsum_1/lora_a', 'PaliGemma/llm/layers/attn/kv_einsum_1/lora_b', 'PaliGemma/llm/layers/attn/q_einsum/lora_a', 'PaliGemma/llm/layers/attn/q_einsum/lora_b', 'PaliGemma/llm/layers/attn/q_einsum_1/lora_a', 'PaliGemma/llm/layers/attn/q_einsum_1/lora_b', 'PaliGemma/llm/layers/mlp/gating_einsum_lora_a', 'PaliGemma/llm/layers/mlp/gating_einsum_lora_b', 'PaliGemma/llm/layers/mlp/linear_lora_a', 'PaliGemma/llm/layers/mlp/linear_lora_b', 'PaliGemma/llm/layers/mlp_1/gating_einsum_lora_a', 'PaliGemma/llm/layers/mlp_1/gating_einsum_lora_b', 'PaliGemma/llm/layers/mlp_1/linear_lora_a', 'PaliGemma/llm/layers/mlp_1/linear_lora_b', 'caption_action_gate', 'caption_query_tokens', 'support_grid_coord_proj/bias', 'support_grid_coord_proj/kernel', 'support_grid_mlp_in/bias', 'support_grid_mlp_in/kernel', 'support_grid_mlp_out/bias', 'support_grid_mlp_out/kernel', 'support_progress_mlp_in/bias', 'support_progress_mlp_in/kernel', 'support_progress_mlp_out/bias', 'support_progress_mlp_out/kernel', 'support_role_embeddings']; unused checkpoint tensors: []; trainable 472.2M of 3408.7M (942003:cappro_train.py:136)
+/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/_src/interpreters/mlir.py:1178: UserWarning: Some donated buffers were not usable: ShapedArray(float32[257152,2048]), ShapedArray(float32[3072]), ShapedArray(float32[1024,3072]), ShapedArray(float32[18,8,256,2048]), ShapedArray(float32[18,8,256,1024]), ShapedArray(float32[18,2,1,2048,256]), ShapedArray(float32[18,2,1,1024,256]), ShapedArray(float32[18,8,2048,256]), ShapedArray(float32[18,8,1024,256]), ShapedArray(float32[18,2,2048,16384]), ShapedArray(float32[18,16384,2048]), ShapedArray(float32[18,2,1024,4096]), ShapedArray(float32[18,4096,1024]), ShapedArray(float32[18,2048]), ShapedArray(float32[18,3072]), ShapedArray(float32[18,1024,3072]), ShapedArray(float32[18,2048]), ShapedArray(float32[18,3072]), ShapedArray(float32[18,1024,3072]).
+See an explanation at https://jax.readthedocs.io/en/latest/faq.html#buffer-donation.
+  warnings.warn("Some donated buffers were not usable:"
+18:52:22.999 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (2048,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@bfloat16
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@bfloat16
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['bias'].value: (3072,)@bfloat16
+['PaliGemma']['llm']['final_norm_1']['Dense_0']['kernel'].value: (1024, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['lora_a'].value: (18, 8, 256, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['lora_b'].value: (18, 8, 16, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_a'].value: (18, 8, 256, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['lora_b'].value: (18, 8, 32, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['lora_a'].value: (18, 2, 1, 2048, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['lora_b'].value: (18, 2, 1, 16, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_a'].value: (18, 2, 1, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['lora_b'].value: (18, 2, 1, 32, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['lora_a'].value: (18, 8, 2048, 16)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['lora_b'].value: (18, 8, 16, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@bfloat16
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_a'].value: (18, 8, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['lora_b'].value: (18, 8, 32, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum_lora_a'].value: (18, 2, 2048, 16)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum_lora_b'].value: (18, 2, 16, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['mlp']['linear_lora_a'].value: (18, 16384, 16)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear_lora_b'].value: (18, 16, 2048)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_a'].value: (18, 2, 1024, 32)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum_lora_b'].value: (18, 2, 32, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@bfloat16
+['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_a'].value: (18, 4096, 32)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear_lora_b'].value: (18, 32, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['bias'].value: (18, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['bias'].value: (18, 3072)@bfloat16
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['Dense_0']['kernel'].value: (18, 1024, 3072)@bfloat16
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['caption_action_gate'].value: ()@float32
+['caption_query_tokens'].value: (4, 2048)@float32
+['support_grid_coord_proj']['bias'].value: (2048,)@float32
+['support_grid_coord_proj']['kernel'].value: (2, 2048)@float32
+['support_grid_mlp_in']['bias'].value: (256,)@float32
+['support_grid_mlp_in']['kernel'].value: (2048, 256)@float32
+['support_grid_mlp_out']['bias'].value: (64,)@float32
+['support_grid_mlp_out']['kernel'].value: (256, 64)@float32
+['support_progress_mlp_in']['bias'].value: (2048,)@float32
+['support_progress_mlp_in']['kernel'].value: (256, 2048)@float32
+['support_progress_mlp_out']['bias'].value: (2048,)@float32
+['support_progress_mlp_out']['kernel'].value: (2048, 2048)@float32
+['support_role_embeddings'].value: (5, 2048)@float32
+['time_mlp_in']['bias'].value: (1024,)@float32
+['time_mlp_in']['kernel'].value: (1024, 1024)@float32
+['time_mlp_out']['bias'].value: (1024,)@float32
+['time_mlp_out']['kernel'].value: (1024, 1024)@float32 (942003:cappro_train.py:213)
+18:52:23.142 [I] Progress on: -/41 rate:- remaining:? elapsed:00:00 postfix:-                     (942003:tqdm_logging.py:154)
+2026-12-02 18:52:32.115669: E external/xla/xla/service/slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %reduce-window.17 = s32[32,1206]{1,0} reduce-window(%broadcast.6687, %constant.3627), window={size=1x1206 pad=0_0x1205_0}, to_apply=%region_274.18621, metadata={op_name="jit(<unnamed wrapped function>)/jit(main)/jvp(jit(cumsum))/reduce_window_sum" source_file="/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi/models/pi0.py" source_line=42}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+2026-12-02 18:52:32.936074: E external/xla/xla/service/slow_operation_alarm.cc:140] The operation took 1.8205539s
+Constant folding an instruction is taking > 1s:
+
+  %reduce-window.17 = s32[32,1206]{1,0} reduce-window(%broadcast.6687, %constant.3627), window={size=1x1206 pad=0_0x1205_0}, to_apply=%region_274.18621, metadata={op_name="jit(<unnamed wrapped function>)/jit(main)/jvp(jit(cumsum))/reduce_window_sum" source_file="/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi/models/pi0.py" source_line=42}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+Step 0: action_loss=0.3536, caption_action_gate=0.0998, caption_hand_side_accuracy=0.1176, caption_hand_side_loss=2.7388, caption_hand_side_token_count=17.0000, caption_loss=6.9860, caption_token_accuracy=0.2108, caption_token_count=370.0000, caption_valid_samples=32.0000, caption_weighted_loss=0.6986, grad_norm=890.3080, loss=1.0522, lr=2.497e-08, param_norm=1805.6571, step_time=81.6673, peak_mem_gb=23.5619
+18:53:44.810 [I] Progress on: -/41 rate:- remaining:? elapsed:01:21 postfix:-                     (942003:tqdm_logging.py:154)
+18:53:59.830 [I] Progress on: 4.00it/41.0it rate:15.5s/it remaining:09:31 elapsed:01:36 postfix:- (942003:tqdm_logging.py:154)
+18:54:10.329 [I] Progress on: 6.00it/41.0it rate:9.6s/it remaining:05:34 elapsed:01:47 postfix:-  (942003:tqdm_logging.py:154)
+18:54:20.933 [I] Progress on: 8.00it/41.0it rate:7.2s/it remaining:03:57 elapsed:01:57 postfix:-  (942003:tqdm_logging.py:154)
+18:54:31.454 [I] Progress on: 10.0it/41.0it rate:6.2s/it remaining:03:11 elapsed:02:08 postfix:-  (942003:tqdm_logging.py:154)
+Step 10: action_loss=0.4089, caption_action_gate=0.0998, caption_hand_side_accuracy=0.1817, caption_hand_side_loss=2.9928, caption_hand_side_token_count=15.5000, caption_loss=6.9688, caption_token_accuracy=0.2140, caption_token_count=373.5000, caption_valid_samples=32.0000, caption_weighted_loss=0.6969, grad_norm=1340.9691, loss=1.1058, lr=1.623e-07, param_norm=1805.6571, step_time=5.2754, peak_mem_gb=23.5619
+18:54:42.062 [I] Progress on: 12.0it/41.0it rate:5.6s/it remaining:02:43 elapsed:02:18 postfix:-  (942003:tqdm_logging.py:154)
+18:54:52.697 [I] Progress on: 14.0it/41.0it rate:5.5s/it remaining:02:27 elapsed:02:29 postfix:-  (942003:tqdm_logging.py:154)
+18:55:03.335 [I] Progress on: 16.0it/41.0it rate:5.4s/it remaining:02:15 elapsed:02:40 postfix:-  (942003:tqdm_logging.py:154)
+18:55:13.748 [I] Progress on: 18.0it/41.0it rate:5.3s/it remaining:02:02 elapsed:02:50 postfix:-  (942003:tqdm_logging.py:154)
+18:55:24.165 [I] Progress on: 20.0it/41.0it rate:5.3s/it remaining:01:50 elapsed:03:01 postfix:-  (942003:tqdm_logging.py:154)
+Step 20: action_loss=0.3787, caption_action_gate=0.0998, caption_hand_side_accuracy=0.1024, caption_hand_side_loss=3.3141, caption_hand_side_token_count=17.3000, caption_loss=7.0761, caption_token_accuracy=0.2079, caption_token_count=372.6000, caption_valid_samples=32.0000, caption_weighted_loss=0.7076, grad_norm=1497.3455, loss=1.0863, lr=4.121e-07, param_norm=1805.6571, step_time=5.2717, peak_mem_gb=23.5619
+18:55:34.865 [I] Progress on: 22.0it/41.0it rate:5.2s/it remaining:01:39 elapsed:03:11 postfix:-  (942003:tqdm_logging.py:154)
+18:55:45.457 [I] Progress on: 24.0it/41.0it rate:5.2s/it remaining:01:28 elapsed:03:22 postfix:-  (942003:tqdm_logging.py:154)
+18:55:56.212 [I] Progress on: 26.0it/41.0it rate:5.3s/it remaining:01:19 elapsed:03:33 postfix:-  (942003:tqdm_logging.py:154)
+18:56:06.823 [I] Progress on: 28.0it/41.0it rate:5.3s/it remaining:01:08 elapsed:03:43 postfix:-  (942003:tqdm_logging.py:154)
+18:56:17.560 [I] Progress on: 30.0it/41.0it rate:5.3s/it remaining:00:58 elapsed:03:54 postfix:-  (942003:tqdm_logging.py:154)
+Step 30: action_loss=0.3738, caption_action_gate=0.0998, caption_hand_side_accuracy=0.1440, caption_hand_side_loss=2.9681, caption_hand_side_token_count=17.0000, caption_loss=6.9087, caption_token_accuracy=0.2177, caption_token_count=375.1000, caption_valid_samples=32.0000, caption_weighted_loss=0.6909, grad_norm=2034.7666, loss=1.0647, lr=6.618e-07, param_norm=1805.6571, step_time=5.3397, peak_mem_gb=23.5619
+18:56:28.482 [I] Progress on: 32.0it/41.0it rate:5.3s/it remaining:00:47 elapsed:04:05 postfix:-  (942003:tqdm_logging.py:154)
+18:56:39.112 [I] Progress on: 34.0it/41.0it rate:5.3s/it remaining:00:37 elapsed:04:15 postfix:-  (942003:tqdm_logging.py:154)
+18:56:49.720 [I] Progress on: 36.0it/41.0it rate:5.3s/it remaining:00:26 elapsed:04:26 postfix:-  (942003:tqdm_logging.py:154)
+18:57:00.475 [I] Progress on: 38.0it/41.0it rate:5.4s/it remaining:00:16 elapsed:04:37 postfix:-  (942003:tqdm_logging.py:154)
+18:57:11.082 [I] Progress on: 40.0it/41.0it rate:5.3s/it remaining:00:05 elapsed:04:47 postfix:-  (942003:tqdm_logging.py:154)
+Step 40: action_loss=0.3679, caption_action_gate=0.0998, caption_hand_side_accuracy=0.1833, caption_hand_side_loss=2.9985, caption_hand_side_token_count=16.1000, caption_loss=6.9427, caption_token_accuracy=0.2232, caption_token_count=375.4000, caption_valid_samples=32.0000, caption_weighted_loss=0.6943, grad_norm=1003.0270, loss=1.0622, lr=9.116e-07, param_norm=1805.6571, step_time=5.3534, peak_mem_gb=23.5619
+18:57:17.452 [I] Progress on: 41.0it/41.0it rate:5.6s/it remaining:00:00 elapsed:04:54 postfix:-  (942003:tqdm_logging.py:154)
+18:57:17.453 [I] Waiting for checkpoint manager to finish                                         (942003:cappro_train.py:249)
+18:57:17.453 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (942003:checkpoint_manager.py:1987)

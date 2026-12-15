@@ -1,0 +1,242 @@
+{
+ "frozen_utc": "2026-12-11 04:27:00",
+ "host": "t-20261210171835-5sc59-worker-0",
+ "m0_start_utc": "2026-12-11 01:46:10",
+ "budget_end_utc": "2026-12-14 01:46:10",
+ "rule": "GOAL.md 8.2: S=20000 if 8 trainings + estimated evaluation fit the 72 h budget, else 10000, else 5000",
+ "measured_s_per_step_200": {
+  "B": 1.401,
+  "G": 1.903,
+  "R": 1.385,
+  "K": 1.378
+ },
+ "estimates": {
+  "20000": {
+   "train_hours": 37.13,
+   "end_utc": "2026-12-13 03:41:00",
+   "fits": true,
+   "passes_over_policy_queries": 4.38
+  },
+  "10000": {
+   "train_hours": 18.87,
+   "end_utc": "2026-12-12 09:25:00",
+   "fits": true,
+   "passes_over_policy_queries": 2.19
+  },
+  "5000": {
+   "train_hours": 9.73,
+   "end_utc": "2026-12-12 00:17:00",
+   "fits": true,
+   "passes_over_policy_queries": 1.1
+  }
+ },
+ "eval_hours_estimate": 6.0,
+ "report_hours_estimate": 4.0,
+ "train": {
+  "steps": 20000,
+  "batch_size": 32,
+  "fsdp_devices": 4,
+  "gpus_per_run": 4,
+  "seeds": [
+   42,
+   43
+  ],
+  "exp_names": {
+   "42": "run",
+   "43": "s43"
+  },
+  "rounds": [
+   "B42/G42",
+   "R42/K42",
+   "B43/G43",
+   "R43/K43"
+  ],
+  "gpus": {
+   "first_of_pair": "0 1 2 3",
+   "second_of_pair": "4 5 6 7"
+  },
+  "schedule": {
+   "warmup": 1000,
+   "peak_lr": 2.5e-05,
+   "end_lr": 2.5e-06,
+   "decay_steps": 20000
+  },
+  "save_interval": 2000,
+  "keep_period": 10000,
+  "midpoint_step": 10000,
+  "final_step": 19999,
+  "evaluated_step": 19999,
+  "init": "pi05_base (merge_pretrained, random context expert)",
+  "loss": "flow matching, first 7 dims"
+ },
+ "models": {
+  "B": {
+   "config": "psr_b",
+   "demo_kind": "micro",
+   "demo_frames": 8,
+   "demo_steps": 128,
+   "demo_slots": 3,
+   "demo_seg_steps": 25,
+   "num_demo_tokens": 128,
+   "max_token_len": 128,
+   "action_horizon": 50,
+   "continuous_state": true,
+   "freeze_siglip": false,
+   "paligemma_variant": "gemma_2b_mlp4096",
+   "action_expert_variant": "gemma_300m_lora",
+   "ctx_init": "random",
+   "init_params": "/high_perf_store3/evad-autolabeling/fuhu/shared/models/pi05_base/params",
+   "batch_size": 32,
+   "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)",
+   "schedule": "CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=20000, decay_lr=2.5e-06)",
+   "ema": null,
+   "norm_stats_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/data/norm",
+   "checkpoint_base_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/checkpoints"
+  },
+  "G": {
+   "config": "psr_g",
+   "demo_kind": "global",
+   "demo_frames": 8,
+   "demo_steps": 128,
+   "demo_slots": 3,
+   "demo_seg_steps": 25,
+   "num_demo_tokens": 128,
+   "max_token_len": 128,
+   "action_horizon": 50,
+   "continuous_state": true,
+   "freeze_siglip": false,
+   "paligemma_variant": "gemma_2b_mlp4096",
+   "action_expert_variant": "gemma_300m_lora",
+   "ctx_init": "random",
+   "init_params": "/high_perf_store3/evad-autolabeling/fuhu/shared/models/pi05_base/params",
+   "batch_size": 32,
+   "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)",
+   "schedule": "CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=20000, decay_lr=2.5e-06)",
+   "ema": null,
+   "norm_stats_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/data/norm",
+   "checkpoint_base_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/checkpoints"
+  },
+  "R": {
+   "config": "psr_r",
+   "demo_kind": "micro",
+   "demo_frames": 8,
+   "demo_steps": 128,
+   "demo_slots": 3,
+   "demo_seg_steps": 25,
+   "num_demo_tokens": 128,
+   "max_token_len": 128,
+   "action_horizon": 50,
+   "continuous_state": true,
+   "freeze_siglip": false,
+   "paligemma_variant": "gemma_2b_mlp4096",
+   "action_expert_variant": "gemma_300m_lora",
+   "ctx_init": "random",
+   "init_params": "/high_perf_store3/evad-autolabeling/fuhu/shared/models/pi05_base/params",
+   "batch_size": 32,
+   "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)",
+   "schedule": "CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=20000, decay_lr=2.5e-06)",
+   "ema": null,
+   "norm_stats_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/data/norm",
+   "checkpoint_base_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/checkpoints"
+  },
+  "K": {
+   "config": "psr_k",
+   "demo_kind": "micro",
+   "demo_frames": 8,
+   "demo_steps": 128,
+   "demo_slots": 3,
+   "demo_seg_steps": 25,
+   "num_demo_tokens": 128,
+   "max_token_len": 128,
+   "action_horizon": 50,
+   "continuous_state": true,
+   "freeze_siglip": false,
+   "paligemma_variant": "gemma_2b_mlp4096",
+   "action_expert_variant": "gemma_300m_lora",
+   "ctx_init": "random",
+   "init_params": "/high_perf_store3/evad-autolabeling/fuhu/shared/models/pi05_base/params",
+   "batch_size": 32,
+   "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)",
+   "schedule": "CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=20000, decay_lr=2.5e-06)",
+   "ema": null,
+   "norm_stats_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/data/norm",
+   "checkpoint_base_dir": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/checkpoints"
+  }
+ },
+ "eval": {
+  "protocol": "layout_eval layout_m1 (colour fix), seed 7, replan 5, 10 settle steps, init states 0-49 (val 40-44), oracle_stage (psr.adapter), every query re-retrieves (R / K)",
+  "gpus": "0 1 2 3 4 5 7 (GPU 6 renders unstable frames, M0)",
+  "processes_per_gpu": 3,
+  "order": [
+   "val",
+   "main",
+   "train",
+   "l0",
+   "l10",
+   "support",
+   "nofilter",
+   "nodemo"
+  ],
+  "cells": {
+   "main": 112,
+   "train": 32,
+   "l0": 24,
+   "l10": 24,
+   "support": 16,
+   "nofilter": 8,
+   "nodemo": 4,
+   "val": 64
+  },
+  "trials": {
+   "main": 5600,
+   "train": 1600,
+   "l0": 1200,
+   "l10": 1200,
+   "support": 800,
+   "nofilter": 400,
+   "nodemo": 200,
+   "val": 320
+  },
+  "final_trials_total": 11000,
+  "cells_sha256": "c4f78a175dce7bc5323c9bbc6880ca7ab929296ee9b34e99dd71ae1a1ea8d778"
+ },
+ "code": {
+  "code": "344406aee313ef874c495003cc7a060b5f9ff7a9",
+  "code_describe": "psr_m1-1-g344406a",
+  "openpi": "215abfb217dbac7d5f1273282331b9b1866c0479",
+  "layout_lib": "5d22a59d36930b696377c75496705edb6e49cf4c"
+ },
+ "data_sha256": {
+  "data/episodes.json": "9df2f6d781f9fde100b96483f96a3066783e5768ce2975a9090383235563646d",
+  "data/counts.json": "c270fd4581fde47aa5b983d72cb00e4700915901b9e155026542271e03773848",
+  "data/framemap.npz": "714a71aaca598625b790e1880ebfee8104e6e7c16e33c65ef5cc1e2d70669850",
+  "data/plans.json": "42d1235e160b77c1d958f778fca1ef72c1550a0b16f9ba76f5743eba5ed0eccc",
+  "data/stages.npz": "5328eb0aa0b3b59eb57d4fd4f05906e34912d24356bf26d6c0b50a8e5a9324a2",
+  "data/library/entries.npz": "cd24d6e932821389e9969b9dde8ecc78a85f9105a276474d5b050c9d2d412fc2",
+  "data/library/entries.json": "78d8ce6bc9639048182d7b020eff9621e1641d4bee128a8d3546582c6bbd80d0",
+  "data/norm/norm_stats.json": "06403761e4584cdbe383af056ec317a52e6e287ed35656d1a40893e1ad22bf3b",
+  "data/queries/policy_queries.npy": "90dcb0ea9d8f9534881710e8f9792e50f35ab9fe46a9eae2c34e7ab008b2cf84",
+  "data/queries/policy_queries.json": "cccac396a482e467bde3d56b722b89e7b5d316e972046e5069cafa7dfb2f3769",
+  "data/queries/policy_stage_type.npy": "8d1055356451934076690049598b9d1a9ff317d81d2b344ad103243c95269ba9",
+  "data/rd/library_vecs.npy": "da409644c08d29a36c8e264d22470bc29f8cd9f1dd24fdcd320383bd78e1f7b2",
+  "data/rd/policy_vecs.npy": "e10399e352ff662bad05d31fe810d7aceb3030ae3c95471ba1903ff13edbae6f",
+  "data/retrieval/policy_K.npy": "b4c12021996733127236022a14963e09ce3f0f9901310c91cfa7b39677b85fbe",
+  "data/retrieval/policy_K_sims.npy": "1031dd668e4bf2357532f50f534705b14a1b684d9e1373ac3d5abe115df8d261",
+  "data/retrieval/policy_R.npy": "45240ab18f671ad110d72cd64e2ea91cd0c721521fd85b29e8be821e56c98ed8",
+  "data/retrieval/policy_G.npy": "d750dd4d73f84a6a9cfdaf29499036a688e4b6c60d6a0b2a209096f1cdf961e1",
+  "data/retrieval/policy_ncand.npy": "30785aa36ee3b36c39c7e1a52eef4024d29947182d38b78977d9571144858eaf",
+  "data/retrieval/policy_retrieval.json": "bcc0a55154a648316f61f3b5bc9d480ed893cf626de2426a1725710df1daa5b9",
+  "data/signals/tasks.json": "8e0eb0a7b1b2dfc58a46157fc122344c0303f17174994ec9bab6088036d2df5d"
+ },
+ "stage_definition": {
+  "adapter_version": "psr_stage_v1",
+  "confirm_steps": 3,
+  "release_wait": 10,
+  "plans_sha256": "2e9b33aad0b903644da10184220a81d02c7102f993982ba94c10b04f1bfc43e6"
+ },
+ "library": {
+  "entries_sha256": "2aa3df86f6b95b2b22f72a7d2abeebca8c508b70632420f8afa79988fcef7070",
+  "encoder": "ici_vla/outputs/retriever/round_1 (frozen)",
+  "stage_filter": "stage_type"
+ }
+}

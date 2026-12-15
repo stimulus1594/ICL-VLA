@@ -1,0 +1,64 @@
+                                                                             Context Is Used Only When It Is Needed
+                             Demonstration D                 Subgoal critic (Section 3.1)          Demonstration block, once per task
+         165              of a new task: human or                                 ⊤                        8 subgoal keyframes,
+         166                                                f = ϕ(ot,at:t+H) ψ(g)
+                            robot video and wrist              splits D into subgoals                   wrist trajectory (128 steps),
+                                  trajectory                        g ,...,g                                  embodiment tag                          Policy: π     + context expert
+         167                                                         1        M                                                                                 0.5
+         168                                                                                                                                            block-causal attention over
+                                                                            subgoals as goals                                                        [D][σ1]···[σk−1][ot,ℓ,st]
+         169                                                                                                                                            ﬂow-matching action expert
+         170                     Attempt k                   Progress pt toward g1:M                 Summary σk, once per attempt                              ⇒ at:t+H
+                               from the same                     ends the attempt on                    outcome, subgoal reached,
+         171                 initial state, neutral           success, time limit, or no               progress curve, 3 keyframes,
+         172                     instruction                    progress for W steps                   stuck action chunk, EE path
+         173                                                         execute; if the attempt fails, reset to the same initial state and set k ← k + 1 (at most K = 4)
+         174
+         175        Figure 3. Watch once, try again. The critic segments one demonstration of a new task into subgoals, which give the keyframes of the
+         176        demonstration block and the goals for tracking progress. Every attempt starts from the same initial state; a failed attempt is summarized
+         177        into σk and appended to the history. Context blocks are encoded once and cached, so the cost per action chunk within an attempt is that
+         178        of ContextFlow.
+         179
+         180        the action chunk; ψ reads a goal frame in which the ex-                                 strations with the subgoals of their task (Appendix B). Be-
+         181        ecutor is masked out. It is trained with (1) the InfoNCE                                cause a critic trained on data in which the demonstrator
+         182        loss of contrastive RL (Eysenbach et al., 2022), with posi-                             knows variables the learner cannot see may learn spuri-
+         183        tives ∆ ∼ Geom(1 − γ) steps later in the same trajectory                                ous action-outcome associations (Huang et al., 2026), the
+         184        (γ = 0.99, about 10s at 10Hz) and negatives from other                                  action-contrast term never uses the expert data of the latent
+         185        trajectories in the batch; (2) the next subgoal-boundary                                tasks.
+         186        frame as an extra positive, so that ψ is trained on the goals
+         187        used at test time; (3) an action-contrast term that classiﬁes                           3.2. Policy
+         188        which of several action chunks executed from the same
+                                                                                                           Webuildonourπ                implementationofContextFlow(Ding
+         189        state reaches the next subgoal, using branched LIBERO                                                           0.5
+         190        rollouts with one original and ﬁve perturbed continuations                              et al., 2026) in openpi (Physical Intelligence, 2025): a con-
+         191        per branch point (Minhao-VWM-metrics, 2026) and our                                     text expert and the π0.5 action expert share attention in ev-
+         192        own repeated attempts; (4) a term that pulls together hu-                               ery layer, Perceiver-style compressors (Jaegle et al., 2021)
+         193        man and robot frames of the same task and subgoal; and                                  turn the demonstration into tokens, and the demonstration
+         194        (5) a success head with the value target γT−tr , r                       =±1,           block is cached. The context expert is initialized randomly
+                                                                                    T    T                  as in CF⋆, because the variant initialized from π                     ignored
+         195        of DGAC (Chen et al., 2026b), trained on successes and                                                                                                    0.5
+         196        failures. Robot frames are masked with the simulator’s seg-                             its demonstration in every setting we tried (Section 4.2).
+         197        mentation; for human frames we project the 25 hand joints
+         198        of LIBERO-Ego with the recorded camera parameters and                                   Demonstration block.                 Eight frames at the subgoal
+         199        extend the mask along the forearm.                                                      boundaries found by the critic (ContextFlow takes eight
+         200        At the optimum of the InfoNCE loss, expf(s,a,g) is pro-                                 uniformly spaced frames), a trajectory stream with the 6-
+         201        portional to the discounted probability of reaching g after                             DoFwrist or end-effector pose and the gripper opening in
+         202        taking a in s, divided by the marginal probability of g (Ey-                            the robot’s base frame, resampled to 128 steps, and an em-
+         203        senbach et al., 2022). With the demonstration’s subgoal                                 bodimenttag. Forahumanthestreamiscomputedfromthe
+         204        framesasg,f thereforeestimateshowlikelythecurrentac-                                    LIBERO-Ego hand joints (pinch point, palm orientation,
+         205        tion chunk leads to the next subgoal, with no task-speciﬁc                              thumb–index distance), for a robot from its end-effector
+         206        reward, and choosing the candidate with the highest f is a                              pose and gripper state. Both use the same representation,
+         207        one-step policy improvement toward that subgoal. We read                                so the human hand never has to be retargeted to the grip-
+         208        out progress as p = (m + φ )/M, where m is the num-                                     per.
+         209                               t          t       t                     t
+         210        ber of subgoals whose score passed a threshold calibrated                               History block.           Each attempt contributes about 60–110
+         211        on training tasks and φt ∈ [0,1) is the phase within the                                tokens: the outcome, the index of the subgoal at which it
+         212        current subgoal; an attempt is stuck when maxt′≤t pt′ has                               stopped, a 16-point progress curve, three keyframes around
+         213        notincreasedforW steps. Subgoallabelsfortrainingcome                                    the stall, the action chunk executed when it got stuck, and
+         214        fromthesimulator: BDDLgoalpredicatesevaluatedonthe                                     16-pointcommandedandachievedend-effectorpaths,from
+         215        recorded states of all 6,500 LIBERO demonstrations, split                              whicharotatedaction frame can be inferred. At most three
+         216        at the grasp (1 to 4 subgoals per task; 6,473 demonstra-                                attempts are kept. During training the subgoal indices also
+         217        tions satisfy the goal at their last step), and thumb–index                             comefromthecritic rather than from the simulator, so that
+         218        pinches that align 1,989 of the 2,000 LIBERO-Ego demon-                                 training and test inputs match.
+         219
+                                                                                                       4

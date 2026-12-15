@@ -1,0 +1,15 @@
+== post-claim check 2026-12-03 02:26:29 UTC
+total 2
+drwxr-xr-x  2 root root 4096 2026-12-03 02:26:29.523679000 +0000 .
+drwxr-xr-x 12 root root 4096 2026-12-03 02:26:29.520025000 +0000 ..
+-rw-r--r--  1 root root  104 2026-12-03 02:26:29.523716115 +0000 stage_eval_lora_t1.done
+-rw-r--r--  1 root root  104 2026-12-03 02:26:29.523392434 +0000 stage_train_lora.done
+/high_perf_store3/users/fuhu/zero-wam/cappro/state/stage_train_lora.done: 2026-12-03 02:26:29 claimed by t-20261129233922-d9r42-worker-0 (offload, see PROGRESS_offload_d9r42.md)
+/high_perf_store3/users/fuhu/zero-wam/cappro/state/stage_eval_lora_t1.done: 2026-12-03 02:26:29 claimed by t-20261129233922-d9r42-worker-0 (offload, see PROGRESS_offload_d9r42.md)
+pipeline.log:
+2026-12-02 19:30:59 [t-20261202200040-r5hcz-worker-0] pipeline start, stages train_cappro,eval_cappro_t1,train_lora,eval_lora_t1,eval_cappro_t2,train_nocap,eval_nocap_t2, pid 1008874
+2026-12-02 19:30:59 [t-20261202200040-r5hcz-worker-0] stage train_cappro: start
+2026-12-02 19:30:59 [t-20261202200040-r5hcz-worker-0] run /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python -m contextflow.cappro_train --config cappro_l36 --exp_name run --fsdp_devices 1 --overwrite >> /high_perf_store3/users/fuhu/zero-wam/cappro/logs/m4/train_cappro_l36.log
+2026-12-03 02:23:17 [t-20261202200040-r5hcz-worker-0] pipeline start, stages train_cappro,eval_cappro_t1,train_lora,eval_lora_t1,eval_cappro_t2,train_nocap,eval_nocap_t2,nhat_cappro,nhat_nocap, pid 1428262
+2026-12-03 02:23:17 [t-20261202200040-r5hcz-worker-0] stage train_cappro: start
+2026-12-03 02:23:17 [t-20261202200040-r5hcz-worker-0] cappro_l36: trainer already running (pids [1008876]); waiting for it

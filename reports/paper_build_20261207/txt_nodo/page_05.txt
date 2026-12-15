@@ -1,0 +1,57 @@
+                                                        Context Is Used Only When It Is Needed
+       220    Attention      and     cost.  The     token     order     is    of DGAC (Chen et al., 2026b): where the critic detects a
+       221    [D][σ1]···[σk−1][ot,ℓ,st][actions],     with bidirectional      stall, we restore the state, sample 8 action chunks while
+       222    attention within a block and causal attention across            mixing the velocity ﬁelds of the current context and of a
+       223    blocks, so context blocks never see the current block.          retrieved successful context with w ∼ U(0.1,1), execute
+       224    D is encoded once per task and σj once per attempt,             eachandletthepolicyﬁnish,andkeepthebestbyoutcome
+       225    and within an attempt the cost per action chunk is that of      and progress. The simulator replaces DGAC’s learned dy-
+       226    ContextFlow: ononeH20GPU,cachingthedemonstration                namics model. External failures (gxllll, 2026), with initial
+       227    takes 103.2ms per task and an action chunk takes 122.1ms        states recovered from ﬁrst frames, enter histories as failed
+       228    with the cache, 222.1ms without it, and 114.4ms for             attempts. The history is dropped with probability 0.2–0.3,
+       229    π0.5 without a demonstration. Optionally, the context is        and the data of (A) stay in the mixture.
+       230    dropped with probability 0.2–0.3 during training, which
+       231    allows classiﬁer-free guidance on the context at test time,
+       232    v = v(∅)+w(v(C)−v(∅)).
+       233
+       234    3.3. Training data in which the context is necessary            Training stages.   S0builds one data format with subgoal
+       235                                                                    boundaries, per-frame progress and attempt, scene and em-
+       236    Demonstrations (A).      Half of the samples replace the in-    bodiment indices; S1 trains the critic, which must pass the
+       237    struction by a ﬁxed neutral sentence. Batches are grouped       tests of Section 4.3; S2 trains the policy for (A); S3 adds
+       238    by scene into counterfactual context pairs, samples with        the history block and the data for (B), starting from S2 or
+       239    nearly identical observations but different demonstrations      from B0; S4 trains the joint model with a second round of
+       240    and target actions, so that the demonstration must be read      on-policy attempts.
+       241    to know which object to take and where to put it. Such
+       242    groups exist among the ten LIBERO-Goal tasks, which             4. Experiments
+       243    share one scene, amongLIBERO-90andLIBERO-10tasks
+       244    that share scenes, and in LIBERO-Gen Combination (Pa-           4.1. Protocol
+       245    tel et al., 2026), whose 164 training tasks combine which       Every LIBERO task (Liu et al., 2023) is evaluated from its
+       246    bowl to pick and where to place it; these sources also pro-     50 standard initial states with a ﬁxed seed, replanning ev-
+       247    vide task diversity. The context is a human (LIBERO-Ego)        ery 5 steps, with suite-speciﬁc time limits (Appendix F.4).
+       248    or robot demonstration, and the target is a robot trajectory    For (A) on LIBERO we use the split of ContextFlow: 36
+       249    of the same task from another initial state; 20–30% of the      training tasks and four held-out tasks, S1 and S2 from
+       250    samples are plain behaviour cloning, which preserves the        LIBERO-Spatial (“pick up the black bowl on the cookie
+       251    training tasks. Counterfactual pairs make the identity of the   box/nexttotheplateandplaceitontheplate”)andO1and
+       252    target necessary, but not the current object positions when     O2 from LIBERO-Object (“pick up the milk / the tomato
+       253    demonstration and test layouts coincide; the layout pertur-     sauce and place it in the basket”). The test demonstration
+       254    bations of Section 4.2 test for replay.                         of a task is its ﬁrst LIBERO-Ego video, and robot data
+       255                                                                    of held-out tasks are never used. Conditions: c1 human
+       256    Histories (B).    LIBERO-Latent makes the history most          demonstration with neutral instruction; c2 no demonstra-
+       257    clearly necessary. In L1 (hidden goal), several LIBERO-         tion; c3 the demonstration of the other held-out task of
+       258    Goal tasks share the scene and the object but not the goal,     the suite (S1↔S2, O1↔O2); c4 true instruction only; c5
+       259    e.g. the bowl goes to the stove, the top of the cabinet or the  robot demonstration; c6 another human demonstration of
+       260    plate (N = 3; Table 7); the instruction is neutral, only the    the task; c7 human demonstration with true instruction. For
+       261    hidden goal counts as success, and the expert is B0, π          (B), H is our policy with history and R the same policy
+       262                                                             0.5
+       263    ﬁne-tuned with instructions on the 36 training tasks of Sec-    with empty history, branching after a shared ﬁrst attempt;
+       264    tion 4.1 (all ten LIBERO-Goal tasks among them), given          NHistrained on the same data without history, R0 are in-
+       265    the true instruction. In L2 (rotated action frame), every       dependent retries of B0, Oracle is the expert that knows z,
+       266    scene has a ﬁxed angle θ, the executed translation becomes      and controls give the second attempt the history of another
+       267    Rz(θ)∆p, and the expert acts with Rz(−θ)aB0; θ comes            scene or the scene’s successful expert attempt. We report
+       268    from the range in which B0 falls to 30–50% success, and         Wilson 95% intervals (Wilson, 1927) and two-sided exact
+       269    test angles are unseen. Histories ﬁrst come from experts        McNemar tests (McNemar, 1947) paired by task and ini-
+       270    that pick a wrong goal or ignore the rotation, later from       tial state or by scene, Holm-corrected in the main tables.
+       271    the policy itself. Own attempts with corrections. We run        With 200 pairs, differences of about 10–13 points are de-
+       272    K attempts per initial state and store all simulator states.    tectable at 80% power, with 500 pairs about 6–9 points
+       273    Targets are the actions of a successful attempt of the same     (Appendix B). For a ﬁxed checkpoint, evaluation is deter-
+       274    scene at the same progress, and corrections in the style        ministic.
+                                                                           5

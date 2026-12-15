@@ -1,0 +1,322 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "vlm_critic_method",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/A/code/vc/prompts.py",
+      "evidence": "Task and subgoal query formats"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/code/vcb/trainq.py",
+      "evidence": "Three distinct training-data mixtures"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/reports/vlm_critic_20261209/numbers.json",
+      "evidence": "Held-out same-source rollout AUCs"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/generated/results_e1_index.json",
+      "evidence": "Provenance-tracked paper values"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: VLMs answer task and subgoal completion queries with real episode frames.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. Offline completion evaluation does not establish a reliable online stopping rule.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x1076",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Two visual completion queries",
+    "(b) Read out completion",
+    "8 top-camera frames up to t + current wrist frame",
+    "Task instruction: completed now?",
+    "reference: subgoal end",
+    "current: t−10, t−5, t + wrist",
+    "Qwen3-VL",
+    "8B + LoRA\nSFT / GRPO",
+    "p(yes)",
+    "task score\nsubgoal score",
+    "Zero-shot models share the query inputs",
+    "(c) Data source changes transfer to held-out rollouts",
+    "Demo-only SFT",
+    "AUC 0.426",
+    "+ external failures",
+    "AUC 0.810",
+    "+ same-source SFT",
+    "AUC 0.933",
+    "then GRPO",
+    "AUC 0.955",
+    "Offline scores  ·  thresholds need validation for online stopping  ·  images: real successful O1 rollout"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "done_query",
+    "reading_order": [
+      "done_query",
+      "subgoal_query",
+      "vlm",
+      "probability",
+      "demo_only",
+      "mixed_source",
+      "same_source",
+      "grpo"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "done_query",
+        "label": "Task-completion query",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ]
+      },
+      {
+        "id": "subgoal_query",
+        "label": "Subgoal-completion query",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ]
+      },
+      {
+        "id": "vlm",
+        "label": "Qwen3-VL",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ],
+        "visible_text": [
+          "Qwen3-VL",
+          "8B + LoRA\nSFT / GRPO"
+        ]
+      },
+      {
+        "id": "probability",
+        "label": "p(yes)",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ],
+        "visible_text": [
+          "p(yes)",
+          "task score\nsubgoal score"
+        ]
+      },
+      {
+        "id": "demo_only",
+        "label": "Demo-only SFT",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ],
+        "visible_text": [
+          "Demo-only SFT",
+          "AUC 0.426"
+        ]
+      },
+      {
+        "id": "mixed_source",
+        "label": "+ external failures",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ],
+        "visible_text": [
+          "+ external failures",
+          "AUC 0.810"
+        ]
+      },
+      {
+        "id": "same_source",
+        "label": "+ same-source SFT",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ],
+        "visible_text": [
+          "+ same-source SFT",
+          "AUC 0.933"
+        ]
+      },
+      {
+        "id": "grpo",
+        "label": "then GRPO",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ],
+        "visible_text": [
+          "then GRPO",
+          "AUC 0.955"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "done_query_to_vlm",
+        "from": "done_query",
+        "to": "vlm",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ]
+      },
+      {
+        "id": "subgoal_query_to_vlm",
+        "from": "subgoal_query",
+        "to": "vlm",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ]
+      },
+      {
+        "id": "vlm_to_probability",
+        "from": "vlm",
+        "to": "probability",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ]
+      },
+      {
+        "id": "same_source_to_grpo",
+        "from": "same_source",
+        "to": "grpo",
+        "kind": "executed",
+        "direction": "forward",
+        "line": "solid",
+        "label": "",
+        "evidence": [
+          "vlm_critic/A/code/vc/prompts.py",
+          "vlm_critic/B/code/vcb/trainq.py",
+          "reports/vlm_critic_20261209/numbers.json",
+          "paper_icml2027/generated/results_e1_index.json"
+        ]
+      }
+    ],
+    "authority_boundaries": [
+      "All adaptation uses training tasks only; threshold selection uses validation rollouts."
+    ]
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "Offline completion evaluation does not establish a reliable online stopping rule."
+  ],
+  "forbidden_connections": [
+    "high last-frame AUC -> calibrated online stopping",
+    "held-out rollout labels -> fine-tuning"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [
+    "AUC labels are loaded from provenance-tracked values before rendering.",
+    "Same-source training also contains demonstrations and branched continuations."
+  ],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/vlm_critic_method.png"
+}

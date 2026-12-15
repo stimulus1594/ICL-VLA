@@ -1,0 +1,65 @@
+DATALOADER:
+  ROBOVERSE:
+    cfg_opts: IMAGE.crop_img:0.875:IMAGE.img_size:224:IMAGE.cam_list:('3p1','3p2')
+    cfg_path: libs/RoboVerse/roboverse/configs/img_libero_aug.yaml
+  batch_size: 8
+  num_workers: 8
+EXP:
+  AMP: True
+  DATASET: roboverse
+  EXP_ID: qwen_7_EXP.LRS_none_MD.QW.AM_5
+  LOSS:
+    
+  LR_SCHED: none
+  MODEL: qwen
+  OPTIMIZER: adamw
+  SEED: 0
+EXP_EXTRA:
+  no_test: True
+  no_track: True
+  no_val: True
+  save_ckp: 2
+  save_last_ckpt: True
+  test_eval_freq: 1
+  val_eval_freq: 1
+LR_SCHED:
+  lr_clip: 1e-08
+  lr_decay_factor: 0.5
+  lr_patience: 4
+MODEL:
+  QWEN:
+    action_mask_aug_per: 0.4
+    action_type: original
+    add_vision_id: True
+    attention_dropout: 0.0
+    history: 1
+    horizon: 8
+    lora_config: default
+    lora_rank: 8
+    num_bins_actions: 1000
+    num_cam: 2
+    original_action_dim: 7
+    qwen_model_id: Qwen/Qwen2.5-VL-3B-Instruct
+    rgb_img_size: (224, 224)
+    rgb_input: True
+    tiled_rgb_imgs: True
+    use_flash_attention_2: False
+    use_lora: False
+    use_qlora: False
+TRAIN:
+  clip_grad_norm: 0.0
+  l2: 1e-10
+  lr: 5e-06
+  num_epochs: 24
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 28.90it/s]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+WARNING: Using hardcoded dataset stats for DP3. This should be replaced with loading from a file.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 28.30it/s]
+Loading Qwen2.5 full model from /high_perf_store3/users/fuhu/zero-wam/ici_vla/models/vla0-libero/model_last
+Loading Qwen2.5 processor from /high_perf_store3/users/fuhu/zero-wam/ici_vla/models/vla0-libero/model_last
+[vla0_server] ready {'models': ['vla0'], 'backend': 'vla0_server (NVlabs/vla0 inference code)', 'checkpoint': '/high_perf_store3/users/fuhu/zero-wam/ici_vla/models/vla0-libero/model_last', 'horizon': 8, 'vla0_commit': 'b78db19eda67b02844fe82b8929e1f94de7f2dcc', 'iv_version': 'iv_m2', 'dataset_stats_sha256': 'ee365dfe83bb9a20a8e5b3777ce72d44e26b7352fa6e609cd9d6483aaae09c6b', 'cfg_path': 'libs/RoboVerse/roboverse/configs/img_libero_aug.yaml', 'cfg_opts': "IMAGE.crop_img:0.875:IMAGE.img_size:224:IMAGE.cam_list:('3p1','3p2')", 'generate_temperature': 0.0, 'torch_compile': False, 'ensemble_prediction': 1}
+[iv.wsserver] serving on 127.0.0.1:8202
+[iv.wsserver] connection 1 from ('127.0.0.1', 59084) opened
+/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vla0/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `1e-06` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+[iv.wsserver] connection 1 closed

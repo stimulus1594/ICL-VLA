@@ -1,0 +1,40 @@
+\section{Introduction}
+\label{sec:intro}
+
+Vision-language-action (VLA) models such as \pizero{}, \pifive{} and OpenVLA \citep{black2024pi0,pi2025pi05,kim2024openvla} perform the tasks they were trained on when given an instruction, but a new task still requires collecting robot data and fine-tuning \citep{kim2025oft}.
+We want two abilities that remove this step.
+\textbf{(A)}~The policy watches \emph{one human demonstration} of a task it never saw in training and then performs the task, with no parameter update and no instruction.
+\textbf{(B)}~When an attempt fails, the policy tries again in the same scene, and later attempts use the \emph{history} of the earlier ones, so that they succeed more often than independent retries of the same policy.
+Both are in-context learning: the demonstration or the history is an input of the policy, and nothing is trained at test time.
+
+Current in-context policies mostly do not read their context (\cref{sec:diagnosis}).
+\pifive{} policies trained on retrieved demonstration chunks perform as well with random retrieval as with nearest-neighbour retrieval (38.0\% against 39.4\% on 49 unseen LIBERO-90 tasks), although executing the retrieved actions directly solves 62.0\%.
+Our \pifive{} reproduction of ContextFlow \citep{ding2026contextflow} matches the original on held-out LIBERO tasks (145/200 episodes against 73.5\%), but replacing only the demonstration's actions by those of another task drops it to 0/200, while replacing its images changes nothing: the policy replays the demonstrated motion.
+A context expert initialized from the pretrained VLM ignores the demonstration, since the initial scene already identifies 24 of the 36 training tasks.
+Others find that VLAs trained on paired human and robot demonstrations do not choose their target according to the demonstration \citep{zhou2026tttvla}, and that behaviour prompting depends on task diversity rather than on the number of demonstrations per task \citep{patel2026bpp}.
+
+We argue that the cause lies in the training data.
+A flow-matching policy fits the conditional expectation of the action given its inputs. If the observation and the instruction already determine the action, this expectation does not depend on the context, and any use of the context adds loss (\cref{prop:necessity}).
+We call the loss that the best context-free predictor gives up the \emph{context necessity} of the training data. The argument covers histories as well: if the scene determines the expert's action, nothing in the earlier attempts helps to predict it.
+Our principle is that \emph{the context must be necessary}, and every experiment has controls that remove or mismatch the context.
+
+We build the training data accordingly (\cref{sec:method}).
+For demonstrations, half of the samples replace the instruction by a neutral sentence, and batches contain \emph{counterfactual context pairs}: nearly identical observations with different demonstrations and different target actions.
+For histories, we construct \emph{latent-variable tasks} whose hidden goal or hidden rotation of the action frame can only be inferred from earlier attempts, label them with an expert that knows the hidden variable \citep{lee2023dpt}, and add the policy's own attempts with corrections found in simulation \citep{chen2026dgac}.
+A contrastive critic \citep{eysenbach2022crl} whose goals are the subgoals of the demonstration selects the demonstration's keyframes, tracks progress, ends attempts that are stuck and summarizes each failed attempt.
+At test time the policy watches the demonstration once and tries up to four times (\cref{fig:method}).
+Evaluating this needs care, because independent retries alone raise cumulative success: for Zero-WAM on RoboTwin, from 33.8\% for one attempt to 60.0\% within four, as easy scenes succeed first (\cref{fig:retry}). We therefore compare with independent retries of the same model on the same scenes, and on the latent tasks with a Bayes-optimal reference.
+
+\noindent Our contributions are:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=3pt,parsep=0pt]
+  \item \textbf{Diagnosis and evaluation.} Context necessity and two estimators of it, which account for the failures of retrieval-based and ContextFlow-style policies to read their context; a Beta-binomial reference and a paired protocol for multi-attempt evaluation.
+  \item \textbf{Method.} Counterfactual context pairs and latent-variable tasks, two data constructions that make the context necessary, and a demonstration-subgoal critic shared by (A) and (B).
+  \item \textbf{Experiments.} LIBERO with human demonstrations from LIBERO-Ego \citep{liberoego2026}, new compositional tasks from LIBERO-Gen \citep{patel2026bpp}, and LIBERO-Latent, new latent-variable tasks with Bayes-optimal reference values.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \figplaceholder{2.7cm}{\textbf{Planned figure (E8).} Watch once, try again: success within $k=1,\dots,4$ attempts on the four held-out LIBERO tasks from one human demonstration and a neutral instruction, for our policy with history (H), the same policy with independent retries (R), test-time fine-tuning on the demonstration followed by retries, and critic-based action selection without history; nominal and with an unknown rotation of the action frame.}
+  \caption{\textbf{Watch once, try again} on held-out LIBERO tasks (results pending, experiment E8).}
+  \label{fig:teaser}
+\end{figure}

@@ -1,0 +1,17 @@
+time_utc: 2026-11-29 19:09:26
+host: t-20261126001512-qkjhj-worker-0
+code: tag video_icl_m2 (commit 05f398a)
+status: defaults of GOAL.md 6, no fallback of GOAL.md 7. A's own vid_a smoke test is still pending: the GPUs of A are
+  held by another session's training (see PROGRESS_A.md). A changes this file only if vid_a runs above 5 s/step or out
+  of memory; vid_b (machine B) is the heavier model (Gemma 2B context expert, same SigLIP load), so B's smoke test
+  shows such a problem first.
+settings for all four models:
+  demo frames: 16 (do not pass --demo_frames)
+  demo_siglip_grad: on (SigLIP also learns from the demo frames; do not pass --demo_siglip_grad)
+  SigLIP remat: already on in openpi (Pi0 builds SigLIP with scan=True, remat_policy "nothing_saveable"); nothing to set
+  training: 20k steps, batch 32, 4 GPUs, cosine warmup 1000 / peak 2.5e-5 / 2.5e-6, AdamW clip 1.0, no EMA (config defaults)
+  env: XLA_PYTHON_CLIENT_PREALLOCATE=false XLA_PYTHON_CLIENT_MEM_FRACTION=0.95
+  command: CUDA_VISIBLE_DEVICES=0,1,2,3 python -m contextflow.train --config <vid_a|vid_b|vid_a_robot|vid_b_robot> --exp_name s<seed> --seed <seed> --fsdp_devices 4 --resume
+  (the lock state/locks/<config>_s<seed>.lock is written and refreshed by contextflow.train; log lines carry step_time and peak_mem_gb)
+if your machine cannot run this (above 5 s/step or out of memory): GOAL.md 7 in order, i.e. --demo_frames 8, then
+  --demo_siglip_grad 0; write state/M3_SETTINGS_B or state/M3_SETTINGS_C and note it in your PROGRESS.

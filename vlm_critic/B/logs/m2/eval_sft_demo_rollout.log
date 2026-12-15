@@ -1,0 +1,58 @@
+2026-12-07 18:10:04 eval sft_demo outputs/checkpoints/sft_demo/final answer rollout_val_done rollout_val_sub
+{
+ "method": "sft_demo",
+ "model_dir": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/sft_demo",
+ "mode": "answer",
+ "subset": null,
+ "fraction": 1.0,
+ "limit": null,
+ "gpus": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "worker_rcs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 717.4,
+ "queries_per_second": 108.898,
+ "vc_code_version": "vc_a_m2",
+ "vcb_version": "vc_b_m1-3-ge9fc306-dirty",
+ "host": "t-20261203164853-7qgg5-worker-0",
+ "time_utc": "2026-12-07 18:22:03",
+ "files": {
+  "rollout_val_done": {
+   "queries": 33415,
+   "scored": 33415,
+   "missing": 0,
+   "status": {
+    "ok": 33415
+   }
+  },
+  "rollout_val_sub": {
+   "queries": 44706,
+   "scored": 44706,
+   "missing": 0,
+   "status": {
+    "ok": 44706
+   }
+  }
+ }
+}
+sft_demo -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/metrics/sft_demo.json
+  demo_gx val: {"auc_end": 0.9649513568868407, "auc_first": 0.5321556579621096, "f1@10": 0.8722032612817596, "f1@5": 0.7030716723549488, "rho": 0.9399545984170317}  theta_sub=0.6792018431658039 theta_done=0.9324556180065391
+  rollout val: {"auc_end": 0.7773339021836093, "auc_first": 0.5205607433990933, "f1@10": 0.7362722351121423, "f1@5": 0.6125290023201856, "rho": 0.9302145429362718}  theta_sub=0.4378529930706391 theta_done=0.1329730642369064
+  branch val: {"auc_end": 0.8760614974746073, "auc_first": 0.5492193880382813, "fork_rank": 0.882703777335984}  theta_sub=None theta_done=0.8175819761830865
+2026-12-07 18:22:19 done sft_demo

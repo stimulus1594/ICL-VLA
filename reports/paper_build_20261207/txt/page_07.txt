@@ -1,0 +1,69 @@
+                                                                                      Context Is Used Only When It Is Needed
+                                                                                                                        Table 4. One demonstration of a held-out task (A). Success
+          330         not distinguishable from it (69.0%, paired p = 0.74), and                                         (%) on the four held-out LIBERO tasks (50 episodes each) and
+          331         the three released ContextFlow runs solve 153, 159, 146                                           on the ten new LIBERO-Gen combinations (Gen, 50 each). Top:
+          332         of 200, +11, +17, +4 episodes against replay (paired p =                                          measured baselines; B1 ﬁne-tunes B0 for 100 steps on the robot
+          333         0.23, 0.046, 0.73). After a 10cm shift the in-context poli-                                       demonstration; the original ContextFlow uses π0. Bottom: ours,
+          334                                                                                       ⋆                   with a LIBERO-Ego demonstration on LIBERO and a robot
+                      cies lose about half of their success or more (CF 34.0%,
+          335              ⋆                                                                                            demonstration on LIBERO-Gen, neutral instruction unless stated.
+                      CF +DS 24.0%, released 40.3%), and the ContextFlow-
+          336         style models fail every swap.                      Their ﬁrst grasp goes to                       Policy              Context               S1       S2      O1       O2      All     Gen
+          337         the demonstrated place in 40–56% of the shifted and 82–
+          338         100% of the swapped episodes, as replay’s does. Fine-                                             B0                  instruction           18       18       0        4     10.0 TBD
+          339         tuning on the demonstration (B1) keeps 63.5% after the                                            B1                  robot, FT             42      100      98       90     82.5       –
+                                                                                                                             ⋆
+          340         shift, with 4% of ﬁrst grasps at the old place, and following                                     CF +DS              robot + instr.        38       82      74       96     72.5       –
+          341                                                                                                           ContextFlow robot + instr.                86       42      76       90     73.5       –
+                      the demonstrated path translated by the true displacement                                         kNNcopy             robot                  –        –       –        –        –     TBD
+          342         keeps 85.0% (36.0% with DINOv2 displacements). The                                                Ours, c1            demo                TBD TBD TBD TBD TBD TBD
+          343         in-context policies execute the demonstrated motion in the                                        Ours, c3            mismatched TBD TBD TBD TBD TBD TBD
+          344         current scene without locating the demonstrated object in                                         Ours, c2            none                TBD TBD TBD TBD TBD TBD
+          345         it.                                                                                               Ours, c5            robot               TBD TBD TBD TBD TBD –
+          346                                                                                                           Ours, c7            demo+instr. TBD TBD TBD TBD TBD TBD
+          347                                                                                                           B1-human            human, FT           TBD TBD TBD TBD TBD –
+          348         Pretrained context experts use the scene.                              CF-P, whose
+          349         context expert starts from π0.5, does better without its
+          350         demonstration than with it (43 against 31), and its pre-
+          351         dictions change by at most 0.003 when the demonstration
+          352         is swapped or removed. Without instruction, a random-
+          353         initialized model reads robot videos (83/200 against 2/200
+          354         with the paired task’s video), whereas human videos help                                          scores only the type of perturbation (0.82). E5.1 and E7.1
+          355         it only on training tasks, and the pretrained V-P solves                                          use raw attempts as history (Section 4.5).
+          356         190/200 training-task episodes with neither video nor in-
+                      struction: the initial scene identiﬁes 24 of the 36 training                                        E1.2 (human videos), E1.3 (GVL-style VLM) and the masking and alignment ablation are
+          357         tasks (Appendix F.10).                                                                              not run.
+          358
+                                    ˆ                              ˆ                                     ˆ
+          359           E0.1/E0.2: Nswap for all models above and Npair where a context-free twin exists; N             4.4. One demonstration of a new task (A)
+          360           against the held-out gain c1−c3; dependence over training with and without counterfactual
+                        pairs (E9.2); E0.4: headroom of B0 retries on LIBERO.                                           Table 4 compares one human demonstration of a held-out
+          361                                                                                                           task with the instruction-only baseline B0 (10.0%), with
+          362         4.3. Critic (E1)                                                                                  ﬁne-tuning B0 on a robot demonstration (B1, 82.5% with
+          363                                                                                                           ContextFlow’s learning rate) and with our ContextFlow re-
+          364         Thecriticisusefulonlyifittransferstonewtasksandtohu-                                              production (CF⋆+DS, 72.5%), which reads a robot demon-
+          365         manvideos. Table9(AppendixC)comparesit,onheld-out                                                 stration and receives the instruction. B0 is far below the
+          366         robot tasks and on LIBERO-Ego, with normalized time, su-                                          instruction-only π of the ContextFlow paper (44.5%). Ap-
+          367         pervised progress regression on the same features, feature                                                                    0
+                                                                                                                        pendix G trains π                with the paper’s recipe: on our 36
+          368         similarity to the subgoal frames, zero-shot VLM progress                                                                        0
+          369         in the style of GVL (Ma et al., 2025), and the DGAC value                                         training tasks it solves 6.5% (B0 under the same renderer:
+          370         (Chenetal.,2026b). Beforethecriticisusedin(B),itmust                                              13.5%), on ContextFlow’s 32 tasks 41.5% with our code
+          371         reach a subgoal-boundary F1 of at least 0.7 and an AUC of                                         and 37.5% with ContextFlow’s. The training split, not the
+          372         at least 0.8 on held-out tasks.                                                                   base model or the code, accounts for most of the gap. The
+          373                                                                                                           mismatched demonstration c3 is the decisive control: un-
+          374         Results (E1.1, robot data).                    The critic does not pass this                      less c1 is clearly above c3, the demonstration is not read.
+          375                                                                                                           B1-human ﬁne-tunes on the human demonstration retar-
+          376         test. On the held-out tasks its boundary F1 is 0.29 (0.41                                         geted to the gripper, if the retargeted trajectories succeed
+          377         with a tolerance of ±10 steps) and its AUC 0.71, against                                          whenreplayed. OnLIBERO-Gen,thetentesttasksarenew
+          378         0.78 and 0.97 on held-out demonstrations of training tasks                                        combinations of which bowl to pick and where to place
+          379         (Table 9). Normalized time alone reaches an F1 of 0.80 on                                         it; we add an instruction-only model trained on the same
+                      the held-out tasks, so boundary F1 on successful demon-                                           dataandthelanguage-conditionedπ                              checkpointreleased
+          380         strations hardly separates the estimates, and progress re-                                                                                                0.5
+          381                                                                                                           with BPP.
+                      gression and the DGAC value predict success better (AUC
+          382         0.86 and 0.88). At branch points the critic prefers the suc-                                        E2.1, E3.1 (two training seeds). Success criteria from the plan: c1−c3 ≥ 15 points and c1
+          383                                                                                                             >B0with p < 0.05; on LIBERO-Gen, c1 at most 5 points below the instruction-only
+                      cessful continuation in 0.66 of the pairs, below a rule that                                        model.
+          384
+                                                                                                                    7

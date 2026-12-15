@@ -1,0 +1,27 @@
+\section{Training pairs that make the demonstration necessary}
+\label{sec:method}
+
+The three propositions ask for pairs in which the demonstration and the target come from different layouts (\cref{prop:decoupled}), the scene does not say which task it is (\cref{prop:scene}), and the target can only be found by matching it with the demonstrated object (\cref{prop:identity}).
+Collected datasets rarely contain such pairs; we generate them in simulation and leave the architecture, the inference procedure and the training recipe of \cfs{} unchanged.
+
+\paragraph{Re-arranged demonstrations.}
+For every training task we replay the original LIBERO demonstrations with the protocol that produced the training data (the replayed frames match the training frames to $1.4/255$ per pixel).
+A \emph{layout mode} moves objects horizontally right after the initial state is set, with the spacing and settle rules of the evaluation: \emph{shift} moves the target by 7, 10 or 13\,cm, together with the objects its description refers to; \emph{place} moves the plate or basket by 8 or 12\,cm; \emph{swap} exchanges the target with another object.
+The source's end-effector path is translated with the objects (App.~\ref{app:gen}, \cref{fig:gen}): the offset goes from zero to the target's displacement during the approach and to the place object's displacement during transport, and the executed action adds to the source action the change of the offset and a proportional correction of the tracking error; rotation and gripper commands are copied.
+This is the translation-only case of MimicGen \citep{mandlekar2023mimicgen}.
+An episode is kept only if LIBERO reports success: over the 8 Object and 8 Spatial training tasks, 2,530 of 3,080 attempts (App.~\ref{app:gen}); the four held-out tasks get none.
+
+\paragraph{Pairing.}
+Targets are drawn as in \cfs{}: a frame uniformly from the original demonstrations of the 36 training tasks, so every task keeps its share; on the 16 tasks with re-arranged data the frame is replaced, with probability $0.5$, by a frame of a re-arranged episode.
+The rule for the demonstration is the only difference between two models trained on these data: \textbf{decoupled} (\ours{}) takes a demonstration of the same task from a \emph{different} layout, \textbf{coupled} (\coupled{}, the control) one from the \emph{same} layout. The other 20 training tasks keep \cfs{}'s pairs.
+Nearest-state replay of the paired demonstration has error $0.118$ on coupled and $0.190$ on decoupled pairs (\cref{sec:theory}): the two differ in layout necessity, not in data.
+
+\paragraph{Identity groups.}
+A group re-renders one source demonstration of a training task in its original layout and in two re-arranged ones, with the movable objects (all but the plate or basket) changed in the same way in all three. With probability $0.4$ the target of one of the 16 tasks comes from a random group, its demonstration is the group's episode in another layout, and the instruction is empty, so that only the demonstration says which object to take.
+Successive kinds of groups remove more of the memorisable cues (App.~\ref{app:groups}): \emph{appearance} groups permute and tint the textures (\oursapp{}); \emph{shape} groups also scale each object's geometry by up to 25\% per axis (\oursshape{}); in \emph{same-shape} groups every movable object is an instance of the target's mesh with a texture from a bank of LIBERO's objects (\ourssame{}); in \emph{spot-mate} groups the shared mesh is that of another training task's target on the same table spot, whose source demonstration is executed (\oursmate{}), so the target's shape varies with the group rather than with the task.
+\emph{Lenient} spot-mate groups also allow the held-out targets' textures (milk, tomato sauce) on any object and use a held-out target's mesh as the shared mesh with probability $0.2$ (\oursheld{}; 135 of 664 group episodes have a target in a held-out texture, 19 a held-out mesh). The three objects of the novel-object test are in no group.
+In \emph{natural-look} groups every object keeps its natural mesh and texture: the target is the donor's target or, with probability $0.2$, the spot's held-out target, among five natural objects of other training targets' categories (\oursnat{} draws half of its groups from these and half from lenient spot-mate groups; 63 of 669 natural-look episodes have a held-out target).
+
+\paragraph{Shuffled scenes.}
+A \emph{shuffled-scene} group keeps a LIBERO-Object task's target (mesh, texture and place) and gives each of the other five objects the category of another training target, drawn without replacement (the held-out targets are not drawn), at its place in that category's resting pose; the source demonstration is executed in the original and two re-arranged layouts (1{,}017 of 1{,}141 executions succeed).
+For the eight Object tasks, every target that does not come from an identity group then comes from a shuffled-scene group, with its instruction, so that task-specific scenes no longer appear as targets; we append S to the name (\oursheldshf{}, \oursmateshf{}).

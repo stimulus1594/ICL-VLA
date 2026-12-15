@@ -1,0 +1,13 @@
+time_utc: 2026-11-30 21:34:18
+host: t-20261129224425-xl5lq-worker-0
+code: branch video_icl_D, tag video_icl_D_m2 (commit 922336b), worktree /high_perf_store3/users/fuhu/zero-wam/video_icl/code_D, env /high_perf_store3/users/fuhu/zero-wam/video_icl/env_D.sh
+models: vid_a_ds s42, vid_b_ds s42 (vid_a / vid_b with a separate demo SigLIP), 20k steps each, final checkpoints
+  /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_a_ds/s42/19999, /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/checkpoints/vid_b_ds/s42/19999
+results:
+  held-out h1-h7: /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/held, /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/held
+  training-task gate (h1, h4, h6): /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/train, /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/train
+  probe: /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/probe.json, /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/probe.json
+  mid-training check (step 10000): /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_a_ds/s42/mid_10000, /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/eval/vid_b_ds/s42/mid_10000
+  protocol checks: outputs/eval/<model>/s42/check_{held,train}.json (0 problems)
+summary: /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/report/summary_D.md (numbers summary_D.json); execution record /high_perf_store3/users/fuhu/zero-wam/video_icl/PROGRESS_D.md
+gate: vid_a_ds h1 191/200, vid_b_ds h1 187/200 (both >= 70%)

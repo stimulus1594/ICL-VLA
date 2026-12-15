@@ -1,0 +1,90 @@
+{
+ "suite": "libero_object",
+ "task_id": 5,
+ "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+ "prompt": "pick up the tomato sauce and place it in the basket",
+ "num_trials": 1,
+ "num_success": 0,
+ "seconds": 18.4,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": false,
+   "steps": 280,
+   "num_inferences": 56,
+   "seconds": 16.4,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.0,
+   "max_lift_other": 0.0,
+   "max_lift_objects": {
+    "tomato_sauce_1": 0.0,
+    "basket_1": 0.03433,
+    "milk_1": 0.0,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.21458,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.0
+   }
+  }
+ ],
+ "demo": {
+  "mode": "task",
+  "lerobot_episode": 821,
+  "frames": 8,
+  "parts": {
+   "images": "task",
+   "state": "task",
+   "actions": "task"
+  },
+  "part_episodes": {
+   "images": 821,
+   "state": 821,
+   "actions": 821
+  }
+ },
+ "other_task": {
+  "goal": [
+   "in",
+   "milk_1",
+   "basket_1_contain_region"
+  ],
+  "target": "tomato_sauce_1",
+  "other": "milk_1"
+ },
+ "render": "colorspace_linear",
+ "code_version": "demo_swap_m1",
+ "args": {
+  "policy": "contextflow",
+  "config": "cf_a2",
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a2/run/19999",
+  "suite": "libero_object",
+  "task_ids": "5",
+  "exclude": "",
+  "num_trials": 1,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "buffer": "task",
+  "buffer_task_ids": null,
+  "buffer_eps": 20,
+  "retrieval": "knn",
+  "interp": "default",
+  "num_retrieved": null,
+  "demo": "task",
+  "demo_images": "task",
+  "demo_state": "task",
+  "demo_actions": "task",
+  "no_prompt": 0,
+  "norm": "config",
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/layout_test/outputs/smoke/cf_a2/shift10/libero_object",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0,
+  "perturb": "shift10",
+  "layout_eval": "5d22a59"
+ }
+}

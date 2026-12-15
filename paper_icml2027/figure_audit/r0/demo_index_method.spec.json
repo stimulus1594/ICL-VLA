@@ -1,0 +1,186 @@
+{
+  "schema": "academic-figure/FigureSpec@1",
+  "figure_id": "demo_index_method",
+  "plan_revision": "2026-12-14-r0",
+  "sources": [
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/ctx_index/outputs/report/numbers.json",
+      "evidence": "Exact O1 example frame/step indices and gripper bounds"
+    },
+    {
+      "kind": "local_source",
+      "uri_or_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/sections/appendix.tex",
+      "evidence": "Index definitions and fixed context budget"
+    }
+  ],
+  "prompt": "Render a precise technical vector diagram communicating: U, K, L, and GL select different frames and action steps from one demonstration.. Use a pure white canvas, aligned semantic regions, restrained colored borders, real source camera thumbnails, upright sans-serif labels, and directed routes as defined in topology. Use exactly the declared visible text. These are measured input-index variants; the local phase is gripper-aligned, not predicted by a VLM.",
+  "aspect_ratio": "custom",
+  "final_width_mm": 175.26,
+  "render_config": {
+    "model": "matplotlib-vector",
+    "image_size": "2070x787",
+    "background": "opaque",
+    "named_font": "DejaVu Sans"
+  },
+  "visible_text": [
+    "(a) Four views of the same support demonstration",
+    "(b) Fixed budget",
+    "U  Uniform",
+    "global coverage",
+    "K  Gripper events",
+    "event keyframes",
+    "L  Local phase",
+    "aligned local window",
+    "GL  Global + local",
+    "mixed coverage",
+    "Top + wrist frames",
+    "32 tokens per camera",
+    "States + actions",
+    "32 + 32 tokens\n128 tokens total",
+    "O1 demonstration: 175 steps",
+    "Squares: selected images  ·  ticks: selected state/action steps  ·  triangle: current aligned phase"
+  ],
+  "layout": {
+    "composition": "custom",
+    "hero": "U",
+    "reading_order": [
+      "U",
+      "K",
+      "L_80",
+      "GL_80",
+      "visual_tokens",
+      "motion_tokens"
+    ],
+    "whitespace": "balanced",
+    "nesting_depth": 1
+  },
+  "topology": {
+    "components": [
+      {
+        "id": "U",
+        "label": "U  Uniform",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "ctx_index/outputs/report/numbers.json",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "K",
+        "label": "K  Gripper events",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "ctx_index/outputs/report/numbers.json",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "L_80",
+        "label": "L  Local phase",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "ctx_index/outputs/report/numbers.json",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "GL_80",
+        "label": "GL  Global + local",
+        "role": "input_data",
+        "importance": "primary",
+        "evidence": [
+          "ctx_index/outputs/report/numbers.json",
+          "paper_icml2027/sections/appendix.tex"
+        ]
+      },
+      {
+        "id": "visual_tokens",
+        "label": "Top + wrist frames",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "ctx_index/outputs/report/numbers.json",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "Top + wrist frames",
+          "32 tokens per camera"
+        ]
+      },
+      {
+        "id": "motion_tokens",
+        "label": "States + actions",
+        "role": "model",
+        "importance": "primary",
+        "evidence": [
+          "ctx_index/outputs/report/numbers.json",
+          "paper_icml2027/sections/appendix.tex"
+        ],
+        "visible_text": [
+          "States + actions",
+          "32 + 32 tokens\n128 tokens total"
+        ]
+      }
+    ],
+    "connections": [],
+    "authority_boundaries": []
+  },
+  "style_profile": "classic-technical",
+  "style_preset": "现代前沿技术框线风",
+  "style_source": "user",
+  "style_selection": "confirmed",
+  "style_grammar": {
+    "canvas": "pure white",
+    "fills": "light semantic tints",
+    "strokes": "thin orthogonal directed routes",
+    "typography": "upright sans-serif",
+    "shadow": "none",
+    "density": "balanced"
+  },
+  "semantic_color_roles": {
+    "blue": {
+      "fill": "#EAF3FC",
+      "outline": "#2475B5"
+    },
+    "teal": {
+      "fill": "#E7F5F0",
+      "outline": "#16836A"
+    },
+    "orange": {
+      "fill": "#FFF3E3",
+      "outline": "#C68126"
+    },
+    "purple": {
+      "fill": "#F0ECFA",
+      "outline": "#8161B5"
+    },
+    "red": {
+      "fill": "#FCEDEA",
+      "outline": "#B85A49"
+    },
+    "grey": {
+      "fill": "#F3F5F8",
+      "outline": "#75869A"
+    }
+  },
+  "reference_images": [],
+  "must_not_claim": [
+    "These are measured input-index variants; the local phase is gripper-aligned, not predicted by a VLM."
+  ],
+  "forbidden_connections": [
+    "VLM critic -> measured local phase alignment"
+  ],
+  "negative_constraints": [
+    "no invented numerical results",
+    "no unlabeled oracle input",
+    "no extra edges"
+  ],
+  "caption_notes": [],
+  "prompt_review": "waived",
+  "workspace_root": "/high_perf_store3/users/fuhu/zero-wam",
+  "output_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/demo_index_method.png"
+}

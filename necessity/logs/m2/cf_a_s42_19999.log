@@ -1,0 +1,84 @@
+
+### 2026-12-02 13:24:47 attempt 1 GPU 3: source /high_perf_store3/users/fuhu/zero-wam/necessity/env_demo_swap_m1.sh && cd /high_perf_store3/users/fuhu/zero-wam/necessity && CUDA_VISIBLE_DEVICES=3 exec python scripts/run_loss.py --run cf_a_s42 --steps 19999 --batch 2
+INFO:2026-12-02 13:24:55,644:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-02 13:24:55,644 jax._src.xla_bridge Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 13:24:55,645:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 13:24:55,645 jax._src.xla_bridge Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-02 13:24:58,284 run_loss cf_a_s42: 1320 units (84480 query-key rows) per checkpoint, instr (True,)
+2026-12-02 13:24:58,286 absl orbax-checkpoint version: 0.11.13
+2026-12-02 13:24:58,286 absl Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7fb7cfa08c50>
+2026-12-02 13:24:58,385 absl Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999/params.
+2026-12-02 13:24:58,599 absl [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-02 13:25:06,747 absl [process=0] /jax/checkpoint/read/bytes_per_sec: 802.6 MiB/s (total bytes: 6.6 GiB) (time elapsed: 8 seconds) (per-host)
+2026-12-02 13:25:06,748 absl Finished restoring checkpoint in 8.36 seconds from /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999/params.
+2026-12-02 13:25:08,410 nec.loss loaded /high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/outputs/checkpoints/cf_a/run/19999: 3.519B parameters in 10 s
+2026-12-02 13:26:35,341 run_loss checks: {"repeat": {"units": [{"gid": 0, "cond": "correct", "instr": true}, {"gid": 0, "cond": "swap_random", "instr": true}], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss": 0.11880850791931152}, "mask_train": {"gid": 0, "contents": ["empty_demo", "correct_content", "swap_random_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.21693116426467896, "mean_loss_correct_unmasked": 0.07167880237102509, "contents_differ": true}, "mask_held": {"gid": 360, "contents": ["empty_demo", "correct_content", "swap_content"], "bitwise_equal": true, "max_abs_diff": 0.0, "mean_loss_masked": 0.32256489992141724, "mean_loss_correct_unmasked": 0.13194692134857178, "contents_differ": true}}
+2026-12-02 13:26:43,544 nec.loss first batch (compile + run) 8 s
+2026-12-02 13:29:28,464 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 13:32:13,532 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 13:33:27,813 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 13:33:27,813 run_loss 100/1320 units done
+2026-12-02 13:33:36,079 nec.loss first batch (compile + run) 8 s
+2026-12-02 13:36:21,147 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 13:39:06,216 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 13:40:20,496 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 13:40:20,497 run_loss 200/1320 units done
+2026-12-02 13:40:28,780 nec.loss first batch (compile + run) 8 s
+2026-12-02 13:43:13,852 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 13:45:58,919 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 13:47:13,199 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 13:47:13,200 run_loss 300/1320 units done
+2026-12-02 13:47:21,480 nec.loss first batch (compile + run) 8 s
+2026-12-02 13:50:06,547 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 13:52:51,635 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 13:54:05,915 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 13:54:05,915 run_loss 400/1320 units done
+2026-12-02 13:54:14,249 nec.loss first batch (compile + run) 8 s
+2026-12-02 13:56:59,317 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 13:59:44,391 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:00:58,671 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:00:58,672 run_loss 500/1320 units done
+2026-12-02 14:01:06,986 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:03:52,064 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:06:37,131 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:07:51,409 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:07:51,410 run_loss 600/1320 units done
+2026-12-02 14:07:59,739 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:10:44,819 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:13:29,916 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:14:44,195 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:14:44,196 run_loss 700/1320 units done
+2026-12-02 14:14:52,507 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:17:37,575 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:20:22,642 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:21:36,922 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:21:36,923 run_loss 800/1320 units done
+2026-12-02 14:21:45,248 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:24:30,314 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:27:15,380 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:28:29,659 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:28:29,660 run_loss 900/1320 units done
+2026-12-02 14:28:37,985 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:31:23,052 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:34:08,119 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:35:22,398 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:35:22,399 run_loss 1000/1320 units done
+2026-12-02 14:35:30,679 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:38:15,747 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:41:00,815 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:42:15,095 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:42:15,095 run_loss 1100/1320 units done
+2026-12-02 14:42:23,392 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:45:08,460 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:47:53,533 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:49:07,814 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:49:07,815 run_loss 1200/1320 units done
+2026-12-02 14:49:16,098 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:52:01,168 nec.loss batch 21/50: 8.25 s/batch, eta 4.0 min
+2026-12-02 14:54:46,236 nec.loss batch 41/50: 8.25 s/batch, eta 1.2 min
+2026-12-02 14:56:00,517 nec.loss batch 50/50: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:56:00,518 run_loss 1300/1320 units done
+2026-12-02 14:56:08,775 nec.loss first batch (compile + run) 8 s
+2026-12-02 14:57:23,055 nec.loss batch 10/10: 8.25 s/batch, eta 0.0 min
+2026-12-02 14:57:23,056 run_loss 1320/1320 units done
+2026-12-02 14:57:23,111 run_loss wrote /high_perf_store3/users/fuhu/zero-wam/necessity/outputs/loss/cf_a_s42_19999.npz in 92.4 min; train__correct__instr 0.0831, train__swap_random__instr 0.2269, train__swap_scene__instr 0.2720, train__none__instr 0.2713, held__correct__instr 0.1295, held__swap__instr 0.1664, held__none__instr 0.2791

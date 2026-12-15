@@ -1,0 +1,117 @@
+{
+ "method": "The scene bug of latent_m1 reproduced on CPU (LIBERO env without cameras, same physics and placement code):\n    a new env with env seed 7, init state 0, `attempts` resets with the numpy generator set back to its state before\n    the first one, as latent_m1 did (old) and with the property-initializer list truncated as well, as latent_m1.1 does\n    (new). Records the fixture positions and the scene hashes, and compares them with the hashes recorded in the GPU\n    results (outputs/eval_scene_bug: latent_m1, outputs/eval: latent_m1.1) -> outputs/report/scene_bug.json.",
+ "tasks": {
+  "L90-29": {
+   "task_name": "KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+   "old": {
+    "list_length_before_reset": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "scene_hashes": [
+     "c4920640a60b93da",
+     "0aebc3b089c062e5",
+     "be2e948a657e79f9",
+     "efb1b57a13f00d6b"
+    ],
+    "fixture_shift_from_attempt1_cm": {
+     "white_cabinet_1": [
+      0.0,
+      2.147,
+      1.965,
+      0.413
+     ]
+    },
+    "gpu_result": "outputs/eval_scene_bug/e04/k4/libero_90/task_29.json",
+    "gpu_recorded_hashes": [
+     "c4920640a60b93da",
+     "0aebc3b089c062e5",
+     "be2e948a657e79f9",
+     "efb1b57a13f00d6b"
+    ],
+    "cpu_equals_gpu": true
+   },
+   "new": {
+    "list_length_before_reset": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "scene_hashes": [
+     "c4920640a60b93da",
+     "c4920640a60b93da",
+     "c4920640a60b93da",
+     "c4920640a60b93da"
+    ],
+    "fixture_shift_from_attempt1_cm": {},
+    "gpu_result": "outputs/eval/e04/k4/libero_90/task_29.json",
+    "gpu_recorded_hashes": [
+     "c4920640a60b93da",
+     "c4920640a60b93da",
+     "c4920640a60b93da",
+     "c4920640a60b93da"
+    ],
+    "cpu_equals_gpu": true
+   }
+  },
+  "L90-38": {
+   "task_name": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+   "old": {
+    "list_length_before_reset": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "scene_hashes": [
+     "2db3b9c036a279e5",
+     "93a78dc2d96b4deb",
+     "89464d0f7fb98d85",
+     "3eaf8c81933f7a2d"
+    ],
+    "fixture_shift_from_attempt1_cm": {
+     "flat_stove_1": [
+      0.0,
+      0.771,
+      1.697,
+      1.098
+     ]
+    },
+    "gpu_result": "outputs/eval_scene_bug/e04/k4/libero_90/task_38.json",
+    "gpu_recorded_hashes": [
+     "2db3b9c036a279e5",
+     "93a78dc2d96b4deb",
+     "89464d0f7fb98d85",
+     "3eaf8c81933f7a2d"
+    ],
+    "cpu_equals_gpu": true
+   },
+   "new": {
+    "list_length_before_reset": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "scene_hashes": [
+     "2db3b9c036a279e5",
+     "2db3b9c036a279e5",
+     "2db3b9c036a279e5",
+     "2db3b9c036a279e5"
+    ],
+    "fixture_shift_from_attempt1_cm": {},
+    "gpu_result": "outputs/eval/e04/k4/libero_90/task_38.json",
+    "gpu_recorded_hashes": [
+     "2db3b9c036a279e5",
+     "2db3b9c036a279e5",
+     "2db3b9c036a279e5",
+     "2db3b9c036a279e5"
+    ],
+    "cpu_equals_gpu": true
+   }
+  }
+ }
+}

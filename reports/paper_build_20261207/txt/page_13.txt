@@ -1,0 +1,67 @@
+                                                           Context Is Used Only When It Is Needed
+       660     A. Proofs
+       661                                        ⋆                       ⋆                        ⋆             ⋆ 2
+       662     Write Y = (xτ,τ,o,ℓ), so that vC = E[u | Y,C] and v∅ = E[u | Y ], and let L = E∥u − vC∥ .
+       663                                                                          ⋆ 2       ⋆                     ⋆
+       664     Proposition 1.     For any predictor v(Y,C), L(v) = E∥v − vC∥ + L , because E[u − vC | Y,C] = 0 makes the
+       665     cross term vanish; the minimum over all predictors is L⋆. For a predictor v(Y ) that does not read C, the tower property
+                   ⋆           ⋆                 ⋆ 2             ⋆ 2         ⋆      ⋆ 2                                  ⋆
+       666     E[vC | Y ] = v∅ gives E∥v − vC∥ = E∥v −v∅∥ +E∥v∅ −vC∥ , which is minimized by v = v∅ with excess N. This
+       667     proves (i). For (ii), τ and ϵ are drawn independently of (A,C,O,ℓ), so A ⊥ C | (O,ℓ) implies (u,xτ,τ) ⊥ C | (O,ℓ) and
+               hence u ⊥ C | Y . Then v⋆ = v⋆ almost surely and N = 0. For any v(Y,C) with v¯ = E[v | Y ],
+       668                                C      ∅
+       669                                   ⋆             ⋆ 2               2            ⋆ 2                2             ⋆
+       670                         L(v)−L =E∥v−v∅∥ =E∥v−v¯∥ +E∥v¯−v∅∥ =E∥v−v¯∥ +L(v¯)−L ,
+       671     where the cross term vanishes because E[v − v¯ | Y ] = 0 and v¯ − v⋆ is a function of Y .                                       □
+       672                                                                            ∅
+       673                                                                            ˆ         ˆ          ˆ
+       674     Estimators.     On held-out validation samples with ﬁxed (ϵ,τ), Npair = L(v∅) − L(vC) for two models trained with
+               and without the context on the same data; it estimates N up to the optimization and capacity gaps of the two models.
+       675      ˆ         ˆ       ′     ˆ                                                                                    ′
+       676     Nswap = L(vC;C )−L(vC;C)evaluatesonemodelwiththecorrectcontextC andwiththecontextC ofanothertaskor
+               scene; it is zero for a model that ignores its context, whatever the necessity of the data.
+       677
+       678     Proposition 2.     Given the scene, attempts are independent Bernoulli(p ) trials. Let m = E[(1−p)j]. The probability of
+       679                                                                                 s               j
+               no success within K attempts is m . The probability that attempts 1,...,k − 1 fail and attempt k succeeds is E[p(1 −
+                                                     K                                              [                         ]
+       680        k−1                                                                         2               k−1         k+1 2
+               p)     ] = m      −m ,soc =1−m /m                  . By Cauchy–Schwarz, m = E (1−p) 2 (1−p) 2                     ≤m m ,
+       681                  k−1       k      k           k    k−1                             k    (k+1)/2               (k−1)/2      k−1 k+1
+               hence m /m          ≤ m       /m and c         ≤ c . Equality requires (1 − p)               = λ(1 − p)            almost surely,
+       682               k    k−1        k+1     k       k+1       k
+       683     i.e. 1 − p ∈ {0,λ} almost surely, which fails whenever p takes two different values below 1 with positive probability.
+               For p ∼ Beta(α,β), E[pa(1 − p)b] = B(α + a,β + b)/B(α,β), so ck = B(α + 1,β + k − 1)/B(α,β + k − 1) =
+       684     α/(α + β + k − 1) and 1 − mK = 1 − ∏K−1(β + j)/(α + β + j). We ﬁt (α,β) by maximizing the Beta-binomial
+       685                 ∏ ( )                               j=0
+               likelihood       K B(x +α,K−x +β)/B(α,β)oftheper-scenesuccesscountsx .                                                          □
+       686                   s xs       s              s                                                    s
+       687
+       688     Proposition 3.     Theprior over the correct goal is uniform. Whether an attempt executes its chosen goal does not depend
+       689     on which goal is correct, so an attempt that fails to execute leaves the posterior unchanged, an executed wrong goal
+       690     receives posterior zero, and the posterior remains uniform over the goals not yet ruled out; posterior sampling therefore
+       691     chooses uniformly among them. With m goals remaining, an attempt succeeds with probability q/m, rules out a goal with
+       692     probability q(m − 1)/m and changes nothing with probability 1 − q; scripts/latent_reference.py evaluates
+       693     this recursion. For N = 2, success within two attempts is q/2 + (q/2)q + (1 − q)q/2 = q. Independent retries succeed
+       694     with probability q/N per attempt, independently, which gives 1 − (1 − q/N)K.                                                    □
+       695     ThelinktothetrainedpolicyistheresultofDPT(Leeetal.,2023): whenthetargetsaretheactionsofanexpertπ⋆(a | o,z),
+       696     the loss-minimizing history-conditioned model samples from ∫ π⋆(a | o,z)p(z | H,o)dz, i.e. it draws z from its posterior
+       697     and acts as the expert for that z. Within an attempt, the current observation is itself evidence about z, since the expert
+       698     movestowardthetrue goal, which keeps successive action chunks consistent.
+       699
+       700     B. Data, Labels and Splits
+       701
+       702     Subgoal labels on LIBERO.         For each of the 6,500 demonstrations of the 130 LIBERO tasks, we reset the environment
+       703     with the demonstration’s recorded model ﬁle, set the recorded simulator state at every step without replaying actions, and
+       704     evaluate the BDDL goal predicates. Fixture poses are stored only in the model ﬁle, not in the state vector; without this
+       705     reset, predicate checks on the same demonstrations gave different results from run to run. Every On/In predicate on a
+       706     movedobject is split into “grasp X” and “place X on Y”, with the grasp detected from contacts of the gripper pads; Open,
+       707     Close, TurnOn and TurnOff predicates are one subgoal each. Because BDDL goals do not always list every step (“open
+       708     the drawer and put the bowl inside” only requires the bowl to be in the drawer), state changes of drawers and switches are
+       709     detected in addition. This gives 1 subgoal for 15 tasks, 2 for 96, 3 for 11 and 4 for 8. All 6,500 demonstrations reach the
+       710     goal at some step, and 6,473 (99.6%) still satisfy it at their last step.
+       711
+       712     Subgoals of human demonstrations.           For LIBERO-Ego (LIBERO-Ego, 2026) we use the hand named as acting hand,
+       713     detect pinches as pronounced dips of the distance between thumb tip and index tip, and align the resulting grasp and release
+       714
+                                                                               13

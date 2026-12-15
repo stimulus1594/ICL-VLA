@@ -1,0 +1,77 @@
+diff --git a/contextflow/config.py b/contextflow/config.py
+index 0839084..9ee2e5f 100644
+--- a/contextflow/config.py
++++ b/contextflow/config.py
+@@ -15,6 +15,8 @@ from openpi.training import optimizer as _optimizer
+ CF_ROOT = os.environ.get("CF_ROOT", "/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05")
+ SHARED_ROOT = os.environ.get("SHARED_ROOT", "/high_perf_store3/users/fuhu/shared")
+ PI05_BASE = f"{SHARED_ROOT}/models/pi05_base/params"
++LL_ROOT = os.environ.get("LL_ROOT", "/high_perf_store3/users/fuhu/zero-wam/libero_latent")
++B0_PARAMS = f"{CF_ROOT}/outputs/checkpoints/b0/run/29999/params"
+ 
+ 
+ @dataclasses.dataclass(frozen=True)
+@@ -55,6 +57,9 @@ class TrainConfig:
+     resume: bool = False
+     task_limit: int | None = None  # smoke tests: only the first n training tasks
+     b1_task: str | None = None  # fine-tune on the A8 demonstration of this held-out task (S1/S2/O1/O2)
++    # E7.1 (libero_latent GOAL_e71.md, contextflow/e71_data.py): E0.4 attempts + libero4; None = CFDataset as before
++    e71_dir: str | None = None
++    e71_history: bool = True  # H: failed attempt of the same scene as context; False (NH): context always empty
+ 
+     @property
+     def checkpoint_dir(self) -> pathlib.Path:
+@@ -91,6 +96,27 @@ def _cf_paper() -> ContextFlowConfig:
+ 
+ 
+ _B0_MODEL = ContextFlowConfig(use_demo=False, action_expert_variant="gemma_300m", freeze_siglip=False)
++# E7.1: B0's model plus the three context compressors; ctx_init="pretrained" so that merge_pretrained loads every LLM
++# layer from B0 (the default "random" would skip them)
++_E71_MODEL = ContextFlowConfig(use_demo=True, ctx_init="pretrained", action_expert_variant="gemma_300m", freeze_siglip=False)
++
++
++def _e71(name: str, history: bool) -> TrainConfig:
++    """E7.1 recipe: from B0 step 29999, batch 32, 10k steps, cosine 500 warmup 2.5e-5 -> 2.5e-6, seed 42, no EMA,
++    checkpoints at steps 5000 and 9999 only, under libero_latent/outputs/checkpoints."""
++    return TrainConfig(
++        name, _E71_MODEL, B0_PARAMS, batch_size=32, num_train_steps=10_000,
++        lr_schedule=_optimizer.CosineDecaySchedule(warmup_steps=500, peak_lr=2.5e-5, decay_steps=10_000, decay_lr=2.5e-6),
++        save_interval=5000, keep_period=5000, checkpoint_base_dir=f"{LL_ROOT}/outputs/checkpoints",
++        e71_dir=f"{LL_ROOT}/data/e71", e71_history=history,
++    )
++
++
++def _debug_e71_model(use_demo: bool) -> ContextFlowConfig:
++    """Tiny fp32 models for the CPU tests: E7.1's structure (use_demo=True) and B0's (use_demo=False)."""
++    return ContextFlowConfig(use_demo=use_demo, ctx_init="pretrained", paligemma_variant="dummy", action_expert_variant="dummy",
++                             freeze_siglip=False, action_horizon=5, dtype="float32", num_queries=4, comp_width=32,
++                             comp_heads=2, img_layers=1, vec_layers=1)
+ 
+ _CONFIGS = {
+     "cf_a": TrainConfig("cf_a", _cf("A"), PI05_BASE),
+@@ -123,6 +149,10 @@ _CONFIGS = {
+     # cf_a2 with a separate SigLIP for the demo frames, initialised from pi05_base and trained (in cf_a2 the demo frames go
+     # through the current-image SigLIP with stop_gradient)
+     "cf_a2_demo_siglip": TrainConfig("cf_a2_demo_siglip", dataclasses.replace(_cf_paper(), demo_siglip=True), PI05_BASE),
++    # E7.1 (libero_latent GOAL_e71.md): H reads a failed attempt of the same scene, NH never gets a context; everything
++    # else (model, init, recipe, data, sample order) is identical
++    "e71_h": _e71("e71_h", True),
++    "e71_nh": _e71("e71_nh", False),
+     # CPU debug configs (dummy sizes; random init).
+     "debug_cf": TrainConfig(
+         "debug_cf",
+@@ -146,6 +176,14 @@ _CONFIGS = {
+         None, batch_size=2, num_train_steps=3, num_workers=0, log_interval=1, save_interval=100, keep_period=None,
+         overwrite=True, task_limit=2,
+     ),
++    "debug_e71": TrainConfig(
++        "debug_e71", _debug_e71_model(True), None, batch_size=2, num_train_steps=3, num_workers=0, log_interval=1,
++        save_interval=100, keep_period=None, overwrite=True, task_limit=2,
++    ),
++    "debug_e71_b0": TrainConfig(
++        "debug_e71_b0", _debug_e71_model(False), None, batch_size=2, num_train_steps=3, num_workers=0, log_interval=1,
++        save_interval=100, keep_period=None, overwrite=True, task_limit=2,
++    ),
+ }
+ 
+ 

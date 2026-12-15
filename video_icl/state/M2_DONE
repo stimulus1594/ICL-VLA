@@ -1,0 +1,12 @@
+time_utc: 2026-11-29 19:09:26
+host: t-20261126001512-qkjhj-worker-0
+commit: 05f398a (tag video_icl_m2, branch video_icl, worktree /high_perf_store3/users/fuhu/zero-wam/video_icl/code); code frozen from now on
+tests: JAX_PLATFORMS=cpu python -m pytest -s contextflow/tests -> 19 passed in 1118 s (12 original + 7 new), log logs/m2_unit_tests.log
+env: source /high_perf_store3/users/fuhu/zero-wam/video_icl/env.sh
+settings: state/M3_SETTINGS
+usage (details in PROGRESS_A.md, A-M2):
+  train: see state/M3_SETTINGS
+  smoke: ... --exp_name smoke --task_limit 2 --num_train_steps 300 --warmup_steps 30 --save_interval 300 --overwrite
+  closed loop: python -m contextflow.vid_eval run --config <cfg> --checkpoint <ckpt> --out_root outputs/eval/<cfg>/s<seed>/<held|train|mid_10000> --conds <h1,...|r1,...> --tasks <held|train|S1,TO1,...> [--num_trials 10] --gpus 0,...,7 --per_gpu 3
+  protocol check / table: python -m contextflow.vid_eval check|table (same arguments)
+  probe (8.6): python -m contextflow.vid_probe --config <cfg> --checkpoint <ckpt> --out outputs/eval/<cfg>/s<seed>/probe.json

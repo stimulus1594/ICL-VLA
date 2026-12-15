@@ -1,0 +1,181 @@
+{
+ "host": "t-20261202200040-r5hcz-worker-0",
+ "time_utc": "2026-12-02 17:47:56",
+ "batch": "/high_perf_store3/users/fuhu/zero-wam/cappro/outputs/m1/batch.npz",
+ "comparisons": {
+  "float32_merged_vs_upstream": {
+   "a": "loss_merged_base_float32_rng0",
+   "b": "loss_upstream_base_float32_rng0",
+   "mean_a": 0.07989714346826077,
+   "mean_b": 0.07989714346826077,
+   "rel_diff_mean": 0.0,
+   "max_abs_diff_elem": 0.0,
+   "max_abs_diff_elem_over_mean": 0.0,
+   "same_params": true,
+   "bitwise_equal": true
+  },
+  "bfloat16_merged_vs_upstream": {
+   "a": "loss_merged_base_bfloat16_rng0",
+   "b": "loss_upstream_base_bfloat16_rng0",
+   "mean_a": 0.07990652047563344,
+   "mean_b": 0.07990652047563344,
+   "rel_diff_mean": 0.0,
+   "max_abs_diff_elem": 0.0,
+   "max_abs_diff_elem_over_mean": 0.0,
+   "same_params": true,
+   "bitwise_equal": true
+  },
+  "float32_lora_merged_vs_upstream": {
+   "a": "loss_merged_lora_float32_rng0",
+   "b": "loss_upstream_lora_float32_rng0",
+   "mean_a": 0.08012891337741167,
+   "mean_b": 0.08012891337741167,
+   "rel_diff_mean": 0.0,
+   "max_abs_diff_elem": 0.0,
+   "max_abs_diff_elem_over_mean": 0.0,
+   "same_params": true,
+   "bitwise_equal": true
+  },
+  "control_float32_rng0_vs_rng1": {
+   "a": "loss_merged_base_float32_rng1",
+   "b": "loss_merged_base_float32_rng0",
+   "mean_a": 0.10430084249004722,
+   "mean_b": 0.07989714346826077,
+   "rel_diff_mean": 0.30543894265107047,
+   "max_abs_diff_elem": 0.2226446121931076,
+   "max_abs_diff_elem_over_mean": 2.786640454568359,
+   "same_params": true,
+   "bitwise_equal": false
+  },
+  "control_bfloat16_rng0_vs_rng1": {
+   "a": "loss_merged_base_bfloat16_rng1",
+   "b": "loss_merged_base_bfloat16_rng0",
+   "mean_a": 0.10388753239763901,
+   "mean_b": 0.07990652047563344,
+   "rel_diff_mean": 0.30011332966648563,
+   "max_abs_diff_elem": 0.21896105259656906,
+   "max_abs_diff_elem_over_mean": 2.7402150824892777,
+   "same_params": true,
+   "bitwise_equal": false
+  },
+  "merged_bfloat16_vs_float32": {
+   "a": "loss_merged_base_bfloat16_rng0",
+   "b": "loss_merged_base_float32_rng0",
+   "mean_a": 0.07990652047563344,
+   "mean_b": 0.07989714346826077,
+   "rel_diff_mean": 0.00011736348717400389,
+   "max_abs_diff_elem": 0.006607711315155029,
+   "max_abs_diff_elem_over_mean": 0.08270272287994815,
+   "same_params": true,
+   "bitwise_equal": false
+  }
+ },
+ "criterion": "float32 rel diff of the mean loss < 1e-5 (base and lora), same parameters, rng control >> both",
+ "pass": true,
+ "runs": {
+  "loss_merged_base_float32_rng0": {
+   "tree": "merged",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi",
+   "variant": "base",
+   "dtype": "float32",
+   "rng": 0,
+   "matmul_precision": "highest",
+   "mean_loss": 0.07989714346826077,
+   "param_fingerprint": "09c0b6a7c76992c6224a4756b95e35895eaa60a7018587edefd2a37ffb924479",
+   "num_params_loaded": 51,
+   "num_params_new": 0,
+   "seconds": 57.7
+  },
+  "loss_upstream_base_float32_rng0": {
+   "tree": "upstream",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/icl/openpi/src/openpi",
+   "variant": "base",
+   "dtype": "float32",
+   "rng": 0,
+   "matmul_precision": "highest",
+   "mean_loss": 0.07989714346826077,
+   "param_fingerprint": "09c0b6a7c76992c6224a4756b95e35895eaa60a7018587edefd2a37ffb924479",
+   "num_params_loaded": 51,
+   "num_params_new": 0,
+   "seconds": 48.6
+  },
+  "loss_merged_base_bfloat16_rng0": {
+   "tree": "merged",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi",
+   "variant": "base",
+   "dtype": "bfloat16",
+   "rng": 0,
+   "matmul_precision": null,
+   "mean_loss": 0.07990652047563344,
+   "param_fingerprint": "09c0b6a7c76992c6224a4756b95e35895eaa60a7018587edefd2a37ffb924479",
+   "num_params_loaded": 51,
+   "num_params_new": 0,
+   "seconds": 59.9
+  },
+  "loss_upstream_base_bfloat16_rng0": {
+   "tree": "upstream",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/icl/openpi/src/openpi",
+   "variant": "base",
+   "dtype": "bfloat16",
+   "rng": 0,
+   "matmul_precision": null,
+   "mean_loss": 0.07990652047563344,
+   "param_fingerprint": "09c0b6a7c76992c6224a4756b95e35895eaa60a7018587edefd2a37ffb924479",
+   "num_params_loaded": 51,
+   "num_params_new": 0,
+   "seconds": 53.6
+  },
+  "loss_merged_base_float32_rng1": {
+   "tree": "merged",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi",
+   "variant": "base",
+   "dtype": "float32",
+   "rng": 1,
+   "matmul_precision": "highest",
+   "mean_loss": 0.10430084249004722,
+   "param_fingerprint": "09c0b6a7c76992c6224a4756b95e35895eaa60a7018587edefd2a37ffb924479",
+   "num_params_loaded": 51,
+   "num_params_new": 0,
+   "seconds": 57.7
+  },
+  "loss_merged_base_bfloat16_rng1": {
+   "tree": "merged",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi",
+   "variant": "base",
+   "dtype": "bfloat16",
+   "rng": 1,
+   "matmul_precision": null,
+   "mean_loss": 0.10388753239763901,
+   "param_fingerprint": "09c0b6a7c76992c6224a4756b95e35895eaa60a7018587edefd2a37ffb924479",
+   "num_params_loaded": 51,
+   "num_params_new": 0,
+   "seconds": 59.8
+  },
+  "loss_merged_lora_float32_rng0": {
+   "tree": "merged",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/cappro/code/third_party/openpi/src/openpi",
+   "variant": "lora",
+   "dtype": "float32",
+   "rng": 0,
+   "matmul_precision": "highest",
+   "mean_loss": 0.08012891337741167,
+   "param_fingerprint": "3586063e6e169c42a362fd73451487eff97cef8d863219724614f817ef2c1044",
+   "num_params_loaded": 51,
+   "num_params_new": 20,
+   "seconds": 65.4
+  },
+  "loss_upstream_lora_float32_rng0": {
+   "tree": "upstream",
+   "openpi": "/high_perf_store3/users/fuhu/zero-wam/icl/openpi/src/openpi",
+   "variant": "lora",
+   "dtype": "float32",
+   "rng": 0,
+   "matmul_precision": "highest",
+   "mean_loss": 0.08012891337741167,
+   "param_fingerprint": "3586063e6e169c42a362fd73451487eff97cef8d863219724614f817ef2c1044",
+   "num_params_loaded": 51,
+   "num_params_new": 20,
+   "seconds": 63.4
+  }
+ }
+}

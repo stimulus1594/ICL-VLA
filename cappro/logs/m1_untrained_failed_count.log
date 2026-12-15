@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/high_perf_store3/users/fuhu/zero-wam/cappro/code/contextflow/cappro_m1.py", line 332, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/cappro/code/contextflow/cappro_m1.py", line 328, in main
+    {"batch": build_batch, "loss": run_loss, "consistency": consistency, "untrained": untrained}[args.cmd](args)
+  File "/high_perf_store3/users/fuhu/zero-wam/cappro/code/contextflow/cappro_m1.py", line 291, in untrained
+    n_tr = sum(int(np.prod(v.value.shape)) for _, v in flat_tr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/cappro/code/contextflow/cappro_m1.py", line 291, in <genexpr>
+    n_tr = sum(int(np.prod(v.value.shape)) for _, v in flat_tr)
+                                               ^^^^
+ValueError: too many values to unpack (expected 2)

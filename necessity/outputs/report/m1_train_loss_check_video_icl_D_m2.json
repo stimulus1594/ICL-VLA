@@ -1,0 +1,148 @@
+{
+ "host": "t-20261129233922-d9r42-worker-0",
+ "time_utc": "2026-12-02 09:38:01",
+ "code": "/high_perf_store3/users/fuhu/zero-wam/necessity/code_video_icl_D_m2",
+ "doc": "M1: loss of each checkpoint on batches of its own training data pipeline vs the training log (GOAL.md 4).\n\nThe batches come from the model code's own contextflow.train.CFDataLoader (same dataset class, demo source,\ninstruction dropout, seed and normalisation as in training; num_workers lowered to 4, which only changes how many\nprocesses load the data). The loss is the model's compute_loss averaged over the batch, as train.py's loss_fn, with\ntrain=True (the training augmentation) and with train=False (no augmentation, the setting of the M2 computation).\nThe log value is the mean of the logged training losses (\"Step N: ... loss=...\", each the mean over 50 steps) with\n|N - step| <= 500. Passes if the ratio is within [0.1, 10] (same order of magnitude).\n\n  source necessity/env_<tag>.sh; CUDA_VISIBLE_DEVICES=0 python necessity/scripts/check_train_loss.py --runs cf_a_s42 --name x\n",
+ "results": [
+  {
+   "run": "vid_a_ds_s42",
+   "config": "vid_a_ds",
+   "step": 10000,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/video_icl/logs/D/train_vid_a_ds_s42.log",
+   "log_window": [
+    9500,
+    10500
+   ],
+   "log_points": 21,
+   "log_mean": 0.08314761904761904,
+   "log_min": 0.0797,
+   "log_max": 0.0856,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.07358068786561489,
+   "loss_train_aug_per_batch": [
+    0.08474244177341461,
+    0.07829611748456955,
+    0.06432711333036423,
+    0.06695707887411118
+   ],
+   "loss_no_aug": 0.0744907297194004,
+   "loss_no_aug_per_batch": [
+    0.0866616815328598,
+    0.0793556198477745,
+    0.06469706445932388,
+    0.06724855303764343
+   ],
+   "demo_source": "human",
+   "prompt_dropout": 0.5,
+   "ratio_aug": 0.884940407295065,
+   "ratio_no_aug": 0.8958853010179306,
+   "pass": true
+  },
+  {
+   "run": "vid_a_ds_s42",
+   "config": "vid_a_ds",
+   "step": 19999,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/video_icl/logs/D/train_vid_a_ds_s42.log",
+   "log_window": [
+    19500,
+    19950
+   ],
+   "log_points": 10,
+   "log_mean": 0.0638,
+   "log_min": 0.0616,
+   "log_max": 0.0657,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.06206462159752846,
+   "loss_train_aug_per_batch": [
+    0.04773565009236336,
+    0.07062077522277832,
+    0.05835318937897682,
+    0.07154887169599533
+   ],
+   "loss_no_aug": 0.06320026144385338,
+   "loss_no_aug_per_batch": [
+    0.04854584485292435,
+    0.0719773918390274,
+    0.05957944691181183,
+    0.07269836217164993
+   ],
+   "demo_source": "human",
+   "prompt_dropout": 0.5,
+   "ratio_aug": 0.9727997115600072,
+   "ratio_no_aug": 0.9905997091513069,
+   "pass": true
+  },
+  {
+   "run": "vid_b_ds_s42",
+   "config": "vid_b_ds",
+   "step": 10000,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/video_icl/logs/D/train_vid_b_ds_s42.log",
+   "log_window": [
+    9500,
+    10500
+   ],
+   "log_points": 21,
+   "log_mean": 0.07574285714285714,
+   "log_min": 0.0727,
+   "log_max": 0.0796,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.06633085291832685,
+   "loss_train_aug_per_batch": [
+    0.07492409646511078,
+    0.07313030958175659,
+    0.06014826521277428,
+    0.05712074041366577
+   ],
+   "loss_no_aug": 0.06738305743783712,
+   "loss_no_aug_per_batch": [
+    0.07675115764141083,
+    0.07439899444580078,
+    0.06081108748912811,
+    0.057570990175008774
+   ],
+   "demo_source": "human",
+   "prompt_dropout": 0.5,
+   "ratio_aug": 0.8757374017885478,
+   "ratio_no_aug": 0.8896292004241039,
+   "pass": true
+  },
+  {
+   "run": "vid_b_ds_s42",
+   "config": "vid_b_ds",
+   "step": 19999,
+   "train_log": "/high_perf_store3/users/fuhu/zero-wam/video_icl/logs/D/train_vid_b_ds_s42.log",
+   "log_window": [
+    19500,
+    19950
+   ],
+   "log_points": 10,
+   "log_mean": 0.04927,
+   "log_min": 0.0473,
+   "log_max": 0.0513,
+   "batch_size": 32,
+   "batches": 4,
+   "loss_train_aug": 0.04637293238192797,
+   "loss_train_aug_per_batch": [
+    0.031109046190977097,
+    0.05645125359296799,
+    0.045293014496564865,
+    0.05263841524720192
+   ],
+   "loss_no_aug": 0.0480896532535553,
+   "loss_no_aug_per_batch": [
+    0.032457876950502396,
+    0.05932703986763954,
+    0.04696330428123474,
+    0.05361039191484451
+   ],
+   "demo_source": "human",
+   "prompt_dropout": 0.5,
+   "ratio_aug": 0.9412001701223456,
+   "ratio_no_aug": 0.9760432972103774,
+   "pass": true
+  }
+ ]
+}

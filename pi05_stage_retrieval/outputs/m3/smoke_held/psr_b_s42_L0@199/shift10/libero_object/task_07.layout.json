@@ -1,0 +1,480 @@
+{
+ "suite": "libero_object",
+ "task_id": 7,
+ "task_key": "O1",
+ "perturb": "shift10",
+ "layout_eval": "layout_m1",
+ "spec": {
+  "suite": "libero_object",
+  "task_id": 7,
+  "target": "milk_1",
+  "group": [
+   "milk_1"
+  ],
+  "reference": null,
+  "swap": "tomato_sauce_1"
+ },
+ "rules": {
+  "min_center_dist": 0.08,
+  "min_footprint_gap": 0.01,
+  "lift_threshold": 0.05,
+  "direction_seed": 0,
+  "n_directions": 8,
+  "close": "first policy step whose gripper command (action[-1]) is > 0 after one <= 0",
+  "settled": "positions at the first policy step, after the 10 settle steps",
+  "target_old": "xy where the target settles without the perturbation (dry run of the settle steps on a copy of the simulation data; for none the settled xy itself)",
+  "target_new": "xy where the target settled (first policy step)",
+  "settle_tol": 0.01,
+  "max_rotation_deg": 30.0
+ },
+ "region_box": [
+  -0.225,
+  -0.265,
+  0.175,
+  0.27
+ ],
+ "table_box": null,
+ "texture_colorspace": {
+  "auto": 2,
+  "linear": 12
+ },
+ "num_trials": 1,
+ "trials": [
+  {
+   "init_state": 0,
+   "perturb": "shift10",
+   "direction_start": 6,
+   "direction": 0,
+   "angle_deg": 0.0,
+   "distance_m": 0.1,
+   "directions_tried": 3,
+   "condition_met": true,
+   "fallback": false,
+   "swap": null,
+   "spacing": {
+    "min_center_dist": 0.1229,
+    "min_center_dist_object": "butter_1",
+    "min_footprint_gap": 0.0488,
+    "min_footprint_gap_object": "butter_1",
+    "in_range": true,
+    "on_table": null,
+    "ok": true
+   },
+   "settle_check": {
+    "ok": true,
+    "err_xy": 0.0,
+    "err_z": 0.0,
+    "rotation_deg": 2e-05,
+    "err_unmoved": 0.0,
+    "predicted_xy": {
+     "milk_1": [
+      -0.01716,
+      -0.2443
+     ]
+    }
+   },
+   "tried": [
+    {
+     "direction": 6,
+     "spacing_ok": false,
+     "settle_ok": null,
+     "min_center_dist": 0.25951,
+     "min_footprint_gap": 0.1802,
+     "settle_err_xy": null,
+     "settle_err_unmoved": null
+    },
+    {
+     "direction": 7,
+     "spacing_ok": false,
+     "settle_ok": null,
+     "min_center_dist": 0.18544,
+     "min_footprint_gap": 0.10646,
+     "settle_err_xy": null,
+     "settle_err_unmoved": null
+    },
+    {
+     "direction": 0,
+     "spacing_ok": true,
+     "settle_ok": true,
+     "min_center_dist": 0.1229,
+     "min_footprint_gap": 0.0488,
+     "settle_err_xy": 0.0,
+     "settle_err_unmoved": 0.0
+    }
+   ],
+   "moved": {
+    "milk_1": {
+     "xy_before": [
+      -0.11716,
+      -0.2443
+     ],
+     "xy_set": [
+      -0.01716,
+      -0.2443
+     ],
+     "displacement": [
+      0.1,
+      0.0
+     ]
+    }
+   },
+   "target": "milk_1",
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "milk_1": [
+     -0.11716,
+     -0.2443,
+     0.035
+    ],
+    "basket_1": [
+     0.01116,
+     0.269,
+     0.035
+    ],
+    "cream_cheese_1": [
+     0.04709,
+     -0.10417,
+     0.0
+    ],
+    "tomato_sauce_1": [
+     -0.15,
+     0.06,
+     0.035
+    ],
+    "butter_1": [
+     0.09595,
+     -0.19622,
+     -0.005
+    ],
+    "orange_juice_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "chocolate_pudding_1": [
+     -0.2,
+     -0.08,
+     0.035
+    ]
+   },
+   "quat_before": {
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": {
+    "milk_1": [
+     -0.11716,
+     -0.2443
+    ],
+    "basket_1": [
+     0.01116,
+     0.26898
+    ],
+    "cream_cheese_1": [
+     0.04709,
+     -0.10417
+    ],
+    "tomato_sauce_1": [
+     -0.14976,
+     0.06006
+    ],
+    "butter_1": [
+     0.09595,
+     -0.19622
+    ],
+    "orange_juice_1": [
+     0.15,
+     0.03
+    ],
+    "chocolate_pudding_1": [
+     -0.2,
+     -0.08
+    ]
+   },
+   "pos_settled": {
+    "milk_1": [
+     -0.01716,
+     -0.2443,
+     0.06974
+    ],
+    "basket_1": [
+     0.01116,
+     0.26898,
+     -0.00458
+    ],
+    "cream_cheese_1": [
+     0.04709,
+     -0.10417,
+     0.00892
+    ],
+    "tomato_sauce_1": [
+     -0.14976,
+     0.06006,
+     0.03839
+    ],
+    "butter_1": [
+     0.09595,
+     -0.19622,
+     0.0087
+    ],
+    "orange_juice_1": [
+     0.15,
+     0.03,
+     0.06974
+    ],
+    "chocolate_pudding_1": [
+     -0.2,
+     -0.08,
+     0.01307
+    ]
+   },
+   "quat_settled": {
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "orange_juice_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "chocolate_pudding_1": [
+     -0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "milk_1": 0.0,
+    "basket_1": 0.275,
+    "cream_cheese_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0
+   },
+   "tilt_deg": {
+    "milk_1": 0.0,
+    "basket_1": 0.275,
+    "cream_cheese_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0
+   },
+   "target_xy_old": [
+    -0.11716,
+    -0.2443
+   ],
+   "target_xy_new": [
+    -0.01716,
+    -0.2443
+   ],
+   "first_close": {
+    "step": 40,
+    "command": 0.9825,
+    "eef_xyz": [
+     -0.17733,
+     -0.0475,
+     0.12712
+    ],
+    "dist_target_old": 0.2058,
+    "dist_target_new": 0.25374,
+    "dist_objects_now": {
+     "milk_1": 0.25374,
+     "basket_1": 0.36835,
+     "cream_cheese_1": 0.23146,
+     "tomato_sauce_1": 0.11103,
+     "butter_1": 0.31113,
+     "orange_juice_1": 0.33638,
+     "chocolate_pudding_1": 0.03963
+    },
+    "nearest_object_now": "chocolate_pudding_1",
+    "finger_opening": 0.07959,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 9,
+   "max_lift": {
+    "milk_1": 0.0,
+    "basket_1": 0.03731,
+    "cream_cheese_1": 0.0,
+    "tomato_sauce_1": 0.01122,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "orange_juice_1": {
+     "predicate": [
+      "in",
+      "orange_juice_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "chocolate_pudding_1": {
+     "predicate": [
+      "in",
+      "chocolate_pudding_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  }
+ ],
+ "argv": [
+  "layout_eval",
+  "--perturb",
+  "shift10",
+  "--policy",
+  "psr",
+  "--config",
+  "psr_b",
+  "--checkpoint",
+  "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/outputs/checkpoints/psr_b/speed200/199",
+  "--psr_library",
+  "L0",
+  "--psr_filter",
+  "stage",
+  "--psr_demo",
+  "on",
+  "--suite",
+  "libero_object",
+  "--task_ids",
+  "7",
+  "--exclude",
+  "",
+  "--num_trials",
+  "1",
+  "--init_offset",
+  "0",
+  "--seed",
+  "7",
+  "--replan_steps",
+  "5",
+  "--save_retrieval",
+  "1",
+  "--out_dir",
+  "/outputs/m3/smoke_held/psr_b_s42_L0@199/shift10/libero_object"
+ ],
+ "host": "t-20261210171835-5sc59-worker-0",
+ "model_code": "/high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/code",
+ "model_code_version": "ci_m1-1-g9d2ad19",
+ "gpu": {
+  "CUDA_VISIBLE_DEVICES": "0",
+  "MUJOCO_EGL_DEVICE_ID": "0"
+ },
+ "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+ "time_utc": "2026-12-11 03:42:25"
+}

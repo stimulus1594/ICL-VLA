@@ -1,0 +1,61 @@
+                                                                 Context Is Used Only When It Is Needed
+                               Table 17. Component swaps per task: successes / completions of the paired task, out of 50 (with instruction).
+        1045
+        1046                                                                      ⋆                             ⋆
+        1047                                                                   CF                           CF +DS
+        1048                                   Swapped              S1      S2      O1      O2      S1      S2      O1       O2
+        1049                                   none                35/0    30/2    25/0    48/0    19/0    41/0     37/0    48/0
+        1050                                   images              29/0    29/1    25/0    48/0    13/0    44/0     34/0    50/0
+        1051                                   states              45/0    39/0     1/0    12/8    14/0     8/0     26/0    43/0
+                                               actions             0/0     0/0      0/0    4/14     0/0     0/0     0/0     0/46
+        1052                                   states + actions    0/0     0/0      0/0    0/45     0/0     0/0     0/0     0/46
+        1053                                   all                 0/0     0/0      0/0    0/46     0/0     0/0     0/0     0/47
+        1054
+        1055 Table 18. Failures with the own demonstration, by what was lifted by at least 5cm: the paired task’s object / only the target / a third
+        1056     object / nothing. With thresholds of 3 and 8cm the counts change by at most 5 (CF⋆) and 1 (CF⋆+DS).
+        1057                              Model             S1              S2               O1              O2             Total
+        1058
+                                             ⋆
+        1059                              CF           15: 0/14/0/1    20: 2/6/0/12     25: 0/11/1/13    2: 0/2/0/0    62: 2/33/1/26
+                                             ⋆
+        1060                              CF +DS       31: 0/30/0/1      9: 0/9/0/0     13: 0/2/0/11     2: 0/1/0/1    55: 0/42/0/13
+        1061
+        1062     tasks a matching video is not better than a mismatched one (two seeds pooled: 7/400 against 18/400, p = 0.027 in favour
+        1063     of the mismatched video). Results also depend on which human video is shown: for V-R s43, two other videos of S1 give
+        1064     31/50 and 39/50 instead of 4/50. V-P solves 64/400 held-out episodes with the matching video and 85/400 with nothing
+        1065 (p = 0.019), and does not use robot videos either.
+        1066
+        1067     LIBERO-Egovideosare640×480at62.5Hz(medianlength4.3–5.1sontheheld-outtasks). Weuseonlythepixels: hand
+        1068     poses, head poses and calibration are not given to these models. From each video we take 16 frames at uniformly spaced
+        1069     indices, including the ﬁrst and the last, and resize them with padding to 224×224. A Perceiver (4 layers, 64 queries, 16
+        1070     temporal embeddings) turns the 16 frames into 64 tokens. When the instruction is dropped during training (probability
+        1071     0.5), the text is empty, exactly as at test time without instruction.
+        1072
+        1073     F.9. Retrieval-based policies
+        1074     Retrieval uses DINOv2 patch features of the top camera, pooled to an 8 × 8 grid, and exact L2 nearest neighbours;
+        1075     four retrieved (observation, action chunk) pairs form the context. Policies are trained on LIBERO-90 tasks 0–19 and
+        1076     evaluated on tasks 20–69 except 51 (49 tasks, 10 episodes each), retrieving from the task’s own demonstrations. The RICL
+        1077     reproduction follows the original recipe on π -FAST. The π                 variants start from openpi’s LIBERO checkpoint of π               ,
+        1078                                                          0                 0.5                                                                0.5
+        1079     keep SigLIP frozen and train for 10k steps with batch size 16. v1 places the retrieved images and FAST-tokenized actions
+        1080     in the preﬁx; v2 additionally feeds the retrieved action chunks, as clean action tokens, to the action expert; v3 additionally
+        1081     drops the instruction from half of the training samples. The ﬁnal training losses of v1 and v2 are 0.0059 and 0.0058: giving
+        1082     the action expert the retrieved actions did not make the training targets easier to predict. The nearest-neighbour action copy
+        1083     executes the action chunk that follows the nearest retrieved frame.
+        1084
+        1085     F.10. LIBEROsceneanalysis
+        1086 WecomparetheBDDLdeﬁnitions(ﬁxtures,objects,regions and initial placements) of the LIBERO tasks (Table 23).
+        1087
+        1088     G.Instruction-Only π Baselines
+        1089                                     0
+        1090 TheContextFlowpaperreports 44.5% on the four held-out tasks for π ﬁne-tuned on the training tasks and given only the
+        1091                                                                                      0
+        1092     instruction, and 63% on O1 and O2; B0 (π0.5) solves 13.5% and 4%. To ﬁnd where the gap comes from, we trained four
+        1093     π0 models with the recipe of the paper (from pi0_base, 30k steps, batch 32, full ﬁne-tuning, no EMA): A32 and A40
+        1094 withContextFlow’scode,onits32trainingtasksoronall40,andB36andB32withourcode,onB0’s36trainingtasksor
+        1095     on ContextFlow’s 32 (Table 24). ContextFlow’s split removes two tasks from each suite: besides the four held-out tasks,
+        1096     two LIBERO-10 tasks (“put the white mug on the plate and put the chocolate pudding to the right of the plate”, “put both
+        1097     the alphabet soup and the tomato sauce in the basket”) and two LIBERO-Goal tasks (“put the bowl on the plate”, “put the
+        1098     bowl on the stove”). The comparisons below were ﬁxed before the evaluation: paired exact McNemar tests on the 100
+        1099     Object episodes, a difference of at least 20 episodes with p < 0.01 counting as higher, below 10 with p ≥ 0.05 as no clear
+                                                                                      20

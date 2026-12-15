@@ -1,0 +1,137 @@
+{
+  "schema": "academic-figure/RenderAudit@2",
+  "figure_id": "vlm_critic_method",
+  "render_revision": "r2",
+  "image_path": "/high_perf_store3/users/fuhu/zero-wam/paper_icml2027/figures/vlm_critic_method.png",
+  "image_sha256": "4160da9f464963d9602df6c5cbeec06ace3cec797c68a2af4b0c4bdca2da095a",
+  "spec_sha256": "0faa2fca5e2dace72dcd3bebac02242d2017dee144d4f1b76c941b961a9f3cc2",
+  "spec_validation": {
+    "status": "pass"
+  },
+  "image_inspection": {
+    "status": "pass",
+    "evidence": "Opened the exact final PNG at original resolution using view_image. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+  },
+  "nodes": [
+    {
+      "id": "done_query",
+      "status": "pass",
+      "evidence": "Inspected Task-completion query in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "subgoal_query",
+      "status": "pass",
+      "evidence": "Inspected Subgoal-completion query in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "vlm",
+      "status": "pass",
+      "evidence": "Inspected Qwen3-VL in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "probability",
+      "status": "pass",
+      "evidence": "Inspected p(yes) in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "demo_only",
+      "status": "pass",
+      "evidence": "Inspected Demo-only SFT in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "mixed_source",
+      "status": "pass",
+      "evidence": "Inspected + external failures in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "same_source",
+      "status": "pass",
+      "evidence": "Inspected + same-source SFT in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "grpo",
+      "status": "pass",
+      "evidence": "Inspected then GRPO in the original-resolution diagram; matches the declared semantic unit. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    }
+  ],
+  "edges": [
+    {
+      "id": "done_query_to_vlm",
+      "from": "done_query",
+      "to": "vlm",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from done_query to vlm; arrowhead enters the declared target. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "subgoal_query_to_vlm",
+      "from": "subgoal_query",
+      "to": "vlm",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from subgoal_query to vlm; arrowhead enters the declared target. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "vlm_to_probability",
+      "from": "vlm",
+      "to": "probability",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from vlm to probability; arrowhead enters the declared target. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    },
+    {
+      "id": "same_source_to_grpo",
+      "from": "same_source",
+      "to": "grpo",
+      "kind": "executed",
+      "direction": "forward",
+      "line": "solid",
+      "label": "",
+      "status": "pass",
+      "evidence": "Traced the solid route from same_source to grpo; arrowhead enters the declared target. Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955."
+    }
+  ],
+  "checks": {
+    "semantic_topology": {
+      "status": "pass",
+      "evidence": "Task-query thumbnails and reference/current subgoal thumbnails enter Qwen3-VL, which points to p(yes). Independent SFT-data boxes show 0.426, 0.810, 0.933 and the GRPO continuation shows 0.955. Scanned for additional arrowheads and forbidden oracle/future-data shortcuts; none observed."
+    },
+    "visible_text": {
+      "status": "pass",
+      "evidence": "Compared the full declared text inventory against the original PNG and its live-text SVG; labels, symbols, numbers, and planned/measured wording match. No missing or malformed glyphs observed."
+    },
+    "background": {
+      "status": "pass",
+      "evidence": "Final cleaned PNG decodes normally with opaque white outer canvas and white inter-panel space. Metadata cleaned before binding its SHA256."
+    },
+    "layout": {
+      "status": "pass",
+      "evidence": "Inspected all panels at original resolution and at 6.9-inch print width. Primary labels remain readable, text stays inside the canvas, and arrowheads do not cover labels."
+    },
+    "style_fidelity": {
+      "status": "pass",
+      "evidence": "User-selected technical vector style is retained: thin semantic borders, aligned panels, upright sans-serif text, light fills, no shadows, and explicit directed routes."
+    },
+    "accessibility": {
+      "status": "pass",
+      "evidence": "Color roles are reinforced by component names, solid/dashed route styles, and distinct image/marker shapes; all scientific conclusions remain textual."
+    }
+  },
+  "pass": true,
+  "defects": [],
+  "targeted_edit": null,
+  "semantic_edits_used": 2,
+  "semantic_edits_remaining": 0,
+  "residual_risks": [
+    "Camera thumbnails intentionally simplify fine visual details at final publication width; original camera data remain the scientific source."
+  ]
+}

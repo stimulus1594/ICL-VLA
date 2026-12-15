@@ -1,0 +1,364 @@
+fatal: bad revision 'HEAD'
+2026-12-05 06:26:41 t-20261202200040-r5hcz-worker-0 train pc_a32 on GPUs 0,1,2,3, PA , args: --exp_name dry --num_train_steps 30 --assets_base_dir /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/assets --checkpoint_base_dir /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt
+[pc_train] {"host": "t-20261202200040-r5hcz-worker-0", "pid": 522695, "start_utc": "2026-12-05 06:26:48", "argv": ["/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/lib/pc_train.py", "pc_a32", "--exp_name", "dry", "--num_train_steps", "30", "--assets_base_dir", "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/assets", "--checkpoint_base_dir", "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt"], "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856", "pa_version": "unknown", "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python", "config": "pc_a32", "base_config": "pi0_libero_without_delta", "overrides": {"exp_name": "dry", "num_train_steps": "30", "assets_base_dir": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/assets", "checkpoint_base_dir": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt"}, "differs_from_base": ["name", "exp_name", "weight_loader.params_path", "ema_decay", "data.base_config.local_files_only", "data.remove_task_list", "data.episode_json_path", "assets_base_dir", "checkpoint_base_dir", "num_workers", "num_train_steps", "keep_period", "wandb_enabled"], "checkpoint_dir": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry", "assets_dir": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/assets/pc_a32", "norm_stats": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/assets/pc_a32/physical-intelligence/libero/norm_stats.json", "norm_stats_sha256": "20c3f112f7c188bcbd7ce14ba2259659bf04c4956e1bf5d8b1b2897f84df2388", "weight_loader": "CheckpointWeightLoader(params_path='/high_perf_store3/users/fuhu/.cache/openpi/openpi-assets/checkpoints/pi0_base/params')", "num_train_steps": 30, "batch_size": 32, "seed": 42, "ema_decay": null, "lr_schedule": "CosineDecaySchedule(warmup_steps=1000, peak_lr=2.5e-05, decay_steps=30000, decay_lr=2.5e-06)", "optimizer": "AdamW(b1=0.9, b2=0.95, eps=1e-08, weight_decay=1e-10, clip_gradient_norm=1.0)", "save_interval": 5000, "keep_period": 10000, "num_workers": 16, "fsdp_devices": 1, "env": {"CUDA_VISIBLE_DEVICES": "0,1,2,3", "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.9", "XLA_PYTHON_CLIENT_PREALLOCATE": "false", "JAX_DEFAULT_MATMUL_PRECISION": null, "JAX_PLATFORMS": null, "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/jax/t-20261202200040-r5hcz-worker-0", "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src:/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/lib", "LEROBOT_HOME": null, "HF_LEROBOT_HOME": null, "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/hf_datasets", "HF_HUB_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1", "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi", "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache", "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/tmp", "WANDB_MODE": "disabled", "PYTHONDONTWRITEBYTECODE": "1"}}
+06:26:50.348 [I] Running on: t-20261202200040-r5hcz-worker-0                                      (522695:train.py:272)
+INFO:2026-12-05 06:26:51,303:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+06:26:51.303 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (522695:xla_bridge.py:925)
+INFO:2026-12-05 06:26:51,304:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+06:26:51.304 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (522695:xla_bridge.py:925)
+[pc_train] jax_compilation_cache_dir /high_perf_store3/users/fuhu/.cache/jax -> /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/jax/t-20261202200040-r5hcz-worker-0
+06:26:52.011 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f4f454e1f50> (522695:base_pytree_checkpoint_handler.py:334)
+06:26:52.011 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f4f454e1f50> (522695:base_pytree_checkpoint_handler.py:334)
+06:26:52.011 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (522695:multihost.py:390)
+06:26:52.012 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x7f4d5817e350>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4da667d650>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4d5812f4d0>}, handler_registry=None (522695:checkpoint_manager.py:620)
+06:26:52.012 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x7f4d5817e350>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (522695:composite_checkpoint_handler.py:234)
+06:26:52.012 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4da667d650>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (522695:composite_checkpoint_handler.py:234)
+06:26:52.012 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4d5812f4d0>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (522695:composite_checkpoint_handler.py:234)
+06:26:52.012 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f4d581546d0>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (522695:composite_checkpoint_handler.py:234)
+06:26:52.012 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f4d5817e350>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f4d5817e350>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4da667d650>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4da667d650>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4d5812f4d0>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f4d5812f4d0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f4d581546d0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f4d581546d0>}). (522695:composite_checkpoint_handler.py:502)
+06:26:52.013 [I] orbax-checkpoint version: 0.11.13                                                (522695:abstract_checkpointer.py:35)
+06:26:52.013 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x7f4d58126d40> timeout: 7200 secs and primary_host=0 for async checkpoint writes (522695:async_checkpointer.py:170)
+06:26:52.013 [I] Found 0 checkpoint steps in /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry (522695:checkpoint_manager.py:1701)
+06:26:52.013 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=10000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x7f4d5812f1d0> (522695:checkpoint_manager.py:801)
+asset_id:  physical-intelligence/libero
+assets.asset_id:  None
+repo_id:  physical-intelligence/libero
+06:26:55.248 [I] Loaded norm stats from /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/assets/pc_a32/physical-intelligence/libero (522695:config.py:338)
+[exclude-by-task] kept 1350 episodes.
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+06:26:55.251 [W] Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None). (522695:_snapshot_download.py:224)
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+06:26:55.255 [W] Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None). (522695:_snapshot_download.py:224)
+Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+06:26:55.262 [W] Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None). (522695:_snapshot_download.py:224)
+06:28:36.369 [I] Initialized data loader:
+[0].images['base_0_rgb']: (32, 224, 224, 3)@float32
+[0].images['left_wrist_0_rgb']: (32, 224, 224, 3)@float32
+[0].images['right_wrist_0_rgb']: (32, 224, 224, 3)@float32
+[0].image_masks['base_0_rgb']: (32,)@bool
+[0].image_masks['left_wrist_0_rgb']: (32,)@bool
+[0].image_masks['right_wrist_0_rgb']: (32,)@bool
+[0].state: (32, 32)@float32
+[0].tokenized_prompt: (32, 48)@int32
+[0].tokenized_prompt_mask: (32, 48)@bool
+[1]: (32, 50, 32)@float32 (522695:train.py:307)
+06:28:37.639 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f4f454e1f50> (522695:base_pytree_checkpoint_handler.py:334)
+06:28:37.760 [I] Restoring checkpoint from /high_perf_store3/users/fuhu/.cache/openpi/openpi-assets/checkpoints/pi0_base/params. (522695:checkpointer.py:298)
+06:28:45.915 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 1.5 GiB/s (total bytes: 12.1 GiB) (time elapsed: 8 seconds) (per-host) (522695:base_pytree_checkpoint_handler.py:114)
+06:28:45.915 [I] Finished restoring checkpoint in 8.16 seconds from /high_perf_store3/users/fuhu/.cache/openpi/openpi-assets/checkpoints/pi0_base/params. (522695:checkpointer.py:309)
+06:28:58.776 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@float32
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@float32
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@float32
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@float32
+['PaliGemma']['img']['head']['bias'].value: (2048,)@float32
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@float32
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@float32
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32
+['PaliGemma']['llm']['final_norm_1']['scale'].value: (1024,)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum_1']['w'].value: (18, 8, 256, 1024)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum_1']['w'].value: (18, 2, 1, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum_1']['w'].value: (18, 8, 1024, 256)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['gating_einsum'].value: (18, 2, 1024, 4096)@float32
+['PaliGemma']['llm']['layers']['mlp_1']['linear'].value: (18, 4096, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm_1']['scale'].value: (18, 1024)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm_1']['scale'].value: (18, 1024)@float32
+['action_in_proj']['bias'].value: (1024,)@float32
+['action_in_proj']['kernel'].value: (32, 1024)@float32
+['action_out_proj']['bias'].value: (32,)@float32
+['action_out_proj']['kernel'].value: (1024, 32)@float32
+['action_time_mlp_in']['bias'].value: (1024,)@float32
+['action_time_mlp_in']['kernel'].value: (2048, 1024)@float32
+['action_time_mlp_out']['bias'].value: (1024,)@float32
+['action_time_mlp_out']['kernel'].value: (1024, 1024)@float32
+['state_proj']['bias'].value: (1024,)@float32
+['state_proj']['kernel'].value: (32, 1024)@float32 (522695:train.py:311)
+06:28:58.924 [I] Progress on: -/30 rate:- remaining:? elapsed:00:00 postfix:-                     (522695:tqdm_logging.py:154)
+2026-12-05 06:29:04.712539: E external/xla/xla/service/slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %reduce-window.15 = s32[32,867]{1,0} reduce-window(%broadcast.5851, %constant.3346), window={size=1x867 pad=0_0x866_0}, to_apply=%region_45.13062, metadata={op_name="jit(<unnamed wrapped function>)/jit(main)/jvp(jit(cumsum))/reduce_window_sum" source_file="/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/models/pi0.py" source_line=42}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+2026-12-05 06:29:04.814730: E external/xla/xla/service/slow_operation_alarm.cc:140] The operation took 1.102324616s
+Constant folding an instruction is taking > 1s:
+
+  %reduce-window.15 = s32[32,867]{1,0} reduce-window(%broadcast.5851, %constant.3346), window={size=1x867 pad=0_0x866_0}, to_apply=%region_45.13062, metadata={op_name="jit(<unnamed wrapped function>)/jit(main)/jvp(jit(cumsum))/reduce_window_sum" source_file="/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/models/pi0.py" source_line=42}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+2026-12-05 06:29:12.433157: W external/xla/xla/hlo/transforms/simplifiers/hlo_rematerialization.cc:3021] Can't reduce memory use below 47.02GiB (50492225094 bytes) by rematerialization; only reduced to 50.22GiB (53929021440 bytes), down from 50.26GiB (53971612204 bytes) originally
+Step 0: grad_norm=34.3540, loss=1.9658, param_norm=1377.8652
+06:29:44.708 [I] Progress on: -/30 rate:- remaining:? elapsed:00:45 postfix:-                     (522695:tqdm_logging.py:154)
+06:29:56.545 [I] Progress on: 6.00it/30.0it rate:5.0s/it remaining:01:58 elapsed:00:57 postfix:-  (522695:tqdm_logging.py:154)
+06:30:06.871 [I] Progress on: 10.0it/30.0it rate:3.1s/it remaining:01:01 elapsed:01:07 postfix:-  (522695:tqdm_logging.py:154)
+06:30:17.199 [I] Progress on: 14.0it/30.0it rate:2.7s/it remaining:00:43 elapsed:01:18 postfix:-  (522695:tqdm_logging.py:154)
+06:30:27.565 [I] Progress on: 18.0it/30.0it rate:2.6s/it remaining:00:31 elapsed:01:28 postfix:-  (522695:tqdm_logging.py:154)
+06:30:37.910 [I] Progress on: 22.0it/30.0it rate:2.6s/it remaining:00:20 elapsed:01:38 postfix:-  (522695:tqdm_logging.py:154)
+06:30:48.256 [I] Progress on: 26.0it/30.0it rate:2.6s/it remaining:00:10 elapsed:01:49 postfix:-  (522695:tqdm_logging.py:154)
+06:30:58.622 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (522695:checkpoint_manager.py:1987)
+06:30:58.623 [I] [process=0] Saving checkpoint at step 29                                         (522695:checkpoint_manager.py:1408)
+06:30:58.623 [I] [process=0] Started async saving checkpoint to /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29. (522695:async_checkpointer.py:439)
+06:30:58.624 [I] Using ThreadSafeKeyValueSignalingClient                                          (522695:signaling_client.py:332)
+06:30:58.635 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29.orbax-checkpoint-tmp-0 (522695:atomicity.py:144)
+06:30:58.719 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (522695:replica_slices.py:341)
+06:31:05.208 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (522695:replica_slices.py:341)
+06:31:07.315 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 1.4 GiB/s (total bytes: 12.1 GiB) (time elapsed: 8 seconds) (per-host) (522695:base_pytree_checkpoint_handler.py:114)
+06:31:07.316 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 2.8 GiB/s (total bytes: 24.1 GiB) (time elapsed: 8 seconds) (per-host) (522695:base_pytree_checkpoint_handler.py:114)
+06:31:07.317 [I] [process=0][thread=async_save] Background save thread started.                   (522695:async_checkpointer.py:77)
+06:31:07.317 [I] Finished blocking save in 8.69 seconds. Continuing to save asynchronously to /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29. (522695:async_checkpointer.py:548)
+06:31:07.317 [E] [process=0] Failed to run 5 Handler Commit operations or the Commit callback in background save thread, directory: /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29 (522695:async_checkpointer.py:222)
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 208, in _thread_func
+    _background_wait_for_commit_futures(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 86, in _background_wait_for_commit_futures
+    commit_future.result()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 534, in _create_paths
+    await asyncio.gather(*[path.create() for path in paths])
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 273, in create
+    return await _create_tmp_directory(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 145, in _create_tmp_directory
+    await async_makedir_func(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 34, in run
+    return await loop.run_in_executor(executor, partial_func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/etils/epath/gpath.py", line 207, in mkdir
+    self._backend.makedirs(self._path_str, exist_ok=exist_ok, mode=mode)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/etils/epath/backend.py", line 170, in makedirs
+    os.makedirs(path, exist_ok=exist_ok, **mode_kwargs)
+  File "<frozen os>", line 225, in makedirs
+FileExistsError: [Errno 17] File exists: '/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29.orbax-checkpoint-tmp-0'
+06:31:07.317 [I] [process=0][thread=MainThread][step=29] Starting CheckpointManager Save Finalize thread=save_finalize (522695:checkpoint_manager.py:1453)
+06:31:07.327 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (522695:async_checkpointer.py:258)
+06:31:07.327 [I] {'step': 29, 'event_type': 'save', 'directory': '/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1796452258.6227803, 'wait_for_prev_duration_secs': 0.00021028518676757812, 'checkpointer_blocking_start_time': 1796452258.6233485, 'checkpointer_blocking_duration_secs': 8.694485902786255, 'get_old_steps_start_time': 1796452267.317872, 'get_old_steps_duration_secs': 6.198883056640625e-06, 'checkpoint_manager_blocking_start_time': 1796452258.6226285, 'checkpoint_manager_blocking_duration_secs': 8.704752445220947} (522695:standard_logger.py:34)
+06:31:07.327 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (522695:async_checkpointer.py:266)
+06:31:07.328 [I] Progress on: 30.0it/30.0it rate:5.2s/it remaining:00:00 elapsed:02:08 postfix:-  (522695:tqdm_logging.py:154)
+06:31:07.328 [I] Progress on: 30.0it/30.0it rate:5.2s/it remaining:00:00 elapsed:02:08 postfix:-  (522695:tqdm_logging.py:154)
+06:31:07.328 [I] Waiting for checkpoint manager to finish                                         (522695:train.py:355)
+06:31:07.328 [I] [process=0][thread=MainThread][step=29][wait_until_finished] Waiting for Save Finalize thread (save_finalize) to complete. (522695:checkpoint_manager.py:1998)
+06:31:07.328 [E] [process=0][thread=MainThread][step=29][wait_until_finished] Save Finalize thread (save_finalize) failed. (522695:checkpoint_manager.py:2020)
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2009, in wait_until_finished
+    self._finalize_thread.get_not_none().join()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 160, in join
+    raise self.exception
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 147, in run
+    super().run()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2085, in _finalize
+    self._wait_for_checkpointers()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 1969, in _wait_for_checkpointers
+    self._checkpointer.wait_until_finished()  # pytype: disable=attribute-error
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 567, in wait_until_finished
+    self._async_manager.wait_until_finished()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 274, in wait_until_finished
+    self.check_for_errors()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 249, in check_for_errors
+    raise exception  # pylint: disable=raising-bad-type
+    ^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 208, in _thread_func
+    _background_wait_for_commit_futures(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 86, in _background_wait_for_commit_futures
+    commit_future.result()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 534, in _create_paths
+    await asyncio.gather(*[path.create() for path in paths])
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 273, in create
+    return await _create_tmp_directory(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 145, in _create_tmp_directory
+    await async_makedir_func(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 34, in run
+    return await loop.run_in_executor(executor, partial_func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/etils/epath/gpath.py", line 207, in mkdir
+    self._backend.makedirs(self._path_str, exist_ok=exist_ok, mode=mode)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/etils/epath/backend.py", line 170, in makedirs
+    os.makedirs(path, exist_ok=exist_ok, **mode_kwargs)
+  File "<frozen os>", line 225, in makedirs
+FileExistsError: [Errno 17] File exists: '/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29.orbax-checkpoint-tmp-0'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/lib/pc_train.py", line 189, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/lib/pc_train.py", line 184, in main
+    train.main(cfg)
+  File "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/scripts/train.py", line 356, in main
+    checkpoint_manager.wait_until_finished()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2009, in wait_until_finished
+    self._finalize_thread.get_not_none().join()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 160, in join
+    raise self.exception
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 147, in run
+    super().run()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 2085, in _finalize
+    self._wait_for_checkpointers()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/checkpoint_manager.py", line 1969, in _wait_for_checkpointers
+    self._checkpointer.wait_until_finished()  # pytype: disable=attribute-error
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 567, in wait_until_finished
+    self._async_manager.wait_until_finished()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 274, in wait_until_finished
+    self.check_for_errors()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 249, in check_for_errors
+    raise exception  # pylint: disable=raising-bad-type
+    ^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 208, in _thread_func
+    _background_wait_for_commit_futures(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/checkpointers/async_checkpointer.py", line 86, in _background_wait_for_commit_futures
+    commit_future.result()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 397, in result
+    return self._f.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 348, in result
+    return self._t.result(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 297, in result
+    self.join(timeout=timeout)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 294, in join
+    raise self._exception
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 281, in run
+    super().run()
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 230, in _target_setting_result
+    self._result = target()
+                   ^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/futures/future.py", line 341, in <lambda>
+    target=lambda: asyncio_utils.run_sync(coro),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 50, in run_sync
+    return asyncio.run(coro)
+           ^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 534, in _create_paths
+    await asyncio.gather(*[path.create() for path in paths])
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 273, in create
+    return await _create_tmp_directory(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/path/atomicity.py", line 145, in _create_tmp_directory
+    await async_makedir_func(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/orbax/checkpoint/_src/asyncio_utils.py", line 34, in run
+    return await loop.run_in_executor(executor, partial_func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/etils/epath/gpath.py", line 207, in mkdir
+    self._backend.makedirs(self._path_str, exist_ok=exist_ok, mode=mode)
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/etils/epath/backend.py", line 170, in makedirs
+    os.makedirs(path, exist_ok=exist_ok, **mode_kwargs)
+  File "<frozen os>", line 225, in makedirs
+FileExistsError: [Errno 17] File exists: '/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/dryrun/ckpt/pc_a32/dry/29.orbax-checkpoint-tmp-0'
+06:37:40.610 [W] Received signal 15; will save and exit at next step boundary for SLURM requeue   (522695:train.py:47)
+/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 56 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,207 @@
+{
+ "ok": true,
+ "groups": {
+  "e51_l1": {
+   "cells": 5,
+   "with_result": 5,
+   "ok": 5,
+   "episodes": 350,
+   "successes": 348,
+   "states_bytes": 17832328,
+   "versions": [
+    "e51_m1"
+   ],
+   "model_code": [
+    "demo_swap_m1"
+   ],
+   "hosts": [
+    "t-20261129233922-d9r42-worker-0"
+   ],
+   "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "e51_repro": {
+   "cells": 6,
+   "with_result": 6,
+   "ok": 6,
+   "episodes": 60,
+   "successes": 18,
+   "states_bytes": 8595841,
+   "versions": [
+    "e51_m1"
+   ],
+   "model_code": [
+    "demo_swap_m1"
+   ],
+   "hosts": [
+    "t-20261129233922-d9r42-worker-0"
+   ],
+   "gpus": [
+    "0",
+    "1",
+    "2",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  "e51_curve": {
+   "cells": 24,
+   "with_result": 24,
+   "ok": 24,
+   "episodes": 1200,
+   "successes": 446,
+   "states_bytes": 160608045,
+   "versions": [
+    "e51_m1"
+   ],
+   "model_code": [
+    "demo_swap_m1"
+   ],
+   "hosts": [
+    "t-20261129233922-d9r42-worker-0"
+   ],
+   "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  },
+  "e51_l2": {
+   "cells": 36,
+   "with_result": 36,
+   "ok": 36,
+   "episodes": 3150,
+   "successes": 1951,
+   "states_bytes": 320768286,
+   "versions": [
+    "e51_m1"
+   ],
+   "model_code": [
+    "demo_swap_m1"
+   ],
+   "hosts": [
+    "t-20261129233922-d9r42-worker-0"
+   ],
+   "gpus": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ]
+  }
+ },
+ "phases": {
+  "phase1": {
+   "groups": [
+    "e51_l1",
+    "e51_repro",
+    "e51_curve"
+   ],
+   "cells": 35,
+   "with_result": 35,
+   "ok": 35
+  },
+  "phase2": {
+   "groups": [
+    "e51_l2"
+   ],
+   "cells": 36,
+   "with_result": 36,
+   "ok": 36
+  }
+ },
+ "problems": {},
+ "scenes_across_cells": {
+  "keys": 350,
+  "hash_records": 5445,
+  "ok": true
+ },
+ "repro": {
+  "n": 235,
+  "equal": 235,
+  "n_l1": 175,
+  "equal_l1": 175,
+  "n_repro": 60,
+  "equal_repro": 60,
+  "extra_equal": 235,
+  "ok": true
+ },
+ "curve_vs_l2": {
+  "thetas": [
+   25
+  ],
+  "n": 210,
+  "equal": 210,
+  "ok": true
+ },
+ "experts": {
+  "l1": {
+   "l1_bowl_stove": [
+    70,
+    70
+   ],
+   "l1_bowl_cabinet": [
+    69,
+    70
+   ],
+   "l1_bowl_plate": [
+    70,
+    70
+   ],
+   "l1_switch_stove": [
+    69,
+    70
+   ],
+   "l1_switch_drawer": [
+    70,
+    70
+   ]
+  },
+  "l2c": {
+   "25": [
+    413,
+    420
+   ],
+   "28": [
+    411,
+    420
+   ],
+   "31": [
+    413,
+    420
+   ]
+  },
+  "ok": true
+ },
+ "versions": {
+  "pairs": [
+   [
+    "e51_m1",
+    "demo_swap_m1"
+   ]
+  ],
+  "ok": true
+ },
+ "test_inits": {
+  "cells_with_init_35_or_more": 24,
+  "only_curve": true,
+  "curve_cells": 24,
+  "ok": true
+ },
+ "seconds": 12.2
+}

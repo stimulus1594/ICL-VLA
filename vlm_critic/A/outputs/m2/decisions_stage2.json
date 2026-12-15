@@ -1,0 +1,94 @@
+{
+ "fixed_before_any_test_query": true,
+ "time_utc": "2026-12-07 12:50",
+ "queries": {
+  "done_frames": "top round(linspace(0, t, 8)) (numpy round half to even), duplicates removed; wrist [t]",
+  "sub_frames": "reference top and wrist at its k-th subtask end frame; episode top [t-10, t-5, t] (0 where negative), wrist [t]",
+  "gvl_frames": "16 frames round(linspace(0, T-1, 16)), shown in the order numpy default_rng(0).permutation(16) (the same permutation for every query); the first frame is also given as the initial scene with 0%",
+  "time_points": {
+   "hdf5": "every 5 frames + last (done and sub)",
+   "gxllll_done": "every 10 frames + last",
+   "minhao_done": "frames 0 and last",
+   "rollout_done": "every 10 frames + last",
+   "rollout_sub": "every 5 frames + last (the last frame added as for the demos), on the fixed subset"
+  },
+  "demo_gx_done_scope": "val / test_seen: the demos of the 36 LIBERO-40 training tasks (the tasks with gxllll failures; critic's AUC set) and their gxllll failures; test_unseen: the 198 S1 S2 O1 O2 demos whose last frame meets the goal (labels success True) and all 152 failures; demos with labels success False (27 of 6,500) get no done query",
+  "demo_gx_sub_scope": "every demo of the role: 126 training tasks x demos 40-44 (val) / 45-49 (test_seen), all 200 demos of S1 S2 O1 O2 (test_unseen)",
+  "reference": "the task's demo 0, demo 1 for demo 0 itself (critic's protocol); rollouts and gxllll use demo 0",
+  "rollout_sub_subset": "test_unseen: 200 per held-out task (100 successes and 100 failures; all successes if fewer, failures fill to 200); val / test_seen: 10 per training task; numpy default_rng(0), episodes in index order (vc.queries.sub_subset)",
+  "labels": "hdf5 frame = label step - 1; done(t) = t >= the last subtask end frame; rollouts: recorded goal predicates; minhao: 0 at frame 0, success_final at the last frame (label_any = success_any for the critic comparison)"
+ },
+ "prompts": "vc/prompts.py at tag vc_a_m1 (sha256 in DONE_STAGE1.json); answer mode ends with 'Answer yes or no.', reasoning mode with 'First think step by step inside <think></think>, then give your answer, yes or no, inside <answer></answer>.'; reasoning: greedy, at most 1024 new tokens; no <answer> or cut off -> 0.5",
+ "readouts": {
+  "yes_no": "P(yes)/(P(yes)+P(no)) on the first answer token from the top-20 log-probabilities, yes = {yes, Yes, YES} with or without a leading space, no likewise; neither present -> 0.5 (status no_yes_no)",
+  "boundaries": "sequential per reference subtask; first time point after the previous boundary with score >= theta_sub and the next time point >= theta_sub; at the episode's last time point the point alone counts (nothing follows it); undetected subtask -> no boundary, the search for the next starts after the last boundary",
+  "theta_sub": "maximises pooled F1@10 on the same set's val; candidates: 201 quantiles of the val sub scores plus 0.5",
+  "theta_done": "best balanced accuracy of the same set's val last-frame done scores (score >= theta means success); rollout val's theta_done is the one of the wrong-object metric",
+  "progress": "(boundaries reached at or before t + sub score of the next subtask at t) / M at the sub time points; done-only methods with a progress output (zs_sole, zs_robometer progress head) use their score over the done time points; rho = mean per-episode Spearman over successful demos / rollouts",
+  "bootstrap": "1000 resamples of clusters inside strata (stratum = task; cluster = (task, init state) for rollout, episode for demo_gx, branch point for branch); paired comparisons use the same resamples on the episodes both methods cover"
+ },
+ "reward_models": {
+  "zs_roboreward": "RoboReward-8B: the done query's top frames as one video (1 fps metadata, as rewardgen's sample_fps=1), its model-card prompt with the task instruction; score = expected score over the tokens 1-5 at the first non-space position after 'ANSWER:' (top-20 log-probabilities); wrist frame not used (single-view video model)",
+  "zs_sole": "SOLE-R1-8B: rewardgen 46179e8 sole.py system prompt and its static-view 'first / current timestep' template; image = create_composite_frame(view_type='static', from_zero=True) of the done query's first and last top frames (384 x 384 each, 5 px gap); greedy, 1000 new tokens; score = the <answer> percentage (clipped to [-100, 100]); missing answer -> NaN (counted)",
+  "zs_robometer": "Robometer-4B: the done query's top frames as one trajectory with its own progress prompt and collator; score = success probability of the last frame; progress of the last frame for rho (zs_robometer@progress)",
+  "zs_gvl": "Qwen3-VL-8B-Instruct, GVL prompt (arXiv:2411.04549) with our 16 frames; per-frame percentages parsed from 'Frame i: ... Task Completion Percentage: X%'; score = the percentage of the last frame in time order; only rho (demo_gx test_unseen demos) and the AUC of the final progress (rollout test_unseen) are reported, not in the section 6 selection"
+ },
+ "critic_baselines": {
+  "demo_gx": "critic's saved per-episode outputs (outputs/eval/curves): done score at t = its final-progress readout p[t]; boundaries = its own detections (calibrated by critic on demos 40-44); success head @head recomputed at every done time point with critic's code and feature bank (last-frame values equal the saved ones within 0.0025)",
+  "rollout": "SigLIP features of vc frames turned back by 180 degrees and 2x2 averaged to 128; no feature correction (critic's feat_align.npz has no render -> recorded map); readout chosen among crit.evaluate candidates by pooled F1@10 on the rollout val sub subset; done score = p[t]; @head = success head; the one of final progress / success head with the higher rollout val AUC_end enters section 6, the other is listed",
+  "t_over_T": "boundaries of the reference demo at the same fraction of the episode; done score t / (T - 1) as in critic's time baseline"
+ },
+ "throughput_val_one_gpu": {
+  "note": "GPU 7 of p5wsv while the rollouts run on GPUs 0-6, vLLM 0.19.1, bf16, batches of 192 queries",
+  "zs_qwen3vl8b_answer": {
+   "demo_gx_val_done": 9.92,
+   "demo_gx_val_sub": 18.37,
+   "branch_val_done": 27.5,
+   "unit": "queries / s / GPU",
+   "queries_measured": {
+    "demo_gx_val_done": 1500,
+    "demo_gx_val_sub": 1500,
+    "branch_val_done": 1440
+   }
+  },
+  "zs_qwen3vl8b_reason": {
+   "demo_gx_val_done": 5.39,
+   "demo_gx_val_sub": 7.39,
+   "unit": "queries / s / GPU",
+   "queries_measured": {
+    "demo_gx_val_done": 600,
+    "demo_gx_val_sub": 600
+   },
+   "format_errors": {
+    "demo_gx_val_done": {
+     "ok": 590,
+     "no_answer": 8,
+     "truncated": 2
+    },
+    "demo_gx_val_sub": {
+     "ok": 577,
+     "no_answer": 23
+    }
+   }
+  }
+ },
+ "subset_rule": {
+  "rule": "vc.queries.subset: a method whose estimated time for all val and test queries on 8 GPUs (val throughput x query counts) exceeds 2 h runs its val and test_seen files on a fraction f of the episodes: inside each task, episodes sorted by sha256 of the id, the first ceil(f n) kept (nested); test_unseen files (done and sub) are never reduced; f = the largest of 1, 1/2, 1/3, 1/4 that fits (vc.queries.choose_fraction); answer and reasoning modes are estimated separately",
+  "fractions": "computed per method from its val throughput and the final query counts (DONE_DATA.json) before its first test run; recorded in PROGRESS.md",
+  "fractions_decided": {
+   "zs_qwen3vl8b": {
+    "fraction": 1.0,
+    "estimate": 1.15,
+    "basis": "val throughput 9.92 (done) / 18.37 (sub) / 27.5 (branch done) queries/s/GPU, final query counts"
+   },
+   "zs_qwen3vl8b_cot": {
+    "fraction": 0.5,
+    "estimate_full_hours": 2.39,
+    "estimate_hours": 1.65,
+    "basis": "val throughput 5.39 (done) / 7.39 (sub) queries/s/GPU, final query counts"
+   },
+   "others": "zs_roboreward, zs_sole, zs_robometer, zs_qwen35_9b, zs_gvl: computed from their val throughput before their first test run, written to PROGRESS.md and outputs/m3/estimate_<method>.json"
+  }
+ },
+ "time_utc_stage2": "2026-12-07 15:25"
+}

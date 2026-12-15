@@ -1,0 +1,634 @@
+{
+ "framemap": {
+  "num_episodes": 1693,
+  "methods": {
+   "noop_rule": 1693
+  },
+  "coverage_frames": 273465,
+  "total_frames": 273465,
+  "episodes_with_noops": 205,
+  "noops_total": 655,
+  "action_max_abs_diff": 0.0,
+  "all_monotone": true,
+  "manifest_sha_matches_f32": 1693,
+  "failed": []
+ },
+ "framemap_ee_dist_lerobot_vs_hdf5_obs": {
+  "median_of_medians": 0.010308867766661053,
+  "p99_of_max": 0.08115330127788611,
+  "max": 0.27792755792969875
+ },
+ "explanation_of_deviation": "LeRobot states come from OpenVLA's replay of the HDF5 actions (10 settle steps, no-ops skipped); obs/ee_pos are the original recording one control step earlier. The replay redone here tracks LeRobot to a median 0.5 mm (signals_report.json); 88 replays do not reach the goal (replay divergence).",
+ "stage_agreement_recorded_vs_replay": 0.9628837328360119,
+ "stage_agreement_near_transitions": 0.8255130611365804,
+ "uncertain_boundary_frames": 32501,
+ "frames": 273465,
+ "stage_agreement_away_from_transitions": 0.9814121611527034,
+ "stage_agreement_good_replays": 0.9802621673976976,
+ "good_replay_frames": 199262,
+ "stage_agreement_by_split": {
+  "library": 0.9578230188985319,
+  "retrieval_probe": 0.9660549863830891,
+  "val": 0.9398867894443116,
+  "policy": 0.9651250376619464,
+  "held_out": 0.970710362995044
+ },
+ "transition_offset_replay_minus_recorded": {
+  "n": 3765,
+  "median": 0.0,
+  "p10": -2.0,
+  "p90": 2.0,
+  "abs_le_3": 0.899601593625498
+ },
+ "old_label_offsets": {
+  "grasp_confirm_minus_old_grasp_end": {
+   "n": 1817,
+   "median": 2.0,
+   "p10": 2.0,
+   "p90": 2.0,
+   "abs_le_3": 0.9047881122729774
+  },
+  "place_confirm_minus_old_settle": {
+   "n": 1850,
+   "median": 2.0,
+   "p10": -9.0,
+   "p90": 2.0,
+   "abs_le_3": 0.8043243243243243
+  },
+  "close_confirm_minus_old_settle": {
+   "n": 69,
+   "median": 2.0,
+   "p10": 2.0,
+   "p90": 2.0,
+   "abs_le_3": 1.0
+  },
+  "turn_on_confirm_minus_old_settle": {
+   "n": 91,
+   "median": 2.0,
+   "p10": 2.0,
+   "p90": 2.0,
+   "abs_le_3": 1.0
+  },
+  "open_confirm_minus_old_settle": {
+   "n": 78,
+   "median": 2.0,
+   "p10": 2.0,
+   "p90": 2.0,
+   "abs_le_3": 1.0
+  }
+ },
+ "reached_done": 1692,
+ "not_reached_done": [
+  [
+   1263,
+   31,
+   "library"
+  ]
+ ],
+ "episodes_with_fallback": 46,
+ "episodes_out_of_order": 1,
+ "episodes_place_without_grasp": 22,
+ "plans": {
+  "0": {
+   "share": 1.0,
+   "sequences": {
+    "grasp porcelain_mug_1 | on porcelain_mug_1 plate_1 | grasp white_yellow_mug_1 | on white_yellow_mug_1 plate_2": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "1": {
+   "share": 0.9,
+   "sequences": {
+    "grasp porcelain_mug_1 | grasp chocolate_pudding_1 | on porcelain_mug_1 plate_1 | on chocolate_pudding_1 living_room_table_plate_right_region": 1,
+    "grasp porcelain_mug_1 | on porcelain_mug_1 plate_1 | grasp chocolate_pudding_1 | on chocolate_pudding_1 living_room_table_plate_right_region": 9
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "2": {
+   "share": 1.0,
+   "sequences": {
+    "grasp white_yellow_mug_1 | in white_yellow_mug_1 microwave_1_heating_region | close microwave_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "3": {
+   "share": 1.0,
+   "sequences": {
+    "turnon flat_stove_1 | grasp moka_pot_1 | on moka_pot_1 flat_stove_1_cook_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "4": {
+   "share": 1.0,
+   "sequences": {
+    "grasp alphabet_soup_1 | in alphabet_soup_1 basket_1_contain_region | grasp cream_cheese_1 | in cream_cheese_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "5": {
+   "share": 1.0,
+   "sequences": {
+    "grasp alphabet_soup_1 | in alphabet_soup_1 basket_1_contain_region | grasp tomato_sauce_1 | in tomato_sauce_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "6": {
+   "share": 1.0,
+   "sequences": {
+    "grasp moka_pot_2 | on moka_pot_2 flat_stove_1_cook_region | grasp moka_pot_1 | on moka_pot_1 flat_stove_1_cook_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "7": {
+   "share": 1.0,
+   "sequences": {
+    "grasp cream_cheese_1 | in cream_cheese_1 basket_1_contain_region | grasp butter_1 | in butter_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "8": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | in akita_black_bowl_1 white_cabinet_1_bottom_region | close white_cabinet_1_bottom_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0,
+    0.0
+   ]
+  },
+  "9": {
+   "share": 1.0,
+   "sequences": {
+    "grasp black_book_1 | in black_book_1 desk_caddy_1_back_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "10": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "11": {
+   "share": 1.0,
+   "sequences": {
+    "grasp wine_bottle_1 | on wine_bottle_1 wine_rack_1_top_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "12": {
+   "share": 1.0,
+   "sequences": {
+    "open wooden_cabinet_1_top_region | grasp akita_black_bowl_1 | in akita_black_bowl_1 wooden_cabinet_1_top_region": 10
+   },
+   "implicit": [
+    "open wooden_cabinet_1_top_region"
+   ],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "13": {
+   "share": 1.0,
+   "sequences": {
+    "grasp cream_cheese_1 | on cream_cheese_1 akita_black_bowl_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "14": {
+   "share": 1.0,
+   "sequences": {
+    "grasp wine_bottle_1 | on wine_bottle_1 wooden_cabinet_1_top_side": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "15": {
+   "share": 1.0,
+   "sequences": {
+    "on plate_1 main_table_stove_front_region": 10
+   },
+   "implicit": [],
+   "pushed": [
+    "plate_1"
+   ],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "16": {
+   "share": 1.0,
+   "sequences": {
+    "turnon flat_stove_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "17": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 flat_stove_1_cook_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "18": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 wooden_cabinet_1_top_side": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "19": {
+   "share": 1.0,
+   "sequences": {
+    "open wooden_cabinet_1_middle_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "20": {
+   "share": 1.0,
+   "sequences": {
+    "grasp orange_juice_1 | in orange_juice_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "21": {
+   "share": 1.0,
+   "sequences": {
+    "grasp ketchup_1 | in ketchup_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "22": {
+   "share": 1.0,
+   "sequences": {
+    "grasp cream_cheese_1 | in cream_cheese_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "23": {
+   "share": 1.0,
+   "sequences": {
+    "grasp bbq_sauce_1 | in bbq_sauce_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "24": {
+   "share": 1.0,
+   "sequences": {
+    "grasp alphabet_soup_1 | in alphabet_soup_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "25": {
+   "share": null,
+   "sequences": null,
+   "implicit": null,
+   "pushed": null,
+   "goal_true_at_first_frame": null
+  },
+  "26": {
+   "share": 1.0,
+   "sequences": {
+    "grasp salad_dressing_1 | in salad_dressing_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "27": {
+   "share": 1.0,
+   "sequences": {
+    "grasp butter_1 | in butter_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "28": {
+   "share": null,
+   "sequences": null,
+   "implicit": null,
+   "pushed": null,
+   "goal_true_at_first_frame": null
+  },
+  "29": {
+   "share": 1.0,
+   "sequences": {
+    "grasp chocolate_pudding_1 | in chocolate_pudding_1 basket_1_contain_region": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "30": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "31": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "32": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "33": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "34": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "35": {
+   "share": null,
+   "sequences": null,
+   "implicit": null,
+   "pushed": null,
+   "goal_true_at_first_frame": null
+  },
+  "36": {
+   "share": null,
+   "sequences": null,
+   "implicit": null,
+   "pushed": null,
+   "goal_true_at_first_frame": null
+  },
+  "37": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "38": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  },
+  "39": {
+   "share": 1.0,
+   "sequences": {
+    "grasp akita_black_bowl_1 | on akita_black_bowl_1 plate_1": 10
+   },
+   "implicit": [],
+   "pushed": [],
+   "goal_true_at_first_frame": [
+    0.0
+   ]
+  }
+ },
+ "figure_episodes": [
+  [
+   "libero_spatial",
+   30,
+   1261
+  ],
+  [
+   "libero_spatial",
+   31,
+   1262
+  ],
+  [
+   "libero_spatial",
+   32,
+   1264
+  ],
+  [
+   "libero_spatial",
+   33,
+   1267
+  ],
+  [
+   "libero_spatial",
+   34,
+   1272
+  ],
+  [
+   "libero_object",
+   20,
+   807
+  ],
+  [
+   "libero_object",
+   21,
+   808
+  ],
+  [
+   "libero_object",
+   22,
+   810
+  ],
+  [
+   "libero_object",
+   23,
+   811
+  ],
+  [
+   "libero_object",
+   24,
+   813
+  ],
+  [
+   "libero_goal",
+   10,
+   379
+  ],
+  [
+   "libero_goal",
+   11,
+   380
+  ],
+  [
+   "libero_goal",
+   12,
+   382
+  ],
+  [
+   "libero_goal",
+   13,
+   384
+  ],
+  [
+   "libero_goal",
+   14,
+   385
+  ],
+  [
+   "libero_10",
+   0,
+   0
+  ],
+  [
+   "libero_10",
+   1,
+   1
+  ],
+  [
+   "libero_10",
+   2,
+   2
+  ],
+  [
+   "libero_10",
+   3,
+   6
+  ],
+  [
+   "libero_10",
+   4,
+   7
+  ]
+ ]
+}

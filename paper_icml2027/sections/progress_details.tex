@@ -1,0 +1,67 @@
+\section{Proposed Integration and Evaluated Representations}
+\label{app:method_details}
+
+The framework in \cref{fig:method} is a design that combines independently evaluated components. Its human-demonstration policy, compact history representation, on-policy correction collection and critic-controlled attempt termination have not been evaluated together. We retain the details here so that design choices are not mistaken for measured properties of the prototypes.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/policy_cache_method.pdf}
+  \caption{\textbf{Context caching and the action policy.} The demonstrated trajectory is compressed into context tokens; current inputs and the action expert read its cached keys and values. Fixed demonstration caching is implemented and timed in CF-R. The dashed history path denotes the proposed compact-summary extension. L/GL indexing and stage-conditioned retrieval change the context at each replanning step and require refreshing its encoding.}
+  \label{fig:policy_cache}
+\end{figure}
+
+\paragraph{Target demonstration representation.}
+The human-to-robot design uses eight boundary keyframes, a 128-step trajectory stream with 6-DoF wrist/end-effector pose and gripper opening, and an embodiment tag. For human data, the pinch point, palm orientation and thumb--index distance would define that stream from LIBERO-Ego hand joints, without retargeting the hand to the robot gripper. These streams and embodiment tags are not present in the evaluated whole-demonstration baseline. The index experiments do not establish that replacing uniform frames by event keyframes helps; this remains an ablation choice.
+
+\paragraph{Target compact history.}
+Each failed attempt would contribute outcome, stopped-subgoal index, a 16-point progress curve, three keyframes around the stall, the stuck action chunk, and 16-point commanded and achieved end-effector paths. At most three summaries would be kept, with bidirectional attention within a block and causal attention across blocks. The evaluated E5.1/E7.1 context instead contains only the latest full failed trajectory, resampled to eight frames per camera and 128 state/action steps. Its measurements cannot be assigned to the compact format.
+
+\paragraph{Block order and measured latency.}
+The proposed order is $[D]\,[\sigma_1]\cdots[\sigma_{k-1}]\,[o_t,\ell,s_t]\,[\text{actions}]$, with bidirectional attention within each context block and causal attention across blocks. Each fixed block is encoded once. On one H20, the measured CF-R demonstration cache takes 103.2\,ms and an action chunk 122.1\,ms cached versus 222.1\,ms uncached (\pifive{} alone: 114.4\,ms). These timings do not measure compact histories or dynamically refreshed L/GL/retrieval context.
+
+\paragraph{Additional critic design.}
+The proposed human-capable contrastive critic adds proprioception, executor masking and a human--robot same-task/subgoal alignment term. The originally proposed temporal discount is $\gamma=0.99$ at 10\,Hz, while the measured robot prototype uses $0.995$ at 20\,Hz with 16-step action chunks, pooled frozen features and no proprioception. Future-frame positives use a geometric temporal offset; subgoal positives use the corresponding next boundary in another demonstration of the same task. Progress uses a calibrated score handover between ordered goals, with actions masked for progress evaluation. Human transfer, masking/alignment ablations and online candidate-action selection are untested.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/necessity_data_method.pdf}
+  \caption{\textbf{Making context informative in the training targets.} Left: proposed counterfactual demonstration pairs share nearly the same observation and neutral instruction but require different target actions. Right: evaluated LIBERO-Latent prototypes hide a goal or an action-frame rotation from the policy while the training expert knows it. Earlier attempts may supply evidence about the hidden variable; the controls and validity checks in \cref{sec:exp_b} determine whether the learned policy actually uses that evidence.}
+  \label{fig:necessity_data}
+\end{figure}
+
+\paragraph{Latent-task expert and proposed corrections.}
+For L1, B0 receives the true instruction while the policy receives an empty instruction and the evaluator accepts only the hidden goal. For L2, the environment executes $R_z(\theta)\Delta p$ and the privileged expert compensates with $R_z(-\theta)$; gripper and rotational commands are unchanged. The policy history stores commanded translation before the hidden rotation. Beyond the completed experiments, correction collection would restore simulator states at stalls, sample eight candidate action chunks by mixing current and retrieved-success velocity fields with $w\sim\mathcal{U}(0.1,1)$, execute the continuations and retain the best outcome/progress, following the motivation of DGAC \citep{chen2026dgac}. No such correction result is reported here; expert data with hidden variables must not supervise the action-contrast critic.
+
+\paragraph{Proposed training stages.}
+S0 unifies subgoal, progress, scene, attempt and embodiment records; S1 trains and validates a transferable critic; S2 trains demonstration adaptation with counterfactual pairs; S3 adds histories and latent-variable targets; S4 repeats on-policy collection and joint training. Dropping context/history with probability 0.2--0.3 would permit context guidance, $v=v(\varnothing)+w\,[v(C)-v(\varnothing)]$. The original critic fails its held-out gate; the same-source VLM critic passes the offline gate but still needs an online stopping rule. These results do not establish completion of S2--S4 or of the joint evaluation E8.
+
+\subsection{Detailed validity and history controls}
+\label{app:b_analysis}
+
+\paragraph{Validity (E5.0).} The expert that knows $z$ succeeds in at least \res{b.l1_wine.oracle}\% of the episodes of every block, above the 85\% required. The second condition fails: without history the policy completes none of the candidate goals in \res{b.l1.R.first.none} of its \res{b.l1.R.first.n} first attempts on the trained L1 groups (one per initial state; the hidden goal is not an input), so R's first attempt succeeds in \res{b.l1_trained.R.k1}\% of the scenes, against \res{b.l1_trained.bayes_posterior.k1}\% for a uniform choice. With the empty instruction of L1 it often does the other group's task: in \res{b.l1.bowl.H.other} of the \res{b.l1.bowl.H.none} bowl-group attempts of H that completed no candidate goal, it turned on the stove or opened the drawer.
+
+\paragraph{Hidden goals and rotated actions (E5.1).} On the trained L1 groups, H succeeds within four attempts in \res{b.l1_trained.H.k4}\% of the scenes and R in \res{b.l1_trained.R.k4}\% ($p=\res{b.l1_trained.p_HR}$); NH, trained on the same data without history, reaches \res{b.l1_trained.NH.k4}\% ($p=\res{b.l1_trained.p_HNH}$ against H) and B0 \res{b.l1_trained.R0.k4}\%. The gain meets the plan's first criterion (at least 15 points) but not the second: H stays \res{b.g2.gap_bayes} points below posterior sampling and \res{b.g2.gap_last} below the best use of the last failure alone.
+Nor does the gain require the scene's own failure. After a failed first attempt, a second attempt conditioned on another scene's attempt succeeds in \res{b.l1_trained.ctrl.A}\% of \res{b.l1_trained.ctrl.n} scenes, as often as with the scene's own failure (H: \res{b.l1_trained.ctrl.H}\%, $p=\res{b.l1_trained.ctrl.pAH}$), and conditioning on the scene's successful expert attempt lowers it to \res{b.l1_trained.ctrl.B}\% (R: \res{b.l1_trained.ctrl.R}\%, $p=\res{b.l1_trained.ctrl.pBR}$; \cref{tab:b_controls}). The gain comes from the switch group (H \res{b.l1_switch.H.k4}\%, R \res{b.l1_switch.R.k4}\%, $p=\res{b.l1_switch.p_HR}$; bowl: \res{b.l1_bowl.H.k4}\% and \res{b.l1_bowl.R.k4}\%, $p=\res{b.l1_bowl.p_HR}$). On the wine group, which training never showed, no branch succeeds (B0's independent retries: \res{b.l1_wine.R0.k4}\%).
+On L2 the history helps more, and the scene's own failure matters: H reaches \res{b.l2_train.H.k4}\% on the training angles against \res{b.l2_train.R.k4}\% for R ($p=\res{b.l2_train.p_HR}$) and \res{b.l2_t45.H.k4}\% against \res{b.l2_t45.R.k4}\% at 45$^\circ$ ($p=\res{b.l2_t45.p_HR}$); with another scene's failure the second attempt succeeds in \res{b.l2_train.ctrl.A}\% of \res{b.l2_train.ctrl.n} scenes, with its own in \res{b.l2_train.ctrl.H}\% ($p=\res{b.l2_train.ctrl.pAH}$). Offline, the scene's own failure gives the lowest action loss on both levels; another scene's attempt raises it by \res{b.probe.l1.ba} on L1 and \res{b.probe.l2.ba} on L2 (95\% intervals \res{b.probe.l1.ba.ci} and \res{b.probe.l2.ba.ci}).
+
+\paragraph{Ordinary tasks (E7.1).} On the ten LIBERO-90 tasks, training on B0's own successes raises success within four attempts from \res{b.e71.R0.k4}\% (R0) to \res{b.e71.NH.k4}\% (NH; $p=\res{b.e71.p_NHR0}$), but the previous failure adds nothing: H \res{b.e71.H.k4}\%, R \res{b.e71.R.k4}\% ($p=\res{b.e71.p_HR}$). Offline, the scene's own failure and another scene's failure give the same loss (difference \res{b.probe.e71.ba}, interval \res{b.probe.e71.ba.ci}). The plan's criterion for ordinary tasks (H above R and above NH, $p<0.05$) is not met.
+
+\section{Additional ICI-VLA Reproduction Results}
+\label{app:ici_progress}
+
+This is a separate, limited reproduction of ICI-VLA \citep{yang2026icivla}, not the \pifive{} stage-retrieval comparison of \cref{app:index}. It trains the discrete-action VLA for 4,000 steps, uses a frozen retrieval encoder and a separately specified zero-shot visual subtask planner, and therefore does not establish reproduction of the original paper's performance. R1 has no retrieved context, R2 adds retrieval, and R3 adds target-action masking. The measured training-task suite average for R3 is \res{progress.ici.R3.suite_mean}\%; the pooled rate weights suites by their task counts and is \res{progress.ici.R3.rate}\% (\res{progress.ici.R3.k}/\res{progress.ici.R3.n}).
+
+\begin{table}[h]
+  \caption{\textbf{Limited ICI-VLA reproduction.} Success counts and Wilson 95\% intervals (\%). Training rows use 36 tasks with ten initial states each; held-out rows use 200 episodes. L0 contains only the training library, L1 adds one demonstration of the queried held-out task, and L-all adds all its demonstrations. Larger support sets and the discrete-action architecture make these conditions different from the matched \pifive{} retrieval experiment.}
+  \label{tab:ici_progress}
+  \centering\small
+  \begin{tabular}{@{}lrl@{}}
+    \toprule
+    Condition & Successes & Rate [95\% CI] \\
+    \midrule
+    \inputrows{generated/tab_ici_progress.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+With one support demonstration, R3 reaches \res{progress.ici.R3_L1.rate}\% on the held-out tasks versus \res{progress.ici.R1_held.rate}\% for R1 (paired exact McNemar $p=\res{progress.ici.L1_vs_R1.p}$). Adding all task demonstrations raises it to \res{progress.ici.R3_L_all.rate}\%, which is a larger-support condition, not one-shot generalization. These existing results are added for completeness; they are not new trials conducted for this paper update. The follow-up ICI-RR experiment has not delivered a completed intervention comparison.

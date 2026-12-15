@@ -1,0 +1,729 @@
+/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/tyro/_parsers.py:353: UserWarning: The field `data.repo-id` is annotated with type `<class 'str'>`, but the default value `None` has type `<class 'NoneType'>`. We'll try to handle this gracefully, but it may cause unexpected behavior.
+  warnings.warn(message)
+00:21:59.903 [I] Running on: t-20261126001512-qkjhj-worker-0                                      (2301208:train_pi0_fast_ricl.py:229)
+INFO:2026-11-27 00:22:00,733:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+00:22:00.733 [I] Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig' (2301208:xla_bridge.py:925)
+INFO:2026-11-27 00:22:00,734:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+00:22:00.734 [I] Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory (2301208:xla_bridge.py:925)
+00:22:01.015 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f10811f4fd0> (2301208:base_pytree_checkpoint_handler.py:334)
+00:22:01.015 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f10811f4fd0> (2301208:base_pytree_checkpoint_handler.py:334)
+00:22:01.016 [I] [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID. (2301208:multihost.py:390)
+00:22:01.016 [I] [process=0][thread=MainThread] CheckpointManager init: checkpointers=None, item_names=None, item_handlers={'assets': <openpi.training.checkpoints.CallbackHandler object at 0x7f0ee4333350>, 'train_state': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ed408af10>, 'params': <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ee4189bd0>}, handler_registry=None (2301208:checkpoint_manager.py:620)
+00:22:01.016 [I] Deferred registration for item: "assets". Adding handler `<openpi.training.checkpoints.CallbackHandler object at 0x7f0ee4333350>` for item "assets" and save args `<class 'openpi.training.checkpoints.CallbackSave'>` and restore args `<class 'openpi.training.checkpoints.CallbackRestore'>` to `_handler_registry`. (2301208:composite_checkpoint_handler.py:234)
+00:22:01.016 [I] Deferred registration for item: "train_state". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ed408af10>` for item "train_state" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (2301208:composite_checkpoint_handler.py:234)
+00:22:01.016 [I] Deferred registration for item: "params". Adding handler `<orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ee4189bd0>` for item "params" and save args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>` to `_handler_registry`. (2301208:composite_checkpoint_handler.py:234)
+00:22:01.016 [I] Deferred registration for item: "metrics". Adding handler `<orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f0ee3e942d0>` for item "metrics" and save args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>` and restore args `<class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>` to `_handler_registry`. (2301208:composite_checkpoint_handler.py:234)
+00:22:01.017 [I] Initialized registry DefaultCheckpointHandlerRegistry({('assets', <class 'openpi.training.checkpoints.CallbackSave'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f0ee4333350>, ('assets', <class 'openpi.training.checkpoints.CallbackRestore'>): <openpi.training.checkpoints.CallbackHandler object at 0x7f0ee4333350>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ed408af10>, ('train_state', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ed408af10>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeSaveArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ee4189bd0>, ('params', <class 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeRestoreArgs'>): <orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler object at 0x7f0ee4189bd0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonSaveArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f0ee3e942d0>, ('metrics', <class 'orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonRestoreArgs'>): <orbax.checkpoint._src.handlers.json_checkpoint_handler.JsonCheckpointHandler object at 0x7f0ee3e942d0>}). (2301208:composite_checkpoint_handler.py:502)
+00:22:01.017 [I] orbax-checkpoint version: 0.11.13                                                (2301208:abstract_checkpointer.py:35)
+00:22:01.017 [I] [process=0][thread=MainThread] Using barrier_sync_fn: <function get_barrier_sync_fn.<locals>.<lambda> at 0x7f0ee3f5fce0> timeout: 7200 secs and primary_host=0 for async checkpoint writes (2301208:async_checkpointer.py:170)
+00:22:01.018 [I] Found 0 checkpoint steps in /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1 (2301208:checkpoint_manager.py:1701)
+00:22:01.018 [I] [process=0][thread=MainThread] CheckpointManager created,  primary_host=0, CheckpointManagerOptions=CheckpointManagerOptions(save_interval_steps=1, max_to_keep=1, keep_time_interval=None, keep_period=5000, should_keep_fn=None, best_fn=None, best_mode='max', keep_checkpoints_without_metrics=True, step_prefix=None, step_format_fixed_length=None, step_name_format=None, create=False, cleanup_tmp_directories=False, save_on_steps=frozenset(), single_host_load_and_broadcast=False, todelete_subdir=None, enable_background_delete=False, read_only=False, enable_async_checkpointing=True, async_options=AsyncOptions(timeout_secs=7200, barrier_sync_fn=None, post_finalization_callback=None, create_directories_asynchronously=True), multiprocessing_options=MultiprocessingOptions(primary_host=0, active_processes=None, barrier_sync_key_prefix=None), should_save_fn=None, file_options=FileOptions(path_permission_mode=None), save_root_metadata=True, temporary_path_class=None, save_decision_policy=None, prevent_write_metrics=False), root_directory=/high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1: <orbax.checkpoint.checkpoint_manager.CheckpointManager object at 0x7f0ee4333650> (2301208:checkpoint_manager.py:801)
+00:22:04.400 [I] Loaded norm stats from /high_perf_store3/users/fuhu/zero-wam/icl/assets/pi0_fast_libero_ricl/physical-intelligence/libero (2301208:config.py:168)
+RiclLiberoDataset: 400 episodes, 56112 frames, tasks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], max distance 154.2805
+00:22:57.682 [I] Initialized data loader:
+[0].query_images['base_0_rgb']: (16, 224, 224, 3)@float32
+[0].query_images['left_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].query_images['right_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_0_images['base_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_0_images['left_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_0_images['right_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_1_images['base_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_1_images['left_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_1_images['right_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_2_images['base_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_2_images['left_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_2_images['right_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_3_images['base_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_3_images['left_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].retrieved_3_images['right_wrist_0_rgb']: (16, 224, 224, 3)@float32
+[0].query_image_masks['base_0_rgb']: (16,)@bool
+[0].query_image_masks['left_wrist_0_rgb']: (16,)@bool
+[0].query_image_masks['right_wrist_0_rgb']: (16,)@bool
+[0].retrieved_0_image_masks['base_0_rgb']: (16,)@bool
+[0].retrieved_0_image_masks['left_wrist_0_rgb']: (16,)@bool
+[0].retrieved_0_image_masks['right_wrist_0_rgb']: (16,)@bool
+[0].retrieved_1_image_masks['base_0_rgb']: (16,)@bool
+[0].retrieved_1_image_masks['left_wrist_0_rgb']: (16,)@bool
+[0].retrieved_1_image_masks['right_wrist_0_rgb']: (16,)@bool
+[0].retrieved_2_image_masks['base_0_rgb']: (16,)@bool
+[0].retrieved_2_image_masks['left_wrist_0_rgb']: (16,)@bool
+[0].retrieved_2_image_masks['right_wrist_0_rgb']: (16,)@bool
+[0].retrieved_3_image_masks['base_0_rgb']: (16,)@bool
+[0].retrieved_3_image_masks['left_wrist_0_rgb']: (16,)@bool
+[0].retrieved_3_image_masks['right_wrist_0_rgb']: (16,)@bool
+[0].exp_lamda_distances: (16, 5, 1)@float32
+[0].query_state: (16, 8)@float32
+[0].retrieved_0_state: (16, 8)@float32
+[0].retrieved_1_state: (16, 8)@float32
+[0].retrieved_2_state: (16, 8)@float32
+[0].retrieved_3_state: (16, 8)@float32
+[0].query_tokenized_prompt_prefix: (16, 64)@int32
+[0].retrieved_0_tokenized_prompt_prefix: (16, 64)@int32
+[0].retrieved_1_tokenized_prompt_prefix: (16, 64)@int32
+[0].retrieved_2_tokenized_prompt_prefix: (16, 64)@int32
+[0].retrieved_3_tokenized_prompt_prefix: (16, 64)@int32
+[0].query_tokenized_prompt_postfix: (16, 64)@int32
+[0].retrieved_0_tokenized_prompt_postfix: (16, 64)@int32
+[0].retrieved_1_tokenized_prompt_postfix: (16, 64)@int32
+[0].retrieved_2_tokenized_prompt_postfix: (16, 64)@int32
+[0].retrieved_3_tokenized_prompt_postfix: (16, 64)@int32
+[0].query_tokenized_prompt_mask: (16, 128)@bool
+[0].retrieved_0_tokenized_prompt_mask: (16, 128)@bool
+[0].retrieved_1_tokenized_prompt_mask: (16, 128)@bool
+[0].retrieved_2_tokenized_prompt_mask: (16, 128)@bool
+[0].retrieved_3_tokenized_prompt_mask: (16, 128)@bool
+[0].query_token_ar_mask: (16, 128)@int32
+[0].retrieved_0_token_ar_mask: (16, 128)@int32
+[0].retrieved_1_token_ar_mask: (16, 128)@int32
+[0].retrieved_2_token_ar_mask: (16, 128)@int32
+[0].retrieved_3_token_ar_mask: (16, 128)@int32
+[0].query_token_loss_mask: (16, 128)@bool
+[0].retrieved_0_token_loss_mask: (16, 128)@bool
+[0].retrieved_1_token_loss_mask: (16, 128)@bool
+[0].retrieved_2_token_loss_mask: (16, 128)@bool
+[0].retrieved_3_token_loss_mask: (16, 128)@bool
+[1]: (16, 10, 7)@float32 (2301208:train_pi0_fast_ricl.py:261)
+Total Parameters: 2923.0M
+Trainable Parameters: 2508.0M
+Trainable Parameters %: 85.81%
+00:22:58.152 [I] Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7f10811f4fd0> (2301208:base_pytree_checkpoint_handler.py:334)
+00:22:58.175 [I] Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/icl/checkpoints/pi0_fast_libero/params. (2301208:checkpointer.py:298)
+00:23:03.146 [I] [process=0] /jax/checkpoint/read/bytes_per_sec: 2.2 GiB/s (total bytes: 10.9 GiB) (time elapsed: 4 seconds) (per-host) (2301208:base_pytree_checkpoint_handler.py:114)
+00:23:03.147 [I] Finished restoring checkpoint in 4.97 seconds from /high_perf_store3/users/fuhu/zero-wam/icl/checkpoints/pi0_fast_libero/params. (2301208:checkpointer.py:309)
+Total Parameters: 2923.0M
+Trainable Parameters: 2508.0M
+Trainable Parameters %: 85.81%
+00:23:17.700 [I] Initialized train state:
+['PaliGemma']['img']['Transformer']['encoder_norm']['bias'].value: (1152,)@bfloat16
+['PaliGemma']['img']['Transformer']['encoder_norm']['scale'].value: (1152,)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_0']['scale'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['LayerNorm_1']['scale'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['bias'].value: (27, 4304)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_0']['kernel'].value: (27, 1152, 4304)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MlpBlock_0']['Dense_1']['kernel'].value: (27, 4304, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['bias'].value: (27, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['key']['kernel'].value: (27, 1152, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['bias'].value: (27, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['out']['kernel'].value: (27, 16, 72, 1152)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['bias'].value: (27, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['query']['kernel'].value: (27, 1152, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['bias'].value: (27, 16, 72)@bfloat16
+['PaliGemma']['img']['Transformer']['encoderblock']['MultiHeadDotProductAttention_0']['value']['kernel'].value: (27, 1152, 16, 72)@bfloat16
+['PaliGemma']['img']['embedding']['bias'].value: (1152,)@bfloat16
+['PaliGemma']['img']['embedding']['kernel'].value: (14, 14, 3, 1152)@bfloat16
+['PaliGemma']['img']['head']['bias'].value: (2048,)@bfloat16
+['PaliGemma']['img']['head']['kernel'].value: (1152, 2048)@bfloat16
+['PaliGemma']['img']['pos_embedding'].value: (1, 256, 1152)@bfloat16
+['PaliGemma']['llm']['embedder']['input_embedding'].value: (257152, 2048)@float32
+['PaliGemma']['llm']['final_norm']['scale'].value: (2048,)@float32
+['PaliGemma']['llm']['layers']['attn']['attn_vec_einsum']['w'].value: (18, 8, 256, 2048)@float32
+['PaliGemma']['llm']['layers']['attn']['kv_einsum']['w'].value: (18, 2, 1, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['attn']['q_einsum']['w'].value: (18, 8, 2048, 256)@float32
+['PaliGemma']['llm']['layers']['mlp']['gating_einsum'].value: (18, 2, 2048, 16384)@float32
+['PaliGemma']['llm']['layers']['mlp']['linear'].value: (18, 16384, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_attention_norm']['scale'].value: (18, 2048)@float32
+['PaliGemma']['llm']['layers']['pre_ffw_norm']['scale'].value: (18, 2048)@float32 (2301208:train_pi0_fast_ricl.py:265)
+decode_indices shape: (635,)
+00:23:17.777 [I] Progress on: -/10000 rate:- remaining:? elapsed:00:00 postfix:-                  (2301208:tqdm_logging.py:154)
+first_targets shape: (16, 64, 257152)
+input_token_embeddings shape: (16, 4480, 2048)
+attn_mask shape: (16, 4480, 4480)
+loss_mask shape: (16, 127)
+targets shape: (16, 127, 257152)
+pre_logits shape: (16, 4479, 2048)
+logits shape: (16, 127, 257152)
+new_logits shape: (16, 127, 257152)
+logp shape: (16, 127, 257152)
+token_pplx shape: (16, 127)
+loss shape: (16,)
+2026-11-27 00:23:28.972437: W external/xla/xla/hlo/transforms/simplifiers/hlo_rematerialization.cc:3021] Can't reduce memory use below 44.42GiB (47696650931 bytes) by rematerialization; only reduced to 53.50GiB (57446102830 bytes), down from 53.53GiB (57474471882 bytes) originally
+Step 0: grad_norm=99.23175048828125, loss=7.637972354888916, param_norm=1671.2818603515625
+00:23:52.587 [I] Progress on: -/10000 rate:- remaining:? elapsed:00:34 postfix:-                  (2301208:tqdm_logging.py:154)
+00:24:06.542 [I] Progress on: 4.00it/10.0kit rate:8.7s/it remaining:24:01:50 elapsed:00:48 postfix:- (2301208:tqdm_logging.py:154)
+00:24:19.973 [I] Progress on: 7.00it/10.0kit rate:5.7s/it remaining:15:43:12 elapsed:01:02 postfix:- (2301208:tqdm_logging.py:154)
+00:24:33.385 [I] Progress on: 10.0it/10.0kit rate:4.9s/it remaining:13:28:39 elapsed:01:15 postfix:- (2301208:tqdm_logging.py:154)
+Step 10: grad_norm=60.475624084472656, loss=6.543907165527344, param_norm=1671.2821044921875
+00:24:46.817 [I] Progress on: 13.0it/10.0kit rate:4.6s/it remaining:12:45:34 elapsed:01:29 postfix:- (2301208:tqdm_logging.py:154)
+00:25:00.181 [I] Progress on: 16.0it/10.0kit rate:4.5s/it remaining:12:29:24 elapsed:01:42 postfix:- (2301208:tqdm_logging.py:154)
+00:25:13.529 [I] Progress on: 19.0it/10.0kit rate:4.5s/it remaining:12:23:13 elapsed:01:55 postfix:- (2301208:tqdm_logging.py:154)
+Step 20: grad_norm=44.629764556884766, loss=4.938313007354736, param_norm=1671.2821044921875
+00:25:26.912 [I] Progress on: 22.0it/10.0kit rate:4.5s/it remaining:12:22:14 elapsed:02:09 postfix:- (2301208:tqdm_logging.py:154)
+00:25:40.260 [I] Progress on: 25.0it/10.0kit rate:4.5s/it remaining:12:20:31 elapsed:02:22 postfix:- (2301208:tqdm_logging.py:154)
+00:25:53.601 [I] Progress on: 28.0it/10.0kit rate:4.4s/it remaining:12:19:30 elapsed:02:35 postfix:- (2301208:tqdm_logging.py:154)
+Step 30: grad_norm=23.885107040405273, loss=3.848874807357788, param_norm=1671.2821044921875
+00:26:06.875 [I] Progress on: 30.0it/10.0kit rate:4.4s/it remaining:12:19:15 elapsed:02:49 postfix:- (2301208:tqdm_logging.py:154)
+00:26:20.298 [I] Progress on: 34.0it/10.0kit rate:4.4s/it remaining:12:18:52 elapsed:03:02 postfix:- (2301208:tqdm_logging.py:154)
+00:26:33.639 [I] Progress on: 37.0it/10.0kit rate:4.4s/it remaining:12:18:23 elapsed:03:15 postfix:- (2301208:tqdm_logging.py:154)
+00:26:47.000 [I] Progress on: 40.0it/10.0kit rate:4.4s/it remaining:12:18:41 elapsed:03:29 postfix:- (2301208:tqdm_logging.py:154)
+Step 40: grad_norm=17.389156341552734, loss=3.3390519618988037, param_norm=1671.2821044921875
+00:27:00.868 [I] Progress on: 43.0it/10.0kit rate:4.5s/it remaining:12:31:08 elapsed:03:43 postfix:- (2301208:tqdm_logging.py:154)
+00:27:14.222 [I] Progress on: 46.0it/10.0kit rate:4.5s/it remaining:12:22:52 elapsed:03:56 postfix:- (2301208:tqdm_logging.py:154)
+00:27:27.575 [I] Progress on: 49.0it/10.0kit rate:4.5s/it remaining:12:19:42 elapsed:04:09 postfix:- (2301208:tqdm_logging.py:154)
+Step 50: grad_norm=14.647921562194824, loss=3.003352165222168, param_norm=1671.2821044921875
+00:27:40.950 [I] Progress on: 52.0it/10.0kit rate:4.5s/it remaining:12:19:13 elapsed:04:23 postfix:- (2301208:tqdm_logging.py:154)
+00:27:54.302 [I] Progress on: 55.0it/10.0kit rate:4.5s/it remaining:12:18:00 elapsed:04:36 postfix:- (2301208:tqdm_logging.py:154)
+00:28:07.651 [I] Progress on: 58.0it/10.0kit rate:4.5s/it remaining:12:17:28 elapsed:04:49 postfix:- (2301208:tqdm_logging.py:154)
+Step 60: grad_norm=11.787199020385742, loss=2.9981119632720947, param_norm=1671.2822265625
+00:28:20.935 [I] Progress on: 60.0it/10.0kit rate:4.5s/it remaining:12:17:23 elapsed:05:03 postfix:- (2301208:tqdm_logging.py:154)
+00:28:34.383 [I] Progress on: 64.0it/10.0kit rate:4.5s/it remaining:12:17:29 elapsed:05:16 postfix:- (2301208:tqdm_logging.py:154)
+00:28:47.734 [I] Progress on: 67.0it/10.0kit rate:4.5s/it remaining:12:16:51 elapsed:05:29 postfix:- (2301208:tqdm_logging.py:154)
+00:29:01.083 [I] Progress on: 70.0it/10.0kit rate:4.5s/it remaining:12:16:32 elapsed:05:43 postfix:- (2301208:tqdm_logging.py:154)
+Step 70: grad_norm=11.637218475341797, loss=2.917687177658081, param_norm=1671.2822265625
+00:29:14.446 [I] Progress on: 73.0it/10.0kit rate:4.5s/it remaining:12:16:36 elapsed:05:56 postfix:- (2301208:tqdm_logging.py:154)
+00:29:27.785 [I] Progress on: 76.0it/10.0kit rate:4.4s/it remaining:12:15:41 elapsed:06:10 postfix:- (2301208:tqdm_logging.py:154)
+00:29:41.138 [I] Progress on: 79.0it/10.0kit rate:4.4s/it remaining:12:15:47 elapsed:06:23 postfix:- (2301208:tqdm_logging.py:154)
+Step 80: grad_norm=11.236163139343262, loss=2.8257977962493896, param_norm=1671.282470703125
+00:29:54.997 [I] Progress on: 82.0it/10.0kit rate:4.6s/it remaining:12:33:09 elapsed:06:37 postfix:- (2301208:tqdm_logging.py:154)
+00:30:08.352 [I] Progress on: 85.0it/10.0kit rate:4.5s/it remaining:12:21:30 elapsed:06:50 postfix:- (2301208:tqdm_logging.py:154)
+00:30:21.701 [I] Progress on: 88.0it/10.0kit rate:4.5s/it remaining:12:17:06 elapsed:07:03 postfix:- (2301208:tqdm_logging.py:154)
+Step 90: grad_norm=11.303313255310059, loss=2.7614994049072266, param_norm=1671.2825927734375
+00:30:34.979 [I] Progress on: 90.0it/10.0kit rate:4.5s/it remaining:12:15:41 elapsed:07:17 postfix:- (2301208:tqdm_logging.py:154)
+00:30:48.432 [I] Progress on: 94.0it/10.0kit rate:4.5s/it remaining:12:16:03 elapsed:07:30 postfix:- (2301208:tqdm_logging.py:154)
+00:31:01.801 [I] Progress on: 97.0it/10.0kit rate:4.5s/it remaining:12:15:58 elapsed:07:44 postfix:- (2301208:tqdm_logging.py:154)
+00:31:15.147 [I] Progress on: 100it/10.0kit rate:4.5s/it remaining:12:14:35 elapsed:07:57 postfix:- (2301208:tqdm_logging.py:154)
+Step 100: grad_norm=13.493945121765137, loss=2.7102017402648926, param_norm=1671.2830810546875
+00:31:28.533 [I] Progress on: 103it/10.0kit rate:4.5s/it remaining:12:15:04 elapsed:08:10 postfix:- (2301208:tqdm_logging.py:154)
+00:31:41.902 [I] Progress on: 106it/10.0kit rate:4.5s/it remaining:12:14:55 elapsed:08:24 postfix:- (2301208:tqdm_logging.py:154)
+00:31:55.272 [I] Progress on: 109it/10.0kit rate:4.5s/it remaining:12:14:35 elapsed:08:37 postfix:- (2301208:tqdm_logging.py:154)
+Step 110: grad_norm=12.048140525817871, loss=2.6360671520233154, param_norm=1671.283203125
+00:32:08.660 [I] Progress on: 112it/10.0kit rate:4.5s/it remaining:12:14:58 elapsed:08:50 postfix:- (2301208:tqdm_logging.py:154)
+00:32:22.019 [I] Progress on: 115it/10.0kit rate:4.5s/it remaining:12:13:56 elapsed:09:04 postfix:- (2301208:tqdm_logging.py:154)
+00:32:35.396 [I] Progress on: 118it/10.0kit rate:4.5s/it remaining:12:14:08 elapsed:09:17 postfix:- (2301208:tqdm_logging.py:154)
+Step 120: grad_norm=9.798291206359863, loss=2.457833766937256, param_norm=1671.2835693359375
+00:32:48.687 [I] Progress on: 120it/10.0kit rate:4.5s/it remaining:12:13:47 elapsed:09:30 postfix:- (2301208:tqdm_logging.py:154)
+00:33:02.627 [I] Progress on: 124it/10.0kit rate:4.5s/it remaining:12:21:50 elapsed:09:44 postfix:- (2301208:tqdm_logging.py:154)
+00:33:15.982 [I] Progress on: 127it/10.0kit rate:4.5s/it remaining:12:15:35 elapsed:09:58 postfix:- (2301208:tqdm_logging.py:154)
+00:33:29.359 [I] Progress on: 130it/10.0kit rate:4.5s/it remaining:12:14:08 elapsed:10:11 postfix:- (2301208:tqdm_logging.py:154)
+Step 130: grad_norm=8.615944862365723, loss=2.4192163944244385, param_norm=1671.2841796875
+00:33:42.738 [I] Progress on: 133it/10.0kit rate:4.5s/it remaining:12:13:20 elapsed:10:24 postfix:- (2301208:tqdm_logging.py:154)
+00:33:56.098 [I] Progress on: 136it/10.0kit rate:4.5s/it remaining:12:12:23 elapsed:10:38 postfix:- (2301208:tqdm_logging.py:154)
+00:34:09.469 [I] Progress on: 139it/10.0kit rate:4.5s/it remaining:12:12:25 elapsed:10:51 postfix:- (2301208:tqdm_logging.py:154)
+Step 140: grad_norm=7.6034698486328125, loss=2.4389123916625977, param_norm=1671.2850341796875
+00:34:22.878 [I] Progress on: 142it/10.0kit rate:4.5s/it remaining:12:13:32 elapsed:11:05 postfix:- (2301208:tqdm_logging.py:154)
+00:34:36.240 [I] Progress on: 145it/10.0kit rate:4.5s/it remaining:12:12:08 elapsed:11:18 postfix:- (2301208:tqdm_logging.py:154)
+00:34:49.604 [I] Progress on: 148it/10.0kit rate:4.5s/it remaining:12:11:40 elapsed:11:31 postfix:- (2301208:tqdm_logging.py:154)
+Step 150: grad_norm=9.926337242126465, loss=2.385000228881836, param_norm=1671.2860107421875
+00:35:02.935 [I] Progress on: 150it/10.0kit rate:4.5s/it remaining:12:12:45 elapsed:11:45 postfix:- (2301208:tqdm_logging.py:154)
+00:35:16.379 [I] Progress on: 154it/10.0kit rate:4.5s/it remaining:12:11:31 elapsed:11:58 postfix:- (2301208:tqdm_logging.py:154)
+00:35:29.747 [I] Progress on: 157it/10.0kit rate:4.5s/it remaining:12:11:04 elapsed:12:11 postfix:- (2301208:tqdm_logging.py:154)
+00:35:43.109 [I] Progress on: 160it/10.0kit rate:4.5s/it remaining:12:10:39 elapsed:12:25 postfix:- (2301208:tqdm_logging.py:154)
+Step 160: grad_norm=13.052894592285156, loss=2.4613094329833984, param_norm=1671.2869873046875
+00:35:56.988 [I] Progress on: 163it/10.0kit rate:4.5s/it remaining:12:22:49 elapsed:12:39 postfix:- (2301208:tqdm_logging.py:154)
+00:36:10.342 [I] Progress on: 166it/10.0kit rate:4.5s/it remaining:12:13:57 elapsed:12:52 postfix:- (2301208:tqdm_logging.py:154)
+00:36:23.696 [I] Progress on: 169it/10.0kit rate:4.5s/it remaining:12:10:51 elapsed:13:05 postfix:- (2301208:tqdm_logging.py:154)
+Step 170: grad_norm=8.449277877807617, loss=2.3939754962921143, param_norm=1671.2879638671875
+00:36:37.071 [I] Progress on: 172it/10.0kit rate:4.5s/it remaining:12:10:35 elapsed:13:19 postfix:- (2301208:tqdm_logging.py:154)
+00:36:50.426 [I] Progress on: 175it/10.0kit rate:4.5s/it remaining:12:09:30 elapsed:13:32 postfix:- (2301208:tqdm_logging.py:154)
+00:37:03.776 [I] Progress on: 178it/10.0kit rate:4.5s/it remaining:12:08:41 elapsed:13:45 postfix:- (2301208:tqdm_logging.py:154)
+Step 180: grad_norm=10.390755653381348, loss=2.407121419906616, param_norm=1671.2889404296875
+00:37:17.070 [I] Progress on: 180it/10.0kit rate:4.5s/it remaining:12:08:29 elapsed:13:59 postfix:- (2301208:tqdm_logging.py:154)
+00:37:30.518 [I] Progress on: 184it/10.0kit rate:4.5s/it remaining:12:08:50 elapsed:14:12 postfix:- (2301208:tqdm_logging.py:154)
+00:37:43.875 [I] Progress on: 187it/10.0kit rate:4.5s/it remaining:12:08:12 elapsed:14:26 postfix:- (2301208:tqdm_logging.py:154)
+00:37:57.254 [I] Progress on: 190it/10.0kit rate:4.5s/it remaining:12:08:43 elapsed:14:39 postfix:- (2301208:tqdm_logging.py:154)
+Step 190: grad_norm=7.813263893127441, loss=2.2948203086853027, param_norm=1671.2899169921875
+00:38:10.625 [I] Progress on: 193it/10.0kit rate:4.5s/it remaining:12:08:20 elapsed:14:52 postfix:- (2301208:tqdm_logging.py:154)
+00:38:23.979 [I] Progress on: 196it/10.0kit rate:4.5s/it remaining:12:07:33 elapsed:15:06 postfix:- (2301208:tqdm_logging.py:154)
+00:38:37.337 [I] Progress on: 199it/10.0kit rate:4.5s/it remaining:12:07:19 elapsed:15:19 postfix:- (2301208:tqdm_logging.py:154)
+Step 200: grad_norm=9.009471893310547, loss=2.296682119369507, param_norm=1671.2908935546875
+00:38:51.185 [I] Progress on: 202it/10.0kit rate:4.6s/it remaining:12:23:52 elapsed:15:33 postfix:- (2301208:tqdm_logging.py:154)
+00:39:04.542 [I] Progress on: 205it/10.0kit rate:4.5s/it remaining:12:12:34 elapsed:15:46 postfix:- (2301208:tqdm_logging.py:154)
+00:39:17.894 [I] Progress on: 208it/10.0kit rate:4.5s/it remaining:12:08:24 elapsed:16:00 postfix:- (2301208:tqdm_logging.py:154)
+Step 210: grad_norm=9.46924114227295, loss=2.3939266204833984, param_norm=1671.2923583984375
+00:39:31.174 [I] Progress on: 210it/10.0kit rate:4.5s/it remaining:12:07:03 elapsed:16:13 postfix:- (2301208:tqdm_logging.py:154)
+00:39:44.602 [I] Progress on: 214it/10.0kit rate:4.5s/it remaining:12:06:00 elapsed:16:26 postfix:- (2301208:tqdm_logging.py:154)
+00:39:57.958 [I] Progress on: 217it/10.0kit rate:4.5s/it remaining:12:06:00 elapsed:16:40 postfix:- (2301208:tqdm_logging.py:154)
+00:40:11.301 [I] Progress on: 220it/10.0kit rate:4.4s/it remaining:12:05:14 elapsed:16:53 postfix:- (2301208:tqdm_logging.py:154)
+Step 220: grad_norm=10.574973106384277, loss=2.3045997619628906, param_norm=1671.294189453125
+00:40:24.677 [I] Progress on: 223it/10.0kit rate:4.5s/it remaining:12:05:42 elapsed:17:06 postfix:- (2301208:tqdm_logging.py:154)
+00:40:38.025 [I] Progress on: 226it/10.0kit rate:4.5s/it remaining:12:05:07 elapsed:17:20 postfix:- (2301208:tqdm_logging.py:154)
+00:40:51.401 [I] Progress on: 229it/10.0kit rate:4.5s/it remaining:12:05:35 elapsed:17:33 postfix:- (2301208:tqdm_logging.py:154)
+Step 230: grad_norm=8.50596809387207, loss=2.311281442642212, param_norm=1671.296142578125
+00:41:04.770 [I] Progress on: 232it/10.0kit rate:4.5s/it remaining:12:05:24 elapsed:17:46 postfix:- (2301208:tqdm_logging.py:154)
+00:41:18.126 [I] Progress on: 235it/10.0kit rate:4.5s/it remaining:12:04:50 elapsed:18:00 postfix:- (2301208:tqdm_logging.py:154)
+00:41:31.485 [I] Progress on: 238it/10.0kit rate:4.5s/it remaining:12:04:33 elapsed:18:13 postfix:- (2301208:tqdm_logging.py:154)
+Step 240: grad_norm=8.237112998962402, loss=2.2195651531219482, param_norm=1671.2984619140625
+00:41:44.771 [I] Progress on: 240it/10.0kit rate:4.5s/it remaining:12:04:13 elapsed:18:26 postfix:- (2301208:tqdm_logging.py:154)
+00:41:58.729 [I] Progress on: 244it/10.0kit rate:4.5s/it remaining:12:12:40 elapsed:18:40 postfix:- (2301208:tqdm_logging.py:154)
+00:42:12.097 [I] Progress on: 247it/10.0kit rate:4.5s/it remaining:12:07:09 elapsed:18:54 postfix:- (2301208:tqdm_logging.py:154)
+00:42:25.454 [I] Progress on: 250it/10.0kit rate:4.5s/it remaining:12:04:36 elapsed:19:07 postfix:- (2301208:tqdm_logging.py:154)
+Step 250: grad_norm=10.298351287841797, loss=2.265920400619507, param_norm=1671.301025390625
+00:42:38.822 [I] Progress on: 253it/10.0kit rate:4.5s/it remaining:12:03:49 elapsed:19:21 postfix:- (2301208:tqdm_logging.py:154)
+00:42:52.182 [I] Progress on: 256it/10.0kit rate:4.5s/it remaining:12:03:24 elapsed:19:34 postfix:- (2301208:tqdm_logging.py:154)
+00:43:05.538 [I] Progress on: 259it/10.0kit rate:4.5s/it remaining:12:02:55 elapsed:19:47 postfix:- (2301208:tqdm_logging.py:154)
+Step 260: grad_norm=11.785280227661133, loss=2.2967867851257324, param_norm=1671.3033447265625
+00:43:18.917 [I] Progress on: 262it/10.0kit rate:4.5s/it remaining:12:03:23 elapsed:20:01 postfix:- (2301208:tqdm_logging.py:154)
+00:43:32.270 [I] Progress on: 265it/10.0kit rate:4.5s/it remaining:12:02:31 elapsed:20:14 postfix:- (2301208:tqdm_logging.py:154)
+00:43:45.659 [I] Progress on: 268it/10.0kit rate:4.5s/it remaining:12:03:46 elapsed:20:27 postfix:- (2301208:tqdm_logging.py:154)
+Step 270: grad_norm=8.34854793548584, loss=2.279660224914551, param_norm=1671.305908203125
+00:43:58.946 [I] Progress on: 270it/10.0kit rate:4.5s/it remaining:12:02:50 elapsed:20:41 postfix:- (2301208:tqdm_logging.py:154)
+00:44:12.390 [I] Progress on: 274it/10.0kit rate:4.5s/it remaining:12:02:15 elapsed:20:54 postfix:- (2301208:tqdm_logging.py:154)
+00:44:25.748 [I] Progress on: 277it/10.0kit rate:4.5s/it remaining:12:01:43 elapsed:21:07 postfix:- (2301208:tqdm_logging.py:154)
+00:44:39.112 [I] Progress on: 280it/10.0kit rate:4.5s/it remaining:12:01:33 elapsed:21:21 postfix:- (2301208:tqdm_logging.py:154)
+Step 280: grad_norm=9.297236442565918, loss=2.2878000736236572, param_norm=1671.308837890625
+00:44:53.019 [I] Progress on: 283it/10.0kit rate:4.5s/it remaining:12:14:10 elapsed:21:35 postfix:- (2301208:tqdm_logging.py:154)
+00:45:06.380 [I] Progress on: 286it/10.0kit rate:4.5s/it remaining:12:05:31 elapsed:21:48 postfix:- (2301208:tqdm_logging.py:154)
+00:45:19.752 [I] Progress on: 289it/10.0kit rate:4.5s/it remaining:12:03:03 elapsed:22:01 postfix:- (2301208:tqdm_logging.py:154)
+Step 290: grad_norm=6.464656352996826, loss=2.2929959297180176, param_norm=1671.3121337890625
+00:45:33.119 [I] Progress on: 292it/10.0kit rate:4.5s/it remaining:12:01:33 elapsed:22:15 postfix:- (2301208:tqdm_logging.py:154)
+00:45:46.480 [I] Progress on: 295it/10.0kit rate:4.5s/it remaining:12:00:34 elapsed:22:28 postfix:- (2301208:tqdm_logging.py:154)
+00:45:59.842 [I] Progress on: 298it/10.0kit rate:4.5s/it remaining:12:00:16 elapsed:22:42 postfix:- (2301208:tqdm_logging.py:154)
+Step 300: grad_norm=10.429891586303711, loss=2.2887370586395264, param_norm=1671.3153076171875
+00:46:13.127 [I] Progress on: 300it/10.0kit rate:4.5s/it remaining:11:59:47 elapsed:22:55 postfix:- (2301208:tqdm_logging.py:154)
+00:46:26.568 [I] Progress on: 304it/10.0kit rate:4.5s/it remaining:11:59:34 elapsed:23:08 postfix:- (2301208:tqdm_logging.py:154)
+00:46:39.915 [I] Progress on: 307it/10.0kit rate:4.5s/it remaining:11:58:58 elapsed:23:22 postfix:- (2301208:tqdm_logging.py:154)
+00:46:53.269 [I] Progress on: 310it/10.0kit rate:4.5s/it remaining:11:58:52 elapsed:23:35 postfix:- (2301208:tqdm_logging.py:154)
+Step 310: grad_norm=8.550169944763184, loss=2.236943244934082, param_norm=1671.3182373046875
+00:47:06.632 [I] Progress on: 313it/10.0kit rate:4.5s/it remaining:11:58:47 elapsed:23:48 postfix:- (2301208:tqdm_logging.py:154)
+00:47:19.983 [I] Progress on: 316it/10.0kit rate:4.5s/it remaining:11:58:21 elapsed:24:02 postfix:- (2301208:tqdm_logging.py:154)
+00:47:33.331 [I] Progress on: 319it/10.0kit rate:4.4s/it remaining:11:57:58 elapsed:24:15 postfix:- (2301208:tqdm_logging.py:154)
+Step 320: grad_norm=11.020233154296875, loss=2.240478992462158, param_norm=1671.3216552734375
+00:47:47.255 [I] Progress on: 322it/10.0kit rate:4.6s/it remaining:12:17:14 elapsed:24:29 postfix:- (2301208:tqdm_logging.py:154)
+00:48:00.615 [I] Progress on: 325it/10.0kit rate:4.5s/it remaining:12:04:35 elapsed:24:42 postfix:- (2301208:tqdm_logging.py:154)
+00:48:13.977 [I] Progress on: 328it/10.0kit rate:4.5s/it remaining:12:00:10 elapsed:24:56 postfix:- (2301208:tqdm_logging.py:154)
+Step 330: grad_norm=10.1775484085083, loss=2.124083995819092, param_norm=1671.3248291015625
+00:48:27.270 [I] Progress on: 330it/10.0kit rate:4.5s/it remaining:11:59:03 elapsed:25:09 postfix:- (2301208:tqdm_logging.py:154)
+00:48:40.715 [I] Progress on: 334it/10.0kit rate:4.5s/it remaining:11:57:56 elapsed:25:22 postfix:- (2301208:tqdm_logging.py:154)
+00:48:54.073 [I] Progress on: 337it/10.0kit rate:4.5s/it remaining:11:57:18 elapsed:25:36 postfix:- (2301208:tqdm_logging.py:154)
+00:49:07.434 [I] Progress on: 340it/10.0kit rate:4.5s/it remaining:11:57:00 elapsed:25:49 postfix:- (2301208:tqdm_logging.py:154)
+Step 340: grad_norm=9.658010482788086, loss=2.311814546585083, param_norm=1671.3280029296875
+00:49:20.843 [I] Progress on: 343it/10.0kit rate:4.5s/it remaining:11:58:14 elapsed:26:03 postfix:- (2301208:tqdm_logging.py:154)
+00:49:34.204 [I] Progress on: 346it/10.0kit rate:4.5s/it remaining:11:57:05 elapsed:26:16 postfix:- (2301208:tqdm_logging.py:154)
+00:49:47.594 [I] Progress on: 349it/10.0kit rate:4.5s/it remaining:11:57:36 elapsed:26:29 postfix:- (2301208:tqdm_logging.py:154)
+Step 350: grad_norm=13.340126037597656, loss=2.3093488216400146, param_norm=1671.3314208984375
+00:50:00.988 [I] Progress on: 352it/10.0kit rate:4.5s/it remaining:11:57:37 elapsed:26:43 postfix:- (2301208:tqdm_logging.py:154)
+00:50:14.366 [I] Progress on: 355it/10.0kit rate:4.5s/it remaining:11:57:03 elapsed:26:56 postfix:- (2301208:tqdm_logging.py:154)
+00:50:27.732 [I] Progress on: 358it/10.0kit rate:4.5s/it remaining:11:56:17 elapsed:27:09 postfix:- (2301208:tqdm_logging.py:154)
+Step 360: grad_norm=7.4665117263793945, loss=2.2750537395477295, param_norm=1671.3349609375
+00:50:41.048 [I] Progress on: 360it/10.0kit rate:4.5s/it remaining:11:56:22 elapsed:27:23 postfix:- (2301208:tqdm_logging.py:154)
+00:50:55.032 [I] Progress on: 364it/10.0kit rate:4.5s/it remaining:12:04:50 elapsed:27:37 postfix:- (2301208:tqdm_logging.py:154)
+00:51:08.447 [I] Progress on: 367it/10.0kit rate:4.5s/it remaining:12:00:06 elapsed:27:50 postfix:- (2301208:tqdm_logging.py:154)
+00:51:21.841 [I] Progress on: 370it/10.0kit rate:4.5s/it remaining:11:57:26 elapsed:28:04 postfix:- (2301208:tqdm_logging.py:154)
+Step 370: grad_norm=8.485814094543457, loss=2.2314603328704834, param_norm=1671.3387451171875
+00:51:35.234 [I] Progress on: 373it/10.0kit rate:4.5s/it remaining:11:56:23 elapsed:28:17 postfix:- (2301208:tqdm_logging.py:154)
+00:51:48.642 [I] Progress on: 376it/10.0kit rate:4.5s/it remaining:11:56:52 elapsed:28:30 postfix:- (2301208:tqdm_logging.py:154)
+00:52:02.042 [I] Progress on: 379it/10.0kit rate:4.5s/it remaining:11:56:36 elapsed:28:44 postfix:- (2301208:tqdm_logging.py:154)
+Step 380: grad_norm=7.714978218078613, loss=2.3171958923339844, param_norm=1671.343017578125
+00:52:15.445 [I] Progress on: 382it/10.0kit rate:4.5s/it remaining:11:56:08 elapsed:28:57 postfix:- (2301208:tqdm_logging.py:154)
+00:52:28.827 [I] Progress on: 385it/10.0kit rate:4.5s/it remaining:11:55:10 elapsed:29:11 postfix:- (2301208:tqdm_logging.py:154)
+00:52:42.187 [I] Progress on: 388it/10.0kit rate:4.5s/it remaining:11:53:54 elapsed:29:24 postfix:- (2301208:tqdm_logging.py:154)
+Step 390: grad_norm=10.61832046508789, loss=2.278538942337036, param_norm=1671.3466796875
+00:52:55.484 [I] Progress on: 390it/10.0kit rate:4.5s/it remaining:11:53:28 elapsed:29:37 postfix:- (2301208:tqdm_logging.py:154)
+00:53:08.932 [I] Progress on: 394it/10.0kit rate:4.5s/it remaining:11:53:26 elapsed:29:51 postfix:- (2301208:tqdm_logging.py:154)
+00:53:22.305 [I] Progress on: 397it/10.0kit rate:4.5s/it remaining:11:53:24 elapsed:30:04 postfix:- (2301208:tqdm_logging.py:154)
+00:53:35.662 [I] Progress on: 400it/10.0kit rate:4.5s/it remaining:11:52:39 elapsed:30:17 postfix:- (2301208:tqdm_logging.py:154)
+Step 400: grad_norm=10.232213973999023, loss=2.174288511276245, param_norm=1671.3502197265625
+00:53:49.603 [I] Progress on: 403it/10.0kit rate:4.5s/it remaining:12:06:18 elapsed:30:31 postfix:- (2301208:tqdm_logging.py:154)
+00:54:02.956 [I] Progress on: 406it/10.0kit rate:4.5s/it remaining:11:56:37 elapsed:30:45 postfix:- (2301208:tqdm_logging.py:154)
+00:54:16.329 [I] Progress on: 409it/10.0kit rate:4.5s/it remaining:11:53:55 elapsed:30:58 postfix:- (2301208:tqdm_logging.py:154)
+Step 410: grad_norm=10.078433990478516, loss=2.2393481731414795, param_norm=1671.353759765625
+00:54:29.714 [I] Progress on: 412it/10.0kit rate:4.5s/it remaining:11:53:10 elapsed:31:11 postfix:- (2301208:tqdm_logging.py:154)
+00:54:43.087 [I] Progress on: 415it/10.0kit rate:4.5s/it remaining:11:52:23 elapsed:31:25 postfix:- (2301208:tqdm_logging.py:154)
+00:54:56.455 [I] Progress on: 418it/10.0kit rate:4.5s/it remaining:11:51:47 elapsed:31:38 postfix:- (2301208:tqdm_logging.py:154)
+Step 420: grad_norm=8.5986909866333, loss=2.2530734539031982, param_norm=1671.356689453125
+00:55:09.753 [I] Progress on: 420it/10.0kit rate:4.5s/it remaining:11:51:36 elapsed:31:51 postfix:- (2301208:tqdm_logging.py:154)
+00:55:23.223 [I] Progress on: 424it/10.0kit rate:4.5s/it remaining:11:51:44 elapsed:32:05 postfix:- (2301208:tqdm_logging.py:154)
+00:55:36.595 [I] Progress on: 427it/10.0kit rate:4.5s/it remaining:11:51:11 elapsed:32:18 postfix:- (2301208:tqdm_logging.py:154)
+00:55:49.965 [I] Progress on: 430it/10.0kit rate:4.5s/it remaining:11:50:50 elapsed:32:32 postfix:- (2301208:tqdm_logging.py:154)
+Step 430: grad_norm=8.506258964538574, loss=2.2992746829986572, param_norm=1671.360595703125
+00:56:03.352 [I] Progress on: 433it/10.0kit rate:4.5s/it remaining:11:51:04 elapsed:32:45 postfix:- (2301208:tqdm_logging.py:154)
+00:56:16.719 [I] Progress on: 436it/10.0kit rate:4.5s/it remaining:11:50:23 elapsed:32:58 postfix:- (2301208:tqdm_logging.py:154)
+00:56:30.102 [I] Progress on: 439it/10.0kit rate:4.5s/it remaining:11:50:25 elapsed:33:12 postfix:- (2301208:tqdm_logging.py:154)
+Step 440: grad_norm=8.415812492370605, loss=2.2114155292510986, param_norm=1671.3648681640625
+00:56:44.055 [I] Progress on: 442it/10.0kit rate:4.6s/it remaining:12:09:31 elapsed:33:26 postfix:- (2301208:tqdm_logging.py:154)
+00:56:57.429 [I] Progress on: 445it/10.0kit rate:4.5s/it remaining:11:56:28 elapsed:33:39 postfix:- (2301208:tqdm_logging.py:154)
+00:57:10.800 [I] Progress on: 448it/10.0kit rate:4.5s/it remaining:11:51:48 elapsed:33:53 postfix:- (2301208:tqdm_logging.py:154)
+Step 450: grad_norm=10.880043983459473, loss=2.193418264389038, param_norm=1671.3687744140625
+00:57:24.120 [I] Progress on: 450it/10.0kit rate:4.5s/it remaining:11:51:07 elapsed:34:06 postfix:- (2301208:tqdm_logging.py:154)
+00:57:37.584 [I] Progress on: 454it/10.0kit rate:4.5s/it remaining:11:50:03 elapsed:34:19 postfix:- (2301208:tqdm_logging.py:154)
+00:57:50.957 [I] Progress on: 457it/10.0kit rate:4.5s/it remaining:11:49:17 elapsed:34:33 postfix:- (2301208:tqdm_logging.py:154)
+00:58:04.322 [I] Progress on: 460it/10.0kit rate:4.5s/it remaining:11:48:31 elapsed:34:46 postfix:- (2301208:tqdm_logging.py:154)
+Step 460: grad_norm=17.150846481323242, loss=2.1792218685150146, param_norm=1671.3720703125
+00:58:17.719 [I] Progress on: 463it/10.0kit rate:4.5s/it remaining:11:48:54 elapsed:34:59 postfix:- (2301208:tqdm_logging.py:154)
+00:58:31.092 [I] Progress on: 466it/10.0kit rate:4.5s/it remaining:11:48:30 elapsed:35:13 postfix:- (2301208:tqdm_logging.py:154)
+00:58:44.471 [I] Progress on: 469it/10.0kit rate:4.5s/it remaining:11:48:16 elapsed:35:26 postfix:- (2301208:tqdm_logging.py:154)
+Step 470: grad_norm=10.647181510925293, loss=2.170300245285034, param_norm=1671.375244140625
+00:58:57.870 [I] Progress on: 472it/10.0kit rate:4.5s/it remaining:11:48:50 elapsed:35:40 postfix:- (2301208:tqdm_logging.py:154)
+00:59:11.244 [I] Progress on: 475it/10.0kit rate:4.5s/it remaining:11:48:04 elapsed:35:53 postfix:- (2301208:tqdm_logging.py:154)
+00:59:24.617 [I] Progress on: 478it/10.0kit rate:4.5s/it remaining:11:47:31 elapsed:36:06 postfix:- (2301208:tqdm_logging.py:154)
+Step 480: grad_norm=7.390000820159912, loss=2.1400935649871826, param_norm=1671.379150390625
+00:59:37.916 [I] Progress on: 480it/10.0kit rate:4.5s/it remaining:11:47:16 elapsed:36:20 postfix:- (2301208:tqdm_logging.py:154)
+00:59:51.894 [I] Progress on: 484it/10.0kit rate:4.5s/it remaining:11:55:33 elapsed:36:34 postfix:- (2301208:tqdm_logging.py:154)
+01:00:05.272 [I] Progress on: 487it/10.0kit rate:4.5s/it remaining:11:49:54 elapsed:36:47 postfix:- (2301208:tqdm_logging.py:154)
+01:00:18.647 [I] Progress on: 490it/10.0kit rate:4.5s/it remaining:11:47:39 elapsed:37:00 postfix:- (2301208:tqdm_logging.py:154)
+Step 490: grad_norm=11.188223838806152, loss=2.2403881549835205, param_norm=1671.3831787109375
+01:00:32.032 [I] Progress on: 493it/10.0kit rate:4.5s/it remaining:11:46:54 elapsed:37:14 postfix:- (2301208:tqdm_logging.py:154)
+01:00:45.410 [I] Progress on: 496it/10.0kit rate:4.5s/it remaining:11:46:27 elapsed:37:27 postfix:- (2301208:tqdm_logging.py:154)
+01:00:58.782 [I] Progress on: 499it/10.0kit rate:4.5s/it remaining:11:45:53 elapsed:37:41 postfix:- (2301208:tqdm_logging.py:154)
+Step 500: grad_norm=10.9639310836792, loss=2.1772022247314453, param_norm=1671.38671875
+01:01:12.180 [I] Progress on: 502it/10.0kit rate:4.5s/it remaining:11:46:29 elapsed:37:54 postfix:- (2301208:tqdm_logging.py:154)
+01:01:25.561 [I] Progress on: 505it/10.0kit rate:4.5s/it remaining:11:45:59 elapsed:38:07 postfix:- (2301208:tqdm_logging.py:154)
+01:01:38.939 [I] Progress on: 508it/10.0kit rate:4.5s/it remaining:11:45:37 elapsed:38:21 postfix:- (2301208:tqdm_logging.py:154)
+Step 510: grad_norm=7.942022800445557, loss=2.2608344554901123, param_norm=1671.3905029296875
+01:01:52.256 [I] Progress on: 510it/10.0kit rate:4.5s/it remaining:11:45:47 elapsed:38:34 postfix:- (2301208:tqdm_logging.py:154)
+01:02:05.717 [I] Progress on: 514it/10.0kit rate:4.5s/it remaining:11:45:07 elapsed:38:47 postfix:- (2301208:tqdm_logging.py:154)
+01:02:19.087 [I] Progress on: 517it/10.0kit rate:4.5s/it remaining:11:44:32 elapsed:39:01 postfix:- (2301208:tqdm_logging.py:154)
+01:02:32.452 [I] Progress on: 520it/10.0kit rate:4.5s/it remaining:11:44:07 elapsed:39:14 postfix:- (2301208:tqdm_logging.py:154)
+Step 520: grad_norm=10.23327922821045, loss=2.1816604137420654, param_norm=1671.3944091796875
+01:02:46.401 [I] Progress on: 523it/10.0kit rate:4.5s/it remaining:11:57:23 elapsed:39:28 postfix:- (2301208:tqdm_logging.py:154)
+01:02:59.772 [I] Progress on: 526it/10.0kit rate:4.5s/it remaining:11:48:17 elapsed:39:41 postfix:- (2301208:tqdm_logging.py:154)
+01:03:13.137 [I] Progress on: 529it/10.0kit rate:4.5s/it remaining:11:44:52 elapsed:39:55 postfix:- (2301208:tqdm_logging.py:154)
+Step 530: grad_norm=8.12901496887207, loss=2.214271306991577, param_norm=1671.397705078125
+01:03:26.545 [I] Progress on: 532it/10.0kit rate:4.5s/it remaining:11:45:12 elapsed:40:08 postfix:- (2301208:tqdm_logging.py:154)
+01:03:39.915 [I] Progress on: 535it/10.0kit rate:4.5s/it remaining:11:43:40 elapsed:40:22 postfix:- (2301208:tqdm_logging.py:154)
+01:03:53.282 [I] Progress on: 538it/10.0kit rate:4.5s/it remaining:11:42:58 elapsed:40:35 postfix:- (2301208:tqdm_logging.py:154)
+Step 540: grad_norm=9.084710121154785, loss=2.2002038955688477, param_norm=1671.4012451171875
+01:04:06.586 [I] Progress on: 540it/10.0kit rate:4.5s/it remaining:11:42:56 elapsed:40:48 postfix:- (2301208:tqdm_logging.py:154)
+01:04:20.053 [I] Progress on: 544it/10.0kit rate:4.5s/it remaining:11:42:49 elapsed:41:02 postfix:- (2301208:tqdm_logging.py:154)
+01:04:33.421 [I] Progress on: 547it/10.0kit rate:4.5s/it remaining:11:42:10 elapsed:41:15 postfix:- (2301208:tqdm_logging.py:154)
+01:04:46.791 [I] Progress on: 550it/10.0kit rate:4.5s/it remaining:11:41:59 elapsed:41:29 postfix:- (2301208:tqdm_logging.py:154)
+Step 550: grad_norm=10.562653541564941, loss=2.1652162075042725, param_norm=1671.404541015625
+01:05:00.169 [I] Progress on: 553it/10.0kit rate:4.5s/it remaining:11:41:43 elapsed:41:42 postfix:- (2301208:tqdm_logging.py:154)
+01:05:13.530 [I] Progress on: 556it/10.0kit rate:4.5s/it remaining:11:41:08 elapsed:41:55 postfix:- (2301208:tqdm_logging.py:154)
+01:05:26.898 [I] Progress on: 559it/10.0kit rate:4.5s/it remaining:11:41:03 elapsed:42:09 postfix:- (2301208:tqdm_logging.py:154)
+Step 560: grad_norm=11.930505752563477, loss=2.15749192237854, param_norm=1671.4075927734375
+01:05:40.864 [I] Progress on: 562it/10.0kit rate:4.6s/it remaining:12:00:43 elapsed:42:23 postfix:- (2301208:tqdm_logging.py:154)
+01:05:54.230 [I] Progress on: 565it/10.0kit rate:4.5s/it remaining:11:47:30 elapsed:42:36 postfix:- (2301208:tqdm_logging.py:154)
+01:06:07.599 [I] Progress on: 568it/10.0kit rate:4.5s/it remaining:11:42:46 elapsed:42:49 postfix:- (2301208:tqdm_logging.py:154)
+Step 570: grad_norm=7.607368469238281, loss=2.2125465869903564, param_norm=1671.4110107421875
+01:06:20.890 [I] Progress on: 570it/10.0kit rate:4.5s/it remaining:11:41:16 elapsed:43:03 postfix:- (2301208:tqdm_logging.py:154)
+01:06:34.337 [I] Progress on: 574it/10.0kit rate:4.5s/it remaining:11:40:18 elapsed:43:16 postfix:- (2301208:tqdm_logging.py:154)
+01:06:47.699 [I] Progress on: 577it/10.0kit rate:4.5s/it remaining:11:39:38 elapsed:43:29 postfix:- (2301208:tqdm_logging.py:154)
+01:07:01.059 [I] Progress on: 580it/10.0kit rate:4.5s/it remaining:11:39:17 elapsed:43:43 postfix:- (2301208:tqdm_logging.py:154)
+Step 580: grad_norm=9.453269004821777, loss=2.2014853954315186, param_norm=1671.4149169921875
+01:07:14.441 [I] Progress on: 583it/10.0kit rate:4.5s/it remaining:11:39:29 elapsed:43:56 postfix:- (2301208:tqdm_logging.py:154)
+01:07:27.812 [I] Progress on: 586it/10.0kit rate:4.5s/it remaining:11:39:22 elapsed:44:10 postfix:- (2301208:tqdm_logging.py:154)
+01:07:41.197 [I] Progress on: 589it/10.0kit rate:4.5s/it remaining:11:39:26 elapsed:44:23 postfix:- (2301208:tqdm_logging.py:154)
+Step 590: grad_norm=10.70872974395752, loss=2.09702467918396, param_norm=1671.4185791015625
+01:07:54.586 [I] Progress on: 592it/10.0kit rate:4.5s/it remaining:11:39:41 elapsed:44:36 postfix:- (2301208:tqdm_logging.py:154)
+01:08:07.956 [I] Progress on: 595it/10.0kit rate:4.5s/it remaining:11:38:53 elapsed:44:50 postfix:- (2301208:tqdm_logging.py:154)
+01:08:21.323 [I] Progress on: 598it/10.0kit rate:4.5s/it remaining:11:38:20 elapsed:45:03 postfix:- (2301208:tqdm_logging.py:154)
+Step 600: grad_norm=8.845817565917969, loss=2.1018593311309814, param_norm=1671.4224853515625
+01:08:34.618 [I] Progress on: 600it/10.0kit rate:4.5s/it remaining:11:38:11 elapsed:45:16 postfix:- (2301208:tqdm_logging.py:154)
+01:08:48.615 [I] Progress on: 604it/10.0kit rate:4.5s/it remaining:11:47:09 elapsed:45:30 postfix:- (2301208:tqdm_logging.py:154)
+01:09:01.989 [I] Progress on: 607it/10.0kit rate:4.5s/it remaining:11:41:03 elapsed:45:44 postfix:- (2301208:tqdm_logging.py:154)
+01:09:15.370 [I] Progress on: 610it/10.0kit rate:4.5s/it remaining:11:38:57 elapsed:45:57 postfix:- (2301208:tqdm_logging.py:154)
+Step 610: grad_norm=11.488269805908203, loss=2.1248860359191895, param_norm=1671.42578125
+01:09:28.771 [I] Progress on: 613it/10.0kit rate:4.5s/it remaining:11:38:37 elapsed:46:10 postfix:- (2301208:tqdm_logging.py:154)
+01:09:42.149 [I] Progress on: 616it/10.0kit rate:4.5s/it remaining:11:37:47 elapsed:46:24 postfix:- (2301208:tqdm_logging.py:154)
+01:09:55.521 [I] Progress on: 619it/10.0kit rate:4.5s/it remaining:11:37:08 elapsed:46:37 postfix:- (2301208:tqdm_logging.py:154)
+Step 620: grad_norm=9.953455924987793, loss=2.163831949234009, param_norm=1671.4293212890625
+01:10:08.923 [I] Progress on: 622it/10.0kit rate:4.5s/it remaining:11:37:40 elapsed:46:51 postfix:- (2301208:tqdm_logging.py:154)
+01:10:22.371 [I] Progress on: 625it/10.0kit rate:4.5s/it remaining:11:38:56 elapsed:47:04 postfix:- (2301208:tqdm_logging.py:154)
+01:10:35.745 [I] Progress on: 628it/10.0kit rate:4.5s/it remaining:11:37:05 elapsed:47:17 postfix:- (2301208:tqdm_logging.py:154)
+Step 630: grad_norm=10.323908805847168, loss=2.2262799739837646, param_norm=1671.4326171875
+01:10:49.058 [I] Progress on: 630it/10.0kit rate:4.5s/it remaining:11:36:53 elapsed:47:31 postfix:- (2301208:tqdm_logging.py:154)
+01:11:02.527 [I] Progress on: 634it/10.0kit rate:4.5s/it remaining:11:36:33 elapsed:47:44 postfix:- (2301208:tqdm_logging.py:154)
+01:11:15.898 [I] Progress on: 637it/10.0kit rate:4.5s/it remaining:11:35:49 elapsed:47:58 postfix:- (2301208:tqdm_logging.py:154)
+01:11:29.269 [I] Progress on: 640it/10.0kit rate:4.5s/it remaining:11:35:21 elapsed:48:11 postfix:- (2301208:tqdm_logging.py:154)
+Step 640: grad_norm=9.599102973937988, loss=2.10477876663208, param_norm=1671.4364013671875
+01:11:43.222 [I] Progress on: 643it/10.0kit rate:4.5s/it remaining:11:48:30 elapsed:48:25 postfix:- (2301208:tqdm_logging.py:154)
+01:11:56.591 [I] Progress on: 646it/10.0kit rate:4.5s/it remaining:11:39:21 elapsed:48:38 postfix:- (2301208:tqdm_logging.py:154)
+01:12:09.958 [I] Progress on: 649it/10.0kit rate:4.5s/it remaining:11:36:01 elapsed:48:52 postfix:- (2301208:tqdm_logging.py:154)
+Step 650: grad_norm=10.094574928283691, loss=2.1355252265930176, param_norm=1671.4400634765625
+01:12:23.345 [I] Progress on: 652it/10.0kit rate:4.5s/it remaining:11:35:20 elapsed:49:05 postfix:- (2301208:tqdm_logging.py:154)
+01:12:36.713 [I] Progress on: 655it/10.0kit rate:4.5s/it remaining:11:34:23 elapsed:49:18 postfix:- (2301208:tqdm_logging.py:154)
+01:12:50.083 [I] Progress on: 658it/10.0kit rate:4.5s/it remaining:11:34:00 elapsed:49:32 postfix:- (2301208:tqdm_logging.py:154)
+Step 660: grad_norm=8.54848861694336, loss=2.1477999687194824, param_norm=1671.4437255859375
+01:13:03.377 [I] Progress on: 660it/10.0kit rate:4.5s/it remaining:11:33:37 elapsed:49:45 postfix:- (2301208:tqdm_logging.py:154)
+01:13:16.856 [I] Progress on: 664it/10.0kit rate:4.5s/it remaining:11:34:11 elapsed:49:59 postfix:- (2301208:tqdm_logging.py:154)
+01:13:30.226 [I] Progress on: 667it/10.0kit rate:4.5s/it remaining:11:33:34 elapsed:50:12 postfix:- (2301208:tqdm_logging.py:154)
+01:13:43.596 [I] Progress on: 670it/10.0kit rate:4.5s/it remaining:11:32:59 elapsed:50:25 postfix:- (2301208:tqdm_logging.py:154)
+Step 670: grad_norm=7.008352756500244, loss=2.13301157951355, param_norm=1671.447265625
+01:13:56.983 [I] Progress on: 673it/10.0kit rate:4.5s/it remaining:11:33:05 elapsed:50:39 postfix:- (2301208:tqdm_logging.py:154)
+01:14:10.358 [I] Progress on: 676it/10.0kit rate:4.5s/it remaining:11:32:48 elapsed:50:52 postfix:- (2301208:tqdm_logging.py:154)
+01:14:23.737 [I] Progress on: 679it/10.0kit rate:4.5s/it remaining:11:32:40 elapsed:51:05 postfix:- (2301208:tqdm_logging.py:154)
+Step 680: grad_norm=9.56778621673584, loss=2.1115596294403076, param_norm=1671.451416015625
+01:14:37.678 [I] Progress on: 682it/10.0kit rate:4.6s/it remaining:11:50:40 elapsed:51:19 postfix:- (2301208:tqdm_logging.py:154)
+01:14:51.051 [I] Progress on: 685it/10.0kit rate:4.5s/it remaining:11:38:23 elapsed:51:33 postfix:- (2301208:tqdm_logging.py:154)
+01:15:04.419 [I] Progress on: 688it/10.0kit rate:4.5s/it remaining:11:33:46 elapsed:51:46 postfix:- (2301208:tqdm_logging.py:154)
+Step 690: grad_norm=8.352944374084473, loss=2.137974500656128, param_norm=1671.4549560546875
+01:15:17.709 [I] Progress on: 690it/10.0kit rate:4.5s/it remaining:11:32:15 elapsed:51:59 postfix:- (2301208:tqdm_logging.py:154)
+01:15:31.160 [I] Progress on: 694it/10.0kit rate:4.5s/it remaining:11:31:26 elapsed:52:13 postfix:- (2301208:tqdm_logging.py:154)
+01:15:44.529 [I] Progress on: 697it/10.0kit rate:4.5s/it remaining:11:31:03 elapsed:52:26 postfix:- (2301208:tqdm_logging.py:154)
+01:15:57.904 [I] Progress on: 700it/10.0kit rate:4.5s/it remaining:11:30:58 elapsed:52:40 postfix:- (2301208:tqdm_logging.py:154)
+Step 700: grad_norm=10.227142333984375, loss=2.1178300380706787, param_norm=1671.4580078125
+01:16:11.304 [I] Progress on: 703it/10.0kit rate:4.5s/it remaining:11:31:19 elapsed:52:53 postfix:- (2301208:tqdm_logging.py:154)
+01:16:24.688 [I] Progress on: 706it/10.0kit rate:4.5s/it remaining:11:31:04 elapsed:53:06 postfix:- (2301208:tqdm_logging.py:154)
+01:16:38.060 [I] Progress on: 709it/10.0kit rate:4.5s/it remaining:11:30:30 elapsed:53:20 postfix:- (2301208:tqdm_logging.py:154)
+Step 710: grad_norm=7.489505767822266, loss=2.086012363433838, param_norm=1671.461181640625
+01:16:51.468 [I] Progress on: 712it/10.0kit rate:4.5s/it remaining:11:31:11 elapsed:53:33 postfix:- (2301208:tqdm_logging.py:154)
+01:17:04.837 [I] Progress on: 715it/10.0kit rate:4.5s/it remaining:11:30:04 elapsed:53:47 postfix:- (2301208:tqdm_logging.py:154)
+01:17:18.202 [I] Progress on: 718it/10.0kit rate:4.5s/it remaining:11:29:24 elapsed:54:00 postfix:- (2301208:tqdm_logging.py:154)
+Step 720: grad_norm=9.64731216430664, loss=2.0692341327667236, param_norm=1671.4644775390625
+01:17:31.495 [I] Progress on: 720it/10.0kit rate:4.5s/it remaining:11:29:12 elapsed:54:13 postfix:- (2301208:tqdm_logging.py:154)
+01:17:45.497 [I] Progress on: 724it/10.0kit rate:4.5s/it remaining:11:37:53 elapsed:54:27 postfix:- (2301208:tqdm_logging.py:154)
+01:17:58.854 [I] Progress on: 727it/10.0kit rate:4.5s/it remaining:11:31:23 elapsed:54:41 postfix:- (2301208:tqdm_logging.py:154)
+01:18:12.234 [I] Progress on: 730it/10.0kit rate:4.5s/it remaining:11:29:43 elapsed:54:54 postfix:- (2301208:tqdm_logging.py:154)
+Step 730: grad_norm=8.16402816772461, loss=2.1496829986572266, param_norm=1671.468017578125
+01:18:25.628 [I] Progress on: 733it/10.0kit rate:4.5s/it remaining:11:29:19 elapsed:55:07 postfix:- (2301208:tqdm_logging.py:154)
+01:18:38.997 [I] Progress on: 736it/10.0kit rate:4.5s/it remaining:11:28:21 elapsed:55:21 postfix:- (2301208:tqdm_logging.py:154)
+01:18:52.367 [I] Progress on: 739it/10.0kit rate:4.5s/it remaining:11:28:00 elapsed:55:34 postfix:- (2301208:tqdm_logging.py:154)
+Step 740: grad_norm=8.268102645874023, loss=2.066261053085327, param_norm=1671.471923828125
+01:19:05.758 [I] Progress on: 742it/10.0kit rate:4.5s/it remaining:11:28:22 elapsed:55:47 postfix:- (2301208:tqdm_logging.py:154)
+01:19:19.124 [I] Progress on: 745it/10.0kit rate:4.5s/it remaining:11:27:35 elapsed:56:01 postfix:- (2301208:tqdm_logging.py:154)
+01:19:32.496 [I] Progress on: 748it/10.0kit rate:4.5s/it remaining:11:27:17 elapsed:56:14 postfix:- (2301208:tqdm_logging.py:154)
+Step 750: grad_norm=6.7430620193481445, loss=2.0904033184051514, param_norm=1671.4752197265625
+01:19:45.797 [I] Progress on: 750it/10.0kit rate:4.5s/it remaining:11:27:17 elapsed:56:28 postfix:- (2301208:tqdm_logging.py:154)
+01:19:59.269 [I] Progress on: 754it/10.0kit rate:4.5s/it remaining:11:27:29 elapsed:56:41 postfix:- (2301208:tqdm_logging.py:154)
+01:20:12.640 [I] Progress on: 757it/10.0kit rate:4.5s/it remaining:11:26:48 elapsed:56:54 postfix:- (2301208:tqdm_logging.py:154)
+01:20:26.014 [I] Progress on: 760it/10.0kit rate:4.5s/it remaining:11:26:36 elapsed:57:08 postfix:- (2301208:tqdm_logging.py:154)
+Step 760: grad_norm=8.765929222106934, loss=2.101700782775879, param_norm=1671.4788818359375
+01:20:39.925 [I] Progress on: 763it/10.0kit rate:4.5s/it remaining:11:38:23 elapsed:57:22 postfix:- (2301208:tqdm_logging.py:154)
+01:20:53.293 [I] Progress on: 766it/10.0kit rate:4.5s/it remaining:11:29:57 elapsed:57:35 postfix:- (2301208:tqdm_logging.py:154)
+01:21:06.656 [I] Progress on: 769it/10.0kit rate:4.5s/it remaining:11:26:53 elapsed:57:48 postfix:- (2301208:tqdm_logging.py:154)
+Step 770: grad_norm=7.980034828186035, loss=2.1183724403381348, param_norm=1671.4822998046875
+01:21:20.038 [I] Progress on: 772it/10.0kit rate:4.5s/it remaining:11:26:13 elapsed:58:02 postfix:- (2301208:tqdm_logging.py:154)
+01:21:33.407 [I] Progress on: 775it/10.0kit rate:4.5s/it remaining:11:25:27 elapsed:58:15 postfix:- (2301208:tqdm_logging.py:154)
+01:21:46.772 [I] Progress on: 778it/10.0kit rate:4.5s/it remaining:11:24:49 elapsed:58:28 postfix:- (2301208:tqdm_logging.py:154)
+Step 780: grad_norm=8.72574234008789, loss=2.0768845081329346, param_norm=1671.4859619140625
+01:22:00.063 [I] Progress on: 780it/10.0kit rate:4.5s/it remaining:11:24:37 elapsed:58:42 postfix:- (2301208:tqdm_logging.py:154)
+01:22:13.532 [I] Progress on: 784it/10.0kit rate:4.5s/it remaining:11:24:48 elapsed:58:55 postfix:- (2301208:tqdm_logging.py:154)
+01:22:26.923 [I] Progress on: 787it/10.0kit rate:4.5s/it remaining:11:25:04 elapsed:59:09 postfix:- (2301208:tqdm_logging.py:154)
+01:22:40.295 [I] Progress on: 790it/10.0kit rate:4.5s/it remaining:11:24:24 elapsed:59:22 postfix:- (2301208:tqdm_logging.py:154)
+Step 790: grad_norm=9.590727806091309, loss=2.062286376953125, param_norm=1671.4891357421875
+01:22:53.683 [I] Progress on: 793it/10.0kit rate:4.5s/it remaining:11:24:20 elapsed:59:35 postfix:- (2301208:tqdm_logging.py:154)
+01:23:07.067 [I] Progress on: 796it/10.0kit rate:4.5s/it remaining:11:24:18 elapsed:59:49 postfix:- (2301208:tqdm_logging.py:154)
+01:23:20.433 [I] Progress on: 799it/10.0kit rate:4.5s/it remaining:11:23:35 elapsed:1:00:02 postfix:- (2301208:tqdm_logging.py:154)
+Step 800: grad_norm=12.353887557983398, loss=2.106189250946045, param_norm=1671.4921875
+01:23:34.357 [I] Progress on: 802it/10.0kit rate:4.6s/it remaining:11:41:07 elapsed:1:00:16 postfix:- (2301208:tqdm_logging.py:154)
+01:23:47.721 [I] Progress on: 805it/10.0kit rate:4.5s/it remaining:11:28:59 elapsed:1:00:29 postfix:- (2301208:tqdm_logging.py:154)
+01:24:01.102 [I] Progress on: 808it/10.0kit rate:4.5s/it remaining:11:25:14 elapsed:1:00:43 postfix:- (2301208:tqdm_logging.py:154)
+Step 810: grad_norm=11.26055908203125, loss=2.029071569442749, param_norm=1671.4957275390625
+01:24:14.411 [I] Progress on: 810it/10.0kit rate:4.5s/it remaining:11:24:03 elapsed:1:00:56 postfix:- (2301208:tqdm_logging.py:154)
+01:24:27.872 [I] Progress on: 814it/10.0kit rate:4.5s/it remaining:11:23:04 elapsed:1:01:10 postfix:- (2301208:tqdm_logging.py:154)
+01:24:41.244 [I] Progress on: 817it/10.0kit rate:4.5s/it remaining:11:22:26 elapsed:1:01:23 postfix:- (2301208:tqdm_logging.py:154)
+01:24:54.612 [I] Progress on: 820it/10.0kit rate:4.5s/it remaining:11:21:53 elapsed:1:01:36 postfix:- (2301208:tqdm_logging.py:154)
+Step 820: grad_norm=7.718103885650635, loss=2.022209882736206, param_norm=1671.4990234375
+01:25:08.004 [I] Progress on: 823it/10.0kit rate:4.5s/it remaining:11:22:05 elapsed:1:01:50 postfix:- (2301208:tqdm_logging.py:154)
+01:25:21.371 [I] Progress on: 826it/10.0kit rate:4.5s/it remaining:11:21:26 elapsed:1:02:03 postfix:- (2301208:tqdm_logging.py:154)
+01:25:34.751 [I] Progress on: 829it/10.0kit rate:4.5s/it remaining:11:21:35 elapsed:1:02:16 postfix:- (2301208:tqdm_logging.py:154)
+Step 830: grad_norm=7.4904069900512695, loss=2.0210704803466797, param_norm=1671.5018310546875
+01:25:48.143 [I] Progress on: 832it/10.0kit rate:4.5s/it remaining:11:21:52 elapsed:1:02:30 postfix:- (2301208:tqdm_logging.py:154)
+01:26:01.507 [I] Progress on: 835it/10.0kit rate:4.5s/it remaining:11:20:50 elapsed:1:02:43 postfix:- (2301208:tqdm_logging.py:154)
+01:26:14.881 [I] Progress on: 838it/10.0kit rate:4.5s/it remaining:11:20:40 elapsed:1:02:57 postfix:- (2301208:tqdm_logging.py:154)
+Step 840: grad_norm=10.426825523376465, loss=1.989814043045044, param_norm=1671.5047607421875
+01:26:28.171 [I] Progress on: 840it/10.0kit rate:4.5s/it remaining:11:20:18 elapsed:1:03:10 postfix:- (2301208:tqdm_logging.py:154)
+01:26:42.163 [I] Progress on: 844it/10.0kit rate:4.5s/it remaining:11:28:47 elapsed:1:03:24 postfix:- (2301208:tqdm_logging.py:154)
+01:26:55.532 [I] Progress on: 847it/10.0kit rate:4.5s/it remaining:11:22:46 elapsed:1:03:37 postfix:- (2301208:tqdm_logging.py:154)
+01:27:08.932 [I] Progress on: 850it/10.0kit rate:4.5s/it remaining:11:21:40 elapsed:1:03:51 postfix:- (2301208:tqdm_logging.py:154)
+Step 850: grad_norm=7.815857887268066, loss=2.1063787937164307, param_norm=1671.5081787109375
+01:27:22.311 [I] Progress on: 853it/10.0kit rate:4.5s/it remaining:11:20:13 elapsed:1:04:04 postfix:- (2301208:tqdm_logging.py:154)
+01:27:35.681 [I] Progress on: 856it/10.0kit rate:4.5s/it remaining:11:19:23 elapsed:1:04:17 postfix:- (2301208:tqdm_logging.py:154)
+01:27:49.056 [I] Progress on: 859it/10.0kit rate:4.5s/it remaining:11:19:08 elapsed:1:04:31 postfix:- (2301208:tqdm_logging.py:154)
+Step 860: grad_norm=8.361547470092773, loss=2.089545726776123, param_norm=1671.5113525390625
+01:28:02.457 [I] Progress on: 862it/10.0kit rate:4.5s/it remaining:11:19:46 elapsed:1:04:44 postfix:- (2301208:tqdm_logging.py:154)
+01:28:15.831 [I] Progress on: 865it/10.0kit rate:4.5s/it remaining:11:19:02 elapsed:1:04:58 postfix:- (2301208:tqdm_logging.py:154)
+01:28:29.231 [I] Progress on: 868it/10.0kit rate:4.5s/it remaining:11:19:47 elapsed:1:05:11 postfix:- (2301208:tqdm_logging.py:154)
+Step 870: grad_norm=6.926858425140381, loss=2.0011918544769287, param_norm=1671.5146484375
+01:28:42.523 [I] Progress on: 870it/10.0kit rate:4.5s/it remaining:11:18:47 elapsed:1:05:24 postfix:- (2301208:tqdm_logging.py:154)
+01:28:55.989 [I] Progress on: 874it/10.0kit rate:4.5s/it remaining:11:18:27 elapsed:1:05:38 postfix:- (2301208:tqdm_logging.py:154)
+01:29:09.363 [I] Progress on: 877it/10.0kit rate:4.5s/it remaining:11:17:55 elapsed:1:05:51 postfix:- (2301208:tqdm_logging.py:154)
+01:29:22.755 [I] Progress on: 880it/10.0kit rate:4.5s/it remaining:11:18:12 elapsed:1:06:04 postfix:- (2301208:tqdm_logging.py:154)
+Step 880: grad_norm=7.045971870422363, loss=2.0560615062713623, param_norm=1671.5181884765625
+01:29:36.677 [I] Progress on: 883it/10.0kit rate:4.5s/it remaining:11:29:50 elapsed:1:06:18 postfix:- (2301208:tqdm_logging.py:154)
+01:29:50.060 [I] Progress on: 886it/10.0kit rate:4.5s/it remaining:11:21:41 elapsed:1:06:32 postfix:- (2301208:tqdm_logging.py:154)
+01:30:03.426 [I] Progress on: 889it/10.0kit rate:4.5s/it remaining:11:18:06 elapsed:1:06:45 postfix:- (2301208:tqdm_logging.py:154)
+Step 890: grad_norm=6.4284234046936035, loss=2.0373995304107666, param_norm=1671.521484375
+01:30:16.798 [I] Progress on: 892it/10.0kit rate:4.5s/it remaining:11:16:56 elapsed:1:06:59 postfix:- (2301208:tqdm_logging.py:154)
+01:30:30.155 [I] Progress on: 895it/10.0kit rate:4.5s/it remaining:11:15:57 elapsed:1:07:12 postfix:- (2301208:tqdm_logging.py:154)
+01:30:43.510 [I] Progress on: 898it/10.0kit rate:4.5s/it remaining:11:15:27 elapsed:1:07:25 postfix:- (2301208:tqdm_logging.py:154)
+Step 900: grad_norm=7.562056064605713, loss=2.075618028640747, param_norm=1671.524658203125
+01:30:56.793 [I] Progress on: 900it/10.0kit rate:4.5s/it remaining:11:15:07 elapsed:1:07:39 postfix:- (2301208:tqdm_logging.py:154)
+01:31:10.263 [I] Progress on: 904it/10.0kit rate:4.5s/it remaining:11:15:51 elapsed:1:07:52 postfix:- (2301208:tqdm_logging.py:154)
+01:31:23.619 [I] Progress on: 907it/10.0kit rate:4.5s/it remaining:11:15:01 elapsed:1:08:05 postfix:- (2301208:tqdm_logging.py:154)
+01:31:36.972 [I] Progress on: 910it/10.0kit rate:4.5s/it remaining:11:14:25 elapsed:1:08:19 postfix:- (2301208:tqdm_logging.py:154)
+Step 910: grad_norm=7.981578350067139, loss=2.036444664001465, param_norm=1671.5281982421875
+01:31:50.339 [I] Progress on: 913it/10.0kit rate:4.5s/it remaining:11:14:23 elapsed:1:08:32 postfix:- (2301208:tqdm_logging.py:154)
+01:32:03.712 [I] Progress on: 916it/10.0kit rate:4.5s/it remaining:11:14:44 elapsed:1:08:45 postfix:- (2301208:tqdm_logging.py:154)
+01:32:17.073 [I] Progress on: 919it/10.0kit rate:4.5s/it remaining:11:14:09 elapsed:1:08:59 postfix:- (2301208:tqdm_logging.py:154)
+Step 920: grad_norm=10.527162551879883, loss=2.0351450443267822, param_norm=1671.531494140625
+01:32:30.980 [I] Progress on: 922it/10.0kit rate:4.6s/it remaining:11:31:11 elapsed:1:09:13 postfix:- (2301208:tqdm_logging.py:154)
+01:32:44.333 [I] Progress on: 925it/10.0kit rate:4.5s/it remaining:11:19:21 elapsed:1:09:26 postfix:- (2301208:tqdm_logging.py:154)
+01:32:57.690 [I] Progress on: 928it/10.0kit rate:4.5s/it remaining:11:15:14 elapsed:1:09:39 postfix:- (2301208:tqdm_logging.py:154)
+Step 930: grad_norm=10.419167518615723, loss=2.1104323863983154, param_norm=1671.5341796875
+01:33:10.981 [I] Progress on: 930it/10.0kit rate:4.5s/it remaining:11:14:04 elapsed:1:09:53 postfix:- (2301208:tqdm_logging.py:154)
+01:33:24.434 [I] Progress on: 934it/10.0kit rate:4.5s/it remaining:11:13:38 elapsed:1:10:06 postfix:- (2301208:tqdm_logging.py:154)
+01:33:37.818 [I] Progress on: 937it/10.0kit rate:4.5s/it remaining:11:13:44 elapsed:1:10:20 postfix:- (2301208:tqdm_logging.py:154)
+01:33:51.194 [I] Progress on: 940it/10.0kit rate:4.5s/it remaining:11:13:18 elapsed:1:10:33 postfix:- (2301208:tqdm_logging.py:154)
+Step 940: grad_norm=9.411709785461426, loss=2.0688064098358154, param_norm=1671.5364990234375
+01:34:04.590 [I] Progress on: 943it/10.0kit rate:4.5s/it remaining:11:13:20 elapsed:1:10:46 postfix:- (2301208:tqdm_logging.py:154)
+01:34:17.961 [I] Progress on: 946it/10.0kit rate:4.5s/it remaining:11:12:43 elapsed:1:11:00 postfix:- (2301208:tqdm_logging.py:154)
+01:34:31.314 [I] Progress on: 949it/10.0kit rate:4.5s/it remaining:11:11:48 elapsed:1:11:13 postfix:- (2301208:tqdm_logging.py:154)
+Step 950: grad_norm=6.1364006996154785, loss=2.001579999923706, param_norm=1671.5394287109375
+01:34:44.687 [I] Progress on: 952it/10.0kit rate:4.5s/it remaining:11:11:57 elapsed:1:11:26 postfix:- (2301208:tqdm_logging.py:154)
+01:34:58.044 [I] Progress on: 955it/10.0kit rate:4.5s/it remaining:11:11:20 elapsed:1:11:40 postfix:- (2301208:tqdm_logging.py:154)
+01:35:11.410 [I] Progress on: 958it/10.0kit rate:4.5s/it remaining:11:11:24 elapsed:1:11:53 postfix:- (2301208:tqdm_logging.py:154)
+Step 960: grad_norm=6.909567356109619, loss=2.0530967712402344, param_norm=1671.5428466796875
+01:35:24.701 [I] Progress on: 960it/10.0kit rate:4.5s/it remaining:11:11:11 elapsed:1:12:06 postfix:- (2301208:tqdm_logging.py:154)
+01:35:38.682 [I] Progress on: 964it/10.0kit rate:4.5s/it remaining:11:19:16 elapsed:1:12:20 postfix:- (2301208:tqdm_logging.py:154)
+01:35:52.047 [I] Progress on: 967it/10.0kit rate:4.5s/it remaining:11:13:31 elapsed:1:12:34 postfix:- (2301208:tqdm_logging.py:154)
+01:36:05.406 [I] Progress on: 970it/10.0kit rate:4.5s/it remaining:11:11:16 elapsed:1:12:47 postfix:- (2301208:tqdm_logging.py:154)
+Step 970: grad_norm=12.004866600036621, loss=2.03503680229187, param_norm=1671.546142578125
+01:36:18.782 [I] Progress on: 973it/10.0kit rate:4.5s/it remaining:11:10:37 elapsed:1:13:01 postfix:- (2301208:tqdm_logging.py:154)
+01:36:32.147 [I] Progress on: 976it/10.0kit rate:4.5s/it remaining:11:10:08 elapsed:1:13:14 postfix:- (2301208:tqdm_logging.py:154)
+01:36:45.502 [I] Progress on: 979it/10.0kit rate:4.5s/it remaining:11:09:31 elapsed:1:13:27 postfix:- (2301208:tqdm_logging.py:154)
+Step 980: grad_norm=8.427858352661133, loss=2.0365846157073975, param_norm=1671.5491943359375
+01:36:58.897 [I] Progress on: 982it/10.0kit rate:4.5s/it remaining:11:10:37 elapsed:1:13:41 postfix:- (2301208:tqdm_logging.py:154)
+01:37:12.267 [I] Progress on: 985it/10.0kit rate:4.5s/it remaining:11:09:53 elapsed:1:13:54 postfix:- (2301208:tqdm_logging.py:154)
+01:37:25.653 [I] Progress on: 988it/10.0kit rate:4.5s/it remaining:11:10:02 elapsed:1:14:07 postfix:- (2301208:tqdm_logging.py:154)
+Step 990: grad_norm=9.42310619354248, loss=1.974590539932251, param_norm=1671.552734375
+01:37:38.961 [I] Progress on: 990it/10.0kit rate:4.5s/it remaining:11:09:46 elapsed:1:14:21 postfix:- (2301208:tqdm_logging.py:154)
+01:37:52.414 [I] Progress on: 994it/10.0kit rate:4.5s/it remaining:11:09:18 elapsed:1:14:34 postfix:- (2301208:tqdm_logging.py:154)
+01:38:05.786 [I] Progress on: 997it/10.0kit rate:4.5s/it remaining:11:08:55 elapsed:1:14:48 postfix:- (2301208:tqdm_logging.py:154)
+01:38:19.158 [I] Progress on: 1.00kit/10.0kit rate:4.5s/it remaining:11:08:42 elapsed:1:15:01 postfix:- (2301208:tqdm_logging.py:154)
+Step 1000: grad_norm=10.349023818969727, loss=2.044060230255127, param_norm=1671.5555419921875
+01:38:24.180 [I] [process=0][thread=MainThread][wait_until_finished] No Save Finalize thread to wait for. Returning. (2301208:checkpoint_manager.py:1987)
+01:38:24.181 [I] [process=0] Saving checkpoint at step 1000                                       (2301208:checkpoint_manager.py:1408)
+01:38:24.181 [I] [process=0] Started async saving checkpoint to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000. (2301208:async_checkpointer.py:439)
+01:38:24.182 [I] Using ThreadSafeKeyValueSignalingClient                                          (2301208:signaling_client.py:332)
+01:38:24.190 [I] Transferring arrays to host memory with options: use_replica_parallel=True, enable_pinned_host_transfer=False (2301208:replica_slices.py:341)
+01:38:24.200 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0 (2301208:atomicity.py:144)
+01:38:24.204 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 (2301208:atomicity.py:144)
+01:38:24.204 [I] Wrote Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1795743504201916824, 'commit_timestamp_nsecs': None, 'custom_metadata': {}}, json={"item_handlers": null, "metrics": {}, "performance_metrics": {}, "init_timestamp_nsecs": 1795743504201916824, "commit_timestamp_nsecs": null, "custom_metadata": {}} to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (2301208:checkpoint.py:186)
+01:38:24.204 [I] Creating tmp directory /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 (2301208:atomicity.py:144)
+01:38:29.819 [I] [process=0] /jax/checkpoint/write/blocking_bytes_per_sec: 1.8 GiB/s (total bytes: 10.1 GiB) (time elapsed: 5 seconds) (per-host) (2301208:base_pytree_checkpoint_handler.py:114)
+01:38:29.828 [I] [process=0][thread=async_save] Background save thread started.                   (2301208:async_checkpointer.py:77)
+01:38:29.828 [I] Finished blocking save in 5.65 seconds. Continuing to save asynchronously to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000. (2301208:async_checkpointer.py:548)
+01:38:29.830 [I] [process=0][thread=MainThread][step=1000] Starting CheckpointManager Save Finalize thread=save_finalize (2301208:checkpoint_manager.py:1453)
+01:38:29.831 [I] [process=0][thread=save_finalize] Waiting for background save thread=async_save. (2301208:async_checkpointer.py:258)
+01:38:29.831 [I] {'step': 1000, 'event_type': 'save', 'directory': '/high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1', 'reached_preemption': False, 'preemption_received_at': None, 'synchronous': False, 'wait_for_prev_start_time': 1795743504.1807027, 'wait_for_prev_duration_secs': 0.00020813941955566406, 'checkpointer_blocking_start_time': 1795743504.1812296, 'checkpointer_blocking_duration_secs': 5.649307727813721, 'get_old_steps_start_time': 1795743509.8305805, 'get_old_steps_duration_secs': 6.67572021484375e-06, 'checkpoint_manager_blocking_start_time': 1795743504.180529, 'checkpoint_manager_blocking_duration_secs': 5.651043653488159} (2301208:standard_logger.py:34)
+01:38:29.831 [I] Progress on: 1.00kit/10.0kit rate:6.3s/it remaining:15:48:18 elapsed:1:15:12 postfix:- (2301208:tqdm_logging.py:154)
+01:38:29.832 [I] [process=0][thread=array_type_handler] Wrote 32 array_metadata.ArrayMetadata to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2/array_metadatas/process_0 (2301208:array_metadata_store.py:198)
+01:38:33.665 [I] [process=0] /jax/checkpoint/write/bytes_per_sec: 1.1 GiB/s (total bytes: 10.1 GiB) (time elapsed: 9 seconds) (per-host) (2301208:base_pytree_checkpoint_handler.py:114)
+01:38:33.666 [I] [process=0][thread=async_save] 4 Handler Commit operations completed.            (2301208:async_checkpointer.py:87)
+01:38:33.666 [I] Read Metadata={'item_handlers': None, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1795743504201916824, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} from /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (2301208:checkpoint.py:226)
+01:38:33.666 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/assets.orbax-checkpoint-tmp-1 to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/assets (2301208:atomicity.py:289)
+01:38:33.668 [I] Updated Metadata={'item_handlers': {'assets': 'openpi.training.checkpoints.CallbackHandler', 'params': 'orbax.checkpoint._src.handlers.pytree_checkpoint_handler.PyTreeCheckpointHandler'}, 'metrics': {}, 'performance_metrics': {}, 'init_timestamp_nsecs': 1795743504201916824, 'commit_timestamp_nsecs': None, 'custom_metadata': {}} to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/_CHECKPOINT_METADATA (2301208:checkpoint.py:245)
+01:38:33.669 [I] [process=0][thread=async_save] Skipped cross-host ArrayMetadata validation because only one process is found: process_index=0. (2301208:array_metadata_store.py:362)
+01:38:33.677 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/params.orbax-checkpoint-tmp-2 to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0/params (2301208:atomicity.py:289)
+01:38:33.677 [I] Renaming /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000.orbax-checkpoint-tmp-0 to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000 (2301208:atomicity.py:289)
+01:38:33.678 [I] [process=0][thread=async_save] Finished saving checkpoint (finalized tmp dir) to `/high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000`. (2301208:atomicity.py:573)
+01:38:33.678 [I] Finished asynchronous save (blocking + background) in 9.50 seconds to /high_perf_store3/users/fuhu/zero-wam/icl/outputs/checkpoints/pi0_fast_libero_ricl_ema/run1/1000 (2301208:async_checkpointer.py:412)
+01:38:33.678 [I] [process=0][thread=async_save] Background save thread done.                      (2301208:async_checkpointer.py:143)
+01:38:33.678 [I] [process=0][thread=save_finalize] Done with waiting for background save thread=async_save. (2301208:async_checkpointer.py:266)
+01:38:33.678 [I] [process=0][thread=save_finalize] No errors found in background save thread=async_save. (2301208:async_checkpointer.py:276)
+01:38:33.678 [I] [process=0][thread=save_finalize][step=1000] CheckpointManager Save Finalize is syncing with other hosts... (2301208:checkpoint_manager.py:2095)
+01:38:33.678 [I] [process=0][thread=save_finalize][step=1000] CheckpointManager Save Finalize is done on all hosts. (2301208:checkpoint_manager.py:2110)
+01:38:43.179 [I] Progress on: 1.00kit/10.0kit rate:5.1s/it remaining:12:43:29 elapsed:1:15:25 postfix:- (2301208:tqdm_logging.py:154)
+01:38:56.524 [I] Progress on: 1.01kit/10.0kit rate:4.7s/it remaining:11:39:49 elapsed:1:15:38 postfix:- (2301208:tqdm_logging.py:154)
+01:39:09.876 [I] Progress on: 1.01kit/10.0kit rate:4.5s/it remaining:11:18:05 elapsed:1:15:52 postfix:- (2301208:tqdm_logging.py:154)
+Step 1010: grad_norm=7.09353494644165, loss=2.077937364578247, param_norm=1671.5584716796875
+01:39:23.232 [I] Progress on: 1.01kit/10.0kit rate:4.5s/it remaining:11:10:29 elapsed:1:16:05 postfix:- (2301208:tqdm_logging.py:154)
+01:39:36.572 [I] Progress on: 1.02kit/10.0kit rate:4.5s/it remaining:11:07:17 elapsed:1:16:18 postfix:- (2301208:tqdm_logging.py:154)
+01:39:49.912 [I] Progress on: 1.02kit/10.0kit rate:4.5s/it remaining:11:06:05 elapsed:1:16:32 postfix:- (2301208:tqdm_logging.py:154)
+Step 1020: grad_norm=9.799981117248535, loss=1.9716424942016602, param_norm=1671.5614013671875
+01:40:03.272 [I] Progress on: 1.02kit/10.0kit rate:4.5s/it remaining:11:06:14 elapsed:1:16:45 postfix:- (2301208:tqdm_logging.py:154)
+01:40:16.613 [I] Progress on: 1.02kit/10.0kit rate:4.4s/it remaining:11:05:31 elapsed:1:16:58 postfix:- (2301208:tqdm_logging.py:154)
+01:40:29.961 [I] Progress on: 1.03kit/10.0kit rate:4.4s/it remaining:11:05:19 elapsed:1:17:12 postfix:- (2301208:tqdm_logging.py:154)
+Step 1030: grad_norm=9.66213321685791, loss=1.9433549642562866, param_norm=1671.564697265625
+01:40:43.231 [I] Progress on: 1.03kit/10.0kit rate:4.4s/it remaining:11:04:43 elapsed:1:17:25 postfix:- (2301208:tqdm_logging.py:154)
+01:40:56.650 [I] Progress on: 1.03kit/10.0kit rate:4.4s/it remaining:11:04:40 elapsed:1:17:38 postfix:- (2301208:tqdm_logging.py:154)
+01:41:09.982 [I] Progress on: 1.04kit/10.0kit rate:4.4s/it remaining:11:04:03 elapsed:1:17:52 postfix:- (2301208:tqdm_logging.py:154)
+01:41:23.317 [I] Progress on: 1.04kit/10.0kit rate:4.4s/it remaining:11:03:49 elapsed:1:18:05 postfix:- (2301208:tqdm_logging.py:154)
+Step 1040: grad_norm=9.458023071289062, loss=1.9872273206710815, param_norm=1671.5677490234375
+01:41:36.891 [I] Progress on: 1.04kit/10.0kit rate:4.5s/it remaining:11:08:44 elapsed:1:18:19 postfix:- (2301208:tqdm_logging.py:154)
+01:41:50.227 [I] Progress on: 1.05kit/10.0kit rate:4.5s/it remaining:11:05:10 elapsed:1:18:32 postfix:- (2301208:tqdm_logging.py:154)
+01:42:03.559 [I] Progress on: 1.05kit/10.0kit rate:4.4s/it remaining:11:03:38 elapsed:1:18:45 postfix:- (2301208:tqdm_logging.py:154)
+Step 1050: grad_norm=12.068964958190918, loss=2.005208969116211, param_norm=1671.5711669921875
+01:42:16.927 [I] Progress on: 1.05kit/10.0kit rate:4.5s/it remaining:11:04:08 elapsed:1:18:59 postfix:- (2301208:tqdm_logging.py:154)
+01:42:30.279 [I] Progress on: 1.05kit/10.0kit rate:4.5s/it remaining:11:03:40 elapsed:1:19:12 postfix:- (2301208:tqdm_logging.py:154)
+01:42:43.637 [I] Progress on: 1.06kit/10.0kit rate:4.5s/it remaining:11:03:30 elapsed:1:19:25 postfix:- (2301208:tqdm_logging.py:154)
+Step 1060: grad_norm=10.3098783493042, loss=1.970152735710144, param_norm=1671.5740966796875
+01:42:56.913 [I] Progress on: 1.06kit/10.0kit rate:4.4s/it remaining:11:03:02 elapsed:1:19:39 postfix:- (2301208:tqdm_logging.py:154)
+01:43:10.325 [I] Progress on: 1.06kit/10.0kit rate:4.4s/it remaining:11:02:20 elapsed:1:19:52 postfix:- (2301208:tqdm_logging.py:154)
+01:43:23.657 [I] Progress on: 1.07kit/10.0kit rate:4.4s/it remaining:11:01:48 elapsed:1:20:05 postfix:- (2301208:tqdm_logging.py:154)
+01:43:37.028 [I] Progress on: 1.07kit/10.0kit rate:4.5s/it remaining:11:02:24 elapsed:1:20:19 postfix:- (2301208:tqdm_logging.py:154)
+Step 1070: grad_norm=7.296391487121582, loss=2.005145788192749, param_norm=1671.576416015625
+01:43:50.386 [I] Progress on: 1.07kit/10.0kit rate:4.5s/it remaining:11:02:13 elapsed:1:20:32 postfix:- (2301208:tqdm_logging.py:154)
+01:44:03.740 [I] Progress on: 1.08kit/10.0kit rate:4.5s/it remaining:11:02:00 elapsed:1:20:45 postfix:- (2301208:tqdm_logging.py:154)
+01:44:17.088 [I] Progress on: 1.08kit/10.0kit rate:4.5s/it remaining:11:01:40 elapsed:1:20:59 postfix:- (2301208:tqdm_logging.py:154)
+Step 1080: grad_norm=9.16368293762207, loss=2.0545289516448975, param_norm=1671.5789794921875
+01:44:30.669 [I] Progress on: 1.08kit/10.0kit rate:4.5s/it remaining:11:08:37 elapsed:1:21:12 postfix:- (2301208:tqdm_logging.py:154)
+01:44:43.997 [I] Progress on: 1.08kit/10.0kit rate:4.5s/it remaining:11:02:56 elapsed:1:21:26 postfix:- (2301208:tqdm_logging.py:154)
+01:44:57.337 [I] Progress on: 1.09kit/10.0kit rate:4.5s/it remaining:11:01:19 elapsed:1:21:39 postfix:- (2301208:tqdm_logging.py:154)
+Step 1090: grad_norm=9.204294204711914, loss=1.9512481689453125, param_norm=1671.5816650390625
+01:45:10.618 [I] Progress on: 1.09kit/10.0kit rate:4.4s/it remaining:11:00:49 elapsed:1:21:52 postfix:- (2301208:tqdm_logging.py:154)
+01:45:24.034 [I] Progress on: 1.09kit/10.0kit rate:4.4s/it remaining:11:00:21 elapsed:1:22:06 postfix:- (2301208:tqdm_logging.py:154)
+01:45:37.377 [I] Progress on: 1.10kit/10.0kit rate:4.4s/it remaining:10:59:57 elapsed:1:22:19 postfix:- (2301208:tqdm_logging.py:154)
+01:45:50.716 [I] Progress on: 1.10kit/10.0kit rate:4.4s/it remaining:10:59:42 elapsed:1:22:32 postfix:- (2301208:tqdm_logging.py:154)
+Step 1100: grad_norm=8.848994255065918, loss=2.017282724380493, param_norm=1671.5843505859375
+01:46:04.070 [I] Progress on: 1.10kit/10.0kit rate:4.4s/it remaining:10:59:40 elapsed:1:22:46 postfix:- (2301208:tqdm_logging.py:154)
+01:46:17.411 [I] Progress on: 1.11kit/10.0kit rate:4.4s/it remaining:10:59:11 elapsed:1:22:59 postfix:- (2301208:tqdm_logging.py:154)
+01:46:30.748 [I] Progress on: 1.11kit/10.0kit rate:4.4s/it remaining:10:58:57 elapsed:1:23:12 postfix:- (2301208:tqdm_logging.py:154)
+Step 1110: grad_norm=6.51494836807251, loss=1.9613136053085327, param_norm=1671.5867919921875
+01:46:44.106 [I] Progress on: 1.11kit/10.0kit rate:4.5s/it remaining:10:59:14 elapsed:1:23:26 postfix:- (2301208:tqdm_logging.py:154)
+01:46:57.448 [I] Progress on: 1.11kit/10.0kit rate:4.4s/it remaining:10:58:47 elapsed:1:23:39 postfix:- (2301208:tqdm_logging.py:154)
+01:47:10.792 [I] Progress on: 1.12kit/10.0kit rate:4.4s/it remaining:10:58:29 elapsed:1:23:53 postfix:- (2301208:tqdm_logging.py:154)
+Step 1120: grad_norm=10.153383255004883, loss=1.9311069250106812, param_norm=1671.5894775390625
+01:47:24.070 [I] Progress on: 1.12kit/10.0kit rate:4.4s/it remaining:10:58:26 elapsed:1:24:06 postfix:- (2301208:tqdm_logging.py:154)
+01:47:37.741 [I] Progress on: 1.12kit/10.0kit rate:4.5s/it remaining:11:02:04 elapsed:1:24:19 postfix:- (2301208:tqdm_logging.py:154)
+01:47:51.082 [I] Progress on: 1.13kit/10.0kit rate:4.5s/it remaining:10:59:00 elapsed:1:24:33 postfix:- (2301208:tqdm_logging.py:154)
+01:48:04.767 [I] Progress on: 1.13kit/10.0kit rate:4.5s/it remaining:11:05:27 elapsed:1:24:46 postfix:- (2301208:tqdm_logging.py:154)
+Step 1130: grad_norm=16.10215187072754, loss=1.9670851230621338, param_norm=1671.592041015625
+01:48:18.123 [I] Progress on: 1.13kit/10.0kit rate:4.5s/it remaining:11:00:15 elapsed:1:25:00 postfix:- (2301208:tqdm_logging.py:154)
+01:48:31.478 [I] Progress on: 1.14kit/10.0kit rate:4.5s/it remaining:10:58:30 elapsed:1:25:13 postfix:- (2301208:tqdm_logging.py:154)
+01:48:44.815 [I] Progress on: 1.14kit/10.0kit rate:4.4s/it remaining:10:57:03 elapsed:1:25:27 postfix:- (2301208:tqdm_logging.py:154)
+Step 1140: grad_norm=14.817031860351562, loss=2.048917055130005, param_norm=1671.5946044921875
+01:48:58.168 [I] Progress on: 1.14kit/10.0kit rate:4.5s/it remaining:10:57:01 elapsed:1:25:40 postfix:- (2301208:tqdm_logging.py:154)
+01:49:11.500 [I] Progress on: 1.15kit/10.0kit rate:4.4s/it remaining:10:56:11 elapsed:1:25:53 postfix:- (2301208:tqdm_logging.py:154)
+01:49:24.844 [I] Progress on: 1.15kit/10.0kit rate:4.4s/it remaining:10:56:12 elapsed:1:26:07 postfix:- (2301208:tqdm_logging.py:154)
+Step 1150: grad_norm=9.423835754394531, loss=1.9829788208007812, param_norm=1671.5965576171875
+01:49:38.127 [I] Progress on: 1.15kit/10.0kit rate:4.4s/it remaining:10:56:13 elapsed:1:26:20 postfix:- (2301208:tqdm_logging.py:154)
+01:49:51.546 [I] Progress on: 1.15kit/10.0kit rate:4.4s/it remaining:10:55:54 elapsed:1:26:33 postfix:- (2301208:tqdm_logging.py:154)
+01:50:04.879 [I] Progress on: 1.16kit/10.0kit rate:4.4s/it remaining:10:55:16 elapsed:1:26:47 postfix:- (2301208:tqdm_logging.py:154)
+01:50:18.228 [I] Progress on: 1.16kit/10.0kit rate:4.4s/it remaining:10:55:18 elapsed:1:27:00 postfix:- (2301208:tqdm_logging.py:154)
+Step 1160: grad_norm=8.902308464050293, loss=2.001798391342163, param_norm=1671.5989990234375
+01:50:31.814 [I] Progress on: 1.16kit/10.0kit rate:4.5s/it remaining:11:00:17 elapsed:1:27:14 postfix:- (2301208:tqdm_logging.py:154)
+01:50:45.151 [I] Progress on: 1.17kit/10.0kit rate:4.5s/it remaining:10:56:26 elapsed:1:27:27 postfix:- (2301208:tqdm_logging.py:154)
+01:50:58.491 [I] Progress on: 1.17kit/10.0kit rate:4.5s/it remaining:10:55:01 elapsed:1:27:40 postfix:- (2301208:tqdm_logging.py:154)
+Step 1170: grad_norm=8.78265380859375, loss=2.0014681816101074, param_norm=1671.6014404296875
+01:51:11.846 [I] Progress on: 1.17kit/10.0kit rate:4.5s/it remaining:10:54:54 elapsed:1:27:54 postfix:- (2301208:tqdm_logging.py:154)
+01:51:25.190 [I] Progress on: 1.18kit/10.0kit rate:4.4s/it remaining:10:54:20 elapsed:1:28:07 postfix:- (2301208:tqdm_logging.py:154)
+01:51:38.533 [I] Progress on: 1.18kit/10.0kit rate:4.4s/it remaining:10:54:05 elapsed:1:28:20 postfix:- (2301208:tqdm_logging.py:154)
+Step 1180: grad_norm=9.172685623168945, loss=1.9787237644195557, param_norm=1671.6038818359375
+01:51:51.809 [I] Progress on: 1.18kit/10.0kit rate:4.4s/it remaining:10:53:50 elapsed:1:28:34 postfix:- (2301208:tqdm_logging.py:154)
+01:52:05.240 [I] Progress on: 1.18kit/10.0kit rate:4.5s/it remaining:10:53:54 elapsed:1:28:47 postfix:- (2301208:tqdm_logging.py:154)
+01:52:18.586 [I] Progress on: 1.19kit/10.0kit rate:4.4s/it remaining:10:53:33 elapsed:1:29:00 postfix:- (2301208:tqdm_logging.py:154)
+01:52:31.933 [I] Progress on: 1.19kit/10.0kit rate:4.4s/it remaining:10:53:15 elapsed:1:29:14 postfix:- (2301208:tqdm_logging.py:154)
+Step 1190: grad_norm=10.984296798706055, loss=2.0188615322113037, param_norm=1671.606689453125
+01:52:45.295 [I] Progress on: 1.19kit/10.0kit rate:4.5s/it remaining:10:53:26 elapsed:1:29:27 postfix:- (2301208:tqdm_logging.py:154)
+01:52:58.633 [I] Progress on: 1.20kit/10.0kit rate:4.4s/it remaining:10:52:41 elapsed:1:29:40 postfix:- (2301208:tqdm_logging.py:154)
+01:53:11.977 [I] Progress on: 1.20kit/10.0kit rate:4.4s/it remaining:10:52:28 elapsed:1:29:54 postfix:- (2301208:tqdm_logging.py:154)
+Step 1200: grad_norm=8.092348098754883, loss=1.9740651845932007, param_norm=1671.6090087890625
+01:53:25.592 [I] Progress on: 1.20kit/10.0kit rate:4.5s/it remaining:11:00:33 elapsed:1:30:07 postfix:- (2301208:tqdm_logging.py:154)
+01:53:38.939 [I] Progress on: 1.21kit/10.0kit rate:4.5s/it remaining:10:54:59 elapsed:1:30:21 postfix:- (2301208:tqdm_logging.py:154)
+01:53:52.305 [I] Progress on: 1.21kit/10.0kit rate:4.5s/it remaining:10:53:07 elapsed:1:30:34 postfix:- (2301208:tqdm_logging.py:154)
+Step 1210: grad_norm=7.5543670654296875, loss=1.9343843460083008, param_norm=1671.611572265625
+01:54:05.595 [I] Progress on: 1.21kit/10.0kit rate:4.5s/it remaining:10:52:43 elapsed:1:30:47 postfix:- (2301208:tqdm_logging.py:154)
+01:54:19.019 [I] Progress on: 1.21kit/10.0kit rate:4.5s/it remaining:10:51:51 elapsed:1:31:01 postfix:- (2301208:tqdm_logging.py:154)
+01:54:32.368 [I] Progress on: 1.22kit/10.0kit rate:4.5s/it remaining:10:51:26 elapsed:1:31:14 postfix:- (2301208:tqdm_logging.py:154)
+01:54:45.714 [I] Progress on: 1.22kit/10.0kit rate:4.4s/it remaining:10:51:03 elapsed:1:31:27 postfix:- (2301208:tqdm_logging.py:154)
+Step 1220: grad_norm=8.536160469055176, loss=2.024606466293335, param_norm=1671.6138916015625
+01:54:59.064 [I] Progress on: 1.22kit/10.0kit rate:4.4s/it remaining:10:50:42 elapsed:1:31:41 postfix:- (2301208:tqdm_logging.py:154)
+01:55:12.408 [I] Progress on: 1.23kit/10.0kit rate:4.4s/it remaining:10:50:29 elapsed:1:31:54 postfix:- (2301208:tqdm_logging.py:154)
+01:55:25.747 [I] Progress on: 1.23kit/10.0kit rate:4.4s/it remaining:10:50:05 elapsed:1:32:07 postfix:- (2301208:tqdm_logging.py:154)
+Step 1230: grad_norm=7.78201150894165, loss=1.954935908317566, param_norm=1671.616455078125
+01:55:39.097 [I] Progress on: 1.23kit/10.0kit rate:4.4s/it remaining:10:50:05 elapsed:1:32:21 postfix:- (2301208:tqdm_logging.py:154)
+01:55:52.429 [I] Progress on: 1.24kit/10.0kit rate:4.4s/it remaining:10:49:26 elapsed:1:32:34 postfix:- (2301208:tqdm_logging.py:154)
+01:56:05.765 [I] Progress on: 1.24kit/10.0kit rate:4.4s/it remaining:10:49:14 elapsed:1:32:47 postfix:- (2301208:tqdm_logging.py:154)
+Step 1240: grad_norm=7.630288124084473, loss=1.8661739826202393, param_norm=1671.619140625
+01:56:19.034 [I] Progress on: 1.24kit/10.0kit rate:4.4s/it remaining:10:49:00 elapsed:1:33:01 postfix:- (2301208:tqdm_logging.py:154)
+01:56:32.703 [I] Progress on: 1.24kit/10.0kit rate:4.5s/it remaining:10:52:49 elapsed:1:33:14 postfix:- (2301208:tqdm_logging.py:154)
+01:56:46.038 [I] Progress on: 1.25kit/10.0kit rate:4.5s/it remaining:10:49:51 elapsed:1:33:28 postfix:- (2301208:tqdm_logging.py:154)
+01:56:59.379 [I] Progress on: 1.25kit/10.0kit rate:4.5s/it remaining:10:48:59 elapsed:1:33:41 postfix:- (2301208:tqdm_logging.py:154)
+Step 1250: grad_norm=6.859971523284912, loss=2.013273000717163, param_norm=1671.6219482421875
+01:57:12.730 [I] Progress on: 1.25kit/10.0kit rate:4.4s/it remaining:10:48:34 elapsed:1:33:54 postfix:- (2301208:tqdm_logging.py:154)
+01:57:26.067 [I] Progress on: 1.26kit/10.0kit rate:4.4s/it remaining:10:48:07 elapsed:1:34:08 postfix:- (2301208:tqdm_logging.py:154)
+01:57:39.401 [I] Progress on: 1.26kit/10.0kit rate:4.4s/it remaining:10:47:38 elapsed:1:34:21 postfix:- (2301208:tqdm_logging.py:154)
+Step 1260: grad_norm=10.090937614440918, loss=2.021892547607422, param_norm=1671.6240234375
+01:57:52.770 [I] Progress on: 1.26kit/10.0kit rate:4.5s/it remaining:10:48:22 elapsed:1:34:34 postfix:- (2301208:tqdm_logging.py:154)
+01:58:06.109 [I] Progress on: 1.26kit/10.0kit rate:4.4s/it remaining:10:47:35 elapsed:1:34:48 postfix:- (2301208:tqdm_logging.py:154)
+01:58:19.454 [I] Progress on: 1.27kit/10.0kit rate:4.4s/it remaining:10:47:19 elapsed:1:35:01 postfix:- (2301208:tqdm_logging.py:154)
+Step 1270: grad_norm=8.748213768005371, loss=1.9132766723632812, param_norm=1671.6263427734375
+01:58:32.742 [I] Progress on: 1.27kit/10.0kit rate:4.4s/it remaining:10:47:23 elapsed:1:35:14 postfix:- (2301208:tqdm_logging.py:154)
+01:58:46.175 [I] Progress on: 1.27kit/10.0kit rate:4.5s/it remaining:10:47:30 elapsed:1:35:28 postfix:- (2301208:tqdm_logging.py:154)
+/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 32 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

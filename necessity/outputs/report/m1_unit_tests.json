@@ -1,0 +1,223 @@
+{
+ "doc": "Copy the result of the M1 unit tests (final round logs/m1/unit_tests_final_*.log, and its rerun with test names after\nM2, logs/m1/unit_tests_verbose_*.log) into\noutputs/report/m1_unit_tests.json: pytest's summary line per log, the runs tested, and the relative differences\nbetween the vmapped loss and compute_loss called on its own (same key, and the next key as negative control).\n\n  python necessity/scripts/collect_tests.py   (no jax)\n",
+ "logs": {
+  "unit_tests_final_demo_swap_m1_a.log": {
+   "summary": "11 passed, 1360 warnings in 261.58s (0:04:21)",
+   "counts": {
+    "passed": 11
+   },
+   "runs": [],
+   "tests": {}
+  },
+  "unit_tests_final_demo_swap_m1_b.log": {
+   "summary": "11 passed, 1363 warnings in 130.97s (0:02:10)",
+   "counts": {
+    "passed": 11
+   },
+   "runs": [],
+   "tests": {}
+  },
+  "unit_tests_final_demo_swap_m1_c.log": {
+   "summary": "9 passed, 2 skipped, 988 warnings in 115.39s (0:01:55)",
+   "counts": {
+    "passed": 9,
+    "skipped": 2
+   },
+   "runs": [],
+   "tests": {}
+  },
+  "unit_tests_final_video_icl_D_m2.log": {
+   "summary": "11 passed, 1114 warnings in 179.31s (0:02:59)",
+   "counts": {
+    "passed": 11
+   },
+   "runs": [],
+   "tests": {}
+  },
+  "unit_tests_final_video_icl_m2_a.log": {
+   "summary": "16 passed, 1661 warnings in 169.93s (0:02:49)",
+   "counts": {
+    "passed": 16
+   },
+   "runs": [],
+   "tests": {}
+  },
+  "unit_tests_final_video_icl_m2_b.log": {
+   "summary": "16 passed, 1661 warnings in 352.76s (0:05:52)",
+   "counts": {
+    "passed": 16
+   },
+   "runs": [],
+   "tests": {}
+  },
+  "unit_tests_verbose_demo_swap_m1_a.log": {
+   "summary": "================ 11 passed, 1360 warnings in 263.25s (0:04:23) =================",
+   "counts": {
+    "passed": 11
+   },
+   "runs": [
+    "cf_a_s42",
+    "cf_b_s42"
+   ],
+   "tests": {
+    "test_repeat_bitwise[cf_a_s42-train]": "PASSED",
+    "test_repeat_bitwise[cf_a_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a_s42-held]": "PASSED",
+    "test_repeat_bitwise[cf_b_s42-train]": "PASSED",
+    "test_repeat_bitwise[cf_b_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_b_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_b_s42-held]": "PASSED"
+   }
+  },
+  "unit_tests_verbose_demo_swap_m1_b.log": {
+   "summary": "================ 11 passed, 1363 warnings in 131.19s (0:02:11) =================",
+   "counts": {
+    "passed": 11
+   },
+   "runs": [
+    "cf_a2_demo_siglip_s42",
+    "cf_a2_s42"
+   ],
+   "tests": {
+    "test_repeat_bitwise[cf_a2_s42-train]": "PASSED",
+    "test_repeat_bitwise[cf_a2_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a2_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a2_s42-held]": "PASSED",
+    "test_repeat_bitwise[cf_a2_demo_siglip_s42-train]": "PASSED",
+    "test_repeat_bitwise[cf_a2_demo_siglip_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a2_demo_siglip_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a2_demo_siglip_s42-held]": "PASSED"
+   }
+  },
+  "unit_tests_verbose_demo_swap_m1_c.log": {
+   "summary": "============ 9 passed, 2 skipped, 988 warnings in 116.02s (0:01:56) ============",
+   "counts": {
+    "passed": 9,
+    "skipped": 2
+   },
+   "runs": [
+    "b0_s42",
+    "cf_a2_full_s42"
+   ],
+   "tests": {
+    "test_repeat_bitwise[cf_a2_full_s42-train]": "PASSED",
+    "test_repeat_bitwise[cf_a2_full_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a2_full_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[cf_a2_full_s42-held]": "PASSED",
+    "test_repeat_bitwise[b0_s42-train]": "PASSED",
+    "test_repeat_bitwise[b0_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[b0_s42-train]": "SKIPPED",
+    "test_masked_demo_content_irrelevant[b0_s42-held]": "SKIPPED"
+   }
+  },
+  "unit_tests_verbose_video_icl_D_m2.log": {
+   "summary": "================ 11 passed, 1114 warnings in 179.77s (0:02:59) =================",
+   "counts": {
+    "passed": 11
+   },
+   "runs": [
+    "vid_a_ds_s42",
+    "vid_b_ds_s42"
+   ],
+   "tests": {
+    "test_repeat_bitwise[vid_a_ds_s42-train]": "PASSED",
+    "test_repeat_bitwise[vid_a_ds_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_ds_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_ds_s42-held]": "PASSED",
+    "test_repeat_bitwise[vid_b_ds_s42-train]": "PASSED",
+    "test_repeat_bitwise[vid_b_ds_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_ds_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_ds_s42-held]": "PASSED"
+   }
+  },
+  "unit_tests_verbose_video_icl_m2_a.log": {
+   "summary": "================ 16 passed, 1661 warnings in 169.26s (0:02:49) =================",
+   "counts": {
+    "passed": 16
+   },
+   "runs": [
+    "vid_a_robot_s42",
+    "vid_a_s42",
+    "vid_a_s43"
+   ],
+   "tests": {
+    "test_repeat_bitwise[vid_a_s42-train]": "PASSED",
+    "test_repeat_bitwise[vid_a_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_s42-held]": "PASSED",
+    "test_repeat_bitwise[vid_a_s43-train]": "PASSED",
+    "test_repeat_bitwise[vid_a_s43-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_s43-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_s43-held]": "PASSED",
+    "test_repeat_bitwise[vid_a_robot_s42-train]": "PASSED",
+    "test_repeat_bitwise[vid_a_robot_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_robot_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_a_robot_s42-held]": "PASSED"
+   }
+  },
+  "unit_tests_verbose_video_icl_m2_b.log": {
+   "summary": "================ 16 passed, 1661 warnings in 353.70s (0:05:53) =================",
+   "counts": {
+    "passed": 16
+   },
+   "runs": [
+    "vid_b_robot_s42",
+    "vid_b_s42",
+    "vid_b_s43"
+   ],
+   "tests": {
+    "test_repeat_bitwise[vid_b_s42-train]": "PASSED",
+    "test_repeat_bitwise[vid_b_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_s42-held]": "PASSED",
+    "test_repeat_bitwise[vid_b_s43-train]": "PASSED",
+    "test_repeat_bitwise[vid_b_s43-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_s43-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_s43-held]": "PASSED",
+    "test_repeat_bitwise[vid_b_robot_s42-train]": "PASSED",
+    "test_repeat_bitwise[vid_b_robot_s42-held]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_robot_s42-train]": "PASSED",
+    "test_masked_demo_content_irrelevant[vid_b_robot_s42-held]": "PASSED"
+   }
+  }
+ },
+ "total_final": {
+  "passed": 74,
+  "failed": 0,
+  "skipped": 2,
+  "error": 0
+ },
+ "total_verbose": {
+  "passed": 74,
+  "failed": 0,
+  "skipped": 2,
+  "error": 0
+ },
+ "runs_tested": [
+  "b0_s42",
+  "cf_a2_demo_siglip_s42",
+  "cf_a2_full_s42",
+  "cf_a2_s42",
+  "cf_a_s42",
+  "cf_b_s42",
+  "vid_a_ds_s42",
+  "vid_a_robot_s42",
+  "vid_a_s42",
+  "vid_a_s43",
+  "vid_b_ds_s42",
+  "vid_b_robot_s42",
+  "vid_b_s42",
+  "vid_b_s43"
+ ],
+ "vmap_vs_direct": {
+  "round": "final",
+  "n": 56,
+  "same_key_max": 0.0113,
+  "same_key_median": 0.00132,
+  "other_key_min": 0.071,
+  "other_key_max": 6.86,
+  "other_key_mean": 0.7801625,
+  "rerun_identical": true
+ }
+}

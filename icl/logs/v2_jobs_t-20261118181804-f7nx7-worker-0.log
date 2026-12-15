@@ -1,0 +1,34 @@
+[2026-11-25 05:15:28] t-20261118181804-f7nx7-worker-0: stage train_bg START
+[2026-11-25 05:15:28] t-20261118181804-f7nx7-worker-0: v2 training started (pid 2779376, log /high_perf_store3/users/fuhu/zero-wam/icl/logs/train/pi05_libero_ricl_mix_ac_run1.log)
+[2026-11-25 05:15:28] t-20261118181804-f7nx7-worker-0: stage train_bg DONE
+[2026-11-25 05:15:28] t-20261118181804-f7nx7-worker-0: stage wait_evals START
+[2026-11-25 08:07:30] t-20261118181804-f7nx7-worker-0: stage wait_evals DONE
+[2026-11-25 08:07:30] t-20261118181804-f7nx7-worker-0: stage probe START
+knn_copy                     mean MAE 0.1054 over 49 tasks
+knn_copy_other_task          mean MAE 0.2462 over 49 tasks
+knn_copy_random              mean MAE 0.2946 over 49 tasks
+pi05_libero                  mean MAE 0.1187 over 49 tasks
+pi05_ricl_mix_knn            mean MAE 0.1173 over 49 tasks
+pi05_ricl_mix_other_task     mean MAE 0.1162 over 49 tasks
+pi05_ricl_mix_random         mean MAE 0.1178 over 49 tasks
+pi0_fast_libero              mean MAE 0.1442 over 49 tasks
+ricl_knn                     mean MAE 0.1375 over 49 tasks
+ricl_other_task              mean MAE 0.1375 over 49 tasks
+ricl_random                  mean MAE 0.1370 over 49 tasks
+[2026-11-25 08:24:30] t-20261118181804-f7nx7-worker-0: stage probe DONE
+[2026-11-25 08:24:30] t-20261118181804-f7nx7-worker-0: stage knncopy START
+[2026-11-25 08:24:30] t-20261118181804-f7nx7-worker-0: eval knn_copy_task started (pid 2897137)
+[2026-11-25 08:33:22] t-20261118181804-f7nx7-worker-0: stage knncopy DONE
+[2026-11-25 08:33:22] t-20261118181804-f7nx7-worker-0: stage wait_train START
+[2026-11-25 15:35:22] t-20261118181804-f7nx7-worker-0: stage wait_train DONE
+[2026-11-25 15:35:22] t-20261118181804-f7nx7-worker-0: stage eval START
+[2026-11-25 15:35:22] t-20261118181804-f7nx7-worker-0: eval pi05_ricl_mix_ac_run1_task started (pid 3161983)
+[2026-11-25 15:35:22] t-20261118181804-f7nx7-worker-0: eval pi05_ricl_mix_ac_run1_task_random started (pid 3161996)
+scripts/v2_jobs.sh: line 120: 3161983 Killed                  ( source "$ICL_ROOT/env.sh" "$code"; for i in "${!GPUS[@]}";
+do
+    g=${GPUS[$i]}; CUDA_VISIBLE_DEVICES=$g MUJOCO_EGL_DEVICE_ID=$g XLA_PYTHON_CLIENT_MEM_FRACTION=$mem OMP_NUM_THREADS=8 python -m libero_icl.eval_libero "$@" --task_ids "$TASKS" --exclude "$EXCLUDE" --num_trials "$TRIALS" --out_dir "$out" --shard "$i/${#GPUS[@]}" > "$logs/shard_$i.log" 2>&1 &
+done; wait ) > "$logs/job.log" 2>&1
+scripts/v2_jobs.sh: line 120: 3161996 Killed                  ( source "$ICL_ROOT/env.sh" "$code"; for i in "${!GPUS[@]}";
+do
+    g=${GPUS[$i]}; CUDA_VISIBLE_DEVICES=$g MUJOCO_EGL_DEVICE_ID=$g XLA_PYTHON_CLIENT_MEM_FRACTION=$mem OMP_NUM_THREADS=8 python -m libero_icl.eval_libero "$@" --task_ids "$TASKS" --exclude "$EXCLUDE" --num_trials "$TRIALS" --out_dir "$out" --shard "$i/${#GPUS[@]}" > "$logs/shard_$i.log" 2>&1 &
+done; wait ) > "$logs/job.log" 2>&1

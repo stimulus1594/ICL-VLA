@@ -1,0 +1,18 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{In-context and one-shot imitation.}
+One-shot imitation conditions a policy on a demonstration of the task \citep{duan2017oneshot,finn2017oneshot,dasari2020transformers}; recent policies read several demonstrations with a transformer \citep{fu2024icrt}, retrieve demonstration chunks for VLAs \citep{sridhar2025ricl,yang2026icivla}, give keypoint action tokens to a language model \citep{dipalo2024kat}, train on procedurally generated object-centric pseudo-demonstrations, which vary layouts by construction \citep{vosylius2024instant}, or add a context expert to a flow-matching VLA \citep{ding2026contextflow}, which our models reproduce.
+These works test new tasks in the layout distribution of the demonstrations, where replay alone matches a ContextFlow-style policy; for instruction-conditioned VLAs, reusing the action chunks of retrieved training demonstrations solves most of LIBERO \citep{grachev2026knn}.
+Behaviour prompting improves with the number of training tasks rather than with demonstrations per task \citep{patel2026bpp}, VLAs trained with paired demonstrations do not choose their target according to the demonstration \citep{zhou2026tttvla}, learned in-context policies fail on new objects even when the demonstration shows them \citep{she2026matchingpolicy}, a failure we trace to the training pairs, and work on compressing demonstrations asks whether policies follow them \citep{liang2026jedi}.
+The Imitator Game \citep{zhou2026imitatorgame} separates replaying from imitating for human-video demonstrations by widening the gap between the demonstrated and the robot's scene; we ask what in the training pairs decides which of the two a policy learns.
+
+\paragraph{Shortcuts in imitation.}
+Behaviour cloning from observation histories can copy the previous action \citep{wen2020copycat} or attend to nuisance features correlated with the expert's action \citep{dehaan2019causal}; empirical risk minimisation picks up the simplest features that fit the data \citep{geirhos2020shortcut,shah2020simplicity}, objectives with several minimisers leave the deployed behaviour to inductive bias \citep{damour2020underspecification}, and for robot policies the training variation separates memorising a few situations from adapting to the one at hand \citep{zhang2026memorize}.
+On LIBERO, instruction-conditioned VLAs keep their trajectories when the target object is replaced or the instruction is corrupted \citep{zhou2025liberopro}, and re-arranged demonstrations, tasks carried into other scenes and an object-centric view restore much of this robustness \citep{singh2026ragevla}.
+We find the corresponding shortcuts in demonstration-conditioned policies and tie each to a necessity set by the training pairs.
+
+\paragraph{Replay and trajectory transformation.}
+Several one-shot methods replay on purpose, bringing the end-effector to the demonstrated pose relative to the object and then replaying the recorded velocities \citep{johns2021coarse,valassakis2022dome}; our trajectory-transfer references are of this kind.
+MimicGen \citep{mandlekar2023mimicgen} transforms object-centric segments of source demonstrations into new scenes; we use its translation-only case to change what the context of a pair predicts rather than to enlarge a dataset.
+In-context reinforcement learning by supervised pretraining \citep{lee2023dpt,laskin2023ad} also relies on a history that must be read because only it reveals the task.

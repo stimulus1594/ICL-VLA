@@ -1,0 +1,62 @@
+{
+ "host": "t-20261126023743-psnzm-worker-0",
+ "written_utc": "2026-12-03 16:57:50",
+ "written_by": "Kiro orchestrator session (not the wf-coder); scripts in /tmp/kiro_gpucheck/ (egl_map.py, check.py)",
+ "question": "which physical GPU is 'GPU 6' of scripts/m0_egl.sh (CUDA_VISIBLE_DEVICES=k MUJOCO_EGL_DEVICE_ID=k)?",
+ "answer": "k=6 renders on EGL device 6 = nvidia-smi/CUDA GPU 0 (PCI 0000:65:02.0). nvidia-smi GPU 6 is EGL device 0 and passed. Excluding k=6 (egl_good_gpus.txt = 0 1 2 3 4 5 7, used for both CUDA and EGL) keeps all rendering off physical GPU 0.",
+ "egl_query": {
+  "method": "eglQueryDevicesEXT (mujoco.egl.egl_ext, as robosuite uses); EGL_DRM_DEVICE_FILE_EXT -> /sys/class/drm/cardN/device; EGL_CUDA_DEVICE_NV",
+  "n_devices": 10,
+  "egl_index_to_cuda": {
+   "0": 6,
+   "1": 7,
+   "2": 4,
+   "3": 5,
+   "4": 2,
+   "5": 3,
+   "6": 0,
+   "7": 1
+  },
+  "egl_index_to_pci": {
+   "0": "0000:6b:02.0",
+   "1": "0000:6b:03.0",
+   "2": "0000:69:02.0",
+   "3": "0000:69:03.0",
+   "4": "0000:67:02.0",
+   "5": "0000:67:03.0",
+   "6": "0000:65:02.0",
+   "7": "0000:65:03.0"
+  },
+  "egl_8_9": "card8 / card7 again, no CUDA ordinal (not used: k only goes to 7)",
+  "same_as": "video_icl/outputs/report/egl_map_A.json (qkjhj, measured by memory growth)"
+ },
+ "memory_growth_check": {
+  "method": "one mujoco.Renderer frame (224x224, trivial model), nvidia-smi memory.used before / 6 s after; run between 16:48 and 16:54 UTC, before the M2 data run (16:54:35)",
+  "CUDA_VISIBLE_DEVICES=6 MUJOCO_EGL_DEVICE_ID=6": {
+   "nvidia_smi_gpus_grown_mib": {
+    "0": 96
+   }
+  },
+  "CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0": {
+   "nvidia_smi_gpus_grown_mib": {
+    "6": 96
+   }
+  }
+ },
+ "compute_check": {
+  "method": "jax, CUDA_VISIBLE_DEVICES=k, 4096x4096 tanh(matmul) chain x40, fp32 and bf16, 3 repeats each, --xla_gpu_deterministic_ops=true --xla_gpu_autotune_level=0; sha256[:16] of the result; all 8 GPUs at once",
+  "time_utc": "2026-12-03 10:01",
+  "per_cuda_gpu": {
+   "0": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "1": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "2": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "3": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "4": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "5": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "6": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa",
+   "7": "float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa float32:6667dd2b89f3eeeb bfloat16:d05f035f7812c4aa"
+  },
+  "all_identical": true
+ },
+ "health": "nvidia-smi: ECC volatile/aggregate uncorrected 0 and corrected 0 on all 8 GPUs; row remapper: no pending, no failure"
+}

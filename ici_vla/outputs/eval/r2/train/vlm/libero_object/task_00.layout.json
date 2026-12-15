@@ -1,0 +1,3019 @@
+{
+ "suite": "libero_object",
+ "task_id": 0,
+ "task_key": null,
+ "perturb": "none",
+ "layout_eval": "layout_m1",
+ "spec": {},
+ "rules": {
+  "min_center_dist": 0.08,
+  "min_footprint_gap": 0.01,
+  "lift_threshold": 0.05,
+  "direction_seed": 0,
+  "n_directions": 8,
+  "close": "first policy step whose gripper command (action[-1]) is > 0 after one <= 0",
+  "settled": "positions at the first policy step, after the 10 settle steps",
+  "target_old": "xy where the target settles without the perturbation (dry run of the settle steps on a copy of the simulation data; for none the settled xy itself)",
+  "target_new": "xy where the target settled (first policy step)",
+  "settle_tol": 0.01,
+  "max_rotation_deg": 30.0
+ },
+ "region_box": [
+  -0.225,
+  -0.265,
+  0.175,
+  0.27
+ ],
+ "table_box": null,
+ "texture_colorspace": {
+  "auto": 2,
+  "linear": 12
+ },
+ "num_trials": 10,
+ "trials": [
+  {
+   "init_state": 0,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     0.01483,
+     0.25214,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.15128,
+     0.05836,
+     0.0
+    ],
+    "milk_1": [
+     0.10438,
+     -0.19603,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.20462,
+     -0.07527,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     0.01484,
+     0.25212,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.15128,
+     0.05836,
+     0.00892
+    ],
+    "milk_1": [
+     0.10438,
+     -0.19603,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.20462,
+     -0.07527,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 50,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.17797,
+     -0.26259,
+     0.01953
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.06314,
+     "basket_1": 0.54963,
+     "salad_dressing_1": 0.28002,
+     "cream_cheese_1": 0.32206,
+     "milk_1": 0.29009,
+     "tomato_sauce_1": 0.43974,
+     "butter_1": 0.1892
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07974,
+    "finger_opening_min_next10": 0.00835
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "alphabet_soup_1": 0.0,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 1,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     0.01448,
+     0.25726,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.14798,
+     0.05877,
+     0.0
+    ],
+    "milk_1": [
+     0.09692,
+     -0.19841,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.19642,
+     -0.08086,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     0.01448,
+     0.25723,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.14798,
+     0.05877,
+     0.00892
+    ],
+    "milk_1": [
+     0.09692,
+     -0.1984,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.19642,
+     -0.08086,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 50,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.11633,
+     -0.3216,
+     0.17345
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.08186,
+     "basket_1": 0.59343,
+     "salad_dressing_1": 0.27708,
+     "cream_cheese_1": 0.38168,
+     "milk_1": 0.24628,
+     "tomato_sauce_1": 0.44128,
+     "butter_1": 0.25371
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07974,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "alphabet_soup_1": 0.24365,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [
+    "alphabet_soup_1"
+   ],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 2,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     0.0088,
+     0.25335,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.15109,
+     0.06069,
+     0.0
+    ],
+    "milk_1": [
+     0.10229,
+     -0.19526,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.1969,
+     -0.07816,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     0.0088,
+     0.25332,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.15109,
+     0.06069,
+     0.00892
+    ],
+    "milk_1": [
+     0.10229,
+     -0.19526,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.1969,
+     -0.07816,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 67,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.17351,
+     -0.32688,
+     0.01188
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.10263,
+     "basket_1": 0.60817,
+     "salad_dressing_1": 0.31849,
+     "cream_cheese_1": 0.38822,
+     "milk_1": 0.30559,
+     "tomato_sauce_1": 0.48189,
+     "butter_1": 0.24982
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07184,
+    "finger_opening_min_next10": 0.01399
+   },
+   "num_close_events": 6,
+   "max_lift": {
+    "alphabet_soup_1": 0.00457,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 3,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     0.01216,
+     0.2512,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.15023,
+     0.05671,
+     0.0
+    ],
+    "milk_1": [
+     0.10246,
+     -0.20175,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.19984,
+     -0.08333,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     0.01216,
+     0.25118,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.15023,
+     0.05671,
+     0.00892
+    ],
+    "milk_1": [
+     0.10246,
+     -0.20175,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.19984,
+     -0.08333,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 52,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.17257,
+     -0.23333,
+     0.00883
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.0539,
+     "basket_1": 0.51852,
+     "salad_dressing_1": 0.25945,
+     "cream_cheese_1": 0.29089,
+     "milk_1": 0.27684,
+     "tomato_sauce_1": 0.41663,
+     "butter_1": 0.15246
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.08041,
+    "finger_opening_min_next10": 0.00894
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "alphabet_soup_1": 0.0,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.00131
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 4,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     -0.00761,
+     0.24796,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.14754,
+     0.057,
+     0.0
+    ],
+    "milk_1": [
+     0.09715,
+     -0.20103,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.20297,
+     -0.07507,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     -0.00761,
+     0.24793,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.14754,
+     0.057,
+     0.00892
+    ],
+    "milk_1": [
+     0.09715,
+     -0.20103,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.20297,
+     -0.07507,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 75,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.10588,
+     -0.267,
+     0.08208
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.02976,
+     "basket_1": 0.52423,
+     "salad_dressing_1": 0.22845,
+     "cream_cheese_1": 0.32666,
+     "milk_1": 0.21348,
+     "tomato_sauce_1": 0.39223,
+     "butter_1": 0.21509
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.08046,
+    "finger_opening_min_next10": 0.01433
+   },
+   "num_close_events": 2,
+   "max_lift": {
+    "alphabet_soup_1": 0.00654,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 5,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     0.01198,
+     0.26086,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.15181,
+     0.0597,
+     0.0
+    ],
+    "milk_1": [
+     0.09663,
+     -0.19857,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.1963,
+     -0.07899,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     0.01198,
+     0.26083,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.15181,
+     0.0597,
+     0.00892
+    ],
+    "milk_1": [
+     0.09663,
+     -0.19857,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.1963,
+     -0.07899,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 50,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.15927,
+     -0.22951,
+     0.05501
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.04147,
+     "basket_1": 0.51939,
+     "salad_dressing_1": 0.24611,
+     "cream_cheese_1": 0.28931,
+     "milk_1": 0.25776,
+     "tomato_sauce_1": 0.40395,
+     "butter_1": 0.15501
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07974,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "alphabet_soup_1": 0.0,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 6,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     -0.0134,
+     0.25879,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.15269,
+     0.06137,
+     0.0
+    ],
+    "milk_1": [
+     0.10289,
+     -0.20437,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.19779,
+     -0.0754,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     -0.0134,
+     0.25876,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.15269,
+     0.06137,
+     0.00892
+    ],
+    "milk_1": [
+     0.10289,
+     -0.20437,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.19779,
+     -0.0754,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 60,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.20746,
+     -0.30784,
+     0.04499
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.11154,
+     "basket_1": 0.59892,
+     "salad_dressing_1": 0.33089,
+     "cream_cheese_1": 0.37325,
+     "milk_1": 0.32715,
+     "tomato_sauce_1": 0.49206,
+     "butter_1": 0.23265
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07983,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 1,
+   "max_lift": {
+    "alphabet_soup_1": 0.0,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 7,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     -0.00504,
+     0.26678,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.14683,
+     0.05929,
+     0.0
+    ],
+    "milk_1": [
+     0.09757,
+     -0.19655,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.19569,
+     -0.08418,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     -0.00504,
+     0.26675,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.14683,
+     0.05929,
+     0.00892
+    ],
+    "milk_1": [
+     0.09757,
+     -0.19654,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.19569,
+     -0.08418,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 53,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.19661,
+     -0.26978,
+     0.03645
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.08311,
+     "basket_1": 0.5697,
+     "salad_dressing_1": 0.2994,
+     "cream_cheese_1": 0.33281,
+     "milk_1": 0.30315,
+     "tomato_sauce_1": 0.45848,
+     "butter_1": 0.1856
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07977,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 5,
+   "max_lift": {
+    "alphabet_soup_1": 0.0,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 8,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     -0.00102,
+     0.27209,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.1526,
+     0.06278,
+     0.0
+    ],
+    "milk_1": [
+     0.09783,
+     -0.20263,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.20418,
+     -0.08022,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     -0.00102,
+     0.27207,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.1526,
+     0.06278,
+     0.00892
+    ],
+    "milk_1": [
+     0.09783,
+     -0.20263,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.20418,
+     -0.08022,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 39,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.16876,
+     -0.21804,
+     0.13098
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.05422,
+     "basket_1": 0.51802,
+     "salad_dressing_1": 0.24858,
+     "cream_cheese_1": 0.28128,
+     "milk_1": 0.26704,
+     "tomato_sauce_1": 0.40412,
+     "butter_1": 0.1423
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07957,
+    "finger_opening_min_next10": 0.00825
+   },
+   "num_close_events": 5,
+   "max_lift": {
+    "alphabet_soup_1": 0.0,
+    "basket_1": 0.0,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  },
+  {
+   "init_state": 9,
+   "perturb": "none",
+   "direction_start": null,
+   "direction": null,
+   "angle_deg": null,
+   "distance_m": null,
+   "directions_tried": null,
+   "condition_met": null,
+   "fallback": null,
+   "swap": null,
+   "spacing": null,
+   "settle_check": null,
+   "tried": [],
+   "moved": {},
+   "target": null,
+   "reference": null,
+   "partner": null,
+   "pos_before": {
+    "alphabet_soup_1": [
+     -0.12,
+     -0.24,
+     0.015
+    ],
+    "basket_1": [
+     0.01006,
+     0.26507,
+     0.035
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.1,
+     0.035
+    ],
+    "cream_cheese_1": [
+     -0.14518,
+     0.06217,
+     0.0
+    ],
+    "milk_1": [
+     0.1044,
+     -0.20336,
+     0.035
+    ],
+    "tomato_sauce_1": [
+     0.15,
+     0.03,
+     0.035
+    ],
+    "butter_1": [
+     -0.20373,
+     -0.08113,
+     -0.005
+    ]
+   },
+   "quat_before": {
+    "alphabet_soup_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "basket_1": [
+     0.70711,
+     0.0,
+     0.0,
+     0.70711
+    ],
+    "salad_dressing_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     0.0,
+     0.0,
+     0.70711,
+     0.70711
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "unperturbed_settled_xy": null,
+   "pos_settled": {
+    "alphabet_soup_1": [
+     -0.11909,
+     -0.23978,
+     0.03839
+    ],
+    "basket_1": [
+     0.01006,
+     0.26505,
+     -0.00458
+    ],
+    "salad_dressing_1": [
+     0.05,
+     -0.09999,
+     0.07271
+    ],
+    "cream_cheese_1": [
+     -0.14518,
+     0.06217,
+     0.00892
+    ],
+    "milk_1": [
+     0.1044,
+     -0.20336,
+     0.06974
+    ],
+    "tomato_sauce_1": [
+     0.15024,
+     0.03006,
+     0.03839
+    ],
+    "butter_1": [
+     -0.20373,
+     -0.08113,
+     0.0087
+    ]
+   },
+   "quat_settled": {
+    "alphabet_soup_1": [
+     -0.00226,
+     0.00226,
+     0.70771,
+     0.7065
+    ],
+    "basket_1": [
+     0.7071,
+     -0.00169,
+     0.00169,
+     0.7071
+    ],
+    "salad_dressing_1": [
+     0.50001,
+     0.49999,
+     0.50001,
+     0.49999
+    ],
+    "cream_cheese_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "milk_1": [
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "tomato_sauce_1": [
+     -0.00226,
+     0.00226,
+     0.70768,
+     0.70653
+    ],
+    "butter_1": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "rotation_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "tilt_deg": {
+    "alphabet_soup_1": 0.379,
+    "basket_1": 0.275,
+    "salad_dressing_1": 0.001,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.378,
+    "butter_1": 0.0
+   },
+   "target_xy_old": null,
+   "target_xy_new": null,
+   "first_close": {
+    "step": 74,
+    "command": 1.0,
+    "eef_xyz": [
+     -0.07516,
+     -0.23387,
+     0.07786
+    ],
+    "dist_target_old": null,
+    "dist_target_new": null,
+    "dist_objects_now": {
+     "alphabet_soup_1": 0.03626,
+     "basket_1": 0.50614,
+     "salad_dressing_1": 0.18327,
+     "cream_cheese_1": 0.3042,
+     "milk_1": 0.18214,
+     "tomato_sauce_1": 0.34708,
+     "butter_1": 0.19964
+    },
+    "nearest_object_now": "alphabet_soup_1",
+    "finger_opening": 0.07367,
+    "finger_opening_min_next10": 0.00836
+   },
+   "num_close_events": 3,
+   "max_lift": {
+    "alphabet_soup_1": 0.00903,
+    "basket_1": 0.00905,
+    "salad_dressing_1": 0.0,
+    "cream_cheese_1": 0.0,
+    "milk_1": 0.0,
+    "tomato_sauce_1": 0.0,
+    "butter_1": 0.0
+   },
+   "lifted": [],
+   "goal_predicates": {
+    "alphabet_soup_1": {
+     "predicate": [
+      "in",
+      "alphabet_soup_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "salad_dressing_1": {
+     "predicate": [
+      "in",
+      "salad_dressing_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "cream_cheese_1": {
+     "predicate": [
+      "in",
+      "cream_cheese_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "milk_1": {
+     "predicate": [
+      "in",
+      "milk_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "tomato_sauce_1": {
+     "predicate": [
+      "in",
+      "tomato_sauce_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    },
+    "butter_1": {
+     "predicate": [
+      "in",
+      "butter_1",
+      "basket_1_contain_region"
+     ],
+     "first_step": null,
+     "at_end": false
+    }
+   },
+   "policy_steps": 280,
+   "done": false
+  }
+ ],
+ "argv": [
+  "iv.eval_main",
+  "--perturb",
+  "none",
+  "--instruction",
+  "true",
+  "--render",
+  "colorspace_linear",
+  "--port",
+  "8300",
+  "--model",
+  "r2",
+  "--library",
+  "train",
+  "--planner",
+  "vlm",
+  "--suite",
+  "libero_object",
+  "--task_ids",
+  "0",
+  "--exclude",
+  "",
+  "--num_trials",
+  "10",
+  "--init_offset",
+  "0",
+  "--seed",
+  "7",
+  "--replan_steps",
+  "25",
+  "--out_dir",
+  "/high_perf_store3/users/fuhu/zero-wam/ici_vla/outputs/eval/r2/train/vlm/libero_object"
+ ],
+ "host": "t-20261202200040-r5hcz-worker-0",
+ "model_code": "/high_perf_store3/users/fuhu/zero-wam/ici_vla/clones/pb_code",
+ "model_code_version": "pc_b_m1-1-g35227af",
+ "gpu": {
+  "CUDA_VISIBLE_DEVICES": "0",
+  "MUJOCO_EGL_DEVICE_ID": "0"
+ },
+ "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+ "time_utc": "2026-12-10 08:52:50"
+}

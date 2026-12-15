@@ -1,0 +1,81 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/cappro/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 10 items
+
+contextflow/tests/test_cappro.py 
+cappro_l36 vs the release: only ['max_token_len'] differ (LIBERO format); baseline: 2 switches; recipe = b0
+.
+cappro_l36: 51 tensors from pi05_base, 33 new {'PaliGemma/llm (LoRA, VLM)': 10, 'PaliGemma/llm (LoRA, action expert)': 10, 'caption_action_gate': 1, 'caption_query_tokens': 1, 'support_grid_coord_proj': 2, 'support_grid_mlp_in': 2, 'support_grid_mlp_out': 2, 'support_progress_mlp_in': 2, 'support_progress_mlp_out': 2, 'support_role_embeddings': 1}; 64 trainable, 20 frozen
+
+pi05lora_l36: 51 tensors from pi05_base, 20 new {'PaliGemma/llm (LoRA, VLM)': 10, 'PaliGemma/llm (LoRA, action expert)': 10}; 51 trainable, 20 frozen
+.
+36 tasks, 251068 frames, 1516 episodes, 1800 videos; no held-out task or video
+.
+seed 42, first 200 samples identical for cappro_l36, pi05lora_l36 and B0: 36 tasks, 188 distinct videos; first 3 [(109, 33, 104, 'libero_10_task05/demo_29'), (116, 40, 44, 'libero_goal_task07/demo_49'), (121, 37, 86, 'libero_object_task04/demo_43')]
+..
+1881 frames of 9 episodes: caption = the phase of t/(T-1); last frame of 130/0: 'Move the black bowl and place it on the plate'
+.
+masked video: loss 4.472337 identical with other pixels; unmasked: 4.458760 vs 4.459989
+..Step 0: action_loss=2.0399, caption_action_gate=0.0998, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=12.5662, caption_hand_side_token_count=2.0000, caption_loss=12.4725, caption_token_accuracy=0.0000, caption_token_count=28.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2473, grad_norm=34.8232, loss=3.2872, lr=0.001, param_norm=478.3301, step_time=50.1890, peak_mem_gb=0.0000
+Step 1: action_loss=1.8123, caption_action_gate=0.0998, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=0.0000, caption_hand_side_token_count=0.0000, caption_loss=12.4458, caption_token_accuracy=0.0000, caption_token_count=25.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2446, grad_norm=2.5741, loss=3.0569, lr=0.000775, param_norm=478.3836, step_time=43.5419, peak_mem_gb=0.0000
+Step 2: action_loss=2.1144, caption_action_gate=0.1003, caption_hand_side_accuracy=0.0000, caption_hand_side_loss=12.5121, caption_hand_side_token_count=2.0000, caption_loss=12.4281, caption_token_accuracy=0.0000, caption_token_count=26.0000, caption_valid_samples=2.0000, caption_weighted_loss=1.2428, grad_norm=2.8270, loss=3.3572, lr=0.000325, param_norm=478.4157, step_time=44.0157, peak_mem_gb=0.0000
+
+debug_cappro: 3 steps, checkpoint 2 reloaded, policy ok; metrics ['action_loss', 'caption_action_gate', 'caption_hand_side_accuracy', 'caption_hand_side_loss', 'caption_hand_side_token_count', 'caption_loss']...
+Step 0: action_loss=1.9058, grad_norm=2.2638, loss=1.9058, lr=0.001, param_norm=477.7920, step_time=19.6200, peak_mem_gb=0.0000
+Step 1: action_loss=1.8893, grad_norm=25462.6270, loss=1.8893, lr=0.000775, param_norm=477.7921, step_time=15.9286, peak_mem_gb=0.0000
+Step 2: action_loss=1.8952, grad_norm=2.7052, loss=1.8952, lr=0.000325, param_norm=477.8001, step_time=16.1510, peak_mem_gb=0.0000
+
+debug_pi05lora: 3 steps, checkpoint 2 reloaded, policy ok; metrics ['action_loss', 'grad_norm', 'loss', 'lr', 'param_norm', 'peak_mem_gb']...
+.
+action_error: 32-dim mean = released action_loss 2.807343; 7-dim mean 2.981992
+.
+
+=============================== warnings summary ===============================
+contextflow/tests/test_cappro.py::test_model_config_matches_release
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_cappro.py::test_model_config_matches_release
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_cappro.py: 158 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_cappro.py: 4661 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+contextflow/tests/test_cappro.py::test_debug_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================ 10 passed, 4831 warnings in 622.89s (0:10:22) =================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

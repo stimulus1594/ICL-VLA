@@ -1,0 +1,58 @@
+2026-12-07 18:22:19 eval sft_x outputs/checkpoints/sft_x/final answer rollout_val_done rollout_val_sub
+{
+ "method": "sft_x",
+ "model_dir": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/sft_x",
+ "mode": "answer",
+ "subset": null,
+ "fraction": 1.0,
+ "limit": null,
+ "gpus": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "worker_rcs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 678.8,
+ "queries_per_second": 115.081,
+ "vc_code_version": "vc_a_m2",
+ "vcb_version": "vc_b_m1-3-ge9fc306-dirty",
+ "host": "t-20261203164853-7qgg5-worker-0",
+ "time_utc": "2026-12-07 18:33:39",
+ "files": {
+  "rollout_val_done": {
+   "queries": 33415,
+   "scored": 33415,
+   "missing": 0,
+   "status": {
+    "ok": 33415
+   }
+  },
+  "rollout_val_sub": {
+   "queries": 44706,
+   "scored": 44706,
+   "missing": 0,
+   "status": {
+    "ok": 44706
+   }
+  }
+ }
+}
+sft_x -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/metrics/sft_x.json
+  demo_gx val: {"auc_end": 1.0, "auc_first": 0.9999487967229903, "f1@10": 0.8627748294162244, "f1@5": 0.6997725549658832, "rho": 0.9369100040401125}  theta_sub=0.4688174530765612 theta_done=0.5622000415353179
+  rollout val: {"auc_end": 0.9004177399152656, "auc_first": 0.5263956414509332, "f1@10": 0.6590538336052202, "f1@5": 0.5546492659053833, "rho": 0.8653681379266838}  theta_sub=0.0019267233310919882 theta_done=2.102432318387474e-07
+  branch val: {"auc_end": 0.8286856064510502, "auc_first": 0.5364140216779391, "fork_rank": 0.8667992047713717}  theta_sub=None theta_done=0.9525758076047823
+2026-12-07 18:33:55 done sft_x

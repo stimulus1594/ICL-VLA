@@ -1,0 +1,89 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/pi0_check/B/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 9 items / 5 deselected / 4 selected
+
+contextflow/tests/test_pi0_check.py 
+pi0 equivalence, max abs diff: {'v_t': 1.6689300537109375e-06, 'loss_7dims': 2.6226043701171875e-06, 'loss_32dims': 7.152557373046875e-07, 'sample_actions': 9.5367431640625e-07} (max abs value {'v_t': 2.8002326488494873, 'loss_7dims': 5.300227642059326, 'sample_actions': 4.448444843292236})
+F
+
+=================================== FAILURES ===================================
+_____________________________ test_pi0_equivalence _____________________________
+
+pair = (ContextFlow(action_dim=32, action_horizon=50, max_token_len=48), Pi0(action_dim=32, action_horizon=50, max_token_len=...   [ 0.11275177, -0.17617442,  0.00728459, ...,  0.06006763,
+        -0.0622569 , -0.0357231 ]], dtype=float32)}, ...})
+
+    def test_pi0_equivalence(pair):
+        """Same parameters, inputs, noise and time: compute_loss (first 7 dims, and all 32 with loss_dims=32), the velocity
+        v_t, and sample_actions (10 steps) of our pi0 path equal openpi's pi0.Pi0(pi05=False), float32, max diff < 1e-5."""
+        ours, ref, ref_params = pair
+        x = _inputs()
+        oo, ro = _ours_obs(x), _openpi_obs(x)
+        actions = jnp.asarray(x["actions"])
+        rng = jax.random.key(5)
+        # velocity: capture action_out_proj of both models
+        ours.action_out_proj, ref.action_out_proj = _Capture(ours.action_out_proj), _Capture(ref.action_out_proj)
+        try:
+            l_ours7 = ours.compute_loss(rng, oo, actions, train=False)
+            l_ref32 = ref.compute_loss(rng, ro, actions, train=False)
+            v_ours, v_ref = ours.action_out_proj.out[-1], ref.action_out_proj.out[-1]
+        finally:
+            ours.action_out_proj, ref.action_out_proj = ours.action_out_proj.lin, ref.action_out_proj.lin
+        _, noise_rng, _ = jax.random.split(rng, 3)
+        u_t = jax.random.normal(noise_rng, actions.shape) - actions  # openpi's target, same rng split
+        np.testing.assert_allclose(np.asarray(jnp.mean(jnp.square(v_ref - u_t), -1)), np.asarray(l_ref32), rtol=1e-6, atol=1e-7)
+        l_ref7 = jnp.mean(jnp.square(v_ref - u_t)[..., :7], axis=-1)
+        ours32 = _load(_pi0_cfgs(loss_dims=32)[0].create(jax.random.key(2)), ref_params)
+        l_ours32 = ours32.compute_loss(rng, oo, actions, train=False)
+        noise = jax.random.normal(jax.random.key(3), (B, H, 32))
+        a_ours = ours.sample_actions(jax.random.key(4), oo, num_steps=10, noise=noise)
+        a_ref = ref.sample_actions(jax.random.key(4), ro, num_steps=10, noise=noise)
+        diffs = {"v_t": float(jnp.abs(v_ours - v_ref).max()), "loss_7dims": float(jnp.abs(l_ours7 - l_ref7).max()),
+                 "loss_32dims": float(jnp.abs(l_ours32 - l_ref32).max()), "sample_actions": float(jnp.abs(a_ours - a_ref).max())}
+        scale = {"v_t": float(jnp.abs(v_ref).max()), "loss_7dims": float(jnp.abs(l_ref7).max()),
+                 "sample_actions": float(jnp.abs(a_ref).max())}
+        print(f"\npi0 equivalence, max abs diff: {diffs} (max abs value {scale})")
+        assert l_ours7.shape == (B, H) and a_ours.shape == (B, H, 32)
+        assert all(v < TOL for v in diffs.values()), diffs
+        # not trivially equal: the state, the base image and the prompt all change the actions
+        x2 = dict(x, state=x["state"] * 0.0)
+        x3 = dict(x, image=dict(x["image"], base_0_rgb=255 - x["image"]["base_0_rgb"]))
+        x4 = dict(x, **{k: v for k, v in _inputs(prompts=("pick up the butter and place it in the basket", "")).items()
+                        if k in ("tokens", "token_mask")})
+        for xx in (x2, x3, x4):
+            b = ours.sample_actions(jax.random.key(4), _ours_obs(xx), num_steps=10, noise=noise)
+>           assert float(jnp.abs(b - a_ours).max()) > 1e-4
+E           assert 0.0 > 0.0001
+E            +  where 0.0 = float(Array(0., dtype=float32))
+E            +    where Array(0., dtype=float32) = _max()
+E            +      where _max = Array([[[0., 0., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.],\n ...., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.]]], dtype=float32).max
+E            +        where Array([[[0., 0., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.],\n ...., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.],\n        [0., 0., 0., ..., 0., 0., 0.]]], dtype=float32) = <PjitFunction of <function abs at 0x7f22b0df3c40>>((Array([[[-2.22761   ,  1.7784827 ,  0.22100358, ..., -0.27872232,\n         -0.8233222 ,  0.91739506],\n        [ 1.4153...\n        [-0.65309954,  1.3452684 ,  1.3841312 , ...,  0.91249907,\n          0.17997123, -0.45358276]]], dtype=float32) - Array([[[-2.22761   ,  1.7784827 ,  0.22100358, ..., -0.27872232,\n         -0.8233222 ,  0.91739506],\n        [ 1.4153...\n        [-0.65309954,  1.3452684 ,  1.3841312 , ...,  0.91249907,\n          0.17997123, -0.45358276]]], dtype=float32)))
+E            +          where <PjitFunction of <function abs at 0x7f22b0df3c40>> = jnp.abs
+
+contextflow/tests/test_pi0_check.py:167: AssertionError
+=============================== warnings summary ===============================
+contextflow/tests/test_pi0_check.py: 33 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_pi0_check.py: 879 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_pi0_check.py::test_pi0_equivalence
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_pi0_check.py::test_pi0_equivalence
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_pi0_check.py::test_pi0_equivalence - assert 0.0...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+================ 1 failed, 5 deselected, 914 warnings in 56.88s ================
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+real	1m2.924s
+user	16m17.849s
+sys	21m50.625s

@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/cf_official
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 1 item
+
+tests/test_server_gpu.py E
+
+==================================== ERRORS ====================================
+________________ ERROR at setup of test_bitwise_and_demo_parts _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7f70149868d0>, _basetemp=PosixP...ore3/users/fuhu/zero-wam/cf_official/.cache/tmp/pytest-of-root/pytest-1'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def servers(tmp_path_factory):
+        gpu = os.environ.get("TEST_GPU", "0")
+        logs = CO / "logs" / "m1" / "server_gpu_test"
+        logs.mkdir(parents=True, exist_ok=True)
+        procs = {}
+        for name, port in PORTS.items():
+            cmd = [sys.executable, "-m", "serve_official", "--run", "run1", "--port", str(port)]
+            if name == "A":
+                cmd.append("--official")
+            env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu, XLA_PYTHON_CLIENT_MEM_FRACTION="0.2")
+            f = open(logs / f"{name}.log", "w")
+            procs[name] = (subprocess.Popen(cmd, env=env, stdout=f, stderr=subprocess.STDOUT, cwd=str(tmp_path_factory.mktemp(name))), f)
+        deadline = time.time() + 1200
+        ready = set()
+        while len(ready) < len(PORTS) and time.time() < deadline:
+            for name in PORTS:
+                text = (logs / f"{name}.log").read_text()
+                if ("Creating server" in text if name == "A" else "[serve_official] serving" in text):
+                    ready.add(name)
+>               assert procs[name][0].poll() is None, f"server {name} exited:\n{text[-3000:]}"
+E               AssertionError: server A exited:
+E                 2026-12-02 17:36:27,423 INFO serve_official: [serve_official] start {"checkpoint": "/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run1/19999", "co_version": "unknown", "config": "ContextFlow", "env": {"CUDA_VISIBLE_DEVICES": "0", "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/hf_datasets", "HF_DATASETS_OFFLINE": "1", "HF_HUB_OFFLINE": "1", "HF_LEROBOT_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/lerobot", "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/jax/t-20261126001512-qkjhj-worker-0", "JAX_DEFAULT_MATMUL_PRECISION": "float32", "JAX_PLATFORMS": null, "LEROBOT_HOME": null, "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/lib:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src", "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache/tmp", "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/cf_official/.cache", "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.2", "XLA_PYTHON_CLIENT_PREALLOCATE": "false"}, "host": "t-20261126001512-qkjhj-worker-0", "inference_dtype": "float32", "lerobot": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/lib/python3.11/site-packages/lerobot/__init__.py", "manifest_sha256": "15a3f781802880a6463ad65ab802637ee4329a9c4c6bdb71a10960cd1a3c206a", "mode": "official_serve_policy", "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856", "pid": 3797417, "policy_local_files_only": true, "port": 8190, "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python", "run": "run1"}
+E                 2026-12-02 17:36:33,965 INFO serve_official: [serve_official] official serve_policy.py policy:checkpoint --policy.config=ContextFlow --policy.dir=/high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run1/19999 --policy.inference_dtype=float32 --port=8190
+E                 2026-12-02 17:36:33,986 INFO datasets: PyTorch version 2.7.1+cu126 available.
+E                 2026-12-02 17:36:33,987 INFO datasets: Polars version 1.41.0 available.
+E                 2026-12-02 17:36:33,987 INFO datasets: JAX version 0.5.3 available.
+E                 ╭─ Unrecognized options ───────────────────────────────────────────────────────╮
+E                 │ Unrecognized options: --port=8190                                            │
+E                 │ ──────────────────────────────────────────────────────────────────────────── │
+E                 │ For full helptext, run /high_perf_store3/users/fuhu/zero-wam/cf_official/cod │
+E                 │ e_official/scripts/serve_policy.py --help                                    │
+E                 ╰──────────────────────────────────────────────────────────────────────────────╯
+E                 
+E               assert 2 is None
+E                +  where 2 = poll()
+E                +    where poll = <Popen: returncode: 2 args: ['/high_perf_store3/users/fuhu/zero-wam/cf_offic...>.poll
+
+tests/test_server_gpu.py:56: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_server_gpu.py::test_bitwise_and_demo_parts - AssertionError:...
+============================== 1 error in 10.10s ===============================

@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/pi0_check/B/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 9 items / 5 deselected / 4 selected
+
+contextflow/tests/test_pi0_check.py 
+pi0 equivalence, max abs diff: {'v_t': 1.6689300537109375e-06, 'loss_7dims': 1.430511474609375e-06, 'loss_32dims': 1.1920928955078125e-06, 'sample_actions': 7.152557373046875e-07} (max abs value {'v_t': 3.6228325366973877, 'loss_7dims': 4.75161075592041, 'sample_actions': 6.57004976272583})
+..[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+42 prompts, valid tokens 2-21 of 48
+..
+
+=============================== warnings summary ===============================
+contextflow/tests/test_pi0_check.py: 39 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_pi0_check.py: 1075 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_pi0_check.py::test_pi0_equivalence
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_pi0_check.py::test_pi0_equivalence
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========== 4 passed, 5 deselected, 1116 warnings in 61.73s (0:01:01) ===========
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+real	1m5.860s
+user	19m45.816s
+sys	27m2.521s

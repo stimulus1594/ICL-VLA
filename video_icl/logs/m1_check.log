@@ -1,0 +1,38 @@
+checked 2000 files in 58s, 0 problems
+{
+ "frames_dir": "/high_perf_store3/users/fuhu/zero-wam/video_icl/data/ego_frames",
+ "num_videos": 2000,
+ "num_files_ok": 2000,
+ "frames_per_video": [
+  16,
+  32
+ ],
+ "image_size": [
+  224,
+  224,
+  3
+ ],
+ "index_rule": "round(linspace(0, n-1, N)), n = frames decoded from the mp4 (equal to manifest n_frames)",
+ "resize": "openpi_client.image_tools.resize_with_pad (PIL bilinear, aspect kept, black padding)",
+ "min_frame_mean_over_all": 63.26115036010742,
+ "min_frame_std_over_all": 31.473575592041016,
+ "max_padding_pixel": 0,
+ "training_tasks": 36,
+ "training_videos": 1800,
+ "held_out_tasks": {
+  "S1": "libero_spatial/task03",
+  "S2": "libero_spatial/task08",
+  "O2": "libero_object/task05",
+  "O1": "libero_object/task07"
+ },
+ "held_out_videos_excluded_from_training": 200,
+ "held_out_median_duration_s": {
+  "S1": 4.912,
+  "S2": 4.3445,
+  "O2": 5.1434999999999995,
+  "O1": 4.704
+ },
+ "all_instructions_identical": true,
+ "disk_bytes": 14454520000
+}
+dark/flat videos: 0; picture: /high_perf_store3/users/fuhu/zero-wam/video_icl/outputs/report/ego_frames_check.png

@@ -1,0 +1,153 @@
+{
+ "suite": "libero_object",
+ "task_id": 5,
+ "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+ "prompt": "pick up the tomato sauce and place it in the basket",
+ "num_trials": 2,
+ "num_success": 0,
+ "seconds": 30.6,
+ "trials": [
+  {
+   "trial": 0,
+   "init_state": 0,
+   "success": false,
+   "steps": 280,
+   "num_inferences": 56,
+   "seconds": 15.5,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.0,
+   "max_lift_other": 0.00448,
+   "max_lift_objects": {
+    "tomato_sauce_1": 0.0,
+    "basket_1": 0.0,
+    "milk_1": 0.00448,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.00252
+   }
+  },
+  {
+   "trial": 1,
+   "init_state": 1,
+   "success": false,
+   "steps": 280,
+   "num_inferences": 56,
+   "seconds": 12.8,
+   "retrieval": [],
+   "other_success": false,
+   "other_success_step": null,
+   "max_lift_target": 0.0,
+   "max_lift_other": 0.00449,
+   "max_lift_objects": {
+    "tomato_sauce_1": 0.0,
+    "basket_1": 0.0,
+    "milk_1": 0.00449,
+    "butter_1": 0.0,
+    "orange_juice_1": 0.0,
+    "chocolate_pudding_1": 0.0,
+    "bbq_sauce_1": 0.00365
+   }
+  }
+ ],
+ "demo": {
+  "mode": "pc_serve",
+  "task_key": "O2",
+  "task_language": "pick up the tomato sauce and place it in the basket",
+  "instruction": "true",
+  "prompt_sent": "pick up the tomato sauce and place it in the basket",
+  "request_fields": [
+   "observation/image",
+   "observation/wrist_image",
+   "observation/state",
+   "prompt"
+  ],
+  "server_prompts": {
+   "pick up the tomato sauce and place it in the basket": 112
+  },
+  "server_steps": {
+   "199": 112
+  },
+  "num_inferences": 112,
+  "port": 8600,
+  "server": {
+   "config": "pc_a32",
+   "model": "a32",
+   "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a32/speed/199",
+   "step": 199,
+   "norm_stats": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a32/speed/199/assets/physical-intelligence/libero/norm_stats.json",
+   "norm_stats_sha256": "20c3f112f7c188bcbd7ce14ba2259659bf04c4956e1bf5d8b1b2897f84df2388",
+   "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+   "pa_version": "afaaa36-dirty",
+   "host": "t-20261202200040-r5hcz-worker-0",
+   "port": 8600,
+   "pid": 618267,
+   "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python",
+   "loader": "policy_config.create_trained_policy",
+   "params_dtype": "bfloat16",
+   "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "JAX_DEFAULT_MATMUL_PRECISION": "float32",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "JAX_PLATFORMS": null,
+    "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/jax/t-20261202200040-r5hcz-worker-0",
+    "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src:/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/lib",
+    "LEROBOT_HOME": null,
+    "HF_LEROBOT_HOME": null,
+    "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/hf_datasets",
+    "HF_HUB_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi",
+    "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache",
+    "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+   }
+  }
+ },
+ "other_task": {
+  "goal": [
+   "in",
+   "milk_1",
+   "basket_1_contain_region"
+  ],
+  "target": "tomato_sauce_1",
+  "other": "milk_1"
+ },
+ "render": "colorspace_linear",
+ "code_version": "demo_swap_m1",
+ "args": {
+  "suite": "libero_object",
+  "task_ids": "5",
+  "exclude": "",
+  "num_trials": 2,
+  "init_offset": 0,
+  "replan_steps": 5,
+  "seed": 7,
+  "out_dir": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/outputs/smoke/a32/199/true/libero_object",
+  "video": 1,
+  "save_retrieval": 1,
+  "shard": "0/1",
+  "reclaim_hours": 6.0,
+  "instruction": "true",
+  "render": "colorspace_linear",
+  "port": 8600,
+  "model": "a32",
+  "config": "pc_a32",
+  "step": 199,
+  "checkpoint": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a32/speed/199",
+  "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856",
+  "norm_stats_sha256": "20c3f112f7c188bcbd7ce14ba2259659bf04c4956e1bf5d8b1b2897f84df2388",
+  "server_pa_version": "afaaa36-dirty",
+  "pa_version": "afaaa36-dirty",
+  "layout_lib_version": "layout_m1",
+  "code_cf_version": "demo_swap_m1",
+  "client": "pc_eval (PcPolicy)",
+  "state_dtype": "float64 (obs_to_state_f64)",
+  "instruction_prompt": "pick up the tomato sauce and place it in the basket",
+  "perturb": "none",
+  "layout_eval": "layout_m1"
+ }
+}

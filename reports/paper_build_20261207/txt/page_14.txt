@@ -1,0 +1,57 @@
+                                                                 Context Is Used Only When It Is Needed
+        715      events with the subgoal sequence of the task’s robot demonstrations. 1,989 of the 2,000 human demonstrations (99.5%)
+        716      align. The videos are recorded at 62.5Hz; the critic and the policy use them at 10Hz.
+        717
+        718      LIBERO-Latent. Table 7 lists the hidden-goal groups of L1. Every group uses the neutral instruction, the initial states
+        719      of its tasks, and a success check that accepts only the hidden goal. The expert is B0 with the true instruction; B0 was
+        720      trained on all ten LIBERO-Goal tasks. Further groups of the form “same scene, same object, different goal” are mined
+        721      from LIBERO-90, with some groups kept for testing only. L2 rotates the translational part of every executed action by
+        722      Rz(θ) with one θ per scene; the range of θ is chosen from the curve of B0’s success against |θ|, and test angles do not
+        723      occur in training.
+        724
+        725                      Table 7. Hidden-goal groups of L1 (all from LIBERO-Goal, which shares one scene across its ten tasks).
+        726                        Object         Candidate goals (LIBERO-Goal tasks)                                 N Use
+        727
+        728                        bowl           put the bowl on the stove / on top of the cabinet / on the plate    3     training and test
+        729                        –              turn on the stove / open the middle drawer of the cabinet           2     training and test
+        730                        wine bottle    put the wine bottle on top of the cabinet / on the rack             2     test only
+        731
+        732      Data sources.      Robot demonstrations: the original LIBERO demonstrations with simulator states (Liu et al., 2023) and
+        733      LIBERO-GenCombination (Patel et al., 2026). Human demonstrations: LIBERO-Ego (40 LIBERO tasks, 50 VR demon-
+        734      strations each, with head-mounted video, 25 joints per hand and camera poses) and, on RoboTwin, the 994 generated
+        735      human videos of HumanGen (Zhou et al., 2026a). Failures: libero_failure (gxllll, 2026), 300 failed episodes of few-shot
+        736      ﬁne-tuned π0 policies per LIBERO suite, without initial-state indices, which we recover by matching ﬁrst frames; and the
+        737      branchedrollouts of Minhao-VWM-metrics(2026),10LIBERO-Spatialtaskswith50demonstrations,3branchpointsand
+        738      6 continuations each, labelled by success. Because LIBERO is not deterministic under action replay, we never reproduce
+        739      an episode by replaying its actions, only by restoring simulator states.
+        740
+        741      Detectable differences.        Table 8 gives the smallest difference in success that a two-sided exact McNemar test detects
+        742      with 80% power at α = 0.05, computed exactly by scripts/mcnemar_power.py.
+        743
+        744                Table 8. Smallest detectable difference (percentage points) for n paired episodes, by the fraction of discordant pairs.
+        745                                                        Pairs    20%discordant       30%     40%
+        746
+        747                                                        150             11            13      15
+        748                                                        200             10            12      13
+        749                                                        500             6             8        9
+        750
+        751      C. Critic Evaluation (E1)
+        752
+        753      The critic and the baselines are trained on the training tasks only. Test sets: all 200 demonstrations of S1, S2, O1 and O2
+        754      and152failedpolicy episodes of these tasks (gxllll, 2026) (held-out tasks), and demonstrations 45–49 of the training tasks
+        755      (seen tasks). Readout thresholds were chosen on demonstrations 40–44 of the training tasks.
+        756
+        757      D. Learning from Earlier Attempts: Details (E5.1, E7.1)
+        758
+        759      E. Independent Retries on RoboTwin
+        760
+        761      The ofﬁcial Zero-WAM checkpoint (Zhou et al., 2026a) was run on eight RoboTwin tasks with its human-video prompt,
+        762      ten scenes per task and four independent attempts per scene. Table 12 gives per-task outcomes and the distance between
+        763      failed end-effector paths, averaged over pairs of failed attempts of the same scene and of different scenes.
+        764      Wealso labelled the ﬁrst unrecovered error of each of the 128 attempts in the 32 scenes that always fail, from keyframe
+        765      sheets and, where needed, full-rate frames: placed at the goal but off target 44, empty grasp or object dropped on the way
+        766      35, object knocked over or pushed away while grasping 26, wrong object 13, wrong order or alignment in a multi-step task
+        767      8, unclear 2. In 15 of the 32 scenes all four attempts have the same label, and in 24 at least three. Some labels rest on
+        768      keyframes only, so per-task counts may be off by one or two.
+        769
+                                                                                      14

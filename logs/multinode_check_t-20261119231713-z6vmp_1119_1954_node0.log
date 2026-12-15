@@ -1,0 +1,155 @@
+[launch] mode=check run=t-20261119231713-z6vmp_1119_1954 node=0/3 gpus/node=8
+[launch] master=26.2.209.210:2222 rdma=1 host=t-20261119231713-z6vmp-worker-0
+[launch]   NCCL_CUMEM_HOST_ENABLE=0
+[launch]   NCCL_DEBUG=INFO
+[launch]   NCCL_IB_DISABLE=0
+[launch]   NCCL_IB_GID_INDEX=7
+[launch]   NCCL_IB_HCA==mlx5_1:1,mlx5_2:1,mlx5_3:1,mlx5_4:1
+[launch]   NCCL_IB_PCI_RELAXED_ORDERING=1
+[launch]   NCCL_IB_RETRY_CNT=7
+[launch]   NCCL_IB_TIMEOUT=23
+[launch]   NCCL_NVLS_ENABLE=0
+[launch]   NCCL_SOCKET_IFNAME=eth1
+[launch]   NCCL_TOPO_FILE=/var/run/nvidia-topologyd/virtualTopology.xml
+[launch]   NCCL_VERSION=2.16.2-1
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO Bootstrap: Using eth1:10.96.48.185<0>
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO cudaDriverVersion 12020
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO NCCL_CUMEM_HOST_ENABLE set by environment to 0.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO NCCL version 2.27.5+cuda12.9
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO Comm config Blocking set to 1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Plugin name set by env to libnccl-net.so
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclNetPlugin_v10 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclNetPlugin_v9 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclNetPlugin_v8 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclNetPlugin_v7 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Loaded net plugin NCCL RDMA Plugin v6 (v6)
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v10 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v9 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v8 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v7 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/Plugin: Failed to find ncclCollNetPlugin_v6 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Successfully loaded external plugin libnccl-net.so
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Plugin Path : /usr/local/nccl-rdma-sharp-plugins/lib/libnccl-net.so
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO P2P plugin IBext
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth1
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] ibvwrap.c:66 NCCL WARN Call to ibv_open_device failed
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] p2p_plugin.c:233 NCCL WARN NET/IB : Unable to open device mlx5_5
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] ibvwrap.c:66 NCCL WARN Call to ibv_open_device failed
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] p2p_plugin.c:233 NCCL WARN NET/IB : Unable to open device mlx5_6
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] ibvwrap.c:66 NCCL WARN Call to ibv_open_device failed
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] p2p_plugin.c:233 NCCL WARN NET/IB : Unable to open device mlx5_7
+[default0]:
+[default0]:[2026-11-19 19:54:40] t-20261119231713-z6vmp-worker-0:2325:2368 [0] ibvwrap.c:66 NCCL WARN Call to ibv_open_device failed
+[default0]:
+[default0]:[2026-11-19 19:54:41] t-20261119231713-z6vmp-worker-0:2325:2368 [0] p2p_plugin.c:233 NCCL WARN NET/IB : Unable to open device mlx5_8
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NCCL_IB_PCI_RELAXED_ORDERING set by environment to 1.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NET/IB : Using [0]mlx5_1:1/RoCE [1]mlx5_2:1/RoCE [2]mlx5_3:1/RoCE [3]mlx5_4:1/RoCE [RO]; OOB eth1:10.96.48.185<0>
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Initialized NET plugin NCCL RDMA Plugin v6
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Assigned NET plugin NCCL RDMA Plugin v6 to comm
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Using network NCCL RDMA Plugin v6
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO ncclCommInitRankConfig comm 0x565153eb9dd0 rank 0 nranks 24 cudaDev 0 nvmlDev 0 busId e000 commId 0xaf76e565f67de5b3 - Init START
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO RAS client listening socket at ::1<28028>
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Bootstrap timings total 0.320681 (create 0.000042, send 0.000077, recv 0.000074, ring 0.225837, delay 0.000002)
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NCCL_TOPO_FILE set by environment to /var/run/nvidia-topologyd/virtualTopology.xml
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Setting affinity for GPU 0 to 0-47,96-143
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO NCCL_NVLS_ENABLE set by environment to 0.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO comm 0x565153eb9dd0 rank 0 nRanks 24 nNodes 3 localRanks 8 localRank 0 MNNVL 0
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 00/16 :  0  7  6  5  4  3  2  1  8 15 14 13 12 11 10  9 16 23 22 21 20 19 18 17
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 01/16 :  0  7  6  5  4  3  2  9  8 15 14 13 12 11 10 17 16 23 22 21 20 19 18  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 02/16 :  0  7  6  5  4  3 10  9  8 15 14 13 12 11 18 17 16 23 22 21 20 19  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 03/16 :  0  7  6  5  4 11 10  9  8 15 14 13 12 19 18 17 16 23 22 21 20  3  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 04/16 :  0  7  6  5  4  3  2  1  8 15 14 13 12 11 10  9 16 23 22 21 20 19 18 17
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 05/16 :  0  7  6  5  4  3  2  9  8 15 14 13 12 11 10 17 16 23 22 21 20 19 18  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 06/16 :  0  7  6  5  4  3 10  9  8 15 14 13 12 11 18 17 16 23 22 21 20 19  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 07/16 :  0  7  6  5  4 11 10  9  8 15 14 13 12 19 18 17 16 23 22 21 20  3  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 08/16 :  0  7  6  5  4  3  2  1  8 15 14 13 12 11 10  9 16 23 22 21 20 19 18 17
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 09/16 :  0  7  6  5  4  3  2  9  8 15 14 13 12 11 10 17 16 23 22 21 20 19 18  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 10/16 :  0  7  6  5  4  3 10  9  8 15 14 13 12 11 18 17 16 23 22 21 20 19  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 11/16 :  0  7  6  5  4 11 10  9  8 15 14 13 12 19 18 17 16 23 22 21 20  3  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 12/16 :  0  7  6  5  4  3  2  1  8 15 14 13 12 11 10  9 16 23 22 21 20 19 18 17
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 13/16 :  0  7  6  5  4  3  2  9  8 15 14 13 12 11 10 17 16 23 22 21 20 19 18  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 14/16 :  0  7  6  5  4  3 10  9  8 15 14 13 12 11 18 17 16 23 22 21 20 19  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Channel 15/16 :  0  7  6  5  4 11 10  9  8 15 14 13 12 19 18 17 16 23 22 21 20  3  2  1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Trees [0] 1/16/-1->0->-1 [1] -1/-1/-1->0->7 [2] 1/-1/-1->0->7 [3] 1/-1/-1->0->7 [4] 1/16/-1->0->-1 [5] -1/-1/-1->0->7 [6] 1/-1/-1->0->7 [7] 1/-1/-1->0->7 [8] 1/16/-1->0->8 [9] -1/-1/-1->0->7 [10] 1/-1/-1->0->7 [11] 1/-1/-1->0->7 [12] 1/16/-1->0->8 [13] -1/-1/-1->0->7 [14] 1/-1/-1->0->7 [15] 1/-1/-1->0->7
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO P2P Chunksize set to 131072
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so. 
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2438 [0] NCCL INFO [Proxy Service] Device 0 CPU core 98
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2441 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 100
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO threadThresholds 8/8/64 | 192/8/64 | 512 | 512
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO 16 coll channels, 16 collnet channels, 0 nvls channels, 16 p2p channels, 2 p2p channels per peer
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO CC Off, workFifoBytes 1048576
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so. Using internal tuner plugin.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v4 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v3 symbol.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO TUNER/Plugin: Failed to find ncclTunerPlugin_v2 symbol, using internal tuner instead.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO ncclCommInitRankConfig comm 0x565153eb9dd0 rank 0 nranks 24 cudaDev 0 nvmlDev 0 busId e000 commId 0xaf76e565f67de5b3 - Init COMPLETE
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2368 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 24 total 2.50 (kernels 0.42, alloc 0.94, bootstrap 0.32, allgathers 0.01, topo 0.66, graphs 0.09, connections 0.05, rest 0.01)
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 00/0 : 17[1] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 04/0 : 17[1] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2462 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 3
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 08/0 : 17[1] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 12/0 : 17[1] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 00/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 01/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 02/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 03/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 04/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 05/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 06/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 07/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 08/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 09/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 10/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 11/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 12/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 13/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 14/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Channel 15/0 : 0[0] -> 7[7] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2438 [0] NCCL INFO NCCL_IB_GID_INDEX set by environment to 7.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2438 [0] NCCL INFO NCCL_IB_TIMEOUT set by environment to 23.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2438 [0] NCCL INFO NCCL_IB_RETRY_CNT set by environment to 7.
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2459 [0] NCCL INFO Connected all rings, use ring PXN 1 GDR 1
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 00/0 : 16[0] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 04/0 : 16[0] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 08/0 : 16[0] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 12/0 : 16[0] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 08/0 : 0[0] -> 8[0] [send] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 12/0 : 0[0] -> 8[0] [send] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 08/0 : 8[0] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 12/0 : 8[0] -> 0[0] [receive] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 00/0 : 0[0] -> 16[0] [send] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 04/0 : 0[0] -> 16[0] [send] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 08/0 : 0[0] -> 16[0] [send] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Channel 12/0 : 0[0] -> 16[0] [send] via NET/NCCL RDMA Plugin v6/0/GDRDMA
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2473 [0] NCCL INFO Connected all trees
+[default0]:[nccl_check] world=24, 3 host(s): t-20261119231713-z6vmp-worker-0, t-20261119231713-z6vmp-worker-1, t-20261119231713-z6vmp-worker-2
+[default0]:[nccl_check] all_reduce correctness: OK
+[default0]:[nccl_check] all_gather bf16      512 MB:     3.3 ms, algbw  162.7 GB/s, busbw  155.9 GB/s
+[default0]:[nccl_check] reduce_scatter fp32  512 MB:     2.7 ms, algbw  199.9 GB/s, busbw  191.6 GB/s
+[default0]:[nccl_check] estimated FSDP communication per training step: 0.5 s (2 bf16 all-gathers + 1 fp32 reduce-scatter of 10.8B params; compute is about 7.7 s/step and FSDP overlaps part of it)
+[default0]:[nccl_check] PASSED
+[default0]:t-20261119231713-z6vmp-worker-0:2325:2325 [0] NCCL INFO comm 0x565153eb9dd0 rank 0 nranks 24 cudaDev 0 busId e000 - Destroy COMPLETE

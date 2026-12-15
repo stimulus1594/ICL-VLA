@@ -1,0 +1,84 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/pi0_check/B/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 9 items / 5 deselected / 4 selected
+
+contextflow/tests/test_pi0_check.py F.Step 0: grad_norm=1136478.5000, loss=2.4820, param_norm=477.8596
+Step 1: grad_norm=295678.0312, loss=1.5053, param_norm=477.8596
+Step 2: grad_norm=307009.8750, loss=1.8723, param_norm=477.8596
+.openpi from /high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/__init__.py, jax 0.5.3
+parameters: official 50, ours 50; only official []; only ours []; shape differences []
+official sample_actions (2, 50, 32), max abs 5.4972
+ 
+official fork pi0.Pi0 vs ours, sample_actions max abs diff 9.537e-07 (max abs value 5.497)
+.
+
+=================================== FAILURES ===================================
+______________________________ test_b0_unchanged _______________________________
+
+old = namespace(model=<module 'cf_ce84a63_model'>, data=<module 'cf_ce84a63_data'>, config=<module 'cf_ce84a63_config'>, policy=<module 'cf_ce84a63_policy'>)
+
+    def test_b0_unchanged(old):
+        """b0: config, real-size model (parameters), training inputs (dataset items), eval inputs (policy), loss with
+        augmentation and sample_actions are bitwise those of ce84a63."""
+        new_c, old_c = _config.get_config("b0"), old.config.get_config("b0")
+        assert dataclasses.asdict(new_c.model) == dataclasses.asdict(old_c.model)
+        for f in dataclasses.fields(old_c):
+            if f.name != "checkpoint_base_dir":  # pi0_check writes under pi0_check/B (output path only)
+>               assert getattr(new_c, f.name) == getattr(old_c, f.name), f.name
+E               AssertionError: model
+E               assert ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', paligemma_variant='gemma_2b',... num_queries=32, comp_width=1024, comp_heads=16, img_layers=4, vec_layers=2, continuous_state=False, demo_siglip=False) == ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', paligemma_variant='gemma_2b',... num_queries=32, comp_width=1024, comp_heads=16, img_layers=4, vec_layers=2, continuous_state=False, demo_siglip=False)
+E                +  where ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', paligemma_variant='gemma_2b',... num_queries=32, comp_width=1024, comp_heads=16, img_layers=4, vec_layers=2, continuous_state=False, demo_siglip=False) = getattr(TrainConfig(name='b0', model=ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', ..., task_limit=None, b1_task=None, splits_path='/high_perf_store3/users/fuhu/zero-wam/contextflow_pi05/data/splits.json'), 'model')
+E                +    where 'model' = Field(name='model',type='ContextFlowConfig',default=<dataclasses._MISSING_TYPE object at 0x7fb24584ee50>,default_facto... 0x7fb24584ee50>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD).name
+E                +  and   ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', paligemma_variant='gemma_2b',... num_queries=32, comp_width=1024, comp_heads=16, img_layers=4, vec_layers=2, continuous_state=False, demo_siglip=False) = getattr(TrainConfig(name='b0', model=ContextFlowConfig(action_dim=32, action_horizon=50, max_token_len=128, dtype='bfloat16', ..., log_interval=50, save_interval=2000, keep_period=10000, overwrite=False, resume=False, task_limit=None, b1_task=None), 'model')
+E                +    where 'model' = Field(name='model',type='ContextFlowConfig',default=<dataclasses._MISSING_TYPE object at 0x7fb24584ee50>,default_facto... 0x7fb24584ee50>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD).name
+
+contextflow/tests/test_pi0_check.py:326: AssertionError
+=============================== warnings summary ===============================
+contextflow/tests/test_pi0_check.py::test_policy_inputs_equal_training_inputs
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_pi0_check.py::test_policy_inputs_equal_training_inputs
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_pi0_check.py: 19 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_pi0_check.py: 347 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+contextflow/tests/test_pi0_check.py::test_debug_pi0_train_save_reload_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_pi0_check.py::test_b0_unchanged - AssertionErro...
+===== 1 failed, 3 passed, 5 deselected, 376 warnings in 105.18s (0:01:45) ======
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

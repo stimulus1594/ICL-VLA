@@ -1,0 +1,85 @@
+\section{Pending Evaluations}
+\label{app:planned_evaluations}
+
+The tables and protocols below are retained as experiment plans. Their TBD cells have no measured values. The completed results are the diagnosis, robot/VLM critic tests, and history prototypes in the main text.
+
+\subsection{One demonstration of a new task (A)}
+\label{app:planned_a}
+
+\begin{table}[t]
+  \caption{\textbf{One demonstration of a held-out task (A).} Success (\%) on the four held-out LIBERO tasks (50 episodes each) and on the ten new LIBERO-Gen combinations (Gen, 50 each). Top: measured baselines; B1 fine-tunes B0 for 100 steps on the robot demonstration; the original ContextFlow uses \pizero{}. Bottom: ours, with a LIBERO-Ego demonstration on LIBERO and a robot demonstration on LIBERO-Gen, neutral instruction unless stated.}
+  \label{tab:a}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    Policy & Context & S1 & S2 & O1 & O2 & All & Gen \\
+    \midrule
+    B0 & instruction & 18 & 18 & 0 & 4 & 10.0 & \tbd \\
+    B1 & robot, FT & 42 & 100 & 98 & 90 & 82.5 & -- \\
+    \cfsd{} & robot + instr. & 38 & 82 & 74 & 96 & 72.5 & -- \\
+    ContextFlow & robot + instr. & 86 & 42 & 76 & 90 & 73.5 & -- \\
+    kNN copy & robot & -- & -- & -- & -- & -- & \tbd \\
+    \midrule
+    Ours, c1 & demo & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Ours, c3 & mismatched & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Ours, c2 & none & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Ours, c5 & robot & \tbd & \tbd & \tbd & \tbd & \tbd & -- \\
+    Ours, c7 & demo + instr. & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    B1-human & human, FT & \tbd & \tbd & \tbd & \tbd & \tbd & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:a} compares one human demonstration of a held-out task with the instruction-only baseline B0 (10.0\%), with fine-tuning B0 on a robot demonstration (B1, 82.5\% with ContextFlow's learning rate) and with our ContextFlow reproduction (\cfsd{}, 72.5\%), which reads a robot demonstration and receives the instruction.
+B0 is far below the instruction-only \pizero{} of the ContextFlow paper (44.5\%). \Cref{app:pi0} trains \pizero{} with the paper's recipe: on our 36 training tasks it solves \res{pi0.B36.all}\% (B0 under the same renderer: \res{pi0.B0.all}\%), on ContextFlow's 32 tasks \res{pi0.B32.all}\% with our code and \res{pi0.A32.all}\% with ContextFlow's. The training split, not the base model or the code, accounts for most of the gap.
+The mismatched demonstration c3 is the decisive control: unless c1 is clearly above c3, the demonstration is not read. B1-human fine-tunes on the human demonstration retargeted to the gripper, if the retargeted trajectories succeed when replayed.
+On LIBERO-Gen, the ten test tasks are new combinations of which bowl to pick and where to place it; we add an instruction-only model trained on the same data and the language-conditioned \pifive{} checkpoint released with BPP.
+\pending{E2.1, E3.1 (two training seeds). Success criteria from the plan: c1$-$c3 $\ge$ 15 points and c1 $>$ B0 with $p<0.05$; on LIBERO-Gen, c1 at most 5 points below the instruction-only model.}
+
+\subsection{Watch once, try again (E8)}
+\label{sec:exp_e8}
+\Cref{fig:teaser} combines (A) and (B) on the four held-out tasks, with one human demonstration, a neutral instruction and up to four attempts, nominally and with an unknown rotation of the action frame. Baselines are independent retries, fine-tuning on the demonstration followed by independent retries, and choosing among eight sampled action chunks by the critic's score for the next subgoal, without history \citep{nakamoto2024vgps,kwok2025robomonkey}.
+\pending{E8 (requires the S4 model).}
+
+\subsection{Ablations}
+\label{sec:ablations}
+
+\begin{table}[t]
+  \caption{\textbf{Ablations} (pending, one seed). Top: c1 and c1$-$c3 on the held-out tasks and c1 on LIBERO-Gen. Bottom: success within four attempts on L1 and L2, and context tokens per attempt.}
+  \label{tab:ablation}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Variant (A) & c1 & c1$-$c3 & Gen \\
+    \midrule
+    Full model & \tbd & \tbd & \tbd \\
+    No counterfactual pairs & \tbd & \tbd & \tbd \\
+    No neutral instruction & \tbd & \tbd & \tbd \\
+    No demonstration input ($\hat\nec_{\text{pair}}$) & \tbd & \tbd & \tbd \\
+    80 instead of 164 LIBERO-Gen tasks & -- & -- & \tbd \\
+    Uniform instead of subgoal keyframes & \tbd & \tbd & \tbd \\
+    No trajectory stream & \tbd & \tbd & \tbd \\
+    No executor masking & \tbd & \tbd & -- \\
+    \midrule
+    History representation (B) & L1 & L2 & Tokens \\
+    \midrule
+    Progress summary (ours) & \tbd & \tbd & \tbd \\
+    Raw frames and actions & \tbd & \tbd & \tbd \\
+    Outcome only & \tbd & \tbd & \tbd \\
+    Template language feedback & \tbd & \tbd & \tbd \\
+    Simulator subgoals instead of critic & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:ablation} removes one component at a time. The model without demonstration input sees the same data and neutral instructions, and its validation loss minus that of the full model is $\hat\nec_{\text{pair}}$. Raw frames and actions follow AD and VLRLA \citep{laskin2023ad,shi2026vlrla}, outcome-only histories correspond to a reward signal, and the last row measures the cost of the critic's errors.
+\pending{E2.2, E3.2, E5.2, E5.3. On \cfs{}, frames at the gripper events did not differ from uniform frames (\cref{sec:diagnosis}); the keyframe row of (A) should be read against that result.}
+
+\begin{figure}[t]
+  \centering
+  \figplaceholder{2.7cm}{\textbf{Planned figure (E8).} Watch once, try again: success within $k=1,\dots,4$ attempts on the four held-out LIBERO tasks from one human demonstration and a neutral instruction, for our policy with history (H), the same policy with independent retries (R), test-time fine-tuning on the demonstration followed by retries, and critic-based action selection without history; nominal and with an unknown rotation of the action frame.}
+  \caption{\textbf{Watch once, try again} on held-out LIBERO tasks (results pending, experiment E8).}
+  \label{fig:teaser}
+\end{figure}

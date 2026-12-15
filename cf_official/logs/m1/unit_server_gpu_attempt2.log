@@ -1,0 +1,81 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/cf_official
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 1 item
+
+tests/test_server_gpu.py E
+
+==================================== ERRORS ====================================
+________________ ERROR at setup of test_bitwise_and_demo_parts _________________
+
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x7fa5ed106b10>, _basetemp=PosixP...ore3/users/fuhu/zero-wam/cf_official/.cache/tmp/pytest-of-root/pytest-3'), _retention_count=3, _retention_policy='all')
+
+    @pytest.fixture(scope="module")
+    def servers(tmp_path_factory):
+        gpu = os.environ.get("TEST_GPU", "0")
+        logs = CO / "logs" / "m1" / "server_gpu_test"
+        logs.mkdir(parents=True, exist_ok=True)
+        procs = {}
+        for name, port in PORTS.items():
+            cmd = [sys.executable, "-m", "serve_official", "--run", "run1", "--port", str(port)]
+            if name == "A":
+                cmd.append("--official")
+            env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu, XLA_PYTHON_CLIENT_MEM_FRACTION="0.2")
+            f = open(logs / f"{name}.log", "w")
+            procs[name] = (subprocess.Popen(cmd, env=env, stdout=f, stderr=subprocess.STDOUT, cwd=str(tmp_path_factory.mktemp(name))), f)
+        deadline = time.time() + 1200
+        ready = set()
+        while len(ready) < len(PORTS) and time.time() < deadline:
+            for name in PORTS:
+                text = (logs / f"{name}.log").read_text()
+                if ("Creating server" in text if name == "A" else "[serve_official] serving" in text):
+                    ready.add(name)
+>               assert procs[name][0].poll() is None, f"server {name} exited:\n{text[-3000:]}"
+E               AssertionError: server B exited:
+E                 load` (None).
+E                 2026-12-02 17:39:23,920 WARNING huggingface_hub._snapshot_download: Returning existing local_dir `/high_perf_store3/users/fuhu/.cache/huggingface/lerobot/physical-intelligence/libero` as remote repo cannot be accessed in `snapshot_download` (None).
+E                 2026-12-02 17:39:27,060 INFO root: Loaded norm stats from /high_perf_store3/users/fuhu/zero-wam/cf_official/checkpoints/ContextFlow/ContextFlow_run1/19999/assets/physical-intelligence/libero
+E                 2026-12-02 17:39:27,066 INFO serve_official: [serve_official] policy ready after 20.3 s
+E                 2026-12-02 17:39:27,076 INFO serve_official: [serve_official] serving 127.0.0.1:8191 (transforms ['InjectDefaultPrompt', '_InjectHook', 'CustomLeRobotLiberoIncontextInputs', '_PostInputsHook', 'Normalize', 'InjectDefaultPrompt', 'ResizeImages', 'TokenizePrompt'])
+E                 Traceback (most recent call last):
+E                   File "<frozen runpy>", line 198, in _run_module_as_main
+E                   File "<frozen runpy>", line 88, in _run_code
+E                   File "/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py", line 354, in <module>
+E                     main()
+E                   File "/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py", line 350, in main
+E                     srv.serve()
+E                   File "/high_perf_store3/users/fuhu/zero-wam/cf_official/lib/serve_official.py", line 328, in serve
+E                     metadata=self.metadata).serve_forever()
+E                                             ^^^^^^^^^^^^^^^
+E                   File "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/serving/websocket_policy_server.py", line 31, in serve_forever
+E                     asyncio.run(self.run())
+E                   File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 190, in run
+E                     return runner.run(main)
+E                            ^^^^^^^^^^^^^^^^
+E                   File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/runners.py", line 118, in run
+E                     return self._loop.run_until_complete(task)
+E                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+E                     return future.result()
+E                            ^^^^^^^^^^^^^^^
+E                   File "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src/openpi/serving/websocket_policy_server.py", line 34, in run
+E                     async with websockets.asyncio.server.serve(
+E                   File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/websockets/asyncio/server.py", line 810, in __aenter__
+E                     return await self
+E                            ^^^^^^^^^^
+E                   File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/websockets/asyncio/server.py", line 828, in __await_impl__
+E                     server = await self.create_server
+E                              ^^^^^^^^^^^^^^^^^^^^^^^^
+E                   File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/asyncio/base_events.py", line 1536, in create_server
+E                     raise OSError(err.errno, msg) from None
+E                 OSError: [Errno 98] error while attempting to bind on address ('127.0.0.1', 8191): address already in use
+E                 
+E               assert 1 is None
+E                +  where 1 = poll()
+E                +    where poll = <Popen: returncode: 1 args: ['/high_perf_store3/users/fuhu/zero-wam/cf_offic...>.poll
+
+tests/test_server_gpu.py:56: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_server_gpu.py::test_bitwise_and_demo_parts - AssertionError:...
+============================== 1 error in 25.10s ===============================

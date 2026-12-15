@@ -1,0 +1,61 @@
+                                                           Context Is Used Only When It Is Needed
+       055     mines the expert’s action, nothing in the earlier attempts           Plannedﬁgure(E8). Watch once, try again: success within
+       056     helps to predict it. Our principle is that the context must be        k = 1,...,4 attempts on the four held-out LIBERO tasks
+       057     necessary, and every experiment has controls that remove             from one human demonstration and a neutral instruction, for
+       058     or mismatch the context.                                             our policy with history (H), the same policy with independent
+       059                                                                             retries (R), test-time ﬁne-tuning on the demonstration
+               We build the training data accordingly (Section 3). For              followed by retries, and critic-based action selection without
+       060     demonstrations, half of the samples replace the instruction          history; nominal and with an unknown rotation of the action
+       061     by a neutral sentence, and batches contain counterfactual                                      frame.
+       062     context pairs: nearly identical observations with different        Figure 1. Watch once, try again on held-out LIBERO tasks (re-
+       063     demonstrations and different target actions. For histories,        sults pending, experiment E8).
+       064     we construct latent-variable tasks whose hidden goal or
+       065     hidden rotation of the action frame can only be inferred
+       066     fromearlier attempts, label them with an expert that knows         tory Hk = (σ1,...,σk−1) of summaries of the earlier at-
+       067     the hidden variable (Lee et al., 2023), and add the policy’s       temptsinthesamescene. GoalAisﬁrst-attemptsuccesson
+       068     own attempts with corrections found in simulation (Chen            tasks not seen in training, with ℓ replaced by a neutral sen-
+       069     et al., 2026b). A contrastive critic (Eysenbach et al., 2022)      tence (“do the task shown in the demonstration”). Goal B
+       070     whose goals are the subgoals of the demonstration selects          is success within K attempts, and success at attempt k after
+       071     the demonstration’s keyframes, tracks progress, ends at-           k−1failures, compared on the same scenes with indepen-
+       072     tempts that are stuck and summarizes each failed attempt.          dent retries of the same model.
+       073     Attest time the policy watches the demonstration once and
+       074     tries up to four times (Figure 3). Evaluating this needs care,     Context necessity.     The policy is trained by ﬂow match-
+       075     becauseindependentretries alone raise cumulative success:          ing (Lipman et al., 2023). With target chunk a, Gaussian
+       076     for Zero-WAM on RoboTwin, from 33.8% for one attempt               noise ϵ, τ ∼ U[0,1], x = τa+(1−τ)ϵ and u = a−ϵ, it
+       077                                                                                               τ
+               to 60.0% within four, as easy scenes succeed ﬁrst (Fig-                                                           2
+       078                                                                        minimizes L(v) = E∥v(xτ,τ,o,ℓ,C) − u∥ , whose min-
+               ure 2). We therefore compare with independent retries of           imizer is v⋆ = E[u | xτ,τ,o,ℓ,C]. Let v⋆ = E[u |
+       079     the same model on the same scenes, and on the latent tasks         x ,τ,o,ℓ].C                                      ∅
+       080     with a Bayes-optimal reference.                                     τ
+       081                                                                        Proposition 1 (Context necessity). (i) The lowest loss of a
+       082     Ourcontributions are:                                              predictor that does not read C exceeds the lowest loss of a
+       083       Diagnosis and evaluation.         Context necessity and         predictor that does by
+       084
+       085        two estimators of it, which account for the failures of                                        ⋆     ⋆ 2
+       086        retrieval-based and ContextFlow-style policies to read                              N =E∥vC−v∅∥ .                          (1)
+       087        their context; a Beta-binomial reference and a paired           (ii) If A ⊥ C | (O,ℓ) in the training distribution, then N =
+       088        protocol for multi-attempt evaluation.                                                                                       2
+       089       Method.       Counterfactual context pairs and latent-          0, and every predictor satisﬁes L(v) = L(v¯) + E∥v − v¯∥
+       090        variable tasks, two data constructions that make the            with v¯ = E[v | xτ,τ,o,ℓ]: any dependence on C only adds
+       091        context necessary, and a demonstration-subgoal critic           loss.
+       092        shared by (A) and (B).                                          The proof is a variance decomposition (Appendix A); the
+       093       Experiments.      LIBERO with human demonstrations              point is that N can be estimated and can be designed.
+       094        from LIBERO-Ego (LIBERO-Ego, 2026), new compo-                  When N ≈ 0, minimizing the loss removes any depen-
+       095        sitional tasks fromLIBERO-Gen(Pateletal.,2026),and              denceonthecontextthatispresentatinitializationorarises
+       096        LIBERO-Latent, new latent-variable tasks with Bayes-            early in training (Section 4.2 shows this for a retrieval-
+       097        optimal reference values.                                                                                          ˆ
+       098                                                                        augmented policy). We use two estimators. Npair trains
+       099                                                                        the same architecture with and without context on the same
+       100     2. ProblemSettingandtheNecessityPrinciple                          data and compares validation losses at ﬁxed (ϵ,τ); it mea-
+                                                                                                                   ˆ
+       101     Setting.   Atask is executed from an initial scene s. A la-        sures the necessity of the data. Nswap evaluates one context-
+       102                                                                        conditioned model with the correct context and with that
+       103     tent variable z collects what the scene does not show but          of another task or scene; it measures the dependence the
+       104     success depends on, such as a hidden goal or a calibration         model has learned. The context becomes necessary when
+       105     error. The policy πθ(at:t+H | ot,ℓ,C) predicts an action           the instruction is removed, when nearly identical observa-
+       106     chunkoflengthH fromthecurrentobservationot (camera                 tions come with different contexts and different target ac-
+       107     images and proprioception), the instruction ℓ and a context        tions, and when the target depends on a latent variable that
+       108     C. The context is a demonstration D (a human or robot              only the context reveals. Section 3.3 builds training data of
+       109     video with the wrist or end-effector trajectory) or the his-       all three kinds.
+                                                                               2

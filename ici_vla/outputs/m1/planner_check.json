@@ -1,0 +1,3644 @@
+{
+ "planner_version": 1,
+ "decompose": "A robot arm must perform the task: \"{task}\".\nBreak the task into the ordered sequence of short subtasks the robot performs, one per line. Each subtask is one short imperative instruction (3 to 10 words), for example \"pick up the milk\" and then \"place the milk in the basket\". Name the objects as the task does. Answer with the list only, one subtask per line, without numbers.",
+ "done": "A robot arm is performing the task: \"{task}\".\nIts current subtask is: \"{t_sub}\".\nThe first image is the top camera view and the second image the wrist camera view, both taken now.\nHas the robot completed the current subtask? Answer with yes or no only.",
+ "decomposition": [
+  {
+   "task_index": 0,
+   "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "decomposition": [
+    "pick up the white mug",
+    "place the white mug on the left plate",
+    "pick up the yellow mug",
+    "pick up the white mug",
+    "place the yellow mug on the right plate",
+    "place the white mug on the right plate"
+   ],
+   "raw": "pick up the white mug\nplace the white mug on the left plate\npick up the yellow mug\npick up the white mug\nplace the yellow mug on the right plate\nplace the white mug on the right plate",
+   "episode0_plan": [
+    "grasp the white mug",
+    "place the white mug on the left plate",
+    "grasp the yellow and white mug",
+    "place the yellow and white mug on the right plate",
+    "release the mug and move away"
+   ]
+  },
+  {
+   "task_index": 1,
+   "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "decomposition": [
+    "pick up the white mug",
+    "place the white mug on the plate",
+    "pick up the chocolate pudding",
+    "place the chocolate pudding to the right of the plate"
+   ],
+   "raw": "pick up the white mug\nplace the white mug on the plate\npick up the chocolate pudding\nplace the chocolate pudding to the right of the plate",
+   "episode0_plan": [
+    "grasp the white mug",
+    "place the white mug on the plate",
+    "grasp the chocolate pudding",
+    "place the chocolate pudding on the table",
+    "grasp the chocolate pudding",
+    "place the chocolate pudding on the table",
+    "release the chocolate pudding and move away"
+   ]
+  },
+  {
+   "task_index": 2,
+   "task": "put the yellow and white mug in the microwave and close it",
+   "decomposition": [
+    "go to the kitchen counter",
+    "pick up the yellow mug",
+    "pick up the white mug",
+    "go to the microwave",
+    "place the yellow mug in the microwave",
+    "place the white mug in the microwave",
+    "close the microwave door"
+   ],
+   "raw": "go to the kitchen counter\npick up the yellow mug\npick up the white mug\ngo to the microwave\nplace the yellow mug in the microwave\nplace the white mug in the microwave\nclose the microwave door",
+   "episode0_plan": [
+    "grab the yellow and white mug",
+    "place the mug in the microwave",
+    "close the microwave door"
+   ]
+  },
+  {
+   "task_index": 3,
+   "task": "turn on the stove and put the moka pot on it",
+   "decomposition": [
+    "turn on the stove",
+    "pick up the moka pot",
+    "place the moka pot on the stove"
+   ],
+   "raw": "turn on the stove\npick up the moka pot\nplace the moka pot on the stove",
+   "episode0_plan": [
+    "grasp the stove knob handle",
+    "turn the stove knob to turn on the stove",
+    "grasp the moka pot handle",
+    "place the moka pot on the stove",
+    "release the moka pot and move away"
+   ]
+  },
+  {
+   "task_index": 4,
+   "task": "put both the alphabet soup and the cream cheese box in the basket",
+   "decomposition": [
+    "pick up the alphabet soup",
+    "place the alphabet soup in the basket",
+    "pick up the cream cheese box",
+    "place the cream cheese box in the basket"
+   ],
+   "raw": "pick up the alphabet soup\nplace the alphabet soup in the basket\npick up the cream cheese box\nplace the cream cheese box in the basket",
+   "episode0_plan": [
+    "grab the alphabet soup can",
+    "place the alphabet soup in the basket",
+    "grab the cream cheese box",
+    "place the cream cheese box in the basket",
+    "release the cream cheese box and move away"
+   ]
+  },
+  {
+   "task_index": 5,
+   "task": "put both the alphabet soup and the tomato sauce in the basket",
+   "decomposition": [
+    "pick up the alphabet soup",
+    "place the alphabet soup in the basket",
+    "pick up the tomato sauce",
+    "place the tomato sauce in the basket"
+   ],
+   "raw": "pick up the alphabet soup\nplace the alphabet soup in the basket\npick up the tomato sauce\nplace the tomato sauce in the basket",
+   "episode0_plan": [
+    "grab the alphabet soup box",
+    "place the alphabet soup in the basket",
+    "grab the tomato sauce can",
+    "place the tomato sauce in the basket",
+    "release the tomato sauce and move away"
+   ]
+  },
+  {
+   "task_index": 6,
+   "task": "put both moka pots on the stove",
+   "decomposition": [
+    "pick up the first moka pot",
+    "place the first moka pot on the stove",
+    "pick up the second moka pot",
+    "place the second moka pot on the stove"
+   ],
+   "raw": "pick up the first moka pot\nplace the first moka pot on the stove\npick up the second moka pot\nplace the second moka pot on the stove",
+   "episode0_plan": [
+    "grab the handle of the first moka pot",
+    "place the moka pot on the stove",
+    "grab the handle of the second moka pot",
+    "place the moka pot on the stove",
+    "release the moka pot and move away"
+   ]
+  },
+  {
+   "task_index": 7,
+   "task": "put both the cream cheese box and the butter in the basket",
+   "decomposition": [
+    "pick up the cream cheese box",
+    "place the cream cheese box in the basket",
+    "pick up the butter",
+    "place the butter in the basket"
+   ],
+   "raw": "pick up the cream cheese box\nplace the cream cheese box in the basket\npick up the butter\nplace the butter in the basket",
+   "episode0_plan": [
+    "grab the cream cheese box",
+    "place the cream cheese box in the basket",
+    "grab the butter from the table",
+    "place the butter in the basket",
+    "grab the orange juice box",
+    "place the orange juice box in the basket",
+    "release the butter and move away"
+   ]
+  },
+  {
+   "task_index": 8,
+   "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "decomposition": [
+    "move to the black bowl",
+    "pick up the black bowl",
+    "go to the cabinet",
+    "open the bottom drawer",
+    "place the black bowl in the drawer",
+    "close the bottom drawer"
+   ],
+   "raw": "move to the black bowl\npick up the black bowl\ngo to the cabinet\nopen the bottom drawer\nplace the black bowl in the drawer\nclose the bottom drawer",
+   "episode0_plan": [
+    "grasp the black bowl",
+    "place the black bowl in the drawer",
+    "close the drawer and move away"
+   ]
+  },
+  {
+   "task_index": 9,
+   "task": "pick up the book and place it in the back compartment of the caddy",
+   "decomposition": [
+    "pick up the book",
+    "place the book in the back compartment",
+    "place the book in the caddy"
+   ],
+   "raw": "pick up the book\nplace the book in the back compartment\nplace the book in the caddy",
+   "episode0_plan": [
+    "grasp the book with the gripper",
+    "place the book in the back compartment"
+   ]
+  },
+  {
+   "task_index": 10,
+   "task": "put the bowl on the plate",
+   "decomposition": [
+    "move to the bowl",
+    "pick up the bowl",
+    "move to the plate",
+    "place the bowl on the plate"
+   ],
+   "raw": "move to the bowl\npick up the bowl\nmove to the plate\nplace the bowl on the plate",
+   "episode0_plan": [
+    "grab the bowl with the gripper",
+    "place the bowl on the plate",
+    "release the bowl and move away"
+   ]
+  },
+  {
+   "task_index": 11,
+   "task": "put the wine bottle on the rack",
+   "decomposition": [
+    "move to the wine bottle",
+    "grasp the wine bottle",
+    "lift the wine bottle",
+    "move to the rack",
+    "place the wine bottle on the rack"
+   ],
+   "raw": "move to the wine bottle\ngrasp the wine bottle\nlift the wine bottle\nmove to the rack\nplace the wine bottle on the rack",
+   "episode0_plan": [
+    "grab the wine bottle",
+    "place the wine bottle on the rack",
+    "release the wine bottle and move away"
+   ]
+  },
+  {
+   "task_index": 12,
+   "task": "open the top drawer and put the bowl inside",
+   "decomposition": [
+    "move to the drawer",
+    "open the top drawer",
+    "move to the bowl",
+    "pick up the bowl",
+    "move to the drawer",
+    "place the bowl inside"
+   ],
+   "raw": "move to the drawer\nopen the top drawer\nmove to the bowl\npick up the bowl\nmove to the drawer\nplace the bowl inside",
+   "episode0_plan": [
+    "grab the bowl from the table",
+    "place the bowl in the drawer",
+    "release the bowl and move away"
+   ]
+  },
+  {
+   "task_index": 13,
+   "task": "put the cream cheese in the bowl",
+   "decomposition": [
+    "locate the cream cheese",
+    "pick up the cream cheese",
+    "locate the bowl",
+    "place the cream cheese in the bowl"
+   ],
+   "raw": "locate the cream cheese\npick up the cream cheese\nlocate the bowl\nplace the cream cheese in the bowl",
+   "episode0_plan": [
+    "pick up the cream cheese",
+    "place the cream cheese in the bowl",
+    "release the cream cheese and move away"
+   ]
+  },
+  {
+   "task_index": 14,
+   "task": "put the wine bottle on top of the cabinet",
+   "decomposition": [
+    "pick up the wine bottle",
+    "move to the cabinet",
+    "place the wine bottle on top of the cabinet"
+   ],
+   "raw": "pick up the wine bottle\nmove to the cabinet\nplace the wine bottle on top of the cabinet",
+   "episode0_plan": [
+    "grab the wine bottle",
+    "place the wine bottle on the cabinet",
+    "release the wine bottle and move away"
+   ]
+  },
+  {
+   "task_index": 15,
+   "task": "push the plate to the front of the stove",
+   "decomposition": [
+    "move to the plate",
+    "grasp the plate",
+    "push the plate toward the stove",
+    "release the plate at the front of the stove"
+   ],
+   "raw": "move to the plate\ngrasp the plate\npush the plate toward the stove\nrelease the plate at the front of the stove",
+   "episode0_plan": [
+    "push the plate to the front of the stove"
+   ]
+  },
+  {
+   "task_index": 16,
+   "task": "turn on the stove",
+   "decomposition": [
+    "locate the stove knob",
+    "identify the stove knob position",
+    "rotate the stove knob clockwise",
+    "confirm stove is turned on"
+   ],
+   "raw": "locate the stove knob\nidentify the stove knob position\nrotate the stove knob clockwise\nconfirm stove is turned on",
+   "episode0_plan": [
+    "grasp the stove knob handle",
+    "turn the stove knob clockwise"
+   ]
+  },
+  {
+   "task_index": 17,
+   "task": "put the bowl on the stove",
+   "decomposition": [
+    "move to the bowl",
+    "pick up the bowl",
+    "move to the stove",
+    "place the bowl on the stove"
+   ],
+   "raw": "move to the bowl\npick up the bowl\nmove to the stove\nplace the bowl on the stove",
+   "episode0_plan": [
+    "grab the bowl from the table",
+    "place the bowl on the stove",
+    "release the bowl and move away"
+   ]
+  },
+  {
+   "task_index": 18,
+   "task": "put the bowl on top of the cabinet",
+   "decomposition": [
+    "move to the bowl",
+    "pick up the bowl",
+    "move to the cabinet",
+    "place the bowl on top of the cabinet"
+   ],
+   "raw": "move to the bowl\npick up the bowl\nmove to the cabinet\nplace the bowl on top of the cabinet",
+   "episode0_plan": [
+    "grab the bowl",
+    "place the bowl on top of the cabinet",
+    "release the bowl and move away"
+   ]
+  },
+  {
+   "task_index": 19,
+   "task": "open the middle drawer of the cabinet",
+   "decomposition": [
+    "move to the cabinet",
+    "locate the middle drawer",
+    "grasp the drawer handle",
+    "pull the middle drawer open"
+   ],
+   "raw": "move to the cabinet\nlocate the middle drawer\ngrasp the drawer handle\npull the middle drawer open",
+   "episode0_plan": [
+    "push the drawer handle to open"
+   ]
+  },
+  {
+   "task_index": 20,
+   "task": "pick up the orange juice and place it in the basket",
+   "decomposition": [
+    "move to the orange juice",
+    "pick up the orange juice",
+    "move to the basket",
+    "place the orange juice in the basket"
+   ],
+   "raw": "move to the orange juice\npick up the orange juice\nmove to the basket\nplace the orange juice in the basket",
+   "episode0_plan": [
+    "grab the orange juice bottle",
+    "place the orange juice in the basket",
+    "release the orange juice and move away"
+   ]
+  },
+  {
+   "task_index": 21,
+   "task": "pick up the ketchup and place it in the basket",
+   "decomposition": [
+    "move to the ketchup bottle",
+    "pick up the ketchup",
+    "move to the basket",
+    "place the ketchup in the basket"
+   ],
+   "raw": "move to the ketchup bottle\npick up the ketchup\nmove to the basket\nplace the ketchup in the basket",
+   "episode0_plan": [
+    "pick up the ketchup",
+    "place the ketchup in the basket",
+    "release the ketchup and move away"
+   ]
+  },
+  {
+   "task_index": 22,
+   "task": "pick up the cream cheese and place it in the basket",
+   "decomposition": [
+    "move to the cream cheese",
+    "pick up the cream cheese",
+    "move to the basket",
+    "place the cream cheese in the basket"
+   ],
+   "raw": "move to the cream cheese\npick up the cream cheese\nmove to the basket\nplace the cream cheese in the basket",
+   "episode0_plan": [
+    "grab the cream cheese container",
+    "place the cream cheese in the basket",
+    "release the cream cheese and move away"
+   ]
+  },
+  {
+   "task_index": 23,
+   "task": "pick up the bbq sauce and place it in the basket",
+   "decomposition": [
+    "move to the bbq sauce",
+    "pick up the bbq sauce",
+    "move to the basket",
+    "place the bbq sauce in the basket"
+   ],
+   "raw": "move to the bbq sauce\npick up the bbq sauce\nmove to the basket\nplace the bbq sauce in the basket",
+   "episode0_plan": [
+    "grab the bbq sauce bottle",
+    "place the bbq sauce in the basket",
+    "release the bbq sauce and move away"
+   ]
+  },
+  {
+   "task_index": 24,
+   "task": "pick up the alphabet soup and place it in the basket",
+   "decomposition": [
+    "locate the alphabet soup",
+    "pick up the alphabet soup",
+    "locate the basket",
+    "place the alphabet soup in the basket"
+   ],
+   "raw": "locate the alphabet soup\npick up the alphabet soup\nlocate the basket\nplace the alphabet soup in the basket",
+   "episode0_plan": [
+    "grab the alphabet soup can",
+    "place the alphabet soup in the basket",
+    "release the alphabet soup and move away"
+   ]
+  },
+  {
+   "task_index": 26,
+   "task": "pick up the salad dressing and place it in the basket",
+   "decomposition": [
+    "move to the salad dressing",
+    "pick up the salad dressing",
+    "move to the basket",
+    "place the salad dressing in the basket"
+   ],
+   "raw": "move to the salad dressing\npick up the salad dressing\nmove to the basket\nplace the salad dressing in the basket",
+   "episode0_plan": [
+    "grab the salad dressing bottle",
+    "place the salad dressing in the basket",
+    "release the salad dressing and move away"
+   ]
+  },
+  {
+   "task_index": 27,
+   "task": "pick up the butter and place it in the basket",
+   "decomposition": [
+    "move to the butter",
+    "pick up the butter",
+    "move to the basket",
+    "place the butter in the basket"
+   ],
+   "raw": "move to the butter\npick up the butter\nmove to the basket\nplace the butter in the basket",
+   "episode0_plan": [
+    "pick up the butter",
+    "place the butter in the basket",
+    "release the butter and move away"
+   ]
+  },
+  {
+   "task_index": 29,
+   "task": "pick up the chocolate pudding and place it in the basket",
+   "decomposition": [
+    "move to the chocolate pudding",
+    "pick up the chocolate pudding",
+    "move to the basket",
+    "place the chocolate pudding in the basket"
+   ],
+   "raw": "move to the chocolate pudding\npick up the chocolate pudding\nmove to the basket\nplace the chocolate pudding in the basket",
+   "episode0_plan": [
+    "grab the chocolate pudding bottle",
+    "place the chocolate pudding in the basket",
+    "release the chocolate pudding and move away"
+   ]
+  },
+  {
+   "task_index": 30,
+   "task": "pick up the black bowl next to the cookie box and place it on the plate",
+   "decomposition": [
+    "locate the black bowl next to the cookie box",
+    "pick up the black bowl",
+    "locate the plate",
+    "place the black bowl on the plate"
+   ],
+   "raw": "locate the black bowl next to the cookie box\npick up the black bowl\nlocate the plate\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "grasp the black bowl next to the cookie box",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  },
+  {
+   "task_index": 31,
+   "task": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "decomposition": [
+    "open the top drawer of the wooden cabinet",
+    "pick up the black bowl from the drawer",
+    "place the black bowl on the plate"
+   ],
+   "raw": "open the top drawer of the wooden cabinet\npick up the black bowl from the drawer\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "pick up the black bowl from the drawer",
+    "place the black bowl on the plate"
+   ]
+  },
+  {
+   "task_index": 32,
+   "task": "pick up the black bowl on the ramekin and place it on the plate",
+   "decomposition": [
+    "locate the black bowl on the ramekin",
+    "pick up the black bowl",
+    "place the black bowl on the plate"
+   ],
+   "raw": "locate the black bowl on the ramekin\npick up the black bowl\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "grasp the black bowl on the ramekin",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  },
+  {
+   "task_index": 33,
+   "task": "pick up the black bowl on the stove and place it on the plate",
+   "decomposition": [
+    "move to the stove",
+    "locate the black bowl",
+    "pick up the black bowl",
+    "move to the plate",
+    "place the black bowl on the plate"
+   ],
+   "raw": "move to the stove\nlocate the black bowl\npick up the black bowl\nmove to the plate\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "pick up the black bowl from the stove",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  },
+  {
+   "task_index": 34,
+   "task": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "decomposition": [
+    "locate the black bowl between the plate and the ramekin",
+    "pick up the black bowl",
+    "place the black bowl on the plate"
+   ],
+   "raw": "locate the black bowl between the plate and the ramekin\npick up the black bowl\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "pick up the black bowl",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  },
+  {
+   "task_index": 37,
+   "task": "pick up the black bowl next to the ramekin and place it on the plate",
+   "decomposition": [
+    "locate the black bowl next to the ramekin",
+    "pick up the black bowl",
+    "locate the plate",
+    "place the black bowl on the plate"
+   ],
+   "raw": "locate the black bowl next to the ramekin\npick up the black bowl\nlocate the plate\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "grab the black bowl next to the ramekin",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  },
+  {
+   "task_index": 38,
+   "task": "pick up the black bowl from table center and place it on the plate",
+   "decomposition": [
+    "move to the table center",
+    "locate the black bowl",
+    "pick up the black bowl",
+    "move to the plate",
+    "place the black bowl on the plate"
+   ],
+   "raw": "move to the table center\nlocate the black bowl\npick up the black bowl\nmove to the plate\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "grab the black bowl from the table",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  },
+  {
+   "task_index": 39,
+   "task": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "decomposition": [
+    "move to the wooden cabinet",
+    "locate the black bowl",
+    "pick up the black bowl",
+    "move to the plate",
+    "place the black bowl on the plate"
+   ],
+   "raw": "move to the wooden cabinet\nlocate the black bowl\npick up the black bowl\nmove to the plate\nplace the black bowl on the plate",
+   "episode0_plan": [
+    "grab the black bowl on the cabinet",
+    "place the black bowl on the plate",
+    "release the black bowl and move away"
+   ]
+  }
+ ],
+ "done_check": {
+  "n": 336,
+  "accuracy": 0.5505952380952381,
+  "confusion_expected_vs_answer": {
+   "yes": {
+    "yes": 22,
+    "no": 146,
+    "unparsed": 0
+   },
+   "no": {
+    "yes": 5,
+    "no": 163,
+    "unparsed": 0
+   }
+  },
+  "seconds": 10.6,
+  "queries": [
+   {
+    "task_index": 0,
+    "episode": 170,
+    "segment": 0,
+    "frame": 25,
+    "expected": "no",
+    "t_sub": "grab the white mug with pattern",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 170,
+    "segment": 0,
+    "frame": 54,
+    "expected": "yes",
+    "t_sub": "grab the white mug with pattern",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 170,
+    "segment": 1,
+    "frame": 89,
+    "expected": "no",
+    "t_sub": "place the white mug on the left plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 170,
+    "segment": 1,
+    "frame": 133,
+    "expected": "yes",
+    "t_sub": "place the white mug on the left plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 170,
+    "segment": 2,
+    "frame": 169,
+    "expected": "no",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 170,
+    "segment": 2,
+    "frame": 214,
+    "expected": "yes",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 0,
+    "frame": 23,
+    "expected": "no",
+    "t_sub": "grab the white mug with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 0,
+    "frame": 50,
+    "expected": "yes",
+    "t_sub": "grab the white mug with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 1,
+    "frame": 71,
+    "expected": "no",
+    "t_sub": "place the white mug on the left plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 1,
+    "frame": 100,
+    "expected": "yes",
+    "t_sub": "place the white mug on the left plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 2,
+    "frame": 130,
+    "expected": "no",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 2,
+    "frame": 169,
+    "expected": "yes",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 3,
+    "frame": 191,
+    "expected": "no",
+    "t_sub": "place the yellow and white mug on the right plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 0,
+    "episode": 190,
+    "segment": 3,
+    "frame": 222,
+    "expected": "yes",
+    "t_sub": "place the yellow and white mug on the right plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 0,
+    "frame": 48,
+    "expected": "yes",
+    "t_sub": "grab the white mug",
+    "answer": "yes"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 1,
+    "frame": 84,
+    "expected": "no",
+    "t_sub": "place the white mug on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 1,
+    "frame": 128,
+    "expected": "yes",
+    "t_sub": "place the white mug on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 2,
+    "frame": 158,
+    "expected": "no",
+    "t_sub": "grab the chocolate pudding",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 2,
+    "frame": 197,
+    "expected": "yes",
+    "t_sub": "grab the chocolate pudding",
+    "answer": "yes"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 3,
+    "frame": 217,
+    "expected": "no",
+    "t_sub": "place the chocolate pudding on the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 3,
+    "frame": 246,
+    "expected": "yes",
+    "t_sub": "place the chocolate pudding on the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 4,
+    "frame": 254,
+    "expected": "no",
+    "t_sub": "grab the chocolate pudding",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 146,
+    "segment": 4,
+    "frame": 271,
+    "expected": "yes",
+    "t_sub": "grab the chocolate pudding",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 152,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 152,
+    "segment": 0,
+    "frame": 49,
+    "expected": "yes",
+    "t_sub": "grab the white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 152,
+    "segment": 1,
+    "frame": 87,
+    "expected": "no",
+    "t_sub": "place the white mug on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 152,
+    "segment": 1,
+    "frame": 133,
+    "expected": "yes",
+    "t_sub": "place the white mug on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 152,
+    "segment": 2,
+    "frame": 156,
+    "expected": "no",
+    "t_sub": "grab the chocolate pudding",
+    "answer": "no"
+   },
+   {
+    "task_index": 1,
+    "episode": 152,
+    "segment": 2,
+    "frame": 187,
+    "expected": "yes",
+    "t_sub": "grab the chocolate pudding",
+    "answer": "no"
+   },
+   {
+    "task_index": 2,
+    "episode": 164,
+    "segment": 0,
+    "frame": 53,
+    "expected": "no",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 2,
+    "episode": 164,
+    "segment": 0,
+    "frame": 111,
+    "expected": "yes",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "no"
+   },
+   {
+    "task_index": 2,
+    "episode": 164,
+    "segment": 1,
+    "frame": 139,
+    "expected": "no",
+    "t_sub": "place the mug in the microwave",
+    "answer": "no"
+   },
+   {
+    "task_index": 2,
+    "episode": 164,
+    "segment": 1,
+    "frame": 175,
+    "expected": "yes",
+    "t_sub": "place the mug in the microwave",
+    "answer": "no"
+   },
+   {
+    "task_index": 2,
+    "episode": 173,
+    "segment": 0,
+    "frame": 42,
+    "expected": "no",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "yes"
+   },
+   {
+    "task_index": 2,
+    "episode": 173,
+    "segment": 0,
+    "frame": 89,
+    "expected": "yes",
+    "t_sub": "grab the yellow and white mug",
+    "answer": "yes"
+   },
+   {
+    "task_index": 2,
+    "episode": 173,
+    "segment": 1,
+    "frame": 114,
+    "expected": "no",
+    "t_sub": "place the mug in the microwave",
+    "answer": "no"
+   },
+   {
+    "task_index": 2,
+    "episode": 173,
+    "segment": 1,
+    "frame": 147,
+    "expected": "yes",
+    "t_sub": "place the mug in the microwave",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 0,
+    "frame": 31,
+    "expected": "no",
+    "t_sub": "grasp the moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 0,
+    "frame": 66,
+    "expected": "yes",
+    "t_sub": "grasp the moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 1,
+    "frame": 85,
+    "expected": "no",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 1,
+    "frame": 113,
+    "expected": "yes",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 2,
+    "frame": 156,
+    "expected": "no",
+    "t_sub": "release the moka pot handle",
+    "answer": "yes"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 2,
+    "frame": 207,
+    "expected": "yes",
+    "t_sub": "release the moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 3,
+    "frame": 232,
+    "expected": "no",
+    "t_sub": "turn on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 162,
+    "segment": 3,
+    "frame": 266,
+    "expected": "yes",
+    "t_sub": "turn on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 0,
+    "frame": 28,
+    "expected": "no",
+    "t_sub": "grasp the stove knob handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 0,
+    "frame": 60,
+    "expected": "yes",
+    "t_sub": "grasp the stove knob handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 1,
+    "frame": 78,
+    "expected": "no",
+    "t_sub": "turn on the stove knob",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 1,
+    "frame": 105,
+    "expected": "yes",
+    "t_sub": "turn on the stove knob",
+    "answer": "no"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 2,
+    "frame": 150,
+    "expected": "no",
+    "t_sub": "grasp the moka pot handle",
+    "answer": "yes"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 2,
+    "frame": 203,
+    "expected": "yes",
+    "t_sub": "grasp the moka pot handle",
+    "answer": "yes"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 3,
+    "frame": 234,
+    "expected": "no",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "yes"
+   },
+   {
+    "task_index": 3,
+    "episode": 182,
+    "segment": 3,
+    "frame": 274,
+    "expected": "yes",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "yes"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 0,
+    "frame": 23,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 0,
+    "frame": 51,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 1,
+    "frame": 76,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 1,
+    "frame": 110,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 2,
+    "frame": 144,
+    "expected": "no",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 2,
+    "frame": 186,
+    "expected": "yes",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 3,
+    "frame": 211,
+    "expected": "no",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 160,
+    "segment": 3,
+    "frame": 244,
+    "expected": "yes",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 0,
+    "frame": 29,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 0,
+    "frame": 63,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 1,
+    "frame": 93,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 1,
+    "frame": 131,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 2,
+    "frame": 163,
+    "expected": "no",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 2,
+    "frame": 203,
+    "expected": "yes",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 3,
+    "frame": 212,
+    "expected": "no",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 3,
+    "frame": 230,
+    "expected": "yes",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 4,
+    "frame": 235,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 4,
+    "frame": 248,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 5,
+    "frame": 274,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 4,
+    "episode": 161,
+    "segment": 5,
+    "frame": 309,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 0,
+    "frame": 49,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 1,
+    "frame": 74,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 1,
+    "frame": 107,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 2,
+    "frame": 143,
+    "expected": "no",
+    "t_sub": "grab the tomato sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 2,
+    "frame": 188,
+    "expected": "yes",
+    "t_sub": "grab the tomato sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 3,
+    "frame": 212,
+    "expected": "no",
+    "t_sub": "place the tomato sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 181,
+    "segment": 3,
+    "frame": 245,
+    "expected": "yes",
+    "t_sub": "place the tomato sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 0,
+    "frame": 24,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 0,
+    "frame": 52,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 1,
+    "frame": 78,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 1,
+    "frame": 112,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 2,
+    "frame": 145,
+    "expected": "no",
+    "t_sub": "grab the tomato sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 2,
+    "frame": 187,
+    "expected": "yes",
+    "t_sub": "grab the tomato sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 3,
+    "frame": 206,
+    "expected": "no",
+    "t_sub": "place the tomato sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 5,
+    "episode": 199,
+    "segment": 3,
+    "frame": 234,
+    "expected": "yes",
+    "t_sub": "place the tomato sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 0,
+    "frame": 49,
+    "expected": "no",
+    "t_sub": "grab the first moka pot",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 0,
+    "frame": 103,
+    "expected": "yes",
+    "t_sub": "grab the first moka pot",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 1,
+    "frame": 135,
+    "expected": "no",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 1,
+    "frame": 175,
+    "expected": "yes",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 2,
+    "frame": 218,
+    "expected": "no",
+    "t_sub": "grab the second moka pot",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 2,
+    "frame": 270,
+    "expected": "yes",
+    "t_sub": "grab the second moka pot",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 3,
+    "frame": 313,
+    "expected": "no",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 149,
+    "segment": 3,
+    "frame": 364,
+    "expected": "yes",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 0,
+    "frame": 55,
+    "expected": "no",
+    "t_sub": "grasp the right moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 0,
+    "frame": 114,
+    "expected": "yes",
+    "t_sub": "grasp the right moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 1,
+    "frame": 147,
+    "expected": "no",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 1,
+    "frame": 189,
+    "expected": "yes",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 2,
+    "frame": 242,
+    "expected": "no",
+    "t_sub": "grasp the left moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 2,
+    "frame": 304,
+    "expected": "yes",
+    "t_sub": "grasp the left moka pot handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 3,
+    "frame": 345,
+    "expected": "no",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 6,
+    "episode": 179,
+    "segment": 3,
+    "frame": 395,
+    "expected": "yes",
+    "t_sub": "place the moka pot on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 0,
+    "frame": 28,
+    "expected": "no",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 0,
+    "frame": 61,
+    "expected": "yes",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 1,
+    "frame": 95,
+    "expected": "no",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 1,
+    "frame": 137,
+    "expected": "yes",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 2,
+    "frame": 157,
+    "expected": "no",
+    "t_sub": "grab the butter from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 2,
+    "frame": 186,
+    "expected": "yes",
+    "t_sub": "grab the butter from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 3,
+    "frame": 206,
+    "expected": "no",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 119,
+    "segment": 3,
+    "frame": 235,
+    "expected": "yes",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 0,
+    "frame": 30,
+    "expected": "no",
+    "t_sub": "grab the butter from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 0,
+    "frame": 65,
+    "expected": "yes",
+    "t_sub": "grab the butter from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 1,
+    "frame": 98,
+    "expected": "no",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 1,
+    "frame": 139,
+    "expected": "yes",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 2,
+    "frame": 169,
+    "expected": "no",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 2,
+    "frame": 208,
+    "expected": "yes",
+    "t_sub": "grab the cream cheese box",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 3,
+    "frame": 231,
+    "expected": "no",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 7,
+    "episode": 122,
+    "segment": 3,
+    "frame": 262,
+    "expected": "yes",
+    "t_sub": "place the cream cheese box in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 0,
+    "frame": 28,
+    "expected": "no",
+    "t_sub": "grasp the black bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 0,
+    "frame": 60,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl",
+    "answer": "yes"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 1,
+    "frame": 80,
+    "expected": "no",
+    "t_sub": "move the black bowl to the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 1,
+    "frame": 109,
+    "expected": "yes",
+    "t_sub": "move the black bowl to the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 2,
+    "frame": 122,
+    "expected": "no",
+    "t_sub": "place the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 2,
+    "frame": 144,
+    "expected": "yes",
+    "t_sub": "place the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 3,
+    "frame": 177,
+    "expected": "no",
+    "t_sub": "close the drawer and move away",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 169,
+    "segment": 3,
+    "frame": 218,
+    "expected": "yes",
+    "t_sub": "close the drawer and move away",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 177,
+    "segment": 0,
+    "frame": 35,
+    "expected": "no",
+    "t_sub": "grasp the black bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 177,
+    "segment": 0,
+    "frame": 75,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl",
+    "answer": "yes"
+   },
+   {
+    "task_index": 8,
+    "episode": 177,
+    "segment": 1,
+    "frame": 118,
+    "expected": "no",
+    "t_sub": "place the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 8,
+    "episode": 177,
+    "segment": 1,
+    "frame": 170,
+    "expected": "yes",
+    "t_sub": "place the black bowl in the drawer",
+    "answer": "yes"
+   },
+   {
+    "task_index": 9,
+    "episode": 147,
+    "segment": 0,
+    "frame": 29,
+    "expected": "no",
+    "t_sub": "grasp the book with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 9,
+    "episode": 147,
+    "segment": 0,
+    "frame": 62,
+    "expected": "yes",
+    "t_sub": "grasp the book with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 9,
+    "episode": 154,
+    "segment": 0,
+    "frame": 36,
+    "expected": "no",
+    "t_sub": "grasp the book with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 9,
+    "episode": 154,
+    "segment": 0,
+    "frame": 77,
+    "expected": "yes",
+    "t_sub": "grasp the book with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 513,
+    "segment": 0,
+    "frame": 16,
+    "expected": "no",
+    "t_sub": "grab the bowl with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 513,
+    "segment": 0,
+    "frame": 36,
+    "expected": "yes",
+    "t_sub": "grab the bowl with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 513,
+    "segment": 1,
+    "frame": 52,
+    "expected": "no",
+    "t_sub": "place the bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 513,
+    "segment": 1,
+    "frame": 76,
+    "expected": "yes",
+    "t_sub": "place the bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 522,
+    "segment": 0,
+    "frame": 18,
+    "expected": "no",
+    "t_sub": "grab the bowl with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 522,
+    "segment": 0,
+    "frame": 40,
+    "expected": "yes",
+    "t_sub": "grab the bowl with the gripper",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 522,
+    "segment": 1,
+    "frame": 56,
+    "expected": "no",
+    "t_sub": "place the bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 10,
+    "episode": 522,
+    "segment": 1,
+    "frame": 80,
+    "expected": "yes",
+    "t_sub": "place the bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 542,
+    "segment": 0,
+    "frame": 44,
+    "expected": "no",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 542,
+    "segment": 0,
+    "frame": 93,
+    "expected": "yes",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 542,
+    "segment": 1,
+    "frame": 132,
+    "expected": "no",
+    "t_sub": "place the wine bottle on the rack",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 542,
+    "segment": 1,
+    "frame": 180,
+    "expected": "yes",
+    "t_sub": "place the wine bottle on the rack",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 571,
+    "segment": 0,
+    "frame": 38,
+    "expected": "no",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 571,
+    "segment": 0,
+    "frame": 81,
+    "expected": "yes",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 571,
+    "segment": 1,
+    "frame": 107,
+    "expected": "no",
+    "t_sub": "place the wine bottle on the rack",
+    "answer": "no"
+   },
+   {
+    "task_index": 11,
+    "episode": 571,
+    "segment": 1,
+    "frame": 141,
+    "expected": "yes",
+    "t_sub": "place the wine bottle on the rack",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 538,
+    "segment": 0,
+    "frame": 58,
+    "expected": "no",
+    "t_sub": "grab the top drawer handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 538,
+    "segment": 0,
+    "frame": 120,
+    "expected": "yes",
+    "t_sub": "grab the top drawer handle",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 538,
+    "segment": 1,
+    "frame": 161,
+    "expected": "no",
+    "t_sub": "pull the drawer handle to open it",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 538,
+    "segment": 1,
+    "frame": 211,
+    "expected": "yes",
+    "t_sub": "pull the drawer handle to open it",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 548,
+    "segment": 0,
+    "frame": 54,
+    "expected": "no",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 548,
+    "segment": 0,
+    "frame": 113,
+    "expected": "yes",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 548,
+    "segment": 1,
+    "frame": 140,
+    "expected": "no",
+    "t_sub": "place the bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 12,
+    "episode": 548,
+    "segment": 1,
+    "frame": 176,
+    "expected": "yes",
+    "t_sub": "place the bowl in the drawer",
+    "answer": "yes"
+   },
+   {
+    "task_index": 13,
+    "episode": 540,
+    "segment": 0,
+    "frame": 24,
+    "expected": "no",
+    "t_sub": "pick up the cream cheese",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 540,
+    "segment": 0,
+    "frame": 53,
+    "expected": "yes",
+    "t_sub": "pick up the cream cheese",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 540,
+    "segment": 1,
+    "frame": 68,
+    "expected": "no",
+    "t_sub": "place the cream cheese in the bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 540,
+    "segment": 1,
+    "frame": 91,
+    "expected": "yes",
+    "t_sub": "place the cream cheese in the bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 0,
+    "frame": 19,
+    "expected": "no",
+    "t_sub": "grab the cream cheese package",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 0,
+    "frame": 43,
+    "expected": "yes",
+    "t_sub": "grab the cream cheese package",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 1,
+    "frame": 53,
+    "expected": "no",
+    "t_sub": "place the cream cheese in the bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 1,
+    "frame": 71,
+    "expected": "yes",
+    "t_sub": "place the cream cheese in the bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 2,
+    "frame": 74,
+    "expected": "no",
+    "t_sub": "release the cream cheese in the bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 2,
+    "frame": 86,
+    "expected": "yes",
+    "t_sub": "release the cream cheese in the bowl",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 3,
+    "frame": 100,
+    "expected": "no",
+    "t_sub": "press down on the cream cheese",
+    "answer": "no"
+   },
+   {
+    "task_index": 13,
+    "episode": 562,
+    "segment": 3,
+    "frame": 122,
+    "expected": "yes",
+    "t_sub": "press down on the cream cheese",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 475,
+    "segment": 0,
+    "frame": 16,
+    "expected": "no",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 475,
+    "segment": 0,
+    "frame": 36,
+    "expected": "yes",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 475,
+    "segment": 1,
+    "frame": 58,
+    "expected": "no",
+    "t_sub": "place the wine bottle on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 475,
+    "segment": 1,
+    "frame": 89,
+    "expected": "yes",
+    "t_sub": "place the wine bottle on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 476,
+    "segment": 0,
+    "frame": 16,
+    "expected": "no",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 476,
+    "segment": 0,
+    "frame": 37,
+    "expected": "yes",
+    "t_sub": "grab the wine bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 476,
+    "segment": 1,
+    "frame": 61,
+    "expected": "no",
+    "t_sub": "place the wine bottle on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 14,
+    "episode": 476,
+    "segment": 1,
+    "frame": 93,
+    "expected": "yes",
+    "t_sub": "place the wine bottle on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 16,
+    "episode": 504,
+    "segment": 0,
+    "frame": 17,
+    "expected": "no",
+    "t_sub": "grab the stove knob",
+    "answer": "no"
+   },
+   {
+    "task_index": 16,
+    "episode": 504,
+    "segment": 0,
+    "frame": 38,
+    "expected": "yes",
+    "t_sub": "grab the stove knob",
+    "answer": "no"
+   },
+   {
+    "task_index": 16,
+    "episode": 520,
+    "segment": 0,
+    "frame": 20,
+    "expected": "no",
+    "t_sub": "grab the stove knob",
+    "answer": "no"
+   },
+   {
+    "task_index": 16,
+    "episode": 520,
+    "segment": 0,
+    "frame": 44,
+    "expected": "yes",
+    "t_sub": "grab the stove knob",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 557,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 557,
+    "segment": 0,
+    "frame": 48,
+    "expected": "yes",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 557,
+    "segment": 1,
+    "frame": 70,
+    "expected": "no",
+    "t_sub": "place the bowl on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 557,
+    "segment": 1,
+    "frame": 101,
+    "expected": "yes",
+    "t_sub": "place the bowl on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 558,
+    "segment": 0,
+    "frame": 18,
+    "expected": "no",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 558,
+    "segment": 0,
+    "frame": 41,
+    "expected": "yes",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 558,
+    "segment": 1,
+    "frame": 57,
+    "expected": "no",
+    "t_sub": "place the bowl on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 17,
+    "episode": 558,
+    "segment": 1,
+    "frame": 81,
+    "expected": "yes",
+    "t_sub": "place the bowl on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 573,
+    "segment": 0,
+    "frame": 14,
+    "expected": "no",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 573,
+    "segment": 0,
+    "frame": 33,
+    "expected": "yes",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 573,
+    "segment": 1,
+    "frame": 55,
+    "expected": "no",
+    "t_sub": "place the bowl on top of the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 573,
+    "segment": 1,
+    "frame": 86,
+    "expected": "yes",
+    "t_sub": "place the bowl on top of the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 590,
+    "segment": 0,
+    "frame": 14,
+    "expected": "no",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 590,
+    "segment": 0,
+    "frame": 32,
+    "expected": "yes",
+    "t_sub": "grab the bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 590,
+    "segment": 1,
+    "frame": 55,
+    "expected": "no",
+    "t_sub": "place the bowl on top of the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 18,
+    "episode": 590,
+    "segment": 1,
+    "frame": 87,
+    "expected": "yes",
+    "t_sub": "place the bowl on top of the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1041,
+    "segment": 0,
+    "frame": 21,
+    "expected": "no",
+    "t_sub": "grab the orange juice bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1041,
+    "segment": 0,
+    "frame": 47,
+    "expected": "yes",
+    "t_sub": "grab the orange juice bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1041,
+    "segment": 1,
+    "frame": 77,
+    "expected": "no",
+    "t_sub": "place the orange juice in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1041,
+    "segment": 1,
+    "frame": 115,
+    "expected": "yes",
+    "t_sub": "place the orange juice in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1043,
+    "segment": 0,
+    "frame": 23,
+    "expected": "no",
+    "t_sub": "grab the orange juice bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1043,
+    "segment": 0,
+    "frame": 51,
+    "expected": "yes",
+    "t_sub": "grab the orange juice bottle",
+    "answer": "yes"
+   },
+   {
+    "task_index": 20,
+    "episode": 1043,
+    "segment": 1,
+    "frame": 83,
+    "expected": "no",
+    "t_sub": "place the orange juice in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 20,
+    "episode": 1043,
+    "segment": 1,
+    "frame": 124,
+    "expected": "yes",
+    "t_sub": "place the orange juice in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 963,
+    "segment": 0,
+    "frame": 26,
+    "expected": "no",
+    "t_sub": "grab the ketchup bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 963,
+    "segment": 0,
+    "frame": 57,
+    "expected": "yes",
+    "t_sub": "grab the ketchup bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 963,
+    "segment": 1,
+    "frame": 94,
+    "expected": "no",
+    "t_sub": "place the ketchup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 963,
+    "segment": 1,
+    "frame": 140,
+    "expected": "yes",
+    "t_sub": "place the ketchup in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 21,
+    "episode": 971,
+    "segment": 0,
+    "frame": 27,
+    "expected": "no",
+    "t_sub": "pick up the ketchup",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 971,
+    "segment": 0,
+    "frame": 58,
+    "expected": "yes",
+    "t_sub": "pick up the ketchup",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 971,
+    "segment": 1,
+    "frame": 97,
+    "expected": "no",
+    "t_sub": "place the ketchup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 21,
+    "episode": 971,
+    "segment": 1,
+    "frame": 144,
+    "expected": "yes",
+    "t_sub": "place the ketchup in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the cream cheese container",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 0,
+    "frame": 48,
+    "expected": "yes",
+    "t_sub": "grab the cream cheese container",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 1,
+    "frame": 53,
+    "expected": "no",
+    "t_sub": "lift the cream cheese and move toward the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 1,
+    "frame": 66,
+    "expected": "yes",
+    "t_sub": "lift the cream cheese and move toward the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 2,
+    "frame": 69,
+    "expected": "no",
+    "t_sub": "place the cream cheese in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 2,
+    "frame": 81,
+    "expected": "yes",
+    "t_sub": "place the cream cheese in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 3,
+    "frame": 107,
+    "expected": "no",
+    "t_sub": "place the cream cheese in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 964,
+    "segment": 3,
+    "frame": 141,
+    "expected": "yes",
+    "t_sub": "place the cream cheese in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 22,
+    "episode": 982,
+    "segment": 0,
+    "frame": 23,
+    "expected": "no",
+    "t_sub": "pick up the cream cheese",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 982,
+    "segment": 0,
+    "frame": 51,
+    "expected": "yes",
+    "t_sub": "pick up the cream cheese",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 982,
+    "segment": 1,
+    "frame": 82,
+    "expected": "no",
+    "t_sub": "place the cream cheese in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 22,
+    "episode": 982,
+    "segment": 1,
+    "frame": 121,
+    "expected": "yes",
+    "t_sub": "place the cream cheese in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 23,
+    "episode": 950,
+    "segment": 0,
+    "frame": 39,
+    "expected": "no",
+    "t_sub": "grab the bbq sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 950,
+    "segment": 0,
+    "frame": 82,
+    "expected": "yes",
+    "t_sub": "grab the bbq sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 950,
+    "segment": 1,
+    "frame": 114,
+    "expected": "no",
+    "t_sub": "place the bbq sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 950,
+    "segment": 1,
+    "frame": 154,
+    "expected": "yes",
+    "t_sub": "place the bbq sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 951,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the bbq sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 951,
+    "segment": 0,
+    "frame": 49,
+    "expected": "yes",
+    "t_sub": "grab the bbq sauce bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 951,
+    "segment": 1,
+    "frame": 78,
+    "expected": "no",
+    "t_sub": "place the bbq sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 23,
+    "episode": 951,
+    "segment": 1,
+    "frame": 116,
+    "expected": "yes",
+    "t_sub": "place the bbq sauce in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 983,
+    "segment": 0,
+    "frame": 24,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 983,
+    "segment": 0,
+    "frame": 53,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 983,
+    "segment": 1,
+    "frame": 90,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 983,
+    "segment": 1,
+    "frame": 135,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 984,
+    "segment": 0,
+    "frame": 24,
+    "expected": "no",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 984,
+    "segment": 0,
+    "frame": 53,
+    "expected": "yes",
+    "t_sub": "grab the alphabet soup can",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 984,
+    "segment": 1,
+    "frame": 91,
+    "expected": "no",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 24,
+    "episode": 984,
+    "segment": 1,
+    "frame": 138,
+    "expected": "yes",
+    "t_sub": "place the alphabet soup in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 26,
+    "episode": 969,
+    "segment": 0,
+    "frame": 26,
+    "expected": "no",
+    "t_sub": "grab the salad dressing bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 969,
+    "segment": 0,
+    "frame": 57,
+    "expected": "yes",
+    "t_sub": "grab the salad dressing bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 969,
+    "segment": 1,
+    "frame": 90,
+    "expected": "no",
+    "t_sub": "place the salad dressing in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 969,
+    "segment": 1,
+    "frame": 131,
+    "expected": "yes",
+    "t_sub": "place the salad dressing in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 970,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grab the salad dressing bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 970,
+    "segment": 0,
+    "frame": 49,
+    "expected": "yes",
+    "t_sub": "grab the salad dressing bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 970,
+    "segment": 1,
+    "frame": 81,
+    "expected": "no",
+    "t_sub": "place the salad dressing in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 26,
+    "episode": 970,
+    "segment": 1,
+    "frame": 121,
+    "expected": "yes",
+    "t_sub": "place the salad dressing in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 938,
+    "segment": 0,
+    "frame": 30,
+    "expected": "no",
+    "t_sub": "grab the butter bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 938,
+    "segment": 0,
+    "frame": 65,
+    "expected": "yes",
+    "t_sub": "grab the butter bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 938,
+    "segment": 1,
+    "frame": 110,
+    "expected": "no",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 938,
+    "segment": 1,
+    "frame": 163,
+    "expected": "yes",
+    "t_sub": "place the butter in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 0,
+    "frame": 31,
+    "expected": "no",
+    "t_sub": "pick up the butter",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 0,
+    "frame": 67,
+    "expected": "yes",
+    "t_sub": "pick up the butter",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 1,
+    "frame": 72,
+    "expected": "no",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 1,
+    "frame": 86,
+    "expected": "yes",
+    "t_sub": "place the butter in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 2,
+    "frame": 92,
+    "expected": "no",
+    "t_sub": "release the butter and move away",
+    "answer": "yes"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 2,
+    "frame": 106,
+    "expected": "yes",
+    "t_sub": "release the butter and move away",
+    "answer": "yes"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 3,
+    "frame": 146,
+    "expected": "no",
+    "t_sub": "move the butter to the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 27,
+    "episode": 939,
+    "segment": 3,
+    "frame": 194,
+    "expected": "yes",
+    "t_sub": "move the butter to the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 29,
+    "episode": 948,
+    "segment": 0,
+    "frame": 25,
+    "expected": "no",
+    "t_sub": "grab the chocolate pudding bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 29,
+    "episode": 948,
+    "segment": 0,
+    "frame": 54,
+    "expected": "yes",
+    "t_sub": "grab the chocolate pudding bottle",
+    "answer": "yes"
+   },
+   {
+    "task_index": 29,
+    "episode": 948,
+    "segment": 1,
+    "frame": 94,
+    "expected": "no",
+    "t_sub": "place the chocolate pudding in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 29,
+    "episode": 948,
+    "segment": 1,
+    "frame": 143,
+    "expected": "yes",
+    "t_sub": "place the chocolate pudding in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 29,
+    "episode": 949,
+    "segment": 0,
+    "frame": 28,
+    "expected": "no",
+    "t_sub": "grab the chocolate pudding bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 29,
+    "episode": 949,
+    "segment": 0,
+    "frame": 60,
+    "expected": "yes",
+    "t_sub": "grab the chocolate pudding bottle",
+    "answer": "no"
+   },
+   {
+    "task_index": 29,
+    "episode": 949,
+    "segment": 1,
+    "frame": 101,
+    "expected": "no",
+    "t_sub": "place the chocolate pudding in the basket",
+    "answer": "no"
+   },
+   {
+    "task_index": 29,
+    "episode": 949,
+    "segment": 1,
+    "frame": 151,
+    "expected": "yes",
+    "t_sub": "place the chocolate pudding in the basket",
+    "answer": "yes"
+   },
+   {
+    "task_index": 30,
+    "episode": 1371,
+    "segment": 0,
+    "frame": 27,
+    "expected": "no",
+    "t_sub": "grab the black bowl next to the cookie box",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1371,
+    "segment": 0,
+    "frame": 58,
+    "expected": "yes",
+    "t_sub": "grab the black bowl next to the cookie box",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1371,
+    "segment": 1,
+    "frame": 84,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1371,
+    "segment": 1,
+    "frame": 119,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1374,
+    "segment": 0,
+    "frame": 21,
+    "expected": "no",
+    "t_sub": "grasp the black bowl next to the cookie box",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1374,
+    "segment": 0,
+    "frame": 47,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl next to the cookie box",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1374,
+    "segment": 1,
+    "frame": 70,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 30,
+    "episode": 1374,
+    "segment": 1,
+    "frame": 102,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1420,
+    "segment": 0,
+    "frame": 30,
+    "expected": "no",
+    "t_sub": "grab the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1420,
+    "segment": 0,
+    "frame": 65,
+    "expected": "yes",
+    "t_sub": "grab the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1420,
+    "segment": 1,
+    "frame": 106,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1420,
+    "segment": 1,
+    "frame": 155,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1430,
+    "segment": 0,
+    "frame": 26,
+    "expected": "no",
+    "t_sub": "grab the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1430,
+    "segment": 0,
+    "frame": 56,
+    "expected": "yes",
+    "t_sub": "grab the black bowl in the drawer",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1430,
+    "segment": 1,
+    "frame": 103,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 31,
+    "episode": 1430,
+    "segment": 1,
+    "frame": 159,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1469,
+    "segment": 0,
+    "frame": 16,
+    "expected": "no",
+    "t_sub": "grab the black bowl on the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1469,
+    "segment": 0,
+    "frame": 36,
+    "expected": "yes",
+    "t_sub": "grab the black bowl on the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1469,
+    "segment": 1,
+    "frame": 78,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1469,
+    "segment": 1,
+    "frame": 128,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1481,
+    "segment": 0,
+    "frame": 21,
+    "expected": "no",
+    "t_sub": "grasp the black bowl on the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1481,
+    "segment": 0,
+    "frame": 47,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl on the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1481,
+    "segment": 1,
+    "frame": 74,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 32,
+    "episode": 1481,
+    "segment": 1,
+    "frame": 109,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 33,
+    "episode": 1423,
+    "segment": 0,
+    "frame": 17,
+    "expected": "no",
+    "t_sub": "pick up the black bowl on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 33,
+    "episode": 1423,
+    "segment": 0,
+    "frame": 38,
+    "expected": "yes",
+    "t_sub": "pick up the black bowl on the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 33,
+    "episode": 1423,
+    "segment": 1,
+    "frame": 79,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 33,
+    "episode": 1423,
+    "segment": 1,
+    "frame": 128,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 33,
+    "episode": 1424,
+    "segment": 0,
+    "frame": 18,
+    "expected": "no",
+    "t_sub": "pick up the black bowl from the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 33,
+    "episode": 1424,
+    "segment": 0,
+    "frame": 41,
+    "expected": "yes",
+    "t_sub": "pick up the black bowl from the stove",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1401,
+    "segment": 0,
+    "frame": 18,
+    "expected": "no",
+    "t_sub": "grab the black bowl between plate and ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1401,
+    "segment": 0,
+    "frame": 40,
+    "expected": "yes",
+    "t_sub": "grab the black bowl between plate and ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1401,
+    "segment": 1,
+    "frame": 58,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1401,
+    "segment": 1,
+    "frame": 85,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1410,
+    "segment": 0,
+    "frame": 18,
+    "expected": "no",
+    "t_sub": "grab the black bowl between plate and ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1410,
+    "segment": 0,
+    "frame": 40,
+    "expected": "yes",
+    "t_sub": "grab the black bowl between plate and ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1410,
+    "segment": 1,
+    "frame": 57,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 34,
+    "episode": 1410,
+    "segment": 1,
+    "frame": 82,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1406,
+    "segment": 0,
+    "frame": 27,
+    "expected": "no",
+    "t_sub": "pick up the black bowl next to the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1406,
+    "segment": 0,
+    "frame": 59,
+    "expected": "yes",
+    "t_sub": "pick up the black bowl next to the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1414,
+    "segment": 0,
+    "frame": 26,
+    "expected": "no",
+    "t_sub": "grasp the black bowl next to the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1414,
+    "segment": 0,
+    "frame": 56,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl next to the ramekin",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1414,
+    "segment": 1,
+    "frame": 62,
+    "expected": "no",
+    "t_sub": "lift the black bowl and move toward the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1414,
+    "segment": 1,
+    "frame": 77,
+    "expected": "yes",
+    "t_sub": "lift the black bowl and move toward the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1414,
+    "segment": 2,
+    "frame": 80,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 37,
+    "episode": 1414,
+    "segment": 2,
+    "frame": 91,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1383,
+    "segment": 0,
+    "frame": 19,
+    "expected": "no",
+    "t_sub": "grab the black bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1383,
+    "segment": 0,
+    "frame": 42,
+    "expected": "yes",
+    "t_sub": "grab the black bowl from the table",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1383,
+    "segment": 1,
+    "frame": 69,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1383,
+    "segment": 1,
+    "frame": 105,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1385,
+    "segment": 0,
+    "frame": 20,
+    "expected": "no",
+    "t_sub": "grasp the black bowl from table center",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1385,
+    "segment": 0,
+    "frame": 44,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl from table center",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1385,
+    "segment": 1,
+    "frame": 67,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 38,
+    "episode": 1385,
+    "segment": 1,
+    "frame": 99,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1412,
+    "segment": 0,
+    "frame": 22,
+    "expected": "no",
+    "t_sub": "grasp the black bowl on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1412,
+    "segment": 0,
+    "frame": 49,
+    "expected": "yes",
+    "t_sub": "grasp the black bowl on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1412,
+    "segment": 1,
+    "frame": 88,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1412,
+    "segment": 1,
+    "frame": 136,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1419,
+    "segment": 0,
+    "frame": 24,
+    "expected": "no",
+    "t_sub": "grab the black bowl on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1419,
+    "segment": 0,
+    "frame": 53,
+    "expected": "yes",
+    "t_sub": "grab the black bowl on the cabinet",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1419,
+    "segment": 1,
+    "frame": 85,
+    "expected": "no",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   },
+   {
+    "task_index": 39,
+    "episode": 1419,
+    "segment": 1,
+    "frame": 125,
+    "expected": "yes",
+    "t_sub": "place the black bowl on the plate",
+    "answer": "no"
+   }
+  ]
+ }
+}

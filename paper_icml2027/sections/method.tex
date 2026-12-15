@@ -1,0 +1,45 @@
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/method_overview.pdf}
+  \caption{\textbf{Watch once, try again: proposed integration.} A demonstration supplies the task context and progress targets; a cached context expert conditions the action policy, and failed attempts supply additional context after a reset to the same initial state. The critic, demonstration indices and history-conditioned policies are evaluated separately. Human-video adaptation, compact failure summaries and critic-controlled stopping have not been validated together.}
+  \label{fig:method}
+\end{figure*}
+
+We distinguish the evaluated building blocks from their proposed combination in \cref{fig:method}. E0 evaluates demonstration conditioning and indexing, E1 compares critics, and E5.1/E7.1 test policies conditioned on the most recent failed trajectory. The full policy would instead read a demonstration and compact summaries of earlier attempts, with critic-controlled termination and at most four attempts. Its additional design choices are detailed in \cref{app:method_details}.
+
+\subsection{Demonstration-subgoal critics}
+\label{sec:critic}
+
+\paragraph{Contrastive critic.}
+The design scores an observation and action chunk against a subgoal image, $f(o_t,a_{t:t+H},g)=\phi(o_t,a_{t:t+H})^{\top}\psi(g)$, using frozen SigLIP features \citep{zhai2023siglip}. InfoNCE with future-frame and subgoal-boundary positives \citep{eysenbach2022crl}, action contrast on branched continuations \citep{minhao2026branch}, and a terminal-success head \citep{chen2026dgac} train the robot prototype (\cref{fig:contrastive_method}). At the InfoNCE optimum, $\exp f$ is proportional to discounted goal reachability divided by the goal marginal. This interpretation motivates candidate-action ranking; online policy improvement is not evaluated here.
+The measured prototype uses 16-step action chunks and no proprioceptive input, with $\gamma=0.995$ at 20\,Hz. Its boundary/progress readout masks actions to reduce source leakage and detects a handover between successive goal scores, rather than simply treating a high reachability score as completion (\cref{app:critic}). Human--robot alignment remains untested.
+
+\paragraph{VLM critic.}
+As an alternative, Qwen3-VL-8B \citep{bai2025qwen3vl} answers yes/no questions about task and subgoal completion (\cref{fig:vlm_critic_method}). Task queries show eight top-camera frames up to the current step, its wrist frame and the instruction; subgoal queries compare recent frames with a reference subgoal boundary. LoRA SFT \citep{hu2022lora} and optional GRPO \citep{shao2024deepseekmath} use training tasks only. Same-source successes and failures improve held-out discrimination (\cref{sec:exp_critic}), but thresholds calibrated for final frames still produce online false alarms. Neither critic is yet a validated stopping rule for the proposed loop.
+
+\paragraph{Subgoal supervision.}
+BDDL predicates and gripper contacts label all 6,500 LIBERO demonstrations; 6,473 still satisfy the goal at their last step. Thumb--index pinch events align 1,989 of 2,000 LIBERO-Ego demonstrations with the robot subgoal sequence (\cref{app:data}). Labels supervise training and evaluate boundaries; simulator stage labels supplied to the retrieval experiment are explicitly an assisted condition, not autonomous critic predictions.
+
+\subsection{Policy and context representation}
+\label{sec:policy}
+
+We build on our \pifive{} implementation of ContextFlow \citep{ding2026contextflow,openpi2025}. A randomly initialized context expert and the action expert share attention; Perceiver-style compressors \citep{jaegle2021perceiver} produce 32 tokens each for top-camera frames, wrist frames, states and actions. Demonstration keys and values are cached, while current observations and noisy actions read them (\cref{fig:policy_cache}). The context block cannot read the current block.
+
+\paragraph{Demonstration and history.}
+The evaluated whole-demonstration format uses eight frames per camera and 128 resampled state/action steps. U/K/L/GL change its sampling (\cref{fig:demo_index_method}); stage-conditioned retrieval uses three 25-step segments in the same 128-token budget (\cref{fig:stage_method}). Since event keyframes do not clearly improve success, their use is an ablation choice rather than an established advantage.
+For E5.1/E7.1 the history replaces this context with the latest failed trajectory. The proposed combined model would instead keep the demonstration and append about 60--110 tokens per failed attempt: outcome, subgoal reached, progress curve, stall keyframes and commanded/achieved motion. Compact summaries, human wrist streams and their combination are not the inputs evaluated in those experiments.
+
+\paragraph{Caching and cost.}
+Fixed context blocks are cached once; the measured CF-R action chunk takes 122.1\,ms cached versus 222.1\,ms uncached on one H20. These timings exclude compact histories. L/GL and segment retrieval refresh their context at each replan; block ordering and timing details are in \cref{app:method_details}.
+
+\subsection{Training data in which the context is necessary}
+\label{sec:data}
+
+\paragraph{Demonstrations (A).}
+The proposed recipe groups nearly identical observations with different demonstrations and target actions into \emph{counterfactual context pairs} (\cref{fig:necessity_data}). Half the samples have a neutral instruction; 20--30\% plain behaviour-cloning samples preserve ordinary skills. LIBERO-Goal, shared scenes in LIBERO-90/10 and LIBERO-Gen Combination \citep{patel2026bpp} supply candidate groups. Human-to-robot adaptation with this recipe has not been evaluated; layout perturbations must also test whether the model uses current positions instead of replaying actions.
+
+\paragraph{Histories (B).}
+LIBERO-Latent fixes an unobserved variable per scene: the intended goal among several alternatives (L1), or a rotation $R_z(\theta)$ applied to commanded translation (L2). A privileged expert knows this variable and supplies training targets; the policy sees its observations and earlier failed attempt, never the variable. H and the same policy without history R share a first attempt and then branch on the same initial states (\cref{fig:history_protocol}). Other-scene histories and same-data/no-history training distinguish scene-specific evidence from task cues and additional supervision. The evaluated L1 validity checks fail and its gain is not scene-specific; L2 provides stronger evidence for useful history (\cref{sec:exp_b}). Further correction data and joint training remain proposed stages (\cref{app:method_details}).

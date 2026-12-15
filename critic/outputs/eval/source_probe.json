@@ -1,0 +1,51 @@
+{
+ "first_frame_uncorrected": {
+  "test_seen": {
+   "auc": 1.0,
+   "n_gxllll": 226,
+   "n_hdf5": 630
+  },
+  "test_unseen": {
+   "auc": 1.0,
+   "n_gxllll": 152,
+   "n_hdf5": 200
+  }
+ },
+ "first_frame_corrected": {
+  "test_seen": {
+   "auc": 0.9999929765416491,
+   "n_gxllll": 226,
+   "n_hdf5": 630
+  },
+  "test_unseen": {
+   "auc": 1.0,
+   "n_gxllll": 152,
+   "n_hdf5": 200
+  }
+ },
+ "last_frame_uncorrected": {
+  "test_seen": {
+   "auc": 1.0,
+   "n_gxllll": 226,
+   "n_hdf5": 630
+  },
+  "test_unseen": {
+   "auc": 1.0,
+   "n_gxllll": 152,
+   "n_hdf5": 200
+  }
+ },
+ "last_frame_corrected": {
+  "test_seen": {
+   "auc": 0.998574237954769,
+   "n_gxllll": 226,
+   "n_hdf5": 630
+  },
+  "test_unseen": {
+   "auc": 0.9996052631578947,
+   "n_gxllll": 152,
+   "n_hdf5": 200
+  }
+ },
+ "notes": "M3 diagnostic: how well can a linear probe tell gxllll frames from hdf5 frames at the first frame of an episode,\nwhere nothing task-related has happened yet? A high AUC means the features still carry a source cue that a success\nclassifier could use instead of the task state (all gxllll episodes are failures, all hdf5 demos successes).\n\nProbe: logistic regression on the pooled features (agent + wrist) of frame 0, trained on training-task episodes\n(role train), evaluated on held-out tasks (S1, S2, O1, O2) and on test_seen episodes. Run on the features before and\nafter the linear feature correction of M1. Writes outputs/eval/source_probe.json.\n"
+}

@@ -1,0 +1,28 @@
+2026-12-06 05:23:39 t-20261202200040-r5hcz-worker-0 start a40_29999_true_libero_object_07 on GPU 0 port 8602 (checkpoint /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a40/run/29999, instruction true), PA pc_a_m1-3-g12614b0
+2026-12-06 05:23:39,341 INFO pc_serve: [pc_serve] start {"checkpoint": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a40/run/29999", "config": "pc_a40", "env": {"CUDA_VISIBLE_DEVICES": "0", "HF_DATASETS_CACHE": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/hf_datasets", "HF_DATASETS_OFFLINE": "1", "HF_HUB_OFFLINE": "1", "HF_LEROBOT_HOME": null, "JAX_COMPILATION_CACHE_DIR": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/jax/t-20261202200040-r5hcz-worker-0", "JAX_DEFAULT_MATMUL_PRECISION": "float32", "JAX_PLATFORMS": null, "LEROBOT_HOME": null, "OPENPI_DATA_HOME": "/high_perf_store3/users/fuhu/zero-wam/icl/.cache/openpi", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": "/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/src:/high_perf_store3/users/fuhu/zero-wam/cf_official/code_official/packages/openpi-client/src:/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/lib", "TMPDIR": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache/tmp", "XDG_CACHE_HOME": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/.cache", "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25", "XLA_PYTHON_CLIENT_PREALLOCATE": "false"}, "host": "t-20261202200040-r5hcz-worker-0", "loader": "policy_config.create_trained_policy", "model": "a40", "norm_stats": "/high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a40/run/29999/assets/physical-intelligence/libero/norm_stats.json", "norm_stats_sha256": "1f6c91172c21c099ac9e56902552eb7989b84e6f8bcfe9c0faf352c16193f34d", "official_commit": "c6dee891f0afd520aec5a8869891e9b06b99f856", "pa_version": "pc_a_m1-3-g12614b0", "params_dtype": "bfloat16", "pid": 1029431, "port": 8602, "python": "/high_perf_store3/users/fuhu/zero-wam/cf_official/tools/fallback_env/bin/python", "step": 29999}
+2026-12-06 05:23:46,379 INFO datasets: PyTorch version 2.7.1+cu126 available.
+2026-12-06 05:23:46,380 INFO datasets: Polars version 1.41.0 available.
+2026-12-06 05:23:46,381 INFO datasets: JAX version 0.5.3 available.
+2026-12-06 05:23:46,765 INFO root: Loading model...
+INFO:2026-12-06 05:23:47,171:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+2026-12-06 05:23:47,171 INFO jax._src.xla_bridge: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-06 05:23:47,173:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-06 05:23:47,173 INFO jax._src.xla_bridge: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+2026-12-06 05:23:47,175 INFO absl: orbax-checkpoint version: 0.11.13
+2026-12-06 05:23:47,175 INFO absl: Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7ff547aaccd0>
+2026-12-06 05:23:47,197 INFO absl: Restoring checkpoint from /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a40/run/29999/params.
+2026-12-06 05:23:47,216 INFO absl: [thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+2026-12-06 05:23:54,101 INFO absl: [process=0] /jax/checkpoint/read/bytes_per_sec: 894.7 MiB/s (total bytes: 6.0 GiB) (time elapsed: 6 seconds) (per-host)
+2026-12-06 05:23:54,101 INFO absl: Finished restoring checkpoint in 6.90 seconds from /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a40/run/29999/params.
+asset_id:  physical-intelligence/libero
+assets.asset_id:  None
+repo_id:  physical-intelligence/libero
+2026-12-06 05:23:57,624 INFO root: Loaded norm stats from /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/assets/pc_a40/physical-intelligence/libero
+2026-12-06 05:23:57,624 INFO root: Loaded norm stats from /high_perf_store3/users/fuhu/zero-wam/pi0_check/A/checkpoints/pc_a40/run/29999/assets/physical-intelligence/libero
+2026-12-06 05:23:57,637 INFO pc_serve: [pc_serve] policy ready after 18.3 s
+2026-12-06 05:23:57,638 INFO pc_serve: [pc_serve] serving 127.0.0.1:8602
+2026-12-06 05:23:57,639 INFO websockets.server: server listening on 127.0.0.1:8602
+2026-12-06 05:23:59,827 INFO websockets.server: connection open
+2026-12-06 05:23:59,827 INFO root: Connection from ('127.0.0.1', 33544) opened
+2026-12-06 05:31:37,927 INFO root: Connection from ('127.0.0.1', 33544) closed
+2026-12-06 05:31:38 exit 0

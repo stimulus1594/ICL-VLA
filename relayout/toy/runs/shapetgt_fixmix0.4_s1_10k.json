@@ -1,0 +1,161 @@
+{
+ "args": {
+  "p_dec": 1.0,
+  "sigma": 0.02,
+  "eval_sigma": 0.02,
+  "steps": 10000,
+  "batch": 512,
+  "lr": 0.0005,
+  "seed": 1,
+  "n_eval": 500,
+  "eval_every": 10000,
+  "baselines": false,
+  "features": "fixmix",
+  "mix_prob": 0.4,
+  "instr": "none",
+  "instr_drop": 0.0,
+  "shape": true,
+  "shape_same": false,
+  "shape_same_target": true,
+  "shape_jitter": 0.0,
+  "n_train_colors": 8,
+  "n_held_colors": 4,
+  "device": "cpu",
+  "threads": 6,
+  "out": "runs/shapetgt_fixmix0.4_s1_10k.json"
+ },
+ "log": [
+  {
+   "step": 500,
+   "loss": 0.23359501361846924
+  },
+  {
+   "step": 1000,
+   "loss": 0.2021549940109253
+  },
+  {
+   "step": 1500,
+   "loss": 0.2312835156917572
+  },
+  {
+   "step": 2000,
+   "loss": 0.15221360325813293
+  },
+  {
+   "step": 2500,
+   "loss": 0.12899038195610046
+  },
+  {
+   "step": 3000,
+   "loss": 0.12711089849472046
+  },
+  {
+   "step": 3500,
+   "loss": 0.0407409705221653
+  },
+  {
+   "step": 4000,
+   "loss": 0.041082896292209625
+  },
+  {
+   "step": 4500,
+   "loss": 0.05109406262636185
+  },
+  {
+   "step": 5000,
+   "loss": 0.0667327269911766
+  },
+  {
+   "step": 5500,
+   "loss": 0.03879114240407944
+  },
+  {
+   "step": 6000,
+   "loss": 0.03657347336411476
+  },
+  {
+   "step": 6500,
+   "loss": 0.010420568287372589
+  },
+  {
+   "step": 7000,
+   "loss": 0.027635274454951286
+  },
+  {
+   "step": 7500,
+   "loss": 0.02883523888885975
+  },
+  {
+   "step": 8000,
+   "loss": 0.008909070864319801
+  },
+  {
+   "step": 8500,
+   "loss": 0.01039324700832367
+  },
+  {
+   "step": 9000,
+   "loss": 0.009941879659891129
+  },
+  {
+   "step": 9500,
+   "loss": 0.014083169400691986
+  },
+  {
+   "step": 10000,
+   "loss": 0.01256304420530796
+  }
+ ],
+ "evals": [
+  {
+   "step": 10000,
+   "train_tasks/none": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": null,
+    "nearer_new": null,
+    "picked_target_first": 1.0
+   },
+   "train_tasks/shift": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 1.0
+   },
+   "train_tasks/swap": {
+    "success": 1.0,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 1.0,
+    "picked_partner_first": 0.0,
+    "partner_in_basket": 0.0
+   },
+   "held_tasks/none": {
+    "success": 0.998,
+    "closed": 1.0,
+    "nearer_old": null,
+    "nearer_new": null,
+    "picked_target_first": 0.998
+   },
+   "held_tasks/shift": {
+    "success": 0.994,
+    "closed": 1.0,
+    "nearer_old": 0.0,
+    "nearer_new": 1.0,
+    "picked_target_first": 0.992
+   },
+   "held_tasks/swap": {
+    "success": 0.992,
+    "closed": 1.0,
+    "nearer_old": 0.002,
+    "nearer_new": 0.998,
+    "picked_target_first": 0.992,
+    "picked_partner_first": 0.002,
+    "partner_in_basket": 0.002
+   }
+  }
+ ],
+ "seconds": 4190.7
+}

@@ -1,0 +1,102 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/video_icl/code_D
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 6 items
+
+contextflow/tests/test_video_ds.py 
+vid_a_ds: SigLIP 414.8M + demo SigLIP 414.8M, both trainable (23 tensors each); trainable 1660.2M (vid_a) -> 2075.0M; 64 demo tokens
+
+vid_b_ds: SigLIP 414.8M + demo SigLIP 414.8M, both trainable (23 tensors each); trainable 3019.1M (vid_b) -> 3433.9M; 64 demo tokens
+.
+|d sum(demo tokens) / d demo_img| = 1.045e+05 (23/23 tensors non-zero); PaliGemma/img: 0/23 tensors non-zero
+F
+vid_a_ds: demo_img = pi05_base PaliGemma/img for all 23 tensors (checkpoint dtype float32, model dtype float32)
+
+vid_b_ds: demo_img = pi05_base PaliGemma/img for all 23 tensors (checkpoint dtype float32, model dtype float32)
+..Step 0: grad_norm=4.4219, loss=1.9703, param_norm=672.7338, step_time=83.4285, peak_mem_gb=0.0000
+Step 1: grad_norm=3.5730, loss=1.8257, param_norm=672.7338, step_time=62.4824, peak_mem_gb=0.0000
+Step 2: grad_norm=4.0945, loss=2.1914, param_norm=672.7338, step_time=63.5725, peak_mem_gb=0.0000
+.
+vid_a vs vid_a_ds, seed 42, first 200 training samples identical: 36 tasks, 188 distinct videos, instruction dropped in 90; first 3 (task, episode, frame, dropped, video): [(109, 33, 104, True, 'libero_10/task05/demo_29.npz'), (116, 40, 44, True, 'libero_goal/task07/demo_49.npz'), (121, 37, 86, False, 'libero_object/task04/demo_43.npz')]
+
+vid_b vs vid_b_ds, seed 42, first 200 training samples identical: 36 tasks, 188 distinct videos, instruction dropped in 90; first 3 (task, episode, frame, dropped, video): [(109, 33, 104, True, 'libero_10/task05/demo_29.npz'), (116, 40, 44, True, 'libero_goal/task07/demo_49.npz'), (121, 37, 86, False, 'libero_object/task04/demo_43.npz')]
+.
+
+=================================== FAILURES ===================================
+__________________ test_demo_token_gradient_only_on_demo_img ___________________
+
+dsmodel = ContextFlow(action_dim=32, action_horizon=5, max_token_len=16)
+
+    def test_demo_token_gradient_only_on_demo_img(dsmodel):
+        """The gradient of the demo tokens alone is non-zero on demo_img and exactly zero on PaliGemma/img; the current
+        images give PaliGemma/img its gradient and nothing to demo_img; demo_siglip_grad has no effect with demo_siglip."""
+        obs = _vobs()
+    
+        def grads(m, fn):
+            return _flat(nnx.grad(fn, argnums=nnx.DiffState(0, nnx.Param))(m, obs).to_pure_dict())
+    
+        def split(g):
+            return ({k: v for k, v in g.items() if k.startswith("demo_img/")},
+                    {k: v for k, v in g.items() if k.startswith("PaliGemma/img/")})
+    
+        demo_only = lambda m, o: jnp.sum(m.embed_demo(o)[0].astype(jnp.float32))  # noqa: E731
+        g_demo, g_img = split(grads(dsmodel, demo_only))
+        n_demo = float(optax.global_norm(g_demo))
+        nonzero = sum(bool(jnp.any(v != 0)) for v in g_demo.values())
+        print(f"\n|d sum(demo tokens) / d demo_img| = {n_demo:.4g} ({nonzero}/{len(g_demo)} tensors non-zero); "
+              f"PaliGemma/img: {sum(bool(jnp.any(v != 0)) for v in g_img.values())}/{len(g_img)} tensors non-zero")
+        assert len(g_demo) == len(g_img) == 23 and np.isfinite(n_demo) and n_demo > 0
+>       assert bool(jnp.any(g_demo["embedding/kernel"] != 0)), "the gradient goes through the whole demo tower"
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'embedding/kernel'
+
+contextflow/tests/test_video_ds.py:105: KeyError
+=============================== warnings summary ===============================
+contextflow/tests/test_video_ds.py: 105 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_video_ds.py: 2532 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_video_ds.py::test_demo_token_gradient_only_on_demo_img
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_video_ds.py::test_debug_vid_ds_train_save_reload_and_policy
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_video_ds.py::test_demo_token_gradient_only_on_demo_img
+============ 1 failed, 5 passed, 2648 warnings in 570.17s (0:09:30) ============
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

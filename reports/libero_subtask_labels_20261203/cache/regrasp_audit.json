@@ -1,0 +1,2838 @@
+{
+ "rule": "The labeler ends \"grasp X\" at the start of the last grasp run before the placement. When the object was held earlier in the same subtask, released, and a grasp run starts again, that later run is either a real second grasp (both finger pads on the object) or the lifted-object fallback firing while the open or empty gripper is near an object that rests on a raised surface (plate, rack, drawer). This script re-reads the re-run signals of those demos and tells the two apart by the finger-pad contact at the boundary.",
+ "long_steps": 20,
+ "subtasks": 108,
+ "demos": 108,
+ "by_class_and_earlier_length": {
+  "fallback_rule_after_release/long": 11,
+  "fallback_rule_after_release/short": 8,
+  "object_never_reports_pad_contact/long": 2,
+  "object_never_reports_pad_contact/short": 15,
+  "real_second_grasp/long": 20,
+  "real_second_grasp/short": 52
+ },
+ "by_class": {
+  "fallback_rule_after_release": 19,
+  "real_second_grasp": 72,
+  "object_never_reports_pad_contact": 17
+ },
+ "open_at_boundary": {
+  "subtasks": 8,
+  "demos": [
+   [
+    "libero_90",
+    "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+    "demo_11"
+   ],
+   [
+    "libero_90",
+    "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+    "demo_32"
+   ],
+   [
+    "libero_90",
+    "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+    "demo_29"
+   ],
+   [
+    "libero_90",
+    "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+    "demo_13"
+   ],
+   [
+    "libero_goal",
+    "put_the_cream_cheese_in_the_bowl",
+    "demo_21"
+   ],
+   [
+    "libero_goal",
+    "put_the_wine_bottle_on_the_rack",
+    "demo_3"
+   ],
+   [
+    "libero_spatial",
+    "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+    "demo_31"
+   ],
+   [
+    "libero_spatial",
+    "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+    "demo_45"
+   ]
+  ],
+  "earlier_hold_steps": [
+   19,
+   37,
+   62,
+   75,
+   35,
+   65,
+   146,
+   72
+  ],
+  "label_late_by_steps": [
+   31,
+   74,
+   74,
+   100,
+   48,
+   131,
+   163,
+   95
+  ]
+ },
+ "fallback_after_release": {
+  "subtasks": 19,
+  "demos": 19,
+  "tasks": 16,
+  "boundary_shift_steps": [
+   12,
+   37,
+   23,
+   12,
+   15,
+   33,
+   13,
+   52,
+   28,
+   66,
+   31,
+   17,
+   68,
+   73,
+   70,
+   46,
+   23,
+   27,
+   28
+  ],
+  "cmd_closed_at_boundary": 12,
+  "steps_to_place_done_median": 39.0
+ },
+ "rows": [
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "demo": "demo_31",
+   "k": 0,
+   "end": 81,
+   "end_fixed": 81,
+   "cat": "closed_empty",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     50,
+     69
+    ]
+   ],
+   "longest": 19,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 3.7,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 59
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "demo": "demo_34",
+   "k": 0,
+   "end": 131,
+   "end_fixed": 131,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     68,
+     80
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 7.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 25
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+   "demo": "demo_37",
+   "k": 0,
+   "end": 113,
+   "end_fixed": 113,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     55,
+     66
+    ]
+   ],
+   "longest": 11,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 44
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+   "demo": "demo_17",
+   "k": 0,
+   "end": 120,
+   "end_fixed": 120,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     64,
+     68
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 33
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+   "demo": "demo_45",
+   "k": 0,
+   "end": 132,
+   "end_fixed": 132,
+   "cat": "closed_empty",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     58,
+     95
+    ]
+   ],
+   "longest": 37,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 7.5,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 9
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "demo": "demo_3",
+   "k": 0,
+   "end": 109,
+   "end_fixed": 109,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     64,
+     72
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 41
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+   "demo": "demo_29",
+   "k": 0,
+   "end": 135,
+   "end_fixed": 135,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     62,
+     100
+    ]
+   ],
+   "longest": 38,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 27
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "demo": "demo_20",
+   "k": 0,
+   "end": 121,
+   "end_fixed": 121,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     58,
+     76
+    ]
+   ],
+   "longest": 18,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 7.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 39
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+   "demo": "demo_28",
+   "k": 0,
+   "end": 142,
+   "end_fixed": 142,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     64,
+     106
+    ]
+   ],
+   "longest": 42,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 7.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 14
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+   "demo": "demo_18",
+   "k": 0,
+   "end": 120,
+   "end_fixed": 120,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     55,
+     61
+    ]
+   ],
+   "longest": 6,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.2,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 40
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "demo": "demo_20",
+   "k": 0,
+   "end": 139,
+   "end_fixed": 139,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     58,
+     77
+    ]
+   ],
+   "longest": 19,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 6.4,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 55
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "demo": "demo_42",
+   "k": 0,
+   "end": 122,
+   "end_fixed": 122,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     49,
+     74
+    ]
+   ],
+   "longest": 25,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 34
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+   "demo": "demo_46",
+   "k": 0,
+   "end": 108,
+   "end_fixed": 108,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     55,
+     58
+    ]
+   ],
+   "longest": 3,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 62
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "demo": "demo_17",
+   "k": 0,
+   "end": 159,
+   "end_fixed": 159,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     42,
+     49
+    ],
+    [
+     67,
+     126
+    ]
+   ],
+   "longest": 59,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 6.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 11
+  },
+  {
+   "suite": "libero_spatial",
+   "task": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+   "demo": "demo_22",
+   "k": 0,
+   "end": 130,
+   "end_fixed": 130,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     58,
+     119
+    ]
+   ],
+   "longest": 61,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 4
+  },
+  {
+   "suite": "libero_object",
+   "task": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+   "demo": "demo_13",
+   "k": 0,
+   "end": 119,
+   "end_fixed": 119,
+   "cat": "regrasp",
+   "obj": "bbq_sauce_1",
+   "start": 0,
+   "earlier": [
+    [
+     74,
+     81
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 92
+  },
+  {
+   "suite": "libero_object",
+   "task": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+   "demo": "demo_21",
+   "k": 0,
+   "end": 126,
+   "end_fixed": 126,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 0,
+   "earlier": [
+    [
+     64,
+     76
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 87
+  },
+  {
+   "suite": "libero_object",
+   "task": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "demo": "demo_14",
+   "k": 0,
+   "end": 82,
+   "end_fixed": 82,
+   "cat": "regrasp",
+   "obj": "cream_cheese_1",
+   "start": 0,
+   "earlier": [
+    [
+     54,
+     62
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.8,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 64
+  },
+  {
+   "suite": "libero_object",
+   "task": "pick_up_the_ketchup_and_place_it_in_the_basket",
+   "demo": "demo_20",
+   "k": 0,
+   "end": 178,
+   "end_fixed": 178,
+   "cat": "regrasp",
+   "obj": "ketchup_1",
+   "start": 0,
+   "earlier": [
+    [
+     104,
+     115
+    ]
+   ],
+   "longest": 11,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.1,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 50
+  },
+  {
+   "suite": "libero_goal",
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "demo": "demo_2",
+   "k": 1,
+   "end": 226,
+   "end_fixed": 226,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 64,
+   "earlier": [
+    [
+     136,
+     163
+    ]
+   ],
+   "longest": 27,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.7,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 47
+  },
+  {
+   "suite": "libero_goal",
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "demo": "demo_4",
+   "k": 1,
+   "end": 194,
+   "end_fixed": 194,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 58,
+   "earlier": [
+    [
+     129,
+     146
+    ]
+   ],
+   "longest": 17,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 45
+  },
+  {
+   "suite": "libero_goal",
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "demo": "demo_10",
+   "k": 1,
+   "end": 230,
+   "end_fixed": 230,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 57,
+   "earlier": [
+    [
+     127,
+     139
+    ],
+    [
+     194,
+     207
+    ]
+   ],
+   "longest": 13,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.1,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 58
+  },
+  {
+   "suite": "libero_goal",
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "demo": "demo_16",
+   "k": 1,
+   "end": 195,
+   "end_fixed": 195,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 59,
+   "earlier": [
+    [
+     136,
+     148
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.2,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 43
+  },
+  {
+   "suite": "libero_goal",
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "demo": "demo_28",
+   "k": 1,
+   "end": 205,
+   "end_fixed": 205,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 63,
+   "earlier": [
+    [
+     137,
+     158
+    ]
+   ],
+   "longest": 21,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 6.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 54
+  },
+  {
+   "suite": "libero_goal",
+   "task": "open_the_top_drawer_and_put_the_bowl_inside",
+   "demo": "demo_47",
+   "k": 1,
+   "end": 185,
+   "end_fixed": 185,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 55,
+   "earlier": [
+    [
+     138,
+     149
+    ]
+   ],
+   "longest": 11,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 55
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_bowl_on_top_of_the_cabinet",
+   "demo": "demo_46",
+   "k": 0,
+   "end": 103,
+   "end_fixed": 103,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     47,
+     53
+    ]
+   ],
+   "longest": 6,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 34
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_cream_cheese_in_the_bowl",
+   "demo": "demo_12",
+   "k": 0,
+   "end": 89,
+   "end_fixed": 89,
+   "cat": "regrasp",
+   "obj": "cream_cheese_1",
+   "start": 0,
+   "earlier": [
+    [
+     47,
+     54
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 36
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_cream_cheese_in_the_bowl",
+   "demo": "demo_21",
+   "k": 0,
+   "end": 125,
+   "end_fixed": 125,
+   "cat": "late_contact",
+   "obj": "cream_cheese_1",
+   "start": 0,
+   "earlier": [
+    [
+     51,
+     113
+    ]
+   ],
+   "longest": 62,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 11.8,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 33
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_cream_cheese_in_the_bowl",
+   "demo": "demo_26",
+   "k": 0,
+   "end": 101,
+   "end_fixed": 101,
+   "cat": "regrasp",
+   "obj": "cream_cheese_1",
+   "start": 0,
+   "earlier": [
+    [
+     48,
+     64
+    ]
+   ],
+   "longest": 16,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 35
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_cream_cheese_in_the_bowl",
+   "demo": "demo_48",
+   "k": 0,
+   "end": 83,
+   "end_fixed": 83,
+   "cat": "regrasp",
+   "obj": "cream_cheese_1",
+   "start": 0,
+   "earlier": [
+    [
+     46,
+     50
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 41
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_wine_bottle_on_the_rack",
+   "demo": "demo_0",
+   "k": 0,
+   "end": 185,
+   "end_fixed": 185,
+   "cat": "regrasp",
+   "obj": "wine_bottle_1",
+   "start": 0,
+   "earlier": [
+    [
+     91,
+     170
+    ]
+   ],
+   "longest": 79,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 13.4,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 151
+  },
+  {
+   "suite": "libero_goal",
+   "task": "put_the_wine_bottle_on_the_rack",
+   "demo": "demo_3",
+   "k": 0,
+   "end": 194,
+   "end_fixed": 194,
+   "cat": "late_contact",
+   "obj": "wine_bottle_1",
+   "start": 0,
+   "earlier": [
+    [
+     94,
+     169
+    ]
+   ],
+   "longest": 75,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 11.3,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 52
+  },
+  {
+   "suite": "libero_10",
+   "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+   "demo": "demo_34",
+   "k": 0,
+   "end": 152,
+   "end_fixed": 152,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     75,
+     89
+    ]
+   ],
+   "longest": 14,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.2,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 48
+  },
+  {
+   "suite": "libero_10",
+   "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+   "demo": "demo_32",
+   "k": 2,
+   "end": 352,
+   "end_fixed": 352,
+   "cat": "regrasp",
+   "obj": "moka_pot_1",
+   "start": 162,
+   "earlier": [
+    [
+     292,
+     309
+    ]
+   ],
+   "longest": 17,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 6.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 105
+  },
+  {
+   "suite": "libero_10",
+   "task": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+   "demo": "demo_41",
+   "k": 2,
+   "end": 398,
+   "end_fixed": 398,
+   "cat": "regrasp",
+   "obj": "moka_pot_1",
+   "start": 220,
+   "earlier": [
+    [
+     327,
+     341
+    ]
+   ],
+   "longest": 14,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 6.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 97
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+   "demo": "demo_20",
+   "k": 0,
+   "end": 106,
+   "end_fixed": 106,
+   "cat": "regrasp",
+   "obj": "alphabet_soup_1",
+   "start": 0,
+   "earlier": [
+    [
+     64,
+     68
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 84
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+   "demo": "demo_25",
+   "k": 0,
+   "end": 150,
+   "end_fixed": 150,
+   "cat": "regrasp",
+   "obj": "alphabet_soup_1",
+   "start": 0,
+   "earlier": [
+    [
+     68,
+     75
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 64
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+   "demo": "demo_36",
+   "k": 0,
+   "end": 131,
+   "end_fixed": 131,
+   "cat": "regrasp",
+   "obj": "alphabet_soup_1",
+   "start": 0,
+   "earlier": [
+    [
+     84,
+     88
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 69
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+   "demo": "demo_45",
+   "k": 0,
+   "end": 114,
+   "end_fixed": 114,
+   "cat": "regrasp",
+   "obj": "alphabet_soup_1",
+   "start": 0,
+   "earlier": [
+    [
+     66,
+     80
+    ]
+   ],
+   "longest": 14,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 95
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+   "demo": "demo_3",
+   "k": 2,
+   "end": 230,
+   "end_fixed": 230,
+   "cat": "regrasp",
+   "obj": "butter_1",
+   "start": 136,
+   "earlier": [
+    [
+     186,
+     192
+    ]
+   ],
+   "longest": 6,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 46
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "demo": "demo_4",
+   "k": 2,
+   "end": 248,
+   "end_fixed": 248,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 120,
+   "earlier": [
+    [
+     191,
+     232
+    ]
+   ],
+   "longest": 41,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 4
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "demo": "demo_15",
+   "k": 2,
+   "end": 235,
+   "end_fixed": 235,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 117,
+   "earlier": [
+    [
+     197,
+     207
+    ]
+   ],
+   "longest": 10,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 3.8,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 32
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "demo": "demo_43",
+   "k": 2,
+   "end": 291,
+   "end_fixed": 291,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 98,
+   "earlier": [
+    [
+     183,
+     194
+    ]
+   ],
+   "longest": 11,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.7,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 40
+  },
+  {
+   "suite": "libero_10",
+   "task": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+   "demo": "demo_48",
+   "k": 2,
+   "end": 253,
+   "end_fixed": 253,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 114,
+   "earlier": [
+    [
+     183,
+     232
+    ]
+   ],
+   "longest": 49,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 2.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 17
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+   "demo": "demo_2",
+   "k": 1,
+   "end": 211,
+   "end_fixed": 211,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 63,
+   "earlier": [
+    [
+     137,
+     149
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.2,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 62
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+   "demo": "demo_20",
+   "k": 1,
+   "end": 271,
+   "end_fixed": 271,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 68,
+   "earlier": [
+    [
+     187,
+     199
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 4.9,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 40
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+   "demo": "demo_49",
+   "k": 1,
+   "end": 183,
+   "end_fixed": 183,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 75,
+   "earlier": [
+    [
+     147,
+     152
+    ]
+   ],
+   "longest": 5,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.7,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 65
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it",
+   "demo": "demo_16",
+   "k": 0,
+   "end": 94,
+   "end_fixed": 94,
+   "cat": "regrasp",
+   "obj": "butter_1",
+   "start": 0,
+   "earlier": [
+    [
+     59,
+     62
+    ]
+   ],
+   "longest": 3,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 57
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+   "demo": "demo_21",
+   "k": 1,
+   "end": 167,
+   "end_fixed": 167,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 77,
+   "earlier": [
+    [
+     122,
+     134
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 8.0,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 59
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE1_put_the_black_bowl_on_the_plate",
+   "demo": "demo_3",
+   "k": 0,
+   "end": 163,
+   "end_fixed": 163,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     59,
+     110
+    ]
+   ],
+   "longest": 51,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 7.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 35
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+   "demo": "demo_9",
+   "k": 0,
+   "end": 128,
+   "end_fixed": 128,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     70,
+     84
+    ]
+   ],
+   "longest": 14,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.2,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 58
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+   "demo": "demo_11",
+   "k": 0,
+   "end": 118,
+   "end_fixed": 118,
+   "cat": "late_contact",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     70,
+     105
+    ]
+   ],
+   "longest": 35,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.5,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 4
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+   "demo": "demo_48",
+   "k": 0,
+   "end": 118,
+   "end_fixed": 118,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     89,
+     95
+    ]
+   ],
+   "longest": 6,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 6.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 45
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle",
+   "demo": "demo_42",
+   "k": 0,
+   "end": 124,
+   "end_fixed": 124,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     60,
+     72
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.2,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 55
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_16",
+   "k": 0,
+   "end": 176,
+   "end_fixed": 176,
+   "cat": "regrasp",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     97,
+     102
+    ]
+   ],
+   "longest": 5,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 12.5,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 90
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_28",
+   "k": 0,
+   "end": 138,
+   "end_fixed": 138,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     87,
+     101
+    ]
+   ],
+   "longest": 14,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 12.8,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 71
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_30",
+   "k": 0,
+   "end": 181,
+   "end_fixed": 181,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     93,
+     99
+    ],
+    [
+     141,
+     149
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.7,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 89
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_33",
+   "k": 0,
+   "end": 143,
+   "end_fixed": 143,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     89,
+     109
+    ]
+   ],
+   "longest": 20,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 16.3,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 82
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_39",
+   "k": 0,
+   "end": 156,
+   "end_fixed": 156,
+   "cat": "regrasp",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     87,
+     98
+    ]
+   ],
+   "longest": 11,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 14.6,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 68
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_43",
+   "k": 0,
+   "end": 122,
+   "end_fixed": 122,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     74,
+     86
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 15.1,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 61
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_45",
+   "k": 0,
+   "end": 116,
+   "end_fixed": 116,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     85,
+     88
+    ]
+   ],
+   "longest": 3,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 14.7,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 56
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_48",
+   "k": 0,
+   "end": 120,
+   "end_fixed": 120,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     74,
+     82
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 14.2,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 68
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+   "demo": "demo_49",
+   "k": 0,
+   "end": 107,
+   "end_fixed": 107,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     69,
+     76
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 13.8,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 99
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_3",
+   "k": 1,
+   "end": 186,
+   "end_fixed": 186,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 75,
+   "earlier": [
+    [
+     149,
+     159
+    ]
+   ],
+   "longest": 10,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 70
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_4",
+   "k": 1,
+   "end": 201,
+   "end_fixed": 201,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 87,
+   "earlier": [
+    [
+     179,
+     182
+    ]
+   ],
+   "longest": 3,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 62
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_8",
+   "k": 1,
+   "end": 205,
+   "end_fixed": 205,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 81,
+   "earlier": [
+    [
+     169,
+     177
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 12.7,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 84
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_12",
+   "k": 1,
+   "end": 209,
+   "end_fixed": 209,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 87,
+   "earlier": [
+    [
+     184,
+     190
+    ]
+   ],
+   "longest": 6,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.7,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 98
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_17",
+   "k": 1,
+   "end": 209,
+   "end_fixed": 209,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 74,
+   "earlier": [
+    [
+     166,
+     180
+    ]
+   ],
+   "longest": 14,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 13.6,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 70
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_23",
+   "k": 1,
+   "end": 204,
+   "end_fixed": 204,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 83,
+   "earlier": [
+    [
+     168,
+     180
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 15.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 61
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_28",
+   "k": 1,
+   "end": 214,
+   "end_fixed": 214,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 86,
+   "earlier": [
+    [
+     190,
+     194
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 14.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 84
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_33",
+   "k": 1,
+   "end": 227,
+   "end_fixed": 227,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 112,
+   "earlier": [
+    [
+     198,
+     207
+    ]
+   ],
+   "longest": 9,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 12.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 61
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_35",
+   "k": 1,
+   "end": 192,
+   "end_fixed": 192,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 83,
+   "earlier": [
+    [
+     168,
+     175
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 64
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_36",
+   "k": 1,
+   "end": 209,
+   "end_fixed": 209,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 81,
+   "earlier": [
+    [
+     167,
+     180
+    ]
+   ],
+   "longest": 13,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 12.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 85
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_47",
+   "k": 1,
+   "end": 188,
+   "end_fixed": 188,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 72,
+   "earlier": [
+    [
+     134,
+     141
+    ],
+    [
+     158,
+     166
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.8,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 77
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+   "demo": "demo_33",
+   "k": 0,
+   "end": 104,
+   "end_fixed": 104,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     63,
+     72
+    ]
+   ],
+   "longest": 9,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 7.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 44
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+   "demo": "demo_32",
+   "k": 0,
+   "end": 186,
+   "end_fixed": 186,
+   "cat": "late_contact",
+   "obj": "wine_bottle_1",
+   "start": 0,
+   "earlier": [
+    [
+     55,
+     120
+    ]
+   ],
+   "longest": 65,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 11.8,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 5
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+   "demo": "demo_0",
+   "k": 0,
+   "end": 273,
+   "end_fixed": 273,
+   "cat": "regrasp",
+   "obj": "wine_bottle_1",
+   "start": 0,
+   "earlier": [
+    [
+     146,
+     242
+    ]
+   ],
+   "longest": 96,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 13.1,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 25
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+   "demo": "demo_29",
+   "k": 0,
+   "end": 306,
+   "end_fixed": 306,
+   "cat": "late_contact",
+   "obj": "wine_bottle_1",
+   "start": 0,
+   "earlier": [
+    [
+     143,
+     289
+    ]
+   ],
+   "longest": 146,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 11.7,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 39
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+   "demo": "demo_49",
+   "k": 0,
+   "end": 236,
+   "end_fixed": 236,
+   "cat": "regrasp",
+   "obj": "wine_bottle_1",
+   "start": 0,
+   "earlier": [
+    [
+     152,
+     165
+    ]
+   ],
+   "longest": 13,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 12.5,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 136
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+   "demo": "demo_13",
+   "k": 0,
+   "end": 171,
+   "end_fixed": 171,
+   "cat": "regrasp",
+   "obj": "white_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     101,
+     105
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 3.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 93
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+   "demo": "demo_33",
+   "k": 0,
+   "end": 157,
+   "end_fixed": 157,
+   "cat": "regrasp",
+   "obj": "white_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     80,
+     89
+    ]
+   ],
+   "longest": 9,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 3.3,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 70
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+   "demo": "demo_32",
+   "k": 0,
+   "end": 96,
+   "end_fixed": 96,
+   "cat": "late_contact",
+   "obj": "white_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     47,
+     51
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 4.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 49
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+   "demo": "demo_35",
+   "k": 0,
+   "end": 143,
+   "end_fixed": 143,
+   "cat": "regrasp",
+   "obj": "white_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     80,
+     85
+    ]
+   ],
+   "longest": 5,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 3.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 42
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+   "demo": "demo_7",
+   "k": 0,
+   "end": 203,
+   "end_fixed": 203,
+   "cat": "regrasp",
+   "obj": "moka_pot_1",
+   "start": 0,
+   "earlier": [
+    [
+     120,
+     130
+    ]
+   ],
+   "longest": 10,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 7.0,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 53
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+   "demo": "demo_30",
+   "k": 0,
+   "end": 125,
+   "end_fixed": 125,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     88,
+     98
+    ]
+   ],
+   "longest": 10,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 13.9,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 41
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+   "demo": "demo_40",
+   "k": 0,
+   "end": 151,
+   "end_fixed": 151,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     110,
+     119
+    ]
+   ],
+   "longest": 9,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 12.1,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 46
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+   "demo": "demo_47",
+   "k": 0,
+   "end": 169,
+   "end_fixed": 169,
+   "cat": "regrasp",
+   "obj": "chefmate_8_frypan_1",
+   "start": 0,
+   "earlier": [
+    [
+     113,
+     130
+    ]
+   ],
+   "longest": 17,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 15.8,
+   "released_between": true,
+   "class": "object_never_reports_pad_contact",
+   "steps_to_place_done": 62
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet",
+   "demo": "demo_12",
+   "k": 0,
+   "end": 165,
+   "end_fixed": 165,
+   "cat": "regrasp",
+   "obj": "white_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     65,
+     96
+    ]
+   ],
+   "longest": 31,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 4.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 44
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_8",
+   "k": 1,
+   "end": 253,
+   "end_fixed": 253,
+   "cat": "regrasp",
+   "obj": "chefmate_8_frypan_1",
+   "start": 97,
+   "earlier": [
+    [
+     176,
+     183
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 13.6,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 80
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_36",
+   "k": 1,
+   "end": 192,
+   "end_fixed": 192,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 86,
+   "earlier": [
+    [
+     151,
+     158
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 13.0,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 69
+  },
+  {
+   "suite": "libero_90",
+   "task": "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+   "demo": "demo_45",
+   "k": 1,
+   "end": 200,
+   "end_fixed": 200,
+   "cat": "within",
+   "obj": "chefmate_8_frypan_1",
+   "start": 93,
+   "earlier": [
+    [
+     157,
+     165
+    ]
+   ],
+   "longest": 8,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 17.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 48
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE1_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+   "demo": "demo_0",
+   "k": 0,
+   "end": 85,
+   "end_fixed": 85,
+   "cat": "regrasp",
+   "obj": "alphabet_soup_1",
+   "start": 0,
+   "earlier": [
+    [
+     56,
+     68
+    ]
+   ],
+   "longest": 12,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 58
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_orange_juice_and_put_it_in_the_basket",
+   "demo": "demo_8",
+   "k": 0,
+   "end": 119,
+   "end_fixed": 119,
+   "cat": "regrasp",
+   "obj": "orange_juice_1",
+   "start": 0,
+   "earlier": [
+    [
+     68,
+     91
+    ]
+   ],
+   "longest": 23,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 5.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 86
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+   "demo": "demo_34",
+   "k": 0,
+   "end": 85,
+   "end_fixed": 85,
+   "cat": "regrasp",
+   "obj": "tomato_sauce_1",
+   "start": 0,
+   "earlier": [
+    [
+     59,
+     63
+    ]
+   ],
+   "longest": 4,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.6,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 44
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_cream_cheese_and_put_it_in_the_tray",
+   "demo": "demo_28",
+   "k": 0,
+   "end": 134,
+   "end_fixed": 134,
+   "cat": "regrasp",
+   "obj": "cream_cheese_1",
+   "start": 0,
+   "earlier": [
+    [
+     75,
+     81
+    ]
+   ],
+   "longest": 6,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 69
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE3_pick_up_the_tomato_sauce_and_put_it_in_the_tray",
+   "demo": "demo_7",
+   "k": 0,
+   "end": 126,
+   "end_fixed": 126,
+   "cat": "regrasp",
+   "obj": "tomato_sauce_1",
+   "start": 0,
+   "earlier": [
+    [
+     47,
+     54
+    ]
+   ],
+   "longest": 7,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.8,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 40
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE4_pick_up_the_black_bowl_on_the_left_and_put_it_in_the_tray",
+   "demo": "demo_13",
+   "k": 0,
+   "end": 139,
+   "end_fixed": 139,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     53,
+     73
+    ]
+   ],
+   "longest": 20,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 6.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 37
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+   "demo": "demo_7",
+   "k": 0,
+   "end": 263,
+   "end_fixed": 263,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_1",
+   "start": 0,
+   "earlier": [
+    [
+     56,
+     146
+    ],
+    [
+     159,
+     173
+    ],
+    [
+     209,
+     217
+    ]
+   ],
+   "longest": 90,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.1,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 6
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+   "demo": "demo_13",
+   "k": 0,
+   "end": 156,
+   "end_fixed": 156,
+   "cat": "closed_empty",
+   "obj": "akita_black_bowl_2",
+   "start": 0,
+   "earlier": [
+    [
+     61,
+     133
+    ]
+   ],
+   "longest": 72,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": false,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 4.5,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 18
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+   "demo": "demo_30",
+   "k": 0,
+   "end": 155,
+   "end_fixed": 155,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_2",
+   "start": 0,
+   "earlier": [
+    [
+     65,
+     128
+    ]
+   ],
+   "longest": 63,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 4.9,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 2
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+   "demo": "demo_44",
+   "k": 0,
+   "end": 141,
+   "end_fixed": 141,
+   "cat": "regrasp",
+   "obj": "akita_black_bowl_2",
+   "start": 0,
+   "earlier": [
+    [
+     51,
+     113
+    ]
+   ],
+   "longest": 62,
+   "pad_at_boundary": false,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": true,
+   "dist_at_boundary_cm": 5.5,
+   "released_between": true,
+   "class": "fallback_rule_after_release",
+   "steps_to_place_done": 9
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+   "demo": "demo_25",
+   "k": 0,
+   "end": 101,
+   "end_fixed": 101,
+   "cat": "regrasp",
+   "obj": "white_yellow_mug_1",
+   "start": 0,
+   "earlier": [
+    [
+     48,
+     74
+    ]
+   ],
+   "longest": 26,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 10.1,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 38
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+   "demo": "demo_25",
+   "k": 0,
+   "end": 161,
+   "end_fixed": 161,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 0,
+   "earlier": [
+    [
+     61,
+     130
+    ]
+   ],
+   "longest": 69,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 12
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+   "demo": "demo_27",
+   "k": 0,
+   "end": 130,
+   "end_fixed": 130,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 0,
+   "earlier": [
+    [
+     54,
+     118
+    ]
+   ],
+   "longest": 64,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 33
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+   "demo": "demo_46",
+   "k": 0,
+   "end": 175,
+   "end_fixed": 175,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 0,
+   "earlier": [
+    [
+     58,
+     126
+    ]
+   ],
+   "longest": 68,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 0.3,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 25
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_left_of_the_plate",
+   "demo": "demo_48",
+   "k": 0,
+   "end": 154,
+   "end_fixed": 154,
+   "cat": "regrasp",
+   "obj": "chocolate_pudding_1",
+   "start": 0,
+   "earlier": [
+    [
+     57,
+     114
+    ]
+   ],
+   "longest": 57,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 1.9,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 11
+  },
+  {
+   "suite": "libero_90",
+   "task": "LIVING_ROOM_SCENE6_put_the_red_mug_on_the_plate",
+   "demo": "demo_5",
+   "k": 0,
+   "end": 171,
+   "end_fixed": 171,
+   "cat": "regrasp",
+   "obj": "red_coffee_mug_1",
+   "start": 0,
+   "earlier": [
+    [
+     52,
+     116
+    ]
+   ],
+   "longest": 64,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 11.4,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 27
+  },
+  {
+   "suite": "libero_90",
+   "task": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+   "demo": "demo_21",
+   "k": 0,
+   "end": 141,
+   "end_fixed": 141,
+   "cat": "regrasp",
+   "obj": "red_coffee_mug_1",
+   "start": 0,
+   "earlier": [
+    [
+     54,
+     100
+    ]
+   ],
+   "longest": 46,
+   "pad_at_boundary": true,
+   "cmd_closed_at_boundary": true,
+   "lifted_at_boundary": false,
+   "dist_at_boundary_cm": 12.5,
+   "released_between": true,
+   "class": "real_second_grasp",
+   "steps_to_place_done": 1
+  }
+ ]
+}

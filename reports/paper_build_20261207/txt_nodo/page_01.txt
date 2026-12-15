@@ -1,0 +1,58 @@
+       000
+       001
+       002                   Context Is Used Only When It Is Needed: In-Context Imitation
+       003                      andSelf-ImprovementforVision-Language-Action Models
+       004
+       005
+       006
+       007                                                                                 1
+       008                                                         AnonymousAuthors
+       009
+       010                               Abstract                                 1. Introduction
+       011
+       012                                                                        Vision-language-action (VLA) models such as π0, π0.5
+       013                                                                        and OpenVLA (Black et al., 2025; Physical Intelligence
+       014          Vision-language-action (VLA) policies that re-                et al., 2025b; Kim et al., 2024) perform the tasks they were
+       015           ceive a demonstration or their own earlier at-               trained on when given an instruction, but a new task still
+       016           tempts as context often do not use it: retrieval-            requires collecting robot data and ﬁne-tuning (Kim et al.,
+       017           augmentedπ       policiesperformaswellwithran-               2025). Wewanttwoabilitiesthatremovethisstep. (A)The
+                                  0.5
+       018           domretrieval, and our π0.5 reproduction of Con-              policy watches one human demonstration of a task it never
+       019           textFlow succeeds on held-out LIBERO tasks by                saw in training and then performs the task, with no param-
+       020           replaying the demonstrated actions.      We trace            eter update and no instruction. (B) When an attempt fails,
+       021           this to the training data: when the observation              the policy tries again in the same scene, and later attempts
+       022           and the instruction already determine the action,            usethehistoryoftheearlierones,sothattheysucceedmore
+       023           the ﬂow-matching optimum ignores the context,                often than independent retries of the same policy. Both are
+       024          which we quantify as the context necessity, the               in-context learning: the demonstration or the history is an
+       025           excess loss of the best context-free predictor. We           input of the policy, and nothing is trained at test time.
+       026           therefore build training data in which the con-              Current in-context policies mostly do not read their context
+       027           text is necessary, from counterfactual demonstra-            (Section 4.2). π     policies trained on retrieved demonstra-
+       028           tion pairs and from latent-variable tasks whose                               0.5
+       029           hidden parameter only earlier attempts reveal,               tion chunks perform as well with random retrieval as with
+       030           together with a contrastive critic that uses the             nearest-neighbour retrieval (38.0% against 39.4% on 49 un-
+       031           demonstration’s subgoals as goals to segment                 seen LIBERO-90 tasks), although executing the retrieved
+       032           demonstrationsandtosummarizefailedattempts.                  actions directly solves 62.0%. Our π0.5 reproduction of
+       033          With one human demonstration and no instruc-                  ContextFlow (Ding et al., 2026) matches the original on
+       034           tion, the resulting π    policy solves TBD% of               held-out LIBERO tasks (145/200 episodes against 73.5%),
+                                          0.5                                     but replacing only the demonstration’s actions by those of
+       035           the episodes of held-out LIBERO tasks (instruc-              another task drops it to 0/200, while replacing its images
+       036           tion only: 10.0%), and on our LIBERO-Latent                  changes nothing: the policy replays the demonstrated mo-
+       037           benchmark, retries that read the previous failure            tion. A context expert initialized from the pretrained VLM
+       038           exceed independent retries of the same model by              ignores the demonstration, since the initial scene already
+       039          18.7 points after four attempts (64.0% against                identiﬁes 24 of the 36 training tasks. Others ﬁnd that VLAs
+       040          45.3% on hidden goals).        We also show that              trained on paired human and robot demonstrations do not
+       041           independent retries alone raise the success of               choose their target according to the demonstration (Zhou
+       042           a human-video-prompted policy on RoboTwin                    et al., 2026b), and that behaviour prompting depends on
+       043           from 33.8% to 60.0% within four attempts, be-                task diversity rather than on the number of demonstrations
+       044           cause easy scenes succeed ﬁrst, and give a paired            per task (Patel et al., 2026).
+       045           protocol for evaluating multi-attempt policies.
+       046                                                                        We argue that the cause lies in the training data. A ﬂow-
+       047                                                                        matching policy ﬁts the conditional expectation of the ac-
+       048                                                                        tion given its inputs. If the observation and the instruction
+       049         1Anonymous Institution, Anonymous City, Anonymous Re-          already determine the action, this expectation does not de-
+       050     gion, Anonymous Country. Correspondence to: Anonymous Au-          pend on the context, and any use of the context adds loss
+       051     thor <anon.email@domain.com>.                                      (Proposition 1). We call the loss that the best context-free
+       052     Preliminary work. Under review by the International Conference     predictor gives up the context necessity of the training data.
+       053     onMachineLearning(ICML). Donotdistribute.                          The argument covers histories as well: if the scene deter-
+       054
+                                                                               1

@@ -1,0 +1,213 @@
+W1208 09:51:11.090000 373890 envs/vlm/lib/python3.11/site-packages/torch/distributed/run.py:852] 
+W1208 09:51:11.090000 373890 envs/vlm/lib/python3.11/site-packages/torch/distributed/run.py:852] *****************************************
+W1208 09:51:11.090000 373890 envs/vlm/lib/python3.11/site-packages/torch/distributed/run.py:852] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1208 09:51:11.090000 373890 envs/vlm/lib/python3.11/site-packages/torch/distributed/run.py:852] *****************************************
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s][09:51:22] 1321 anchors, 2640 library segments, 536 val queries (523 with a same-key library segment)
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   0%|          | 1/625 [00:00<08:43,  1.19it/s]Loading weights:  34%|███▍      | 214/625 [00:00<00:01, 309.66it/s]Loading weights:   0%|          | 1/625 [00:00<08:01,  1.30it/s]Loading weights:  36%|███▌      | 223/625 [00:00<00:01, 317.17it/s]Loading weights:  54%|█████▍    | 336/625 [00:01<00:00, 309.66it/s]Loading weights:  72%|███████▏  | 452/625 [00:01<00:00, 428.74it/s]Loading weights:  91%|█████████ | 568/625 [00:01<00:00, 547.97it/s]Loading weights:  49%|████▊     | 304/625 [00:01<00:01, 306.63it/s]Loading weights:  68%|██████▊   | 424/625 [00:01<00:00, 443.24it/s]Loading weights: 100%|██████████| 625/625 [00:01<00:00, 378.49it/s]
+Loading weights:  89%|████████▊ | 554/625 [00:01<00:00, 592.68it/s]Loading weights: 100%|██████████| 625/625 [00:01<00:00, 405.22it/s]
+[09:52:33] round 1: encoder raw val {'recall@1': 0.20076481835564053, 'recall@5': 0.5946462715105163, 'n': 523}; positives changed None
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/iv/train_retriever.py", line 306, in <module>
+[rank0]:     main()
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/iv/train_retriever.py", line 246, in main
+[rank0]:     e = enc.forward(enc.batch(items), base=ddp)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/iv/retriever.py", line 109, in forward
+[rank0]:     out = base(**kw)
+[rank0]:           ^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1666, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1492, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1346, in forward
+[rank0]:     outputs = self.language_model(
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/utils/generic.py", line 952, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+[rank0]:     outputs = func(self, *args, **kwargs)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 916, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/modeling_layers.py", line 92, in __call__
+[rank0]:     return self._gradient_checkpointing_func(partial(super().__call__, **kwargs), *args)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+[rank0]:     return disable_fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/utils/checkpoint.py", line 512, in checkpoint
+[rank0]:     ret = function(*args, **kwargs)
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 562, in forward
+[rank0]:     hidden_states = self.mlp(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 520, in forward
+[rank0]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank0]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.77 GiB. GPU 0 has a total capacity of 95.22 GiB of which 87.31 MiB is free. Process 3677177 has 95.13 GiB memory in use. Of the allocated memory 82.55 GiB is allocated by PyTorch, and 11.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/iv/train_retriever.py", line 306, in <module>
+[rank1]:     main()
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/iv/train_retriever.py", line 246, in main
+[rank1]:     e = enc.forward(enc.batch(items), base=ddp)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/iv/retriever.py", line 109, in forward
+[rank1]:     out = base(**kw)
+[rank1]:           ^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1666, in forward
+[rank1]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1492, in _run_ddp_forward
+[rank1]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/utils/generic.py", line 876, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1346, in forward
+[rank1]:     outputs = self.language_model(
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/utils/generic.py", line 952, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
+[rank1]:     outputs = func(self, *args, **kwargs)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 916, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/modeling_layers.py", line 92, in __call__
+[rank1]:     return self._gradient_checkpointing_func(partial(super().__call__, **kwargs), *args)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/_compile.py", line 54, in inner
+[rank1]:     return disable_fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py", line 1181, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/utils/checkpoint.py", line 512, in checkpoint
+[rank1]:     ret = function(*args, **kwargs)
+[rank1]:           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 562, in forward
+[rank1]:     hidden_states = self.mlp(hidden_states)
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 520, in forward
+[rank1]:     down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+[rank1]:                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.78 GiB. GPU 1 has a total capacity of 95.22 GiB of which 89.31 MiB is free. Process 3677178 has 95.13 GiB memory in use. Of the allocated memory 82.61 GiB is allocated by PyTorch, and 11.33 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1208 09:52:48.627444981 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+W1208 09:52:50.136000 373890 envs/vlm/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/api.py:1010] Sending process 373985 closing signal SIGTERM
+E1208 09:52:50.450000 373890 envs/vlm/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/api.py:984] failed (exitcode: 1) local_rank: 0 (pid: 373984) of binary: /high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/bin/python
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/distributed/run.py", line 991, in main
+    run(args)
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/distributed/run.py", line 982, in run
+    elastic_launch(
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/high_perf_store3/users/fuhu/zero-wam/ici_vla/envs/vlm/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+iv.train_retriever FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-08_09:52:50
+  host      : t-20261202200040-r5hcz-worker-0.t-20261202200040-r5hcz-worker.mlplatform-customtask.svc.cluster.local
+  rank      : 1 (local_rank: 1)
+  exitcode  : -15 (pid: 373985)
+  error_file: <N/A>
+  traceback : Signal 15 (SIGTERM) received by PID 373985
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-08_09:52:50
+  host      : t-20261202200040-r5hcz-worker-0.t-20261202200040-r5hcz-worker.mlplatform-customtask.svc.cluster.local
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 373984)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

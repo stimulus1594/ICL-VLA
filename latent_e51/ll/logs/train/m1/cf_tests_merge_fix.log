@@ -1,0 +1,137 @@
+2026-12-05 06:11:34 t-20261129233922-d9r42-worker-0 HOME /high_perf_store3/users/fuhu/zero-wam/latent_e51/ll/.cache/home_cf_tests.rlCuqD; code_cf tests at e71_m1-2-gee5242d (e51_train), libero_latent e51_m1-12-g7c77641-dirty
+.....
+parameter counts (frozen, trainable) per part [dummy Gemma sizes, real SigLIP]:
+  action expert (LoRA)               frozen            0  trainable       32,256
+  action expert (base, frozen)       frozen      284,352  trainable            0
+  action in/out/time projections     frozen            0  trainable       12,512
+  compressors                        frozen            0  trainable       71,968
+  context expert                     frozen            0  trainable   16,630,336
+  siglip                             frozen  412,516,144  trainable            0
+.
+cf: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen     414.8M  trainable       0.0M
+
+b0: parameters (frozen, trainable)
+  action expert (base, frozen)       frozen       0.0M  trainable     427.9M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  context expert                     frozen       0.0M  trainable    2508.5M
+  siglip                             frozen       0.0M  trainable     414.8M
+
+cf_a2_demo_siglip: parameters (frozen, trainable)
+  action expert (LoRA)               frozen       0.0M  trainable      22.1M
+  action expert (base, frozen)       frozen     427.9M  trainable       0.0M
+  action in/out/time projections     frozen       0.0M  trainable       2.2M
+  compressors                        frozen       0.0M  trainable     143.2M
+  context expert                     frozen       0.0M  trainable    1149.6M
+  demo siglip                        frozen       0.0M  trainable     414.8M
+  siglip                             frozen       0.0M  trainable     414.8M
+.
+variant A: context-expert layers equal pi05_base: False | variant B: True
+.Step 0: grad_norm=3.7500, loss=1.9548, param_norm=478.9126
+Step 1: grad_norm=3.8079, loss=2.1525, param_norm=478.9126
+Step 2: grad_norm=4.1675, loss=2.4123, param_norm=478.9126
+...
+max |grad| on demo_img: 1.667e+01
+..................[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+.[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /high_perf_store3/users/fuhu/shared/libero/LIBERO/libero/libero/datasets does not exist!
+..............
+empty context vs B0 (fp32): loss max |diff| 4.77e-07, actions max |diff| 4.77e-07
+
+empty context vs B0 (fp32): loss max |diff| 1.43e-06, actions max |diff| 4.77e-07
+..Step 0: grad_norm=6.5649, loss=1.9553, param_norm=477.7921
+Step 1: grad_norm=4.7110, loss=2.1521, param_norm=477.7921
+Step 2: grad_norm=4.9959, loss=2.4118, param_norm=477.7921
+Step 0: grad_norm=8.9589, loss=6.6978, param_norm=479.4053
+Step 1: grad_norm=5.2801, loss=2.2404, param_norm=479.4053
+Step 2: grad_norm=8.8653, loss=10.3540, param_norm=479.4053
+.
+=============================== warnings summary ===============================
+contextflow/tests/test_contextflow.py: 160 warnings
+contextflow/tests/test_e71.py: 78 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_contextflow.py: 4833 warnings
+contextflow/tests/test_e71.py: 2182 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Iterable[ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "opt_state" PEP 484 type hint typing.Mapping[typing.Any, ForwardRef('ArrayTree')] deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/beartype/_util/error/utilerrwarn.py:105: BeartypeDecorHintPep585DeprecationWarning: Method openpi.training.utils.TrainState() parameter "ema_params" PEP 484 type hint typing.Hashable deprecated by PEP 585. This hint is scheduled for removal in the first Python version released after October 5th, 2025. To resolve this, import this hint from "beartype.typing" rather than "typing". For further commentary and alternatives, see also:
+      https://beartype.readthedocs.io/en/latest/api_roar/#pep-585-deprecations
+    warn(message, cls)
+
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_contextflow.py::test_loss_finite_and_train_3_steps_save_reload
+contextflow/tests/test_e71.py::test_train_debug_e71
+contextflow/tests/test_e71.py::test_train_debug_e71
+contextflow/tests/test_e71.py::test_train_debug_e71
+contextflow/tests/test_e71.py::test_train_debug_e71
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/optax/_src/linear_algebra.py:44: DeprecationWarning: optax.global_norm is deprecated in favor of optax.tree.norm
+    warnings.warn(
+
+contextflow/tests/test_demo_swap.py::test_other_task_names_exist_in_bddl[S1]
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/macros.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+contextflow/tests/test_demo_swap.py::test_other_task_names_exist_in_bddl[S1]
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/macros.py:54: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+contextflow/tests/test_demo_swap.py::test_other_task_names_exist_in_bddl[S1]
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/macros.py:55: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+49 passed, 7270 warnings in 1039.57s (0:17:19)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+2026-12-05 06:29:08 exit 0

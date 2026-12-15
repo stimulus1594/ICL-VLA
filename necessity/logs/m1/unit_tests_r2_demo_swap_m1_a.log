@@ -1,0 +1,30 @@
+.....query 0 key 0: direct 0.201464 vmapped 0.201131 relative difference 1.65e-03
+query 0 key 7: direct 0.132571 vmapped 0.132278 relative difference 2.21e-03
+query 5 key 0: direct 0.118898 vmapped 0.118942 relative difference 3.74e-04
+query 5 key 7: direct 0.085332 vmapped 0.085158 relative difference 2.04e-03
+.....query 0 key 0: direct 0.138121 vmapped 0.138265 relative difference 1.04e-03
+query 0 key 7: direct 0.071296 vmapped 0.071365 relative difference 9.70e-04
+query 5 key 0: direct 0.249138 vmapped 0.250591 relative difference 5.83e-03
+query 5 key 7: direct 0.070737 vmapped 0.070530 relative difference 2.93e-03
+.....query 0 key 0: direct 0.170843 vmapped 0.170907 relative difference 3.78e-04
+query 0 key 7: direct 0.098168 vmapped 0.097860 relative difference 3.14e-03
+query 5 key 0: direct 0.160454 vmapped 0.160848 relative difference 2.45e-03
+query 5 key 7: direct 0.078069 vmapped 0.078229 relative difference 2.04e-03
+.
+=============================== warnings summary ===============================
+tests/test_loss.py: 51 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+tests/test_loss.py: 1986 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_loss.py::test_repeat_bitwise[cf_a_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 2039 warnings in 318.83s (0:05:18)

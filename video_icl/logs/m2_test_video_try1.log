@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.16, pytest-9.0.3, pluggy-1.6.0
+rootdir: /high_perf_store3/users/fuhu/zero-wam/video_icl/code
+plugins: zarr-3.1.6, jaxtyping-0.2.36, typeguard-4.5.2, anyio-4.13.0, dash-4.4.1
+collected 7 items
+
+contextflow/tests/test_video.py ..F
+
+=================================== FAILURES ===================================
+__________________ test_masked_demo_content_irrelevant_video ___________________
+
+vmodel = ContextFlow(action_dim=32, action_horizon=5, max_token_len=16)
+
+    def test_masked_demo_content_irrelevant_video(vmodel):
+        noise = jax.random.normal(jax.random.key(3), (B, H, 32))
+        o1 = _vobs(demo_mask=False, seed=1)
+        r = np.random.default_rng(99)
+        o2 = dataclasses.replace(o1, demo_images={VIDEO_CAMERA: jnp.asarray(r.integers(0, 255, o1.demo_images[VIDEO_CAMERA].shape, dtype=np.uint8))})
+        a = vmodel.sample_actions(jax.random.key(0), o1, noise=noise, num_steps=2)
+        b = vmodel.sample_actions(jax.random.key(0), o2, noise=noise, num_steps=2)
+        assert np.array_equal(np.asarray(a), np.asarray(b)), "masked demo content must not change the output"
+        l1 = vmodel.compute_loss(jax.random.key(5), o1, _actions())
+        l2 = vmodel.compute_loss(jax.random.key(5), o2, _actions())
+        assert np.array_equal(np.asarray(l1), np.asarray(l2))
+        # the content matters when the demo is not masked
+        on1 = vmodel.sample_actions(jax.random.key(0), dataclasses.replace(o1, demo_mask=jnp.ones(B, bool)), noise=noise, num_steps=2)
+        on2 = vmodel.sample_actions(jax.random.key(0), dataclasses.replace(o2, demo_mask=jnp.ones(B, bool)), noise=noise, num_steps=2)
+>       assert not np.allclose(np.asarray(on1), np.asarray(on2), atol=1e-6)
+E       assert not True
+E        +  where True = <function allclose at 0x7f7403045470>(array([[[-2.1101222 ,  0.54160255,  2.0336409 ,  2.725922  ,\n          1.057127  ,  0.19156894, -0.85052216, -1.196529...0525644,  0.6136539 ,  3.2792854 ,\n         -1.7155502 ,  0.49133915, -0.4368434 ,  0.1217382 ]]],\n      dtype=float32), array([[[-2.1101222 ,  0.54160255,  2.0336409 ,  2.725922  ,\n          1.057127  ,  0.19156894, -0.85052216, -1.196529...0525644,  0.6136539 ,  3.2792854 ,\n         -1.7155502 ,  0.49133915, -0.4368434 ,  0.1217382 ]]],\n      dtype=float32), atol=1e-06)
+E        +    where <function allclose at 0x7f7403045470> = np.allclose
+E        +    and   array([[[-2.1101222 ,  0.54160255,  2.0336409 ,  2.725922  ,\n          1.057127  ,  0.19156894, -0.85052216, -1.196529...0525644,  0.6136539 ,  3.2792854 ,\n         -1.7155502 ,  0.49133915, -0.4368434 ,  0.1217382 ]]],\n      dtype=float32) = <built-in function asarray>(Array([[[-2.1101222 ,  0.54160255,  2.0336409 ,  2.725922  ,\n          1.057127  ,  0.19156894, -0.85052216, -1.196529...00525644,  0.6136539 ,  3.2792854 ,\n         -1.7155502 ,  0.49133915, -0.4368434 ,  0.1217382 ]]],      dtype=float32))
+E        +      where <built-in function asarray> = np.asarray
+E        +    and   array([[[-2.1101222 ,  0.54160255,  2.0336409 ,  2.725922  ,\n          1.057127  ,  0.19156894, -0.85052216, -1.196529...0525644,  0.6136539 ,  3.2792854 ,\n         -1.7155502 ,  0.49133915, -0.4368434 ,  0.1217382 ]]],\n      dtype=float32) = <built-in function asarray>(Array([[[-2.1101222 ,  0.54160255,  2.0336409 ,  2.725922  ,\n          1.057127  ,  0.19156894, -0.85052216, -1.196529...00525644,  0.6136539 ,  3.2792854 ,\n         -1.7155502 ,  0.49133915, -0.4368434 ,  0.1217382 ]]],      dtype=float32))
+E        +      where <built-in function asarray> = np.asarray
+
+contextflow/tests/test_video.py:153: AssertionError
+=============================== warnings summary ===============================
+contextflow/tests/test_video.py: 53 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+contextflow/tests/test_video.py: 1597 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED contextflow/tests/test_video.py::test_masked_demo_content_irrelevant_video
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============ 1 failed, 2 passed, 1650 warnings in 114.36s (0:01:54) ============

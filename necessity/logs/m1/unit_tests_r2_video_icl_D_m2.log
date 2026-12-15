@@ -1,0 +1,26 @@
+.....query 0 key 0: direct 0.181153 vmapped 0.181017 relative difference 7.52e-04
+query 0 key 7: direct 0.073877 vmapped 0.073889 relative difference 1.67e-04
+query 5 key 0: direct 0.162043 vmapped 0.161677 relative difference 2.26e-03
+query 5 key 7: direct 0.126607 vmapped 0.126877 relative difference 2.13e-03
+.....query 0 key 0: direct 0.181115 vmapped 0.180948 relative difference 9.23e-04
+query 0 key 7: direct 0.059740 vmapped 0.059996 relative difference 4.29e-03
+query 5 key 0: direct 0.246843 vmapped 0.246420 relative difference 1.71e-03
+query 5 key 7: direct 0.229718 vmapped 0.229423 relative difference 1.29e-03
+.
+=============================== warnings summary ===============================
+tests/test_loss.py: 30 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/jax/extend/linear_util.py:38: DeprecationWarning: linear_util.wrap_init is missing a DebugInfo object. This behavior is deprecated, use api_util.debug_info() to construct a proper DebugInfo object and propagate it to this function. See https://github.com/jax-ml/jax/issues/26480 for more details.
+    debug_info = debug_info or _missing_debug_info("linear_util.wrap_init")
+
+tests/test_loss.py: 1082 warnings
+  /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/flax/core/scope.py:959: DeprecationWarning: shape requires ndarray or scalar arguments, got <class 'jax._src.api.ShapeDtypeStruct'> at position 0. In a future JAX release this will be an error.
+    if jnp.shape(val) != jnp.shape(abs_val):
+
+tests/test_loss.py::test_repeat_bitwise[vid_a_ds_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_loss.py::test_repeat_bitwise[vid_a_ds_s42-train]
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+11 passed, 1114 warnings in 178.79s (0:02:58)

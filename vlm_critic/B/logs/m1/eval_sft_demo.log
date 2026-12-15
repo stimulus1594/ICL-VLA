@@ -1,0 +1,69 @@
+2026-12-07 14:05:10 eval sft_demo outputs/checkpoints/sft_demo/final answer demo_gx_val_done demo_gx_val_sub branch_val_done
+/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/envs/train/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 5.5.4. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 656/750 [00:00<00:00, 6558.57it/s]Loading weights: 100%|██████████| 750/750 [00:00<00:00, 7309.99it/s]
+Writing model shards:   0%|          | 0/4 [00:00<?, ?it/s]Writing model shards:  25%|██▌       | 1/4 [00:02<00:08,  2.85s/it]Writing model shards:  50%|█████     | 2/4 [00:04<00:04,  2.25s/it]Writing model shards:  75%|███████▌  | 3/4 [00:06<00:02,  2.04s/it]Writing model shards: 100%|██████████| 4/4 [00:07<00:00,  1.79s/it]Writing model shards: 100%|██████████| 4/4 [00:07<00:00,  1.97s/it]
+merged -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/sft_demo
+{
+ "method": "sft_demo",
+ "model_dir": "/high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/models/sft_demo",
+ "mode": "answer",
+ "subset": null,
+ "fraction": 1.0,
+ "gpus": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7"
+ ],
+ "worker_rcs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "seconds": 501.9,
+ "queries_per_second": 121.237,
+ "vc_code_version": "vc_a_m1",
+ "vcb_version": "2da8131",
+ "host": "t-20261203164853-7qgg5-worker-0",
+ "time_utc": "2026-12-07 14:14:31",
+ "files": {
+  "demo_gx_val_done": {
+   "queries": 14006,
+   "scored": 14006,
+   "missing": 0,
+   "status": {
+    "ok": 14006
+   }
+  },
+  "demo_gx_val_sub": {
+   "queries": 45397,
+   "scored": 45397,
+   "missing": 0,
+   "status": {
+    "ok": 45397
+   }
+  },
+  "branch_val_done": {
+   "queries": 1440,
+   "scored": 1440,
+   "missing": 0,
+   "status": {
+    "ok": 1440
+   }
+  }
+ }
+}
+sft_demo -> /high_perf_store3/users/fuhu/zero-wam/vlm_critic/B/outputs/metrics/sft_demo.json
+  branch val: {"auc_end": 0.8760614974746073, "auc_first": 0.5492193880382813, "fork_rank": 0.882703777335984}  theta_sub=None theta_done=0.8175819761830865
+  demo_gx val: {"auc_end": 0.9649513568868407, "auc_first": 0.5321556579621096, "f1@10": 0.8722032612817596, "f1@5": 0.7030716723549488, "rho": 0.9399545984170317}  theta_sub=0.6792018431658039 theta_done=0.9324556180065391
+2026-12-07 14:14:37 done sft_demo
