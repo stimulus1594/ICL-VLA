@@ -8,6 +8,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
+| [failure_history_45/RESULTS.md](failure_history_45/RESULTS.md) | Failure History ±45° 反事实实验：8×H20 完成 90 个初态、五组对照和 4 项跨卡复核，含中文报告与原始结果 |
 | `Zero-WAM/` | 官方仓库 @ `08e2c4a`（`$PROJECT_ROOT`），代码未改动 |
 | `Zero-WAM/checkpoints/zero-wam-pretrain/` | 预训练模型（后训练的起点），HF rev `7040c41` |
 | `Zero-WAM/checkpoints/zero-wam-posttrain-robotwin/` | 官方 RoboTwin 后训练模型（评测用），HF rev `07ee865` |

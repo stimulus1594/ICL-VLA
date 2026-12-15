@@ -1,0 +1,53 @@
+Start: 2026-12-15T07:56:19Z
+{"slot": 0, "task": "goal07", "replica": false, "indices": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], "cuda": "0", "egl": "6", "file": "goal07.json"}
+{"slot": 1, "task": "goal08", "replica": false, "indices": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], "cuda": "1", "egl": "7", "file": "goal08.json"}
+{"slot": 2, "task": "object04", "replica": false, "indices": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], "cuda": "2", "egl": "4", "file": "object04.json"}
+{"slot": 3, "task": "object09", "replica": false, "indices": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], "cuda": "3", "egl": "5", "file": "object09.json"}
+{"slot": 4, "task": "spatial04", "replica": false, "indices": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], "cuda": "4", "egl": "2", "file": "spatial04.json"}
+{"slot": 5, "task": "spatial06", "replica": false, "indices": [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49], "cuda": "5", "egl": "3", "file": "spatial06.json"}
+{"slot": 6, "task": "goal07", "replica": true, "indices": [35, 36], "cuda": "6", "egl": "0", "file": "replicas/goal07.json"}
+{"slot": 7, "task": "spatial04", "replica": true, "indices": [35, 36], "cuda": "7", "egl": "1", "file": "replicas/spatial04.json"}
+LIBERO /high_perf_store3/evad-autolabeling/fuhu/shared/libero/LIBERO/libero/libero tokenizer /high_perf_store3/users/fuhu/zero-wam/pi05_stage_retrieval/.cache/openpi/big_vision/paligemma_tokenizer.model sha256 8986bb4f423f07f8c7f70d0dbe3526fb2316056c17bae71b1ea975e77a168fc6
+test_calibration_rotations (__main__.Smoke.test_calibration_rotations) ... ok
+test_full_entry_and_resume (__main__.Smoke.test_full_entry_and_resume) ... ok
+test_h20_merge_and_replica_failure (__main__.Smoke.test_h20_merge_and_replica_failure) ... ok
+test_h20_plan_and_lock (__main__.Smoke.test_h20_plan_and_lock) ... ok
+test_score_and_invalid_seed (__main__.Smoke.test_score_and_invalid_seed) ... ok
+test_sign_and_commands (__main__.Smoke.test_sign_and_commands) ... ok
+test_success_skips_retry (__main__.Smoke.test_success_skips_retry) ... ok
+test_unchanged_first_and_branches (__main__.Smoke.test_unchanged_first_and_branches) ... ok
+test_uninformative_commands (__main__.Smoke.test_uninformative_commands) ... ok
+test_worker_environment_and_exit (__main__.Smoke.test_worker_environment_and_exit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.953s
+
+OK
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/failure_history_45/experiment.py", line 326, in <module>
+    preflight()
+  File "/high_perf_store3/users/fuhu/zero-wam/failure_history_45/experiment.py", line 208, in preflight
+    patch_texture_colorspace()
+  File "/high_perf_store3/users/fuhu/zero-wam/embodied_icl/eicl/cf_colorspace_eval.py", line 25, in patch_texture_colorspace
+    import robosuite.utils.binding_utils as bu
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/__init__.py", line 1, in <module>
+    from robosuite.environments.base import make
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/environments/__init__.py", line 1, in <module>
+    from .base import REGISTERED_ENVS, MujocoEnv
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/environments/base.py", line 12, in <module>
+    from robosuite.utils.binding_utils import MjRenderContextOffscreen, MjSim
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/site-packages/robosuite/utils/binding_utils.py", line 33, in <module>
+    assert MUJOCO_EGL_DEVICE_ID.isdigit() and (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: MUJOCO_EGL_DEVICE_ID needs to be set to one of the device id specified in CUDA_VISIBLE_DEVICES
+Traceback (most recent call last):
+  File "/high_perf_store3/users/fuhu/zero-wam/failure_history_45/h20.py", line 301, in <module>
+    main()
+  File "/high_perf_store3/users/fuhu/zero-wam/failure_history_45/h20.py", line 277, in main
+    subprocess.run(
+  File "/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/high_perf_store3/users/fuhu/zero-wam/conda_envs/openpi/bin/python', '/high_perf_store3/users/fuhu/zero-wam/failure_history_45/experiment.py', 'check', '/high_perf_store3/users/fuhu/zero-wam/failure_history_45/results8']' returned non-zero exit status 1.
