@@ -2,6 +2,13 @@
 
 **[打开 GOAL.md，复制服务器执行指令](GOAL.md)**
 
+本轮实测已完成：90 个初态、13 组条件，共 1001 次重试，另有 4 项跨卡复核。
+
+- [中文结论与分析](runs/switch_v1/CONCLUSION.md)
+- [评测汇总](runs/switch_v1/test/report.md)与[完成情况核验](runs/switch_v1/AUDIT.md)
+- [结果图表](runs/switch_v1/figures/)
+- [完整结果包](runs/switch_v1/switch_test_results.zip)与 [SHA256 校验值](runs/switch_v1/switch_test_results.zip.sha256)
+
 冻结 E51-H，在第二次尝试的第 6 次规划前切换历史。对照组共享同一首败和相同起步动作。默认 13 个条件，包含空历史、4 组固定或切换的历史、6 组模态屏蔽和 2 组交叉采样。所有新结果与[前轮时间消融](https://github.com/stimulus1594/ICL-VLA/tree/324d0c7fdba34c38a66a8ab8a1b0b927d0c9297a/failure_history_temporal)隔离存放。
 
 ## 在 8×H20 节点准备
