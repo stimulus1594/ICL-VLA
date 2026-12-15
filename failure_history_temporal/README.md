@@ -2,6 +2,13 @@
 
 [打开 GOAL.md，复制服务器执行指令](GOAL.md)
 
+本轮实测已完成：验证集与 ±45° 正式诊断各 90 个查询条件，另有 4 项跨卡复核。
+
+- [中文结论与分析](runs/temporal_v1/CONCLUSION.md)
+- [评测汇总](runs/temporal_v1/report.md)与[完成情况核验](runs/temporal_v1/AUDIT.md)
+- [结果图表](runs/temporal_v1/figures/)
+- [完整结果包](runs/temporal_v1/temporal_results.zip)与 [SHA256 校验值](runs/temporal_v1/temporal_results.zip.sha256)
+
 目标是在固定的 E51-H 9999 检查点上分离前缀长度、闭爪附近信息和全程时间覆盖，并在验证集单独评估短序列重复采样。上一轮的 [实测结果](../failure_history_45/RESULTS.md) 仅作复现参照。
 
 ## 在 8×H20 节点准备代码
