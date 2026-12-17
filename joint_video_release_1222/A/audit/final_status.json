@@ -1,0 +1,300 @@
+{
+  "schema": "joint-video-1222-final-status-v1",
+  "generated_utc": "2026-12-17T07:20:42.585561+00:00",
+  "contract": "9a3ef47f306fa05428e6bdbd2e9df97f186338db3db6ab655c3d988db7fec1a0",
+  "candidate": {
+    "marker": "exchange/candidate-final1.json",
+    "tree_sha256": "a81aaae36fed91b4f27d35f3f30af7185d3d8d436990db292f5c3a86b1c07b83",
+    "relative": "snap/candidate-final1",
+    "self_contained": true,
+    "steps": 1000
+  },
+  "handoff_markers": {
+    "candidate-final1.json": {
+      "ok": true,
+      "kind": "candidate",
+      "owner": "A",
+      "version": "final1",
+      "tree_sha256": "a81aaae36fed91b4f27d35f3f30af7185d3d8d436990db292f5c3a86b1c07b83",
+      "files": 41
+    },
+    "pairs-r2.json": {
+      "ok": true,
+      "kind": "pairs",
+      "owner": "B",
+      "version": "r2",
+      "tree_sha256": "b466685162e1b96a2ba2d06630b85fc1e2654e6861d8d03fd2935180806fda22",
+      "files": 10
+    },
+    "labels-r3.json": {
+      "ok": true,
+      "kind": "labels",
+      "owner": "C",
+      "version": "r3",
+      "tree_sha256": "8975ae919e45f7addbe5ed13af7e4bf964571d9432b508f442a2c70f46fd93e6",
+      "files": 5
+    },
+    "retries-r2.json": {
+      "ok": true,
+      "kind": "retries",
+      "owner": "D",
+      "version": "r2",
+      "tree_sha256": "299b38418a0a806a395c4f09ef9c381a4b0723b8914824b98afc1cc92b877705",
+      "files": 9
+    },
+    "interface-r4.json": {
+      "ok": true,
+      "kind": "interface",
+      "owner": "A",
+      "version": "r4",
+      "tree_sha256": "6c0465b75399d1fb15c19b95f27ae0c342b1b9a5e2e1084a62a0400e545dd4d1",
+      "files": 20
+    }
+  },
+  "training": {
+    "fsdp_devices": 8,
+    "steps": 1000,
+    "batch_size": 32,
+    "task_limit": 36,
+    "base": "video_icl/outputs/checkpoints/vid_a_robot/s42/19999",
+    "checkpoint": "checkpoints/vid_a_robot/joint-final-1000-dangle/1000",
+    "last": {
+      "align": 0.02711924910545349,
+      "d_angle": 0.001507465960457921,
+      "flow": 0.40864837169647217,
+      "grad_norm": 3.2968876361846924,
+      "loss": 1.0544103384017944,
+      "step": 999,
+      "wall_s": 1433.6392154693604
+    },
+    "first": {
+      "align": 0.0,
+      "d_angle": 0.7596204280853271,
+      "flow": 2.0021474361419678,
+      "grad_norm": 10.310882568359375,
+      "loss": 3.187730550765991,
+      "step": 0,
+      "wall_s": 45.546709060668945
+    },
+    "min_flow": 0.3385419249534607,
+    "min_d_angle": 0.000887163681909442,
+    "max_grad_norm": 11.298227310180664,
+    "orbax_finalize_no_error": true
+  },
+  "cold_load": {
+    "eight_gpu": {
+      "cold_load": true,
+      "self_contained": true,
+      "devices": [
+        "cuda:0",
+        "cuda:1",
+        "cuda:2",
+        "cuda:3",
+        "cuda:4",
+        "cuda:5",
+        "cuda:6",
+        "cuda:7"
+      ],
+      "load_sample_seconds": 47.22442865371704,
+      "action_shape": [
+        1,
+        50,
+        32
+      ],
+      "finite": true,
+      "count": [
+        2
+      ]
+    },
+    "one_gpu": {
+      "cold_load": true,
+      "self_contained": true,
+      "devices": [
+        "cuda:0"
+      ],
+      "load_sample_seconds": 46.540950775146484,
+      "action_shape": [
+        1,
+        50,
+        32
+      ],
+      "finite": true,
+      "count": [
+        2
+      ]
+    }
+  },
+  "endpoint_smoke": {
+    "candidate": "/high_perf_store3/users/fuhu/zero-wam/joint_video_release_1222/A/snap/candidate-final1",
+    "devices": [
+      "cuda:0",
+      "cuda:1",
+      "cuda:2",
+      "cuda:3",
+      "cuda:4",
+      "cuda:5",
+      "cuda:6",
+      "cuda:7"
+    ],
+    "source_keys": [
+      "human/libero_10/04/demo_00",
+      "robot/100/ep_01"
+    ],
+    "d_retry_key": "e51/l2/libero_goal_07/t25/i02/a3",
+    "paths": {
+      "human_auto": true,
+      "robot_ordinal": true,
+      "human_retry": true,
+      "robot_retry": true
+    },
+    "action_shape": [
+      4,
+      50,
+      32
+    ],
+    "finite": true,
+    "counts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "spans": [
+      [
+        [
+          0.0,
+          0.3515372574329376
+        ],
+        [
+          0.35153728723526,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.255610853433609
+        ],
+        [
+          0.2556108236312866,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.3515372574329376
+        ],
+        [
+          0.35153728723526,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.255610853433609
+        ],
+        [
+          0.2556108236312866,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    ],
+    "request_valid": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "angle_vectors": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.28698471188545227,
+        0.8619768023490906
+      ],
+      [
+        0.28698471188545227,
+        0.8619768023490906
+      ]
+    ],
+    "predicted_verbs": [
+      "grasp",
+      "grasp",
+      "other",
+      "open"
+    ],
+    "resolved_name_request": 3,
+    "name_used_model_verb": true,
+    "decision_examples": [
+      [
+        "AUTO",
+        0
+      ],
+      [
+        "EXECUTE",
+        0
+      ]
+    ],
+    "seconds": 23.252692937850952,
+    "d_exact_scene_join": false
+  },
+  "data": {
+    "B_train_rows": 1225,
+    "B_total_rows": 1516,
+    "C_rows": 4000,
+    "C_unknown_masked": 20,
+    "D_train_rows": 1004,
+    "D_exact_scene_join": false,
+    "model_input_no_metadata": true
+  },
+  "tests": {
+    "contract": "3/3 passed",
+    "joint_bridge_nnx": "6/6 passed",
+    "endpoint": "finite [4,50,32]",
+    "cold_load": "8-GPU and 1-GPU finite [1,50,32]"
+  },
+  "limitations": [
+    "D E51 retry target has no exact converted B scene key; D angle/history is explicit approximate_join supervision and is not action-target pairing.",
+    "B/C/D formal frozen capability reports remain pending; endpoint smoke is an engineering path check, not a claim of closed-loop success."
+  ]
+}

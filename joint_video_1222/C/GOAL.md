@@ -20,3 +20,7 @@
 - 错误序号固定为另一个序号。三条分支都以本行原定目标的真实完成判定评分。请求名使用粗动词，不输入对象、完整任务文本或标签片段。无效请求的拒绝不算成功。对已处于目标状态的条件不能把起点计为成功。目标未完成、超时、错段、越过停止点分别计。给出有效请求不被错误拒绝的比率、命名识别成功率，以及改变请求后动作实际变化。在两个有效请求都可能执行时追加开发反例，单列错误序号因前置不满足导致的差异。
 - 另测越界、重复名称和起点直接要求放置时的拒绝。预测漏掉第二段时不能注入真值段数补救。状态机不得硬编码任务到阶段或固定步数推进。
 - 保存时间线、样本录像、接触及状态检查、report/auto.jsonl、report/primary.jsonl。按接口封存 index-final1，供 A 合并。
+
+## 本机实现记录
+
+`c_prepare.py` 从现有 `libero_raw`、`libero_ego`、LIBERO-Ego manifest 和 LeRobot episodes 构造双来源时间线；机器人状态标签到实际视频长度使用端点保持的线性映射并显式标记 `approx`。`c_adapter.py` 是只读 `open_dataset(zw_root, manifest_path)` 适配器，视频输入只返回 RGB，target 读取真实 parquet 的状态/动作，labels 返回 AUTO、序号、名称、非法请求、ready/done 和前置条件标签。`test_c_labels.py` 与 `test_c_full.py` 使用真实人手 npz、机器人 parquet 和 4000 行全量索引验收。

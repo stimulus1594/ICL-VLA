@@ -111,6 +111,24 @@ def train_loss(model,rng,obs,rgb,present,history,request,actions,step_mask,label
     return loss,dict(aux,flow=flow,align=align)
 
 
+def retry_angle_loss(model, history, angle_vector, angle_valid):
+    """History-only D supervision with no assumed B scene correspondence.
+
+    D's E51 retries provide causal commands/states and an angle target, but no
+    exact converted RGB/target key shared with B.  This loss therefore trains
+    only the same history encoder and angle head.  It never feeds D metadata or
+    its target arrays through the visual action route.
+    """
+    commands, states, valid = history
+    w = weights(model)
+    h = j.tanh(core.history_features(commands, states, valid) @ w["history"])
+    h = j.where(valid[..., None], h, 0.).sum(1) / j.maximum(valid.sum(1, keepdims=True), 1)
+    h = j.tanh(h @ w["hist_mix"])
+    pred = h @ w["angle"]
+    diff = j.mean(j.square(pred - angle_vector), axis=-1)
+    return core._average(diff, angle_valid.astype(bool))
+
+
 def prepare(model,rgb,present):
     """Cache only support features. Invalidate on demo or checkpoint change."""
     t,v,enc=demo(model,weights(model),rgb,present)

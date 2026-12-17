@@ -8,7 +8,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| [12 月 22 日 · 联合视频策略交付与四机指令](joint_video_1222/README.md) | 纯人手及机器人 RGB 示范、自动和指定子任务、交互重试。单检查点训练与验收任务，待执行 |
+| [12 月 22 日 · 联合视频策略交付与四机指令](joint_video_1222/README.md) | 单检查点联合训练与冷启动工程证据已归档；纯视频、子任务执行和交互重试的正式闭环验收待完成 |
 | [第六轮 · 四机 Goal、结果与启动指令](failure_history_calibration/README.md) | 冻结 E51-H，分别检验旋转幅度、留出任务、执行增益与延迟、低开销纠偏；结果已归档 |
 | [第五轮 · 四机机制实测](fh_mechanism_20261216/README.md) | ±37° 下的表征探针、历史干预、跨任务历史和闭环转向校准 |
 | [failure_history_switch/runs/switch_v1/CONCLUSION.md](failure_history_switch/runs/switch_v1/CONCLUSION.md) | Failure History 历史切换与模态消融：90 个初态、13 组条件和 4 项跨卡复核，含中文结论、图表和完整结果包 |
