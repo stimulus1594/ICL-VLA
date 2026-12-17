@@ -33,7 +33,7 @@
 ## SHA-256
 
 ```text
-1ccd35c45cf7b856154db9f5cc52b58854a1924df6706c00d852bcae8bdd53b0  A/R6_A_results.zip
+fa20452dc13ab286f31527d1c6928db86fdeb93e00d38744c63afbb7a6b712ce  A/R6_A_results.zip
 eac01cc2c5a3aac17337be16108075784c8babb7e7b8f3dd4ae6166130da627c  B/R6_B_results.zip
 24c2e62589f7b50070a48a493d812f2335aef73b23befe6d673e960ecaa13f8e  C/R6_C_results.zip
 3e96cb00c2095c0098a7125ead2eb11cd6ccc7e7f2bb5526296197e968bab510  D/R6_D_results.zip
