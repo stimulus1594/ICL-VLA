@@ -9,3 +9,5 @@
 - r1：1,516 条完整 train/dev 配对（train 1,225，dev 291），36 训练任务；428 个静态同场景困难负例候选，strict_pair=0（未伪造初态等价）。
 - 已完成：`python3 plan.py B`、契约测试 3/3、联合测试 6/6、Ego 预处理检查、adapter tests 3/3。
 - 当前交接：等待 A 的 candidate/base 联调；B 未训练独立策略，纯视频闭环评测程序待统一 candidate 接口后运行。
+
+- 2026-12-18 candidate-final2 full replay complete: all 720 rows (human/robot × four held-out tasks × init20–49 × correct/wrong/blank) ran with default full suite limits. All trajectories finite, 0 evaluator errors, 0 task successes. Evidence: `B/audit/final2_full_replay.json`, `B/report/final2_full_report.md`; this is a complete negative result, not a positive success claim.
