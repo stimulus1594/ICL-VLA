@@ -5,11 +5,12 @@ from __future__ import annotations
 import argparse
 import os
 import time
-from functools import lru_cache
+from pathlib import Path
 
 import jax
 import network
 import numpy as np
+import simulator
 from batches import Support
 from libero_icl import common
 from protocol import (
@@ -32,20 +33,13 @@ from protocol import (
 )
 
 
-@lru_cache(maxsize=2)
-def bench(suite):
-    from libero.libero import benchmark
-
-    return benchmark.get_benchmark_dict()[suite]()
-
-
 def rollout(actor, scene, rgb, ref, namespace):
     key = scene["task"]
     suite = "libero_" + key[:-2]
     index = int(key[-2:])
-    group = bench(suite)
+    group = simulator.bench(suite)
     task = group.get_task(index)
-    initial = group.get_task_init_states(index)[scene["init"]]
+    initial = simulator.states(suite, index)[scene["init"]].copy()
     limit = common.MAX_STEPS[suite]
     env = common.make_env(task, common.LIBERO_ENV_RESOLUTION, seed=7)
     try:
@@ -133,15 +127,13 @@ def first_probe(role):
     )
 
 
-def evaluate(role, version, step):
-    from eicl.cf_colorspace_eval import patch_texture_colorspace
-
-    patch_texture_colorspace()
+def evaluate(role, version, step, restored=None):
+    simulator.prepare()
     out = report_dir(role)
     info = identity(role)
     checkpoint = None
     if role in ("full", "partial"):
-        checkpoint = OUT / "checkpoints" / role / str(step)
+        checkpoint = restored or OUT / "checkpoints" / role / str(step)
         saved = read(checkpoint / "manifest.json")
         require(
             saved["step"] == step
@@ -150,6 +142,7 @@ def evaluate(role, version, step):
             "checkpoint identity",
         )
         info["inputs_sha"] = saved["inputs_sha"]
+        info["trained_at"] = saved["code"]
     graph, state = network.load_policy(version, checkpoint)
     if version in ("strict", "final2_off"):
         hashes = network.fingerprints(state)
@@ -215,6 +208,7 @@ if __name__ == "__main__":
         "version", choices=["original", "strict", "final2_off", "final2_on", "full", "partial", "probe"]
     )
     parser.add_argument("--step", type=int, default=0)
+    parser.add_argument("--checkpoint", type=Path)
     args = parser.parse_args()
     require(
         jax.default_backend() == "gpu" and jax.device_count() == int(os.environ["FLEET_GPU_COUNT"]),
@@ -223,4 +217,4 @@ if __name__ == "__main__":
     if args.version == "probe":
         first_probe(args.role)
     else:
-        evaluate(args.role, args.version, args.step)
+        evaluate(args.role, args.version, args.step, args.checkpoint)

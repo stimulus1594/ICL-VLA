@@ -65,11 +65,19 @@ def invoke(index, cmd, role):
         raise subprocess.CalledProcessError(rc, cmd)
 
 
-def run(role, resume=False):
+def run(role, resume=False, score_only=False):
     root = report_dir(role)
     plan = stages(role)
     progress(phase=0, steps=0, training=0)
     meta = identity(role)
+    if score_only:
+        from handoff_eval import upstream
+
+        require(role in ("full", "partial"), "only trained arms have a prior checkpoint")
+        checkpoint = upstream(role)
+        plan = [plan[-1] + ["--checkpoint", str(checkpoint)]]
+    if score_only or role in ("base", "zero"):
+        plan.insert(0, ["simulator.py", role])
     for index, cmd in enumerate(plan, 1):
         marker = OUT / f"stage_{index}.json"
         if marker.exists():
@@ -104,5 +112,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("role", choices=ROLES)
     parser.add_argument("--resume", action="store_true", help="skip only identical, fully verified stages")
+    parser.add_argument(
+        "--score-only",
+        action="store_true",
+        help="load the verified existing 1,000-step EMA tree, no optimization",
+    )
     args = parser.parse_args()
-    run(args.role, args.resume)
+    run(args.role, args.resume, args.score_only)

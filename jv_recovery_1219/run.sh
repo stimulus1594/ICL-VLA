@@ -7,7 +7,12 @@ ROLE="${1:?base|zero|full|partial}"
 : "${FLEET_GPU_IDS:?physical EGL mapping required}" "${CUDA_VISIBLE_DEVICES:?no GPU mask}"
 [[ "$(cd "$FLEET_OUT" && pwd -P)" == "$(pwd -P)/out" ]] || exit 22
 case "$ROLE" in
-  full|partial) [[ "$FLEET_GPU_COUNT" == 8 ]] || exit 23 ;;
+  full|partial)
+    if [[ " $* " == *" --score-only "* ]]; then
+      [[ "$FLEET_GPU_COUNT" == 1 ]] || exit 23
+    else
+      [[ "$FLEET_GPU_COUNT" == 8 ]] || exit 23
+    fi ;;
   base|zero) [[ "$FLEET_GPU_COUNT" == 1 ]] || exit 23 ;;
   *) exit 24 ;;
 esac

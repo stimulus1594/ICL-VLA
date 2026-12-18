@@ -33,3 +33,9 @@
 - 报告目录按 FLEET_RUN 隔离。status.json 记录阶段，done.json 仅在覆盖完整后产生。各模式的 scores、trials、inheritance、step0_probe、flow_probe、joint_probe、effective_updates、milestone 供交叉核验。各自的报告由控制器同步，文档中不要写内部路径、机器 ID、原始数据或凭据。
 - 收齐四份报告后，在代码根目录执行 `python jv_recovery_1219/compare.py <base目录> <zero目录> <full目录> <partial目录>`。它复算配对胜负并核验四组代码版本、训练输入和逐场景标识，拒绝静默混合条件。开发结果不证明未见任务泛化，也不证明按名称执行或失败重试已经通过验收。
 - 本机回归检查用 `bash jv_recovery_1219/test.sh`，要求已安装项目对应的 OpenPI 依赖及 pytest。八个模拟设备仅用于小模型分片检查。
+
+## 仿真依赖与训练后复测
+
+首轮任务使用的共享路径在评测机上无法导入 LIBERO。新版固定读取本仓库 cf_official 中的 LIBERO 副本，单独生成 out/sim_config，四个任务先各渲染一组当前相机和腕部相机图像。原始、零步和两份训练权重均使用同一评测版本。原始训练代码与两次训练的样本配方保持不变。
+
+运行中的八卡训练继续使用 b0cd6e3b，不修改其目录。训练完整导出的 1,000 步 EMA 模型可用单卡执行 `bash jv_recovery_1219/run.sh full --score-only` 或 `bash jv_recovery_1219/run.sh partial --score-only`。它只读对应调度任务的共享副本，核对训练版本、归一化、清单、步数、数据摘要及核心训练代码，最多等四小时获取保存完成标记，不做二次训练。原任务若在保存后的旧版评测阶段报错，保留原始状态，以单卡独立复测的记录判断闭环结果。禁止把缺失的评测记成零成功。

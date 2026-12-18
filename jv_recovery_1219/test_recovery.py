@@ -277,3 +277,44 @@ def test_multidevice_update_and_checkpoint(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError):
         train.write_checkpoint(state[2], tmp_path / "ema", {"step": 3})
+
+
+def test_readonly_score_handoff(tmp_path, monkeypatch):
+    import handoff_eval as h
+
+    root = tmp_path / "runs"
+    role = "full"
+    batch = h.BATCH[role]
+    prior = root / batch / "node-a" / "work"
+    target = root / "score" / "node-b" / "work"
+    marker = prior / "out" / "stage_2.json"
+    manifest = prior / "out" / "checkpoints" / role / str(h.STEPS) / "manifest.json"
+    report = prior / "reports" / "jv_recovery_1219" / batch
+    source = {p: "same" for p in ["train.py", "batches.py", "protocol.py", "network.py"]}
+    monkeypatch.setattr(h, "ROOT", target)
+    monkeypatch.setattr(h, "report_dir", lambda _: target / "reports")
+    monkeypatch.setattr(h, "identity", lambda _: {"source_sha": source, "norm_sha": "stats"})
+    info = {
+        "role": role,
+        "code": h.TRAIN_SHA,
+        "step": h.STEPS,
+        "strict_equal": True,
+        "source_sha": source,
+        "norm_sha": "stats",
+        "inventory": {"n_update": 7},
+        "inputs_sha": "ordered",
+    }
+    protocol.atomic(manifest, info)
+    protocol.atomic(marker, {})
+    for name in ("joint_probe", "flow_probe", "effective_updates", "milestone_200", "milestone_1000"):
+        protocol.atomic(
+            report / (name + ".json"),
+            {"checkpoint_written": True, "inputs_sha": "ordered", "seen": {}, "loss": 1.0, "flow": 1.0},
+        )
+    assert h.upstream(role) == manifest.parent
+    protocol.atomic(manifest, dict(info, code="wrong"))
+    with pytest.raises(ValueError):
+        h.upstream(role)
+    (root / batch / "node-c" / "work").mkdir(parents=True)
+    with pytest.raises(ValueError):
+        h.locate(root, role)
