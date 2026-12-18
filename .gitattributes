@@ -3,3 +3,47 @@
 *.tsv filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
 vlm_critic/**/outputs/predictions/**/*.jsonl filter=lfs diff=lfs merge=lfs -text
+
+# Fleet workers accept regular files only. Exclude these tracked symlinks from git archive.
+/cf_official/ext/core/code_official export-ignore
+/cf_official/ext/core/layout_lib export-ignore
+/ici_rr/code/envs export-ignore
+/ici_rr/code/models export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_17k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_17k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_17k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_17k/vae export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_28k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_28k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_28k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/mn3_28k/vae export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_30k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_30k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_30k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_30k/vae export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_40k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_40k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_40k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run1/models/sn8_40k/vae export-ignore
+/outputs/ckpt_compare/ckpt_compare_run2/models/mn3_35k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_run2/models/mn3_35k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run2/models/mn3_35k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_run2/models/mn3_35k/vae export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke/models/sn8_40k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke/models/sn8_40k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke/models/sn8_40k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke/models/sn8_40k/vae export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke2/models/mn3_35k/text_encoder export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke2/models/mn3_35k/tokenizer export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke2/models/mn3_35k/transformer export-ignore
+/outputs/ckpt_compare/ckpt_compare_smoke2/models/mn3_35k/vae export-ignore
+/vlm_critic/A/env.sh export-ignore
+/vlm_critic/A/models/Robometer-4B-local/.gitattributes export-ignore
+/vlm_critic/A/models/Robometer-4B-local/README.md export-ignore
+/vlm_critic/A/models/Robometer-4B-local/config.json export-ignore
+/vlm_critic/A/models/Robometer-4B-local/dataset_random_state.json export-ignore
+/vlm_critic/A/models/Robometer-4B-local/metrics.json export-ignore
+/vlm_critic/A/models/Robometer-4B-local/model.safetensors.index.json export-ignore
+/vlm_critic/A/models/Robometer-4B-local/trainer_state.json export-ignore
+# Avoid the legacy EMA.md / ema.md name collision in case-insensitive archive consumers.
+/contextflow_pi05/outputs/report/ema.md export-ignore
