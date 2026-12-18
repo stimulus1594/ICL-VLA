@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-17T05:28:53.866900+00:00",
+  "source": "A/logs/joint_train_smoke_c_labels.log",
+  "stage": "candidate training with C labels",
+  "result": "failed",
+  "error": "jaxtyping.TypeCheckError in ContextFlow.embed_current: obs.tokens actual numpy int32[4,128], expected JAX Int array",
+  "impact": "candidate-dev2/candidate-final1 training smoke not complete; no B success rate claim",
+  "suggestion": "A training batch conversion should map all CFObservation leaves through jnp.asarray before embed_current; rerun labels smoke and cold load."
+}

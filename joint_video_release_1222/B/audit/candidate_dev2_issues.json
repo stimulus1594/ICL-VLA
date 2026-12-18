@@ -1,0 +1,30 @@
+{
+  "candidate": "candidate-dev2",
+  "tree_sha256": "ed9f56167882b8edf24474072c549345f266e6548c2cb57a0bf8429f13f76e62",
+  "contract": "574b14ea3bce62d1ca415b2e76a8e8fad7ec7456037ba4ce0c629ca0abb0b0bc",
+  "tests": [
+    {
+      "stage": "single_gpu_load",
+      "result": "failed",
+      "error": "Orbax sharding is None when restoring on one GPU; expected saved 8-device topology."
+    },
+    {
+      "stage": "eight_gpu_load",
+      "result": "loaded",
+      "error": null
+    },
+    {
+      "stage": "eight_gpu_env_smoke",
+      "result": "failed",
+      "error": "UnifiedPolicy.inspect_demo indexed scalar argmax with [0]; local B shim reached next stage."
+    },
+    {
+      "stage": "eight_gpu_env_smoke_after_local_scalar_shim",
+      "result": "failed",
+      "error": "history_inputs commands/states lengths inconsistent after candidate act; candidate runtime exposes no state-append callback."
+    }
+  ],
+  "formal_success_rates_emitted": false,
+  "created_utc": "2026-12-17T05:25:52.305690+00:00",
+  "recommendation": "A should fix inspect_demo scalar handling and make causal history update explicit/atomic before candidate-final1. B local shim is not used for any success-rate claim."
+}

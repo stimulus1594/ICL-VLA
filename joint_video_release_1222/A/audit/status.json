@@ -1,7 +1,7 @@
 {
   "role": "A",
-  "stage": "candidate-final1-self-contained",
-  "last_utc": "2026-12-17T07:22:39.151901+00:00",
+  "stage": "candidate-final1-plus-complete-capped-D-replay",
+  "last_utc": "2026-12-17T14:20:01.196480+00:00",
   "contract": "9a3ef47f306fa05428e6bdbd2e9df97f186338db3db6ab655c3d988db7fec1a0",
   "candidate_tree_sha256": "a81aaae36fed91b4f27d35f3f30af7185d3d8d436990db292f5c3a86b1c07b83",
   "evidence": [
@@ -10,10 +10,25 @@
     "final_endpoint_smoke.json",
     "cold_load_final_8gpu.json",
     "cold_load_final_1gpu.json",
-    "../audit/joint_train_1000.json"
+    "../audit/joint_train_1000.json",
+    "d_formal_run_status.json",
+    "../D/audit/d_formal_cap5_final.json",
+    "../D/audit/d_formal_cap5_recount.json",
+    "completion_matrix.json"
   ],
   "blocking": [
-    "B/C/D formal closed-loop capability reports are pending; D exact scene join remains unavailable"
+    "Full B/C capability reports and full-task success statistics remain incomplete",
+    "D exact B scene join remains unavailable"
   ],
-  "eta": "pending independent-node evaluation"
+  "eta": "pending independent-node evaluation",
+  "source_main_commit": "d5422f1421f1f312711a2d6f6c0496bb8e801a9c",
+  "partial_replay": {
+    "B": 24,
+    "C": 8,
+    "D": 4,
+    "B_task_limited_200": 24,
+    "D_cap5_formal_cells": 1500
+  },
+  "bc_1217_preflight": true,
+  "d_formal_status": "complete_capped_same_policy_replay"
 }

@@ -1,0 +1,237 @@
+{
+  "stage": "final_verified",
+  "complete": true,
+  "generated_utc": "2026-12-16T08:34:42.973717+00:00",
+  "requirements": [
+    {
+      "requirement": "M0: D role, 8 H20 UUIDs and resource inventory",
+      "status": "verified",
+      "evidence": [
+        "environment_local.json",
+        "PROGRESS.md"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M0/M2: same local host and allocated physical GPUs",
+      "status": "verified",
+      "evidence": [
+        "environment_local.json",
+        "launch.json",
+        "current nvidia-smi UUID order"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M0: eight local EGL probes with one JAX GPU each",
+      "status": "verified",
+      "evidence": [
+        "logs/render_0.log through logs/render_7.log"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M0: frozen E51-H 9999, 23 parameter files, tokenizer, statistics, dependencies and source verified",
+      "status": "verified",
+      "evidence": [
+        "driver.log",
+        "source_v2/failure_history_mechanism/inputs.json",
+        "environment_local.json"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M0/M1: original D source unchanged, copied instrumentation source frozen",
+      "status": "verified",
+      "evidence": [
+        "frozen_D_original.json",
+        "source_v2_sha256.json",
+        "instrumentation.patch",
+        "MODIFICATIONS.md"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M0: runtime reference source still matches read-only original",
+      "status": "verified",
+      "evidence": [
+        "references/runtime_sources/SHA256.json"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M1: plan before pilot, new output after copied instrumentation",
+      "status": "verified",
+      "evidence": [
+        "runs/gain_v1/plan.log",
+        "plan.log",
+        "launch.json",
+        "MODIFICATIONS.md"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M1: complete validation-only 16 signed pilot with observed failures and all controls",
+      "status": "verified",
+      "evidence": [
+        "audit/pilot.json",
+        "pilot/"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M1/M4: measured actual single/dual planning clocks and throughput",
+      "status": "verified",
+      "evidence": [
+        "runtime_timing.json",
+        "report/planning_timing.csv",
+        "audit/pilot.json",
+        "audit/formal.json"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M2: 180 unique signed test targets, complete terminal records and eight independent retries per observed failure",
+      "status": "verified",
+      "evidence": [
+        "test/",
+        "audit/formal.json",
+        "report/metrics.json"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M2/M3: all eight cross-card full deterministic replicas exactly match; excluded from main denominator",
+      "status": "verified",
+      "evidence": [
+        "replica/",
+        "audit/formal.json"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M2/M3: resets, seeds, timeouts, fixed randomized branches, first/retry action counts, sham/prefix/anchor/RNG and full 7D transforms",
+      "status": "verified",
+      "evidence": [
+        "audit_report.py::check_row",
+        "audit/formal.json",
+        "audit_corruption_checks.json",
+        "source_control_audit.json",
+        "source_v2/failure_history_mechanism/D/gain.py"
+      ],
+      "detail": "Audit reads every raw row, not only metrics. Driver source uses 10 settling steps and original prompt. True theta only reaches environment and offline audit."
+    },
+    {
+      "requirement": "M4: 90 paired sign blocks; two declared comparisons only; bootstrap 5000 / flips 50000 / seed 3716 / Holm2",
+      "status": "verified",
+      "evidence": [
+        "audit_report.py::paired",
+        "source_v2/failure_history_mechanism/review.py::effect",
+        "source_v2/failure_history_mechanism/D/score.py",
+        "report/paired_primary.csv"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M4: independent four-source recount agrees exactly",
+      "status": "verified",
+      "evidence": [
+        "audit/formal.json",
+        "audit_report.py::audit",
+        "test/",
+        "report/metrics.json",
+        "report/counts.csv",
+        "report/primary.jsonl"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M4: task/sign strata, leave-one-out, first headings, cap/near-zero proportions, controller bounds, fit25 fallback, and direct early-late CI",
+      "status": "verified",
+      "evidence": [
+        "audit/formal.json",
+        "report/paired_strata.csv",
+        "report/paired_primary.csv",
+        "report/controls.csv",
+        "report/first_heading.csv",
+        "report/heading_strata.csv",
+        "report/planning_timing.csv"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M4/M5: Chinese conclusion retains negative results, confidence intervals, exchangeability and scope limitations",
+      "status": "verified",
+      "evidence": [
+        "report/CONCLUSION.md"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M5: branch success/net gain/heading standalone PNG and SVG figures",
+      "status": "verified",
+      "evidence": [
+        "report/figures/"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M5: positive and negative raw trajectory examples, or explicit absent discordance",
+      "status": "verified",
+      "evidence": [
+        "report/cases.json",
+        "report/figures/case_positive.png",
+        "report/figures/case_negative.png",
+        "test/"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M2: driver terminal state is scored and formal logs have no runtime errors",
+      "status": "verified",
+      "evidence": [
+        "status.json",
+        "logs/formal_*.log",
+        "driver.log"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M5: ZIP actually extracted and plan/score/pilot/full audit/figures rerun without CUDA",
+      "status": "verified",
+      "evidence": [
+        "offline_verification.json",
+        "D_results.zip"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M5: independent archive SHA256 and all member hashes",
+      "status": "verified",
+      "evidence": [
+        "D_results.zip.sha256",
+        "offline_verification.json",
+        "D_results.zip::SHA256SUMS.txt"
+      ],
+      "detail": ""
+    },
+    {
+      "requirement": "M5: archive excludes checkpoints, caches, credentials and hostname",
+      "status": "verified",
+      "evidence": [
+        "D_results.zip member-by-member inspection"
+      ],
+      "detail": "[]"
+    },
+    {
+      "requirement": "M5: complete eight-card raw results, pilot, replicas, report, frozen source, references, fault history, commands",
+      "status": "verified",
+      "evidence": [
+        "D_results.zip"
+      ],
+      "detail": ""
+    }
+  ],
+  "remaining": [],
+  "scope": "D only; no training, no upload, no other-machine results"
+}

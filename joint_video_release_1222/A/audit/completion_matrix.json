@@ -1,0 +1,130 @@
+{
+  "schema": "JV-1222-A-completion-matrix-v1",
+  "contract": "9a3ef47f306fa05428e6bdbd2e9df97f186338db3db6ab655c3d988db7fec1a0",
+  "source_main": "d5422f1421f1f312711a2d6f6c0496bb8e801a9c",
+  "candidate_tree_sha256": "a81aaae36fed91b4f27d35f3f30af7185d3d8d436990db292f5c3a86b1c07b83",
+  "items": [
+    {
+      "id": "M0-source-and-plan",
+      "requirement": "latest main, required documents, ROLE=A and plan.py A",
+      "status": "proven",
+      "evidence": [
+        "A/PROGRESS.md",
+        "A/audit/final_status.json",
+        "source_main"
+      ]
+    },
+    {
+      "id": "M0-base",
+      "requirement": "vid_a_robot/s42/19999 verified frozen start",
+      "status": "proven",
+      "evidence": [
+        "A/audit/m0_real_smoke.json",
+        "A/PROGRESS.md"
+      ]
+    },
+    {
+      "id": "M1-interface",
+      "requirement": "single joint parameter tree and unified runtime",
+      "status": "proven",
+      "evidence": [
+        "exchange/interface-r4.json",
+        "exchange/candidate-final1.json",
+        "A/audit/cold_load_final_8gpu.json",
+        "A/audit/cold_load_final_1gpu.json"
+      ]
+    },
+    {
+      "id": "M1-data",
+      "requirement": "B/C/D adapters and metadata exclusion",
+      "status": "proven",
+      "evidence": [
+        "A/audit/dependency_smoke.json",
+        "B/bc_1217/snap/pairs-bc17r1/manifest.json",
+        "C/labels-r3/manifest.json",
+        "D/snap/retries-r1-handoff2/manifest.json"
+      ]
+    },
+    {
+      "id": "M2-training",
+      "requirement": "real B/C/D joint loss and 8-GPU 1000-step milestone",
+      "status": "proven",
+      "evidence": [
+        "audit/joint_train_1000.json",
+        "A/audit/final_status.json"
+      ]
+    },
+    {
+      "id": "M2-export",
+      "requirement": "self-contained final candidate and independent cold load",
+      "status": "proven",
+      "evidence": [
+        "exchange/candidate-final1.json",
+        "A/audit/cold_load_final_8gpu.json",
+        "A/audit/cold_load_final_1gpu.json"
+      ]
+    },
+    {
+      "id": "M3-B",
+      "requirement": "B independent bc17r1 data, recipient, and 120-arm dev replay",
+      "status": "proven_dev_delivery",
+      "evidence": [
+        "exchange/pairs-bc17r1.json",
+        "B/bc_1217/report/meta.json",
+        "B/bc_1217/audit/delivery_verification_r0.json",
+        "A/audit/bc17_B_final.json"
+      ],
+      "gap": "development-only; no positive success evidence"
+    },
+    {
+      "id": "M3-C",
+      "requirement": "C independent bc17 handoff and full 280-run development evaluation",
+      "status": "proven_capped_index_delivery",
+      "evidence": [
+        "exchange/index-bc17r1.json",
+        "C/bc_1217/eval/meta.json",
+        "C/bc_1217/eval/primary.jsonl",
+        "C/report/bc17_capped_report.md",
+        "A/audit/c_model_metadata_reconciliation.json"
+      ],
+      "gap": "five-step cap; no full task-success claim"
+    },
+    {
+      "id": "M3-D",
+      "requirement": "D exact scene-matched retry evidence",
+      "status": "proven_capped_same_policy_replay",
+      "evidence": [
+        "A/audit/d_formal_run_status.json",
+        "D/audit/d_formal_cap5_final.json",
+        "D/audit/d_formal_cap5_recount.json",
+        "D/code/recount_formal_cap5.py"
+      ],
+      "gap": "five-step cap; no full task-success estimate; D E51 retry target still has no exact converted B scene join"
+    },
+    {
+      "id": "M4-capability",
+      "requirement": "full frozen M2/M3 closed-loop success reports, statistics and recordings",
+      "status": "partial",
+      "evidence": [
+        "B/bc_1217/report/dev.jsonl",
+        "C/bc_1217/eval/primary.jsonl",
+        "D/audit/d_formal_cap5_final.json",
+        "A/demos"
+      ],
+      "gap": "B dev replay has zero success, C is five-step capped status evidence, D is five-step capped same-policy replay; no full held-out capability report"
+    },
+    {
+      "id": "M5-delivery",
+      "requirement": "model, inference code, Chinese report, evidence package and recordings",
+      "status": "proven_engineering_partial_capability",
+      "evidence": [
+        "A/FINAL_REPORT_CN.md",
+        "A/snap/candidate-final1",
+        "joint_1222_evidence.zip"
+      ],
+      "gap": "capability claims remain limited by M3-C/M3-D/M4 gaps"
+    }
+  ],
+  "completion_claim": false,
+  "updated_utc": "2026-12-17T14:33:10.745762+00:00"
+}

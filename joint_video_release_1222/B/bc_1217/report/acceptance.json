@@ -1,0 +1,67 @@
+{
+  "role": "B",
+  "scope": "supplementary DEV",
+  "checked_utc": "2026-12-17T10:20:30.176213+00:00",
+  "requirements": [
+    {
+      "requirement": "B0 动态合同与输入",
+      "status": "通过",
+      "evidence": "logs/final_verify_candidate.log；logs/final_verify_old_pairs.log；audit/pairs_input_recovery.json"
+    },
+    {
+      "requirement": "B0 至少16对先行交接",
+      "status": "通过",
+      "evidence": "pairs-bc17r0；32行真实RGB小样；pilot三分支（不计正式120次）"
+    },
+    {
+      "requirement": "B0 只读起点继承",
+      "status": "通过",
+      "evidence": "audit/inheritance_layers.json；audit/inheritance_action_check.json；audit/trainer_readonly.json"
+    },
+    {
+      "requirement": "B1 划分、RGB、原始episode和初态",
+      "status": "通过（初态约定限制见正文）",
+      "evidence": "audit/strict_split_audit.json；robot_rgb_audit.jsonl；human_rgb_audit.jsonl"
+    },
+    {
+      "requirement": "B1 loader、半批、query/mask",
+      "status": "通过",
+      "evidence": "code/adapter.py；code/collate.py；logs/test_regressions_final.log；logs/test_recipient.log"
+    },
+    {
+      "requirement": "B1 千批、真实梯度、8设备gather",
+      "status": "通过",
+      "evidence": "audit/batch_audit.json；alignment_gradient.json；gather_test.json"
+    },
+    {
+      "requirement": "B1 r1与接收方调用",
+      "status": "通过",
+      "evidence": "pairs-bc17r1；audit/consumer_full_smoke.json（不声明A已采用训练）"
+    },
+    {
+      "requirement": "B2 8槽120次实际闭环",
+      "status": "通过",
+      "evidence": "eval/groups共40份；eval/videos共120份；eval/arrays共120份"
+    },
+    {
+      "requirement": "B2 空视频双屏蔽、独立会话",
+      "status": "通过",
+      "evidence": "code/policy.py每次调用断言；空历史；同scene/initial_input哈希"
+    },
+    {
+      "requirement": "独立复算、环境重新评分",
+      "status": "通过",
+      "evidence": "audit/recount_final2.json；audit/replay共40组；logs/check_dev_final.log"
+    },
+    {
+      "requirement": "交付原始查询轨迹供C核对",
+      "status": "通过",
+      "evidence": "report/C_correct_traces.jsonl；每次实际规划的相机、状态和预测"
+    },
+    {
+      "requirement": "跨机器B/C共同AUTO核验",
+      "status": "待分发端合并",
+      "evidence": "本机无C正式报告；保留本机40条first_sha，不以他机结果替换"
+    }
+  ]
+}

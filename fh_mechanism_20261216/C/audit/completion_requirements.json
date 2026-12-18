@@ -1,0 +1,114 @@
+[
+ {
+  "evidence": "audit/plan.jsonl",
+  "milestone": "M0",
+  "requirement": "指定 plan.py C 与原始分片",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087650+00:00"
+ },
+ {
+  "evidence": "audit/preflight_local.json",
+  "milestone": "M0",
+  "requirement": "本机环境、GPU UUID/PCI 与进程预检",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087697+00:00"
+ },
+ {
+  "evidence": "audit/input_start.log; audit/input_end.log",
+  "milestone": "M0",
+  "requirement": "冻结输入完整起止校验",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087700+00:00"
+ },
+ {
+  "evidence": "audit/egl_enumeration.json; logs/render_slot*.log",
+  "milestone": "M1",
+  "requirement": "八路原始渲染与 EGL 独立映射",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087703+00:00"
+ },
+ {
+  "evidence": "audit/pilot_accepted.json; audit/gpu_resume_verified.json",
+  "milestone": "M1",
+  "requirement": "初态 30、31 工程与真实 GPU 断点恢复",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087705+00:00"
+ },
+ {
+  "evidence": "audit/test_c.log; audit/test_offline.log",
+  "milestone": "M1",
+  "requirement": "CPU 原 runner 驱动与独立统计测试",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087707+00:00"
+ },
+ {
+  "evidence": "delivery/bank.jsonl; delivery/bank_manifest.json",
+  "milestone": "M2",
+  "requirement": "420 行真实双符号首试与冻结选库",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087709+00:00"
+ },
+ {
+  "evidence": "delivery/primary.jsonl; delivery/raw_results/test",
+  "milestone": "M3",
+  "requirement": "180 行目标首试及所有可用重试",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087713+00:00"
+ },
+ {
+  "evidence": "delivery/prefix_checks.jsonl",
+  "milestone": "M3",
+  "requirement": "late 同前缀与 fit25 首查询检查",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087716+00:00"
+ },
+ {
+  "evidence": "delivery/replica_checks.json",
+  "milestone": "M3",
+  "requirement": "四场景双符号不同物理 GPU 副本",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087718+00:00"
+ },
+ {
+  "evidence": "delivery/review.json; delivery/statistics.json; delivery/independent_recount_check.json",
+  "milestone": "M4",
+  "requirement": "官方 review 与原始记录独立复算",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087720+00:00"
+ },
+ {
+  "evidence": "delivery/per_scene.csv; delivery/per_task.csv; delivery/per_task_pairs.csv",
+  "milestone": "M4",
+  "requirement": "逐场景与逐任务分母及四格配对",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087722+00:00"
+ },
+ {
+  "evidence": "delivery/statistics.json",
+  "milestone": "M4",
+  "requirement": "方向、双首败、逐供体对和逐任务剔除",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087724+00:00"
+ },
+ {
+  "evidence": "delivery/meta.json; delivery/CONCLUSION.md; delivery/figures; delivery/code",
+  "milestone": "M5",
+  "requirement": "元数据、中文结论、图和新增可复现代码",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087726+00:00"
+ },
+ {
+  "evidence": "delivery/local_array_manifest.jsonl; delivery/REPRODUCE.md",
+  "milestone": "M5",
+  "requirement": "数组哈希与重建指令",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087728+00:00"
+ },
+ {
+  "evidence": "C_results.zip; C_results.zip.sha256; audit/package_verification.json",
+  "milestone": "M5",
+  "requirement": "离线包隐私、解压和重新计算",
+  "status": "verified",
+  "verified_utc": "2026-12-16T09:25:42.087730+00:00"
+ }
+]

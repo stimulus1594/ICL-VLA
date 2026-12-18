@@ -1,0 +1,37 @@
+{
+  "schema": "JV-1222-A-long-run-live-v1",
+  "role": "A",
+  "status": "complete_checkpoint_finalized",
+  "started_utc": "2026-12-17T14:42:42Z",
+  "updated_utc": "2026-12-17T17:47:44.411778+00:00",
+  "pid": 2387380,
+  "command": "joint_video_release_1222/A/code/joint_train_fsdp.py --steps 8000 --fsdp-devices 8 --batch-size 32 --task-limit 36 --exp-name joint-final-8000-dangle --joint-r1",
+  "devices": 8,
+  "batch_size": 32,
+  "task_limit": 36,
+  "source_checkpoint": "video_icl/outputs/checkpoints/vid_a_robot/s42/19999/params",
+  "output_checkpoint": "joint_video_release_1222/checkpoints/vid_a_robot/joint-final-8000-dangle/8000",
+  "log": "joint_video_release_1222/A/logs/joint_train_final_8000.log",
+  "data_manifests": {
+    "B": "B/snap/pairs-r1/pairs.jsonl",
+    "C": "C/labels-r1/labels.jsonl",
+    "D": "D/snap/retries-r1-handoff2/retries.jsonl"
+  },
+  "note": "This run is separate from candidate-final1. It is not final until checkpoint finalization, export, cold-load, and independent evaluation.",
+  "last_log_line": "{'align': 0.0, 'd_angle': 0.00034610467264428735, 'flow': 0.23358413577079773, 'grad_norm': 0.5186484456062317, 'loss': 0.2513926029205322, 'step': 7336, 'wall_s': 10055.475260734558}",
+  "last_step": 7999,
+  "progress_fraction": 0.916375,
+  "final_log_metrics": {
+    "align": 0.0,
+    "d_angle": 0.0006152322166599333,
+    "flow": 0.22075827419757843,
+    "grad_norm": 2.1585030555725098,
+    "loss": 0.2546878457069397,
+    "step": 7999,
+    "wall_s": 10968.610080480576
+  },
+  "log_lines": 8136,
+  "checkpoint_finalized": true,
+  "tmp_dirs": [],
+  "metric_count": 8000
+}

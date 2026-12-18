@@ -1,0 +1,28 @@
+{
+  "no_leakage": true,
+  "policy_inputs": [
+    "support_rgb",
+    "current_top_rgb",
+    "current_wrist_rgb",
+    "physical_state",
+    "request",
+    "own_history_disabled_for_C_matrix"
+  ],
+  "forbidden_to_policy": [
+    "task_name",
+    "suite",
+    "task_id",
+    "source",
+    "init",
+    "success_label",
+    "target_actions",
+    "ground_truth_stage",
+    "filename"
+  ],
+  "static_checks": {
+    "candidate_module_signature": "load(bundle) only",
+    "c_dev_eval_calls_policy_with": "image,wrist,state,request",
+    "raw_plan_metadata_stays_evaluator_side": true
+  },
+  "note": "Task/source/init are evaluator bookkeeping and are not passed to UnifiedPolicy.act."
+}
