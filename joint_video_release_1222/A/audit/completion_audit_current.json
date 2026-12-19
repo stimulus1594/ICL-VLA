@@ -1,0 +1,27 @@
+{
+  "schema": "JV-1222-A-completion-audit-current-v1",
+  "generated_utc": "2026-12-19T01:00:00Z",
+  "latest_origin_main": "8074d18cc3eb8d9a08bb489ee41b6cb8e30435ad",
+  "current_candidate": {
+    "version": "final2",
+    "tree_sha256": "bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3",
+    "bundle": "A/snap/candidate-final8000",
+    "marker": "exchange/candidate-final2.json",
+    "handoff_verify": true
+  },
+  "requirements": [
+    {"id":"M0-base-and-contract","status":"proven","evidence":["audit/m0_real_smoke.json","A/audit/plan_A_current.log","A/audit/plan_A_current.jsonl","A/audit/final_status.json"],"note":"Base params are readable; current ROLE=A plan has 24 cells and current contract fingerprint."},
+    {"id":"M1-unified-interface","status":"proven","evidence":["exchange/interface-r4.json","A/code/candidate_runtime.py","A/snap/candidate-final8000/runtime.py","A/audit/candidate-final2_cold_load_1gpu_recheck.json"],"note":"One load facade covers RGB, current state, AUTO/ordinal/name requests and causal history."},
+    {"id":"M2-real-joint-training","status":"proven","evidence":["audit/joint_train_8000.json","A/audit/final_status.json"],"note":"8-GPU FSDP 8,000-step run uses real B/C/D joint_r1 data path; final metrics and Orbax completion are recorded."},
+    {"id":"M2-self-contained-export","status":"proven","evidence":["exchange/candidate-final2.json","A/audit/candidate-final2_cold_load_1gpu_recheck.json","A/audit/candidate-final2_cold_load_8gpu.json"],"note":"Handoff verification and independent cold-load checks are finite."},
+    {"id":"M3-B-replay","status":"proven_declared_denominator","evidence":["B/audit/final2_full_replay.json","B/report/final2_full_report.md"],"note":"720/720 rows, 0 evaluator errors, 0 task successes."},
+    {"id":"M3-C-replay","status":"proven_declared_denominator","evidence":["C/audit/c_final2_full_replay.json","C/report/final2_full_report.md"],"note":"360/360 rows, 840 branches, 0 evaluator errors, 0 task successes."},
+    {"id":"M3-D-replay","status":"proven_declared_denominator","evidence":["D/audit/d_final2_full_recount.json","D/report/final2_full_report.md"],"note":"1,500/1,500 unique cells, 0 parse/schema/evaluator errors; first/history/reset/mismatch successes 1/1/0/1."},
+    {"id":"M4-combined-audit","status":"proven","evidence":["A/audit/final2_combined_audit.json","A/code/score_final2.py"],"note":"All three final2 audits share the candidate tree and pass denominator checks. The legacy score.py primary.jsonl contract is not used to fabricate a paired table."},
+    {"id":"M4-general-capability","status":"not_proven","evidence":["A/audit/final2_combined_audit.json","A/audit/completion_matrix.json"],"note":"Replay evidence is not a generalization claim; B/C are zero-success denominators and D has no exact converted-B scene join."},
+    {"id":"M5-delivery-package","status":"proven_with_limitations","evidence":["README.md","A/FINAL_REPORT_CN.md","joint_1222_evidence.zip","joint_1222_evidence.zip.sha256"],"note":"Model bundle, code, Chinese report, recordings and 170-entry evidence package are present; completion_claim remains false."}
+  ],
+  "completion_claim": false,
+  "blocking_for_positive_capability_claim": ["D E51 retry target has no provable exact converted-B scene join", "B/C/D replay outcomes do not establish generalized capability"],
+  "upload_performed": false
+}

@@ -9,7 +9,7 @@
 | C | 360/360 unique rows，840 branch outcomes，300-step cap，0 evaluator errors、0 successes | 结果是四任务声明分母；无正能力结论 |
 | D | 1,500/1,500 unique cells，human/robot 各 750，0 parse/schema/evaluator errors；first/history/reset/mismatch 成功分别 1/1/0/1 | E51 retry target 与 B converted target 没有 exact scene join，不能做精确配对结论 |
 
-详细状态见 [A 最终报告](A/FINAL_REPORT_CN.md)、[A 审计](A/audit/final_status.json)、[completion matrix](A/audit/completion_matrix.json)、[B 报告](B/report/final2_full_report.md)、[C 报告](C/report/final2_full_report.md) 和 [D 报告](D/report/final2_full_report.md)。模型包位于 [A/snap/candidate-final8000](A/snap/candidate-final8000)，handoff marker 为 [exchange/candidate-final2.json](exchange/candidate-final2.json)，树 SHA256 为 `bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3`。
+详细状态见 [A 最终报告](A/FINAL_REPORT_CN.md)、[A 审计](A/audit/final_status.json)、[completion matrix](A/audit/completion_matrix.json)、[combined audit](A/audit/final2_combined_audit.json)、[B 报告](B/report/final2_full_report.md)、[C 报告](C/report/final2_full_report.md) 和 [D 报告](D/report/final2_full_report.md)。模型包位于 [A/snap/candidate-final8000](A/snap/candidate-final8000)，handoff marker 为 [exchange/candidate-final2.json](exchange/candidate-final2.json)，树 SHA256 为 `bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3`。
 
 D 的完整去重审计为 [D/audit/d_final2_full_recount.json](D/audit/d_final2_full_recount.json)：六个 full-final2 worker 目录共 1,580 行，80 个重复 cell 经递归 recount 排除；旧 `formal-final1-cap5*` 和 `final2-skip-index*` 目录没有计入。selected denominator 的首试 1,500 条，history/reset/mismatch 各 1,499 条；首试成功 cell 不产生 retry arms。D 结果不能替代 exact D-to-B scene join。
 

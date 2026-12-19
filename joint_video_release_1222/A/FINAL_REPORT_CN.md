@@ -13,3 +13,5 @@ B、C、D 已对同一 candidate-final2 完成各自声明分母的独立复评�
 D 的 E51 retry target 没有与 B converted target 可证明相同的 scene key，因此不能把 D 结果解释为精确 B-target pairing。B/C/D 的复评是完整声明分母的真实 replay 结果，保留了零成功与少量成功的原始结果；本报告不把它们包装成跨任务泛化能力通过，也不设置 `completion_claim=true`。
 
 详细指标、哈希、冷启动、复评分母和限制见 [`A/audit/final_status.json`](audit/final_status.json) 与 [`A/audit/completion_matrix.json`](audit/completion_matrix.json)。证据集合为 [`joint_1222_evidence.zip`](../joint_1222_evidence.zip)。
+
+三角色审计汇总见 [`A/audit/final2_combined_audit.json`](audit/final2_combined_audit.json)。它验证 B/C/D 使用同一 candidate-final2 树并保留各自声明分母；由于 final2 评测扩展了旧 `primary.jsonl` 契约，汇总器明确不伪造旧格式的 paired table。

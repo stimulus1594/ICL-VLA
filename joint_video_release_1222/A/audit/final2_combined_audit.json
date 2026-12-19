@@ -1,0 +1,69 @@
+{
+  "schema": "JV-1222-final2-combined-audit-v1",
+  "candidate_version": "final2",
+  "candidate_tree_sha256": "bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3",
+  "inputs": {
+    "B": "joint_video_release_1222/B/audit/final2_full_replay.json",
+    "C": "joint_video_release_1222/C/audit/c_final2_full_replay.json",
+    "D": "joint_video_release_1222/D/audit/d_final2_full_recount.json"
+  },
+  "roles": {
+    "B": {
+      "rows": 720,
+      "unique": 720,
+      "finite": 720,
+      "evaluator_errors": 0,
+      "successes": 0,
+      "sources": {
+        "human": 360,
+        "robot": 360
+      },
+      "conditions": {
+        "correct": 240,
+        "wrong": 240,
+        "blank": 240
+      }
+    },
+    "C": {
+      "rows": 360,
+      "unique": 360,
+      "branches": 840,
+      "finite": 360,
+      "evaluator_errors": 0,
+      "successes": {
+        "auto": 0,
+        "requested": 0,
+        "name": 0,
+        "wrong_ordinal": 0
+      },
+      "sources": {
+        "human": 180,
+        "robot": 180
+      }
+    },
+    "D": {
+      "raw_rows": 1580,
+      "unique": 1500,
+      "duplicate_rows": 80,
+      "finite": 1500,
+      "evaluator_errors": 0,
+      "successes": {
+        "first": 1,
+        "history": 1,
+        "reset": 0,
+        "mismatch": 1
+      },
+      "trajectory_rows": {
+        "first": 1500,
+        "history": 1499,
+        "reset": 1499,
+        "mismatch": 1499
+      },
+      "exact_scene_join": false
+    }
+  },
+  "combined_declared_rows": 2580,
+  "all_role_audits_pass": true,
+  "full_task_success_claim": false,
+  "note": "This aggregates the candidate-final2 full replay audits. It does not invent a legacy B/C/D primary.jsonl pairing; D exact B scene join remains unavailable."
+}
