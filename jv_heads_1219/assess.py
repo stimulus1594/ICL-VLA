@@ -55,6 +55,8 @@ def audit_pair(result, role):
         require(result["fixture"]["a"] and result["fixture"]["b"], "unverified")
         for m in modes:
             score = dual.score(arms[m]["branches"])
+            if all("raw_view" not in a for a in arms[m]["branches"].values()):
+                score.pop("rerender_differences")
             if m == "free":
                 score["strict_four"] = None
             require(arms[m]["score"] == score, "recount")

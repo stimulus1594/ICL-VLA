@@ -321,3 +321,66 @@ def test_extraction_split(monkeypatch, tmp_path):
         assert set(c["keys"][c["dev"]]) == {"object02"}
         assert set(c["keys"][~c["dev"]]) == {"object00", "object01", "object03", "object06", "object08"}
         assert len(c["x"]) == 96 and c["y"].shape == (96, 2, 2)
+
+
+def test_one_view_per_fixture(tmp_path):
+    t = np.arange(224 * 224 * 3, dtype=np.uint8).reshape(224, 224, 3)
+    w = t[::-1].copy()
+    x = np.arange(8, dtype=np.float32)
+    e = np.zeros((1, 50, 32), np.float32)
+    case = next(dual.cases("robot"))
+    path = tmp_path / "initial.npz"
+    fixed = dual.shared_start(path, case, "a", t, w, x, e)
+    rerender = dual.shared_start(path, case, "a", t + 1, w + 1, x, e)
+    for a, b in zip(fixed, rerender):
+        np.testing.assert_array_equal(a, b)
+    for state, obs, z in [("b", x, e), ("a", x + 1, e), ("a", x, e + 1)]:
+        with pytest.raises(ValueError):
+            dual.shared_start(path, case, state, t, w, obs, z)
+
+
+def test_incompatible_checkpoint_rejected(monkeypatch, tmp_path):
+    monkeypatch.setenv("FLEET_SHA", "d" * 40)
+    with pytest.raises(ValueError):
+        job.validate_code({"code": "e" * 40}, "jvh19-fit", tmp_path)
+    job.validate_code({"code": job.TRAIN_CODE}, "jvh19-fit", job.ROOT)
+    with pytest.raises(ValueError):
+        job.validate_code({"code": job.TRAIN_CODE}, "jvh19-fit-wrong", job.ROOT)
+
+
+def test_paired_replay_journal(monkeypatch, tmp_path):
+    import frozen
+    import protocol
+    from libero_icl import common
+
+    local = tmp_path / "slot0"
+    local.mkdir()
+    actor = Probe()
+    actor.calls = actor.inputs_checked = actor.overrides = 0
+    actor.head = True
+    orig = actor.query
+
+    def counted(*args, **kwargs):
+        actor.calls += 1
+        actor.inputs_checked += 1
+        actor.overrides += int(actor.enabled)
+        return orig(*args, **kwargs)
+
+    actor.query = counted
+    monkeypatch.setattr(job, "ROOT", tmp_path)
+    monkeypatch.setenv("FLEET_RUN", "jvh19-human-test")
+    monkeypatch.setitem(common.MAX_STEPS, "libero_object", 5)
+    monkeypatch.setattr(frozen, "supports", dict)
+    monkeypatch.setattr(frozen, "support_inventory", lambda *args: design.reference_info()["supports_sha"])
+    monkeypatch.setattr(
+        frozen,
+        "video_for",
+        lambda bank, row, req: np.full((16, 224, 224, 3), int(row["task"][-2:]), np.uint8),
+    )
+    monkeypatch.setattr(assess, "setup_cases", lambda *args: [next(dual.cases("human"))])
+    job.trials("human", 0, actor, local, "paired", lambda *args: None)
+    audit = protocol.read(local / "paired.ok")
+    assert audit["attempts"] == 12 and audit["head_calls"] > 0
+    saved = protocol.read(job.report() / "part0.json")[0]
+    assess.audit_pair(saved, "human")
+    assert len({a["view"] for g in saved["arms"].values() for a in g["branches"].values()}) == 1

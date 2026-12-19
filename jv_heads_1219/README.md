@@ -43,3 +43,9 @@ export PYTHONPATH="$PWD/jv_heads_1219:$PWD/jv_gates_1219:$PWD/jv_validation_1219
 python -m pytest -p no:cacheprovider -q jv_heads_1219/test_heads.py jv_gates_1219/test_gates.py jv_validation_1219/test_validation.py
 python jv_heads_1219/assess.py reports/jv_heads_1219/jvh19-fit
 ```
+
+## 同起点重放
+
+初版 jvh19-human 有分片未通过起点配对，整批不参与结果汇总。后续重放在同一物理起点、同一示范组合内先缓存不依赖模型的首个双相机观测、本体状态和首个噪声。每个分支仍独立重建环境，必须精确核对仿真状态、本体状态和初始噪声。动作开始后只使用该分支实时观测。原始首帧摘要 raw_view 和实际输入摘要 view 同时保留，rerender_differences 记录差异数。所有配对检验仍需通过。
+
+若新头已就绪，双目标批次采用阶段 7，在每个起点连续执行原头、放行对照和新头共 12 个分支。重放只接受同版本训练结果或指定的 5adc8f19 训练提交，并对照原工作目录检查模型、特征提取、判断头、采样与加载代码的逐文件摘要。严禁再次训练或改写原检查点。两个来源结果独立统计。

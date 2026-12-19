@@ -31,7 +31,7 @@ def spawn(role, stage, rank, origin, attempt):
 
 
 def group(role, stage, origin, prior=None):
-    phase = {"extract": 2, "train": 3, "control": 4, "eval": 6}[stage]
+    phase = {"extract": 2, "train": 3, "control": 4, "eval": 6, "paired": 7}[stage]
     n = 1 if stage == "train" else N
     pending = list(range(n))
     running = {}
@@ -141,9 +141,12 @@ def run(role, origin):
     }
     atomic(report() / "identity.json", info)
     atomic(OUT / "identity.json", info)
+    ready = role != "fit" and head_source(origin) is not None
     if role == "fit":
         group(role, "extract", origin)
         group(role, "train", origin)
+        baseline = {"steps": 0, "attempts": 0}
+    elif ready:
         baseline = {"steps": 0, "attempts": 0}
     else:
         baseline = group(role, "control", origin)
@@ -155,9 +158,14 @@ def run(role, origin):
     _, metadata = head_source(origin)
     atomic(
         report() / "head_used.json",
-        dict(info, head_sha=metadata["head_sha"], best_step=metadata["best"]["step"]),
+        dict(
+            info,
+            head_sha=metadata["head_sha"],
+            training_code=metadata["code"],
+            best_step=metadata["best"]["step"],
+        ),
     )
-    result = group(role, "eval", origin, baseline)
+    result = group(role, "paired" if ready else "eval", origin, baseline)
     require(head_source(origin)[1]["head_sha"] == metadata["head_sha"], "trained head changed")
     require(frozen.verify_checkpoint(frozen_path) == design.MODEL, "model changed")
     overview = assess.recount(report())

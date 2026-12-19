@@ -30,6 +30,25 @@ from protocol import (
 from worker_eval import diagnostics
 
 N = 8
+TRAIN_CODE = "5adc8f1979dd105467a672afc4825e02ac09f37f"
+
+
+def validate_code(info, origin, work):
+    if info["code"] == os.environ["FLEET_SHA"]:
+        return
+    require(origin == "jvh19-fit" and info["code"] == TRAIN_CODE, "unexpected training version")
+    # Only the evaluation harness changed in the paired replay. No alternate model loader.
+    for file in (
+        "jv_heads_1219/heads.py",
+        "jv_heads_1219/policy_head.py",
+        "jv_recovery_1219/network.py",
+        "jv_validation_1219/actor.py",
+        "jv_validation_1219/frozen.py",
+        "joint_video_1222/joint_core.py",
+        "joint_video_1222/policy_bridge.py",
+        "joint_video_1222/runtime.py",
+    ):
+        require(file_hash(work / file) == file_hash(ROOT / file), "model code mismatch")
 
 
 def report():
@@ -47,9 +66,9 @@ def head_source(origin):
     base = paths[0] / "out"
     if (base / "head.json").is_file():
         info = read(base / "head.json")
+        validate_code(info, origin, paths[0])
         require(
-            info["code"] == os.environ["FLEET_SHA"]
-            and info["model"] == design.MODEL
+            info["model"] == design.MODEL
             and info["origin"] == origin
             and info["frozen_verified"]
             and info["role"] == "fit",
@@ -155,6 +174,9 @@ def trials(role, rank, model, local, stage, emit):
     certs = {}
     output = report() / (("baseline" if stage == "control" else "part") + str(rank) + ".json")
     modes = assess.MODES if regular else (("original", "free") if stage == "control" else ("learned",))
+    if stage == "paired":
+        require(not regular and model.head is not None, "paired head")
+        modes = dual.MODES
     for idx, c in enumerate(assigned):
         cell = local / f"case{idx:03d}"
         cell.mkdir(exist_ok=True)
@@ -178,7 +200,7 @@ def trials(role, rank, model, local, stage, emit):
                         result["arms"][mode] = assess.ordinary(model, c, rgb, pre, mode, cell)
             else:
                 tag = (c["task"], c["init"])
-                if stage == "control":
+                if stage in ("control", "paired"):
                     if tag not in certs:
                         certs[tag] = dual.certify(c)
                     fixture = certs[tag]
@@ -230,7 +252,7 @@ def child(role, stage, rank, origin):
         atomic(local / (stage + ".live"), {"cells": cells, "attempts": attempts, "steps": steps})
 
     head = None
-    if stage == "eval":
+    if stage in ("eval", "paired"):
         path, info = head_source(origin)
         head = heads.load(path, info["head_sha"])
     model = Policy(frozen.checkout(ROOT.parents[2]), head)

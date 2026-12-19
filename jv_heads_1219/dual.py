@@ -96,6 +96,25 @@ class Contacts:
             self.lift = t
 
 
+def shared_start(path, case, state_hash, top, wrist, state, noise):
+    """One observation per physical fixture. Never select a frame using a policy outcome."""
+    from heads import save
+
+    tag = array_hash(state_hash, case["first_seed"], case["reset_seed"], case["task"], case["init"])
+    if not path.exists():
+        save(path, {"tag": tag, "top": top, "wrist": wrist, "state": state, "noise": np.asarray(noise)})
+    with np.load(path, allow_pickle=False) as f:
+        require(str(f["tag"]) == tag, "physical state or seed mismatch")
+        a, b, x, e = (f[k] for k in ("top", "wrist", "state", "noise"))
+    require(np.array_equal(x, state), "proprioception mismatch")
+    require(np.array_equal(e, np.asarray(noise)), "first noise mismatch")
+    for image in (a, b):
+        require(
+            image.shape == (224, 224, 3) and image.dtype == np.uint8 and image.std() > 1, "bad shared camera"
+        )
+    return a, b, x, e
+
+
 def run_one(policy, case, video, request, mode, fixture, private):
     import actor
     import arena
@@ -108,12 +127,23 @@ def run_one(policy, case, video, request, mode, fixture, private):
     policy.enabled = mode == "learned"
     with arena.scene(case) as (env, obs, judge):
         require(array_hash(env.get_sim_state()) == fixture["state"], "feasibility state drift")
-        start, view = arena.initial_digest(env, obs)
+        start, raw_view = arena.initial_digest(env, obs)
         sensor = Contacts(env, judge)
         key = jax.random.key(case["first_seed"])
         hist = runtime.history_inputs()
         policy.set_demo(video, True)
-        state = [common.obs_to_state(obs)]
+        top0, wrist0 = common.obs_to_images(obs)
+        top0, wrist0, x0, e0 = shared_start(
+            private.parent / "initial.npz",
+            case,
+            fixture["state"],
+            top0,
+            wrist0,
+            common.obs_to_state(obs),
+            jax.random.normal(jax.random.split(key)[1], (1, 50, 32)),
+        )
+        view = array_hash(top0, wrist0, x0)
+        state = [x0]
         actions = []
         probs = []
         streak = 0
@@ -121,10 +151,11 @@ def run_one(policy, case, video, request, mode, fixture, private):
         slot = None
         limit = common.MAX_STEPS["libero_object"]
         while not done and len(actions) < limit:
-            top, wrist = common.obs_to_images(obs)
+            top, wrist = common.obs_to_images(obs) if actions else (top0, wrist0)
             key, k = jax.random.split(key)
             noise = jax.random.normal(k, (1, 50, 32))
             if slot is None:
+                noise = jax.device_put(e0)
                 noise_sha = array_hash(noise)
                 _, info = policy.query(top, wrist, state[-1], hist, -1, noise)
                 predicted = int(info["count"][0])
@@ -170,6 +201,7 @@ def run_one(policy, case, video, request, mode, fixture, private):
         return {
             "scene": start,
             "view": view,
+            "raw_view": raw_view,
             "noise": noise_sha,
             "support": array_hash(video),
             "predicted": predicted,
@@ -191,8 +223,9 @@ def run_one(policy, case, video, request, mode, fixture, private):
 
 def score(arms):
     require(set(arms) == {"AB1", "AB2", "BA1", "BA2"}, "quartet")
-    for f in ("scene", "view", "noise"):
-        require(len({a[f] for a in arms.values()}) == 1, "unpaired " + f)
+    require(len({a["scene"] for a in arms.values()}) == 1, "scene mismatch")
+    require(len({a["view"] for a in arms.values()}) == 1, "camera mismatch")
+    require(len({a["noise"] for a in arms.values()}) == 1, "noise mismatch")
     for order in ORDERS:
         require(arms[order + "1"]["support"] == arms[order + "2"]["support"], "video changed")
     require(arms["AB1"]["support"] != arms["BA1"]["support"], "order ignored")
@@ -206,6 +239,7 @@ def score(arms):
         hit[key] = valid[key] and a["first_object"] == target(key[:2], req)
     return {
         "hits": sum(hit.values()),
+        "rerender_differences": sum(a.get("raw_view", a["view"]) != a["view"] for a in arms.values()),
         "valid": sum(valid.values()),
         "no_grasp": sum(a["first_object"] is None for a in arms.values()),
         "other_object": sum(a["first_object"] is not None and not hit[k] for k, a in arms.items()),
