@@ -116,7 +116,18 @@ def shared_start(path, case, state_hash, top, wrist, state, noise):
 
 
 def run_one(
-    policy, case, video, request, mode, fixture, private, *, initial_edit=None, score_bypassed_head=False
+    policy,
+    case,
+    video,
+    request,
+    mode,
+    fixture,
+    private,
+    *,
+    initial_edit=None,
+    score_bypassed_head=False,
+    max_steps=None,
+    step_callback=None,
 ):
     import actor
     import arena
@@ -153,7 +164,12 @@ def run_one(
         done = False
         slot = None
         limit = common.MAX_STEPS["libero_object"]
+        if max_steps is not None:
+            require(0 < max_steps <= limit, "invalid trial horizon")
+            limit = max_steps
         while not done and len(actions) < limit:
+            if step_callback is not None:
+                step_callback(len(actions))
             top, wrist = common.obs_to_images(obs) if actions else (top0, wrist0)
             key, k = jax.random.split(key)
             noise = jax.random.normal(k, (1, 50, 32))

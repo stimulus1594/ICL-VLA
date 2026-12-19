@@ -17,11 +17,15 @@ def task_parts(key):
     return "libero_" + key[:-2], int(key[-2:])
 
 
-@lru_cache(maxsize=10)
-def task_data(key):
+@lru_cache(maxsize=12)
+def task_data(key, *, grounding_train=False):
     import torch
 
-    suite, index = task_parts(key)
+    if grounding_train:
+        require(key in ("object00", "object01"), "outside grounding training fixtures")
+        suite, index = "libero_object", int(key[-2:])
+    else:
+        suite, index = task_parts(key)
     task = simulator.bench(suite).get_task(index)
     path = (
         ROOT
@@ -79,8 +83,8 @@ class Grasp:
 
 
 @contextmanager
-def scene(case, *, render=True, prefix=None, index_fixture=False, initial_edit=None):
-    task, states = task_data(case["task"])
+def scene(case, *, render=True, prefix=None, index_fixture=False, initial_edit=None, grounding_train=False):
+    task, states = task_data(case["task"], grounding_train=grounding_train)
     np.random.seed(case["reset_seed"])
     if render:
         env = common.make_env(task, common.LIBERO_ENV_RESOLUTION, seed=7)
