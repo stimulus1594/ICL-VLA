@@ -20,6 +20,7 @@ from design import (
     key,
     query_csv,
     reference,
+    reference_info,
     requests,
     verify_a,
 )
@@ -102,10 +103,7 @@ def work(rank, n):
     model = FrozenPolicy(frozen.checkout(ROOT.parents[2]))
     dev = Support(pairs())
     held = frozen.supports()
-    require(
-        frozen.support_inventory(held) == read(frozen.REFERENCE / "done.json")["supports_sha"],
-        "held map drift",
-    )
+    require(frozen.support_inventory(held) == reference_info()["supports_sha"], "held map drift")
     plan = assigned(rank, n)
     report = gate_summary.destination()
     rows = []

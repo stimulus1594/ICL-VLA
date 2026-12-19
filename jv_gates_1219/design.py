@@ -53,9 +53,25 @@ def requests(c):
 
 
 @lru_cache(maxsize=1)
-def reference():
+def reference_info():
     meta = read(REFERENCE / "done.json")
-    require(meta["model"] == MODEL and meta["actual"] == 240 and meta["attempts"] == 720, "wrong baseline")
+    require(
+        meta["role"] == "index"
+        and meta["checkpoint"] == "partial-1000-ema"
+        and meta["training"] is False
+        and meta["model"] == MODEL
+        and meta["actual"] == 240
+        and meta["attempts"] == 720
+        and len(meta["code"]) == 40
+        and len(meta["supports_sha"]) == 64,
+        "wrong baseline",
+    )
+    return meta
+
+
+@lru_cache(maxsize=1)
+def reference():
+    reference_info()
     base = {key(dict(r, split="held")): r for rank in range(8) for r in read(REFERENCE / f"part{rank}.json")}
     require(set(base) == {key(c) for c in schedule() if c["split"] == "held"}, "old coverage")
     return base

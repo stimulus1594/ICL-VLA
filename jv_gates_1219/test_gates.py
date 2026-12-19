@@ -130,6 +130,69 @@ def test_simulated_aba(monkeypatch, tmp_path):
         assert np.load(tmp_path / str(ordinal) / "traces/requested_C.npz")["physical_steps"].shape == (10, 8)
 
 
+def test_coordinator_to_first_cell(monkeypatch, tmp_path):
+    """Use the actual prior report and a simulated first cell without server assets."""
+    import os
+
+    import actor
+    import batches
+    import frozen
+    import jax
+    import protocol
+    import rollout
+    import simulator
+    from libero_icl import common
+
+    root = tmp_path / "runs/jvg19-test/node/work"
+    out = root / "out"
+    prior = protocol.read(design.REFERENCE / "done.json")
+    for module in (coordinator, protocol, gate_summary):
+        monkeypatch.setattr(module, "ROOT", root)
+    for module in (coordinator, protocol, rollout, simulator):
+        monkeypatch.setattr(module, "OUT", out)
+    for k, v in {
+        "FLEET_RUN": "jvg19-test",
+        "FLEET_SHA": "a" * 40,
+        "FLEET_GPU_COUNT": "1",
+        "FLEET_GPU_IDS": "1",
+        "CUDA_VISIBLE_DEVICES": "1",
+    }.items():
+        monkeypatch.setenv(k, v)
+    for k in ("MUJOCO_EGL_DEVICE_ID", "NUMBA_CACHE_DIR", "MPLCONFIGDIR"):
+        monkeypatch.setenv(k, os.getenv(k, ""))
+    monkeypatch.delattr(os, "sched_setaffinity", raising=False)
+    monkeypatch.setattr(jax.config, "update", lambda *args: None)
+    monkeypatch.setattr(jax, "default_backend", lambda: "gpu")
+    monkeypatch.setattr(jax, "device_count", lambda: 1)
+    monkeypatch.setattr(frozen, "checkout", lambda runs: tmp_path)
+    monkeypatch.setattr(frozen, "verify_checkpoint", lambda path: design.MODEL)
+    monkeypatch.setattr(frozen, "supports", dict)
+    monkeypatch.setattr(frozen, "support_inventory", lambda keys: prior["supports_sha"])
+    monkeypatch.setattr(rollout, "pairs", list)
+    monkeypatch.setattr(batches.Support, "__init__", lambda self, rows: None)
+    monkeypatch.setattr(batches.Support, "rgb", lambda self, c: np.zeros((16, 224, 224, 3), np.uint8))
+    monkeypatch.setitem(common.MAX_STEPS, "libero_object", 10)
+    probe = Probe()
+    probe.calls = probe.inputs_checked = 0
+    monkeypatch.setattr(actor, "FrozenPolicy", lambda ckpt: probe)
+    monkeypatch.setattr(rollout, "assigned", lambda rank, n: design.assigned(rank, n)[:1])
+
+    class FirstCellComplete(Exception):
+        pass
+
+    def launch(rank, n, attempt):
+        assert protocol.read(out / "identity.json")["reference"] == prior["code"]
+        rollout.work(rank, n)
+        assert protocol.read(out / "slot0/live.json")["attempts"] == 9
+        assert protocol.read(out / "slot0/audit.json")["cells"] == 1
+        assert (gate_summary.destination() / "probabilities_0_000.csv").exists()
+        raise FirstCellComplete
+
+    monkeypatch.setattr(coordinator, "start", launch)
+    with pytest.raises(FirstCellComplete):
+        coordinator.main()
+
+
 def test_full_ledger_recount_and_rejection(tmp_path):
     """Exercise the whole plan with deterministic replay fixtures, not measured scores."""
     import json

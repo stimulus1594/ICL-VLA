@@ -63,7 +63,7 @@ def main():
         "model": digest,
         "checkpoint": "partial-1000-ema",
         "code": os.environ["FLEET_SHA"],
-        "reference": frozen.read(frozen.REFERENCE / "done.json")["code"],
+        "reference": design.reference_info()["code"],
         "devices": n,
         "training": False,
         "planned": 320,
@@ -157,6 +157,10 @@ if __name__ == "__main__":
     except Exception as exc:
         traceback.print_exc()
         info = diagnostics(exc)
+        for frame in traceback.extract_tb(exc.__traceback__):
+            for module in ("coordinator", "design", "gate_summary"):
+                if frame.filename.endswith("/" + module + ".py"):
+                    info["at_" + module] = frame.lineno
         progress(phase=9, steps=0, training=0, evaluating=0, failed=1, **info)
         time.sleep(110)
         raise
