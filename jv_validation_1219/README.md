@@ -35,3 +35,9 @@
 export PYTHONPATH="$PWD/jv_validation_1219:$PWD/jv_recovery_1219:$PWD/joint_video_1222"
 python jv_validation_1219/metrics.py reports/jv_validation_1219/jvp19-0*
 ```
+
+## 补测与合并
+
+如果某个并行进程异常退出，先保留全部正常进程。补测任务使用同组的一张独占卡。运行 `bash jv_validation_1219/repair.sh video` 时会等待原组写完，读取单元级原子保存记录，校验固定评测代码、模型、场景键和示范摘要后只补缺项。原组已完成则直接退出。新目录的 done.json 保留原评测代码标识，并另列补测提交、失败分片、保留数和补测数。已产生的真实失败也要保留。
+
+合并时只传五个包含有效 done.json 的目录。若视频使用了补测，用补测目录替换原视频目录，不能把两个目录一起统计。失败组的半成品不可作为新样本合入总分。
