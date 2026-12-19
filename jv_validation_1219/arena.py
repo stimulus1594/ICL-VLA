@@ -79,7 +79,7 @@ class Grasp:
 
 
 @contextmanager
-def scene(case, *, render=True, prefix=None):
+def scene(case, *, render=True, prefix=None, index_fixture=False):
     task, states = task_data(case["task"])
     np.random.seed(case["reset_seed"])
     if render:
@@ -100,7 +100,7 @@ def scene(case, *, render=True, prefix=None):
         for _ in range(common.NUM_STEPS_WAIT):
             obs, _, done, _ = env.step(common.DUMMY_ACTION)
             require(not done, "scene already completed")
-        judge = Grasp(env) if case["task"] in plan.HELD else None
+        judge = Grasp(env) if case["task"] in plan.HELD or index_fixture else None
         if prefix is not None:
             require(judge is not None and not judge.held(), "invalid precondition")
             obs = env.set_init_state(prefix.copy())
@@ -130,8 +130,22 @@ def prefix_for(task, init, reset_seed):
         if task.startswith("spatial")
         else [(0, 0, 0.01), (0, 0, 0.025), (0, 0, -0.005), (0, 0.008, 0.015), (0, -0.008, 0.015)]
     )
+    # Only for the new development controls. Do not change held task fixtures.
+    if task == "object04":
+        offsets = [(0, 0, 0.07), (0, 0, 0.06), (0, 0, 0.05)] + offsets
+    if task in ("spatial04", "spatial06"):
+        offsets += [
+            (x, sign * y, z)
+            for x, y, z in (
+                (-0.045, 0.027, 0.002),
+                (-0.054, 0.015, 0.002),
+                (-0.035, 0.034, 0.003),
+                (-0.04, 0.04, -0.02),
+            )
+            for sign in (1, -1)
+        ]
     for dx, dy, dz in offsets:
-        with scene(case, render=False) as (env, o, judge):
+        with scene(case, render=False, index_fixture=True) as (env, o, judge):
             p = judge.initial
             for off, grip, count in [
                 ((0, 0, 0.17), -1, 44),

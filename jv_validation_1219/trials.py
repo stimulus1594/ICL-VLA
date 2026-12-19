@@ -71,12 +71,27 @@ def paired(arms):
 
 
 def attempt(
-    model, case, rgb, history, seed, *, present=True, request=None, prefix=None, annotate=False, ablate=False
+    model,
+    case,
+    rgb,
+    history,
+    seed,
+    *,
+    present=True,
+    request=None,
+    prefix=None,
+    annotate=False,
+    ablate=False,
+    gate_study=None,
 ):
     suite, _ = task_parts(case["task"])
     limit = common.MAX_STEPS[suite]
     manual = request is not None
-    with scene(case, prefix=prefix) as (env, obs, judge):
+    require(
+        gate_study is None or (manual and not ablate and present and not history[2].any()),
+        "gate ablation is only for explicit simulator requests without history",
+    )
+    with scene(case, prefix=prefix, index_fixture=manual) as (env, obs, judge):
         scene_sha, observation_sha = initial_digest(env, obs)
         model.set_demo(rgb, present)
         key = jax.random.key(seed)
@@ -118,6 +133,12 @@ def attempt(
             else:
                 chunk, info = model.query(top, wrist, states[-1], history, req, noise)
             status, streak = actor.gate(req, info, streak)
+            if gate_study is not None:
+                # Always resolve and run the original controller first. The experimental
+                # decision receives no privileged simulator measurements.
+                raw_status = status
+                status, streak = gate_study.apply(raw_status, streak)
+                gate_study.observe(step, req, info, raw_status, status, held, judge, chunk, noise)
             if action_slot is None:
                 action_slot = status
             queries.append(
@@ -145,6 +166,8 @@ def attempt(
                 states.append(common.obs_to_state(obs))
                 if judge is not None and (manual or annotate):
                     held = held + 1 if judge.held() else 0
+                if gate_study is not None:
+                    gate_study.transition(len(commands), held, judge, done)
                 if (
                     manual
                     and reach is None
