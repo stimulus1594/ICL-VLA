@@ -11,4 +11,10 @@ The recount found zero parse errors, zero schema errors, zero non-finite traject
 - reset: 0 successes / 1,499 retries;
 - mismatch: 1 success / 1,499 retries.
 
+The three selected successful trajectories are `human/spatial03/init38/angle0` in
+history (256 steps), `robot/goal08/init41/angle18` on the first attempt (184
+steps), and `robot/goal08/init42/angle18` in mismatch (185 steps). They are
+reported as observed evaluator outcomes; no claim is made that these isolated
+cells measure generalization.
+
 The complete machine-readable audit is [`D/audit/d_final2_full_recount.json`](../audit/d_final2_full_recount.json). It records every selected duplicate and the source row that was retained. This is a complete D replay denominator and a real negative/positive mixed result; it does not establish a general capability rate or an exact D-to-B paired effect. The E51 retry target still has no provable exact converted-B scene key, so D results must not be described as exact B-target pairing.
