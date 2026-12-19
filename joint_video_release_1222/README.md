@@ -1,41 +1,23 @@
-# JV-1222 阶段性工程结果（2026-12-17）
+# JV-1222 工程与复评结果（candidate-final2）
 
-本次发布的是训练、数据适配和推理路径的工程证据，**不是正式闭环能力验收通过的声明**。完整模型权重、优化器状态、训练视频、配对样本、阶段标签和失败历史训练记录均不上传；本地约 43 GB 的工作目录不整体纳入仓库。
+本次发布包含 8 卡 FSDP 8,000 步真实联合训练、自包含推理包和 B/C/D 独立复评。它保留真实分母和负结果，也保留 D 复评中出现的少量成功；`completion_claim` 仍为 `false`，不把 replay 结果解释为跨任务泛化能力通过。
 
-## 已有证据
-
-| 角色 | 已完成内容 | 尚缺内容 |
+| 角色 | candidate-final2 结果 | 限制 |
 | --- | --- | --- |
-| A | 8 卡 FSDP 联合训练 1,000 步；step 999 flow loss 0.408648、D angle loss 0.001507；保存后单卡/八卡冷启动输出有限的 `[1,50,32]` 动作 | B/C/D 对同一候选的正式能力验收 |
-| B | 1,516 条人手/机器人 RGB 配对（train 1,225、dev 291）；严格同场景对为 0，未把 428 个困难负例候选冒充严格配对 | 正确/错配/无视频条件的双来源正式闭环结果 |
-| C | 4,000 行阶段标签核验，3,980 行匹配、20 行 unknown/masked，其中 1,932 行含近似时间轴映射 | 自动定位、序号/名称请求与真实执行结果 |
-| D | 训练分区 1,004 条真实失败历史完成适配；candidate-final1 已完成 1,500-cell 五步 capped formal replay（全量分母、三 retry 臂、0 evaluator error） | 完整任务成功率与 D↔B exact scene join 仍未完成 |
+| A | 8,000 步联合训练；step 7999 flow `0.220758`、D angle `0.000615`、loss `0.254688`；1/8 GPU 冷启动 finite `[1,50,32]`，endpoint finite `[4,50,32]` | 推理 smoke 不是任务成功率 |
+| B | 720/720 unique full-step rows，human/robot 各 360，0 evaluator errors、0 successes | 结果是四任务声明分母；无正能力结论 |
+| C | 360/360 unique rows，840 branch outcomes，300-step cap，0 evaluator errors、0 successes | 结果是四任务声明分母；无正能力结论 |
+| D | 1,500/1,500 unique cells，human/robot 各 750，0 parse/schema/evaluator errors；first/history/reset/mismatch 成功分别 1/1/0/1 | E51 retry target 与 B converted target 没有 exact scene join，不能做精确配对结论 |
 
-A 的四路径 endpoint smoke 输出有限的 `[4,50,32]` 动作，覆盖 human AUTO、robot ordinal 和双来源 history 路径；C 的 candidate-final1 contract smoke 也通过 AUTO、ordinal、invalid request 和空 history 路径。另完成 B 24 条 task-limited 真实 LIBERO replay（200 步上限，0 success、0 evaluator error）、C 8 条真实视频 readout、D 4 条 history retry smoke。B 的独立 bc17r0/r1 又完成 40 groups/120 arms/120 录像，0 evaluator error、0 success，并通过 strict split、batch、alignment、inheritance、recipient loader 审计；r1 训练行数和真实 RGB/tail-mask 接口已由 A 复核。它们保留真实分母，不能替代全量成功率评测。D 历史没有与 B target 可证明相同的 scene key，因此只用于 history/angle 辅助监督，不能当作精确动作目标配对。
+详细状态见 [A 最终报告](A/FINAL_REPORT_CN.md)、[A 审计](A/audit/final_status.json)、[completion matrix](A/audit/completion_matrix.json)、[B 报告](B/report/final2_full_report.md)、[C 报告](C/report/final2_full_report.md) 和 [D 报告](D/report/final2_full_report.md)。模型包位于 [A/snap/candidate-final8000](A/snap/candidate-final8000)，handoff marker 为 [exchange/candidate-final2.json](exchange/candidate-final2.json)，树 SHA256 为 `bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3`。
 
-## 报告与快照
+D 的完整去重审计为 [D/audit/d_final2_full_recount.json](D/audit/d_final2_full_recount.json)：六个 full-final2 worker 目录共 1,580 行，80 个重复 cell 经递归 recount 排除；旧 `formal-final1-cap5*` 和 `final2-skip-index*` 目录没有计入。selected denominator 的首试 1,500 条，history/reset/mismatch 各 1,499 条；首试成功 cell 不产生 retry arms。D 结果不能替代 exact D-to-B scene join。
 
-- [A 工程报告](A/FINAL_REPORT_CN.md) · [训练、冷启动与限制](A/audit/final_status.json) · [合同审计](A/audit/contract_audit_final.json)
-- [B 阶段报告](B/report/CONCLUSION.md) · [配对统计](B/report/task_counts.csv)
-- [C 标签核验报告](C/report/labels_report.md) · [标签汇总](C/report/labels_stats.json)
-- [D 进度与失败采集修正](D/PROGRESS.md)
-- [B/C/D partial replay summaries](B/report/partial_replay.md) · [B task-limited replay](B/report/task_limited_replay.md) · [B bc17r0 report](B/report/bc17r0_report.md) · [B bc17r1 integration](B/bc_1217/snap/pairs-bc17r1/INTEGRATE_A.md)
-
-[`joint_1222_evidence.zip`](joint_1222_evidence.zip) 是最新生成的只读证据快照，共 141 个条目，包含报告、训练损失记录、partial/capped replay、演示录像、审计、bc_1217 预检源码和交接清单，不包含交接清单所引用的参数树或训练样本。包内仍明确区分完整验收与 capped/partial 证据；B/C/D 的完整任务成功率验收尚未完成。
-
-D 的 candidate-final1 capped formal replay 已写入本机证据目录：`D/audit/d_formal_cap5_final.json`、`D/audit/d_formal_cap5_recount.json` 和 `D/report/formal_cap5_report.md`。独立 recount 验证 2×10×15×5 = 1,500 个唯一 cell，human/robot 各 750，0 个重复或缺失，6,000 条五步轨迹均 finite 且无 evaluator/schema 错误；所有首试和 retry arm 均未在五步 cap 内成功。该结果不构成完整 LIBERO 任务成功率声明，D E51 target 也仍没有可证明的 B scene join。
-
-快照记录的合同为 `9a3ef47f306fa05428e6bdbd2e9df97f186338db3db6ab655c3d988db7fec1a0`，候选树指纹为 `a81aaae36fed91b4f27d35f3f30af7185d3d8d436990db292f5c3a86b1c07b83`。这些指纹用于识别当时的本地工件，不表示 GitHub 含模型参数。独立发布的源码可能包含快照生成之后的工程修正，不能用旧指纹替代对新工件的校验。
-
-## 下载与校验
-
-ZIP 使用 Git LFS，克隆后执行 `git lfs pull`。在本目录执行：
+[`joint_1222_evidence.zip`](joint_1222_evidence.zip) 是只读证据快照，包含 candidate-final2 marker、训练指标、冷启动审计、B/C/D final2 报告和重算审计，不包含完整参数树或训练样本。校验：
 
 ```bash
 sha256sum -c joint_1222_evidence.zip.sha256
 unzip -tq joint_1222_evidence.zip
 ```
 
-SHA-256：见 [`A/joint_1222_evidence.zip.sha256`](A/joint_1222_evidence.zip.sha256)。
-
-本目录的 `.gitignore` 仅允许显式列出的报告、审计和源码进入 Git，排除本地 checkpoint、训练数据、缓存及正在生成的轨迹。原始工作文件保持不变。
+候选树指纹仅用于识别本地工件；不表示模型参数已上传。当前没有执行自动上传或 push。

@@ -32,3 +32,10 @@ UTC 2026-12-17. 最新 `origin/main`：d5422f1421f1f312711a2d6f6c0496bb8e801a9c�
 - B bc17r1 已封存并 verify：tree SHA `10a0f75163f8f3d82b7f07b69a13639623a3b205e5aa5fe37dfc9f5f0d45b503`。A 运行 recipient smoke：1516 rows、1225 train、真实 RGB `[32,16,224,224,3]`、tail mask 51、paired halves/dev protection/interleave rejection/query-time variation/metadata exclusion 全通过；B 40 groups/120 arms 独立 replay 无错误完成。C bc17 独立 marker 仍未到达。
 
 - 2026-12-17 14:42 UTC 启动独立长训 `joint-final-8000-dangle`：8×H20、真实 B/C/D 联合 batch、8,000 steps，输出到新 checkpoint 命名空间；live 状态见 `A/audit/joint_train_final_8000_live.json`。当前候选仍是 1,000 步版本，长训完成前不替换、不声称最终交付。
+
+## candidate-final2 完成（UTC 2026-12-19）
+
+- 8 卡 FSDP `joint-final-8000-dangle` 已完成 8,000 步；step 7999 `flow=0.220758`、`d_angle=0.000615`、`loss=0.254688`，Orbax finalize 无错误。
+- 导出并 handoff 自包含 `candidate-final8000`，marker `exchange/candidate-final2.json`，tree SHA256 `bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3`。单卡/8 卡冷启动与 human/robot、AUTO/ordinal/history endpoint smoke 均 finite。
+- B candidate-final2 full replay 完成 720/720 rows；C 完成 360/360 rows 和 840 branch outcomes；D 完成 1,500/1,500 cells。各角色的 full2 审计与报告已写入 B/C/D 目录。
+- D 独立递归 recount 排除旧 cap5/skip-index 工件，处理 1,580 raw rows 中的 80 duplicates，selected 1,500 cells 无 parse/schema/evaluator/nonfinite errors；成功数按 first/history/reset/mismatch 为 1/1/0/1。D exact B scene join 仍不可证明，`completion_claim` 保持 `false`。
