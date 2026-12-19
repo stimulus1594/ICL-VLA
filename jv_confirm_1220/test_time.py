@@ -59,3 +59,19 @@ def test_structure():
     assert z["phase"]["false_done"] == z["one"]["vs_phase"]["gain"] == 1
     assert z["fixed_110"]["complete"] == 1 and not z["fixed_110"]["false_done"]
     assert z["one_guard"]["done"] == 0
+
+
+def test_reject_tampered_timing():
+    import verify_release
+
+    x, s, u, p = fixture()
+    row = {"goal": "milk", "observed": clock.compare(x, "milk", s, u, p)}
+    verify_release.confirm_clock(row, x)
+    row["observed"]["fixed_110"]["t"] = 111
+    row["observed"]["fixed_110"]["lag"] = 5
+    with pytest.raises(ValueError, match="control decision time"):
+        verify_release.confirm_clock(row, x)
+    row["observed"] = clock.compare(x, "milk", s, u, p)
+    row["observed"]["phase"]["t"] = 104
+    with pytest.raises(ValueError, match="original decision time"):
+        verify_release.confirm_clock(row, x)
