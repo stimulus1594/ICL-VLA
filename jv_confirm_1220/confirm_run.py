@@ -18,6 +18,7 @@ import heads
 import numpy as np
 import object_plan as op
 import open_run as old
+import rebuild
 import run_objects
 import verify_rgb
 from protocol import OUT, ROOT, atomic, file_hash, progress, read, require
@@ -104,12 +105,12 @@ def identity(role, prefix):
     )
 
 
-def release(prefix):
+def release(prefix, *, optional=False):
     base = shared(prefix + "-guard")
     if base is None:
         return None
     if not (base / "ready.json").exists():
-        require(not (base / "failed.json").exists(), "guard failed")
+        require(optional or not (base / "failed.json").exists(), "guard failed")
         return None
     meta = read(base / "ready.json")
     require(
@@ -134,7 +135,34 @@ def limits(role, stage):
 
 def fit():
     data, supports = camera_bank.dataset()
+    counts = rebuild.inventory(data)
+    atomic(report() / "coverage.json", {"initial": counts})
+
+    def notify(n, split, have):
+        if n % 4 == 0:
+            progress(
+                phase=2,
+                training=1,
+                steps=n,
+                validation=int(split == "val"),
+                **{"have_" + str(i): int(a) for i, a in enumerate(have)},
+            )
+
+    require(min(counts["train"]["demo"]) > 0, "empty demonstration category")
+    if min(counts["train"]["wrist"]) < 8 or min(counts["val"]["wrist"]) < 2:
+        from confirm_agent import Frozen
+
+        model = Frozen(
+            frozen.checkout(ROOT.parents[2]),
+            heads.load(run_objects.checkpoint(), op.HEAD),
+            old.prior.original(),
+        )
+        coverage = rebuild.supplement(data, model, notify)
+    else:
+        coverage = {"before": counts, "after": counts, "supplemental": 0}
+    atomic(report() / "coverage.json", coverage)
     params, stats = verify_rgb.fit(*data)
+    stats["coverage"] = coverage
     path = OUT / "guard.npz"
     heads.save(path, params)
     sha = file_hash(path)
@@ -183,7 +211,7 @@ def worker(role, prefix, stage, rank):
             model.verifier = None
             for i, c in enumerate(trials.cases(role)[rank::8]):
                 if model.verifier is None:
-                    info = release(prefix)
+                    info = release(prefix, optional=True)
                     if info is not None:
                         doc, model.verifier = info
                         for pool in doc["supports"].values():
@@ -279,7 +307,9 @@ def group(role, prefix, stage):
 
 def publish(role, prefix):
     deadline = time.monotonic() + 7200
-    info = release(prefix)
+    info = release(prefix, optional=True)
+    if info is None:
+        rebuild.write_partial(role, report())
     while info is None:
         require(time.monotonic() < deadline, "verifier timeout")
         progress(phase=4, waiting=1, training=0, evaluating=0, steps=0)
@@ -327,6 +357,11 @@ def run(role, prefix):
     atomic(OUT / "identity.json", meta)
     atomic(report() / "identity.json", meta)
     stages = {}
+    if prefix == "jvdc20-r2":
+        previous = rebuild.prior(shared("jvdc20-" + role), role, meta)
+        count = rebuild.restore(previous, role)
+        receipt = {"source": rebuild.ORIGINAL, "restored": count, "role": role, "read_only": True}
+        atomic(report() / "restored.json", receipt)
     for stage in ("encode", "fit") if role == "guard" else ("episodes",):
         result = group(role, prefix, stage)
         if result is None:

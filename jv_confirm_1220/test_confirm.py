@@ -283,3 +283,63 @@ def test_rollout_counterfactual_audit(tmp_path):
     row["rows"]["true_xyz"]["native_learned_AB1"]["location"]["xy_cm"] = 1.0
     with pytest.raises(ValueError):
         score.audit(role, row)
+
+
+def test_repair_measured_labels_only(monkeypatch):
+    import rebuild
+
+    class Vision:
+        def vision(self, frames):
+            return np.ones((len(frames), 16, 16, 1152), "f")
+
+    def dataset(missing):
+        return {
+            k: (np.zeros((len(c), 3456), "f"), np.array(c))
+            for k, c in [
+                ("demo", list(range(8))),
+                ("wrist", [j for j in range(9) for _ in range(8) if j != missing]),
+            ]
+        }
+
+    def capture(i, k, j, **opts):
+        assert k in (2, 3, 4) and i < 30 and opts["details"]
+        return [0] * 4, [3] * 4, "digest", 3
+
+    monkeypatch.setattr(camera_bank, "capture", capture)
+    data = [dataset(3), dataset(None)]
+    r = rebuild.supplement(data, Vision(), lambda *a: None)
+    assert (
+        r["before"]["train"]["wrist"][3] == 0
+        and r["after"]["train"]["wrist"][3] == 8
+        and r["supplemental"] == 2
+    )
+    assert r["before"]["val"] == r["after"]["val"]
+    bad = dataset(5)
+    with pytest.raises(ValueError):
+        guard.train(*bad["wrist"], 9)
+
+
+def test_resume_preserves_source(tmp_path, monkeypatch):
+    import confirm_run as run
+    import heads
+    import rebuild
+    from protocol import atomic, file_hash
+
+    p = tmp_path / "runs" / "jvdc20-guard" / "gpu" / "work" / "out"
+    monkeypatch.setattr(run, "ROOT", tmp_path / "runs" / "mine" / "gpu" / "work")
+    monkeypatch.setattr(rebuild, "OUT", tmp_path / "fresh")
+    atomic(p / "failed.json", {"at_verify_rgb": 33})
+    assert run.release("jvdc20", optional=True) is None
+    with pytest.raises(ValueError):
+        run.release("jvdc20")
+    monkeypatch.setattr(camera_bank, "supports", list)
+    monkeypatch.setattr(camera_bank, "physical_cases", lambda: [(0, 2, 0)])
+    q = p / "slot0" / "wrist-0000"
+    atomic(q.with_suffix(".json"), {"idx": 0, "domain": "wrist", "n": 1})
+    path = q.with_suffix(".npz")
+    heads.save(path, {"x": np.ones((1, 3456), "f"), "y": np.array([2])})
+    digest = file_hash(path)
+    assert rebuild.restore(p, "guard") == 1
+    assert file_hash(path) == file_hash(rebuild.OUT / path.relative_to(p)) == digest
+    with pytest.raises(ValueError):
+        rebuild.restore(p, "guard")

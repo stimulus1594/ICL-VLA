@@ -55,3 +55,11 @@ export PYTHONPATH="$PWD/jv_confirm_1220:$PWD/jv_open_1220:$PWD/jv_transfer_1219:
 python -B -m pytest -q -p no:cacheprovider jv_confirm_1220
 python -B jv_confirm_1220/confirm_score.py reports/jv_confirm_1220/jvdc20-{confirm-human,confirm-robot,oracle-human,oracle-robot}
 ```
+
+## 恢复批次 jvdc20-r2
+
+首批 guard 在拟合前的样本覆盖检查处失败。旧批次的四个执行任务依赖该发布清单，也随之中断。R2 从原始提交 b103ac14 的失败目录只读复制已完成的记录并核对摘要，缺少的分支重新执行。旧文件保留原位置。每份 restored.json 记录复用数量。初次运行和恢复任务不能重复计分。
+
+保持相同 Phase、动作路径、停止规则、模型选择和原评测场景。核验器补充检查每个来源的特征形状和类别覆盖。如果某个腕部类别的训练样本少于 8 帧，或校准少于 2 帧，在对应分区使用补充的摆放、接近高度和手腕姿态重采。只有模拟器确实测到的稳定抓持或空手状态进入监督。未降低原有训练类别覆盖要求。coverage.json 和最终 stats.coverage 报告采样前后各类计数。
+
+执行时即使核验器未发布仍可继续收集，执行结束后若仍不可用则另存 raw 分片及 physical.json。它们只代表物理执行记录，不能用作通过核验的拒绝实验。待全部发布后运行同一复核命令，替换批次前缀为 jvdc20-r2。

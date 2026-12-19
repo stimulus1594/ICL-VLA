@@ -17,12 +17,12 @@ def physical_cases():
     return [(i, k, j) for i, k in source.cases() for j in range(i % 2, 6, 2)]
 
 
-def capture(i, k, j):
+def capture(i, k, j, *, offset=0.01, turn=0.0, trial=0, details=False):
     from libero_icl import common
 
     require(k in source.LAYOUTS and 0 <= i < 30 and 0 <= j < 6, "non-training scene")
     spec, states = source.task(k)
-    seed = 201227 + k * 1000 + i
+    seed = 201227 + k * 1000 + i + 10000 * trial
     rng = np.random.default_rng(seed)
     env = common.make_env(spec, common.LIBERO_ENV_RESOLUTION, seed=7)
     try:
@@ -53,10 +53,10 @@ def capture(i, k, j):
         hand = inner.robots[0].gripper
         streak = np.zeros(6, int)
         t = 0
-        for z, grip, duration in ((0.17, -1, 44), (0.01, -1, 40), (0.01, 1, 13), (0.11, 1, 27)):
+        for z, grip, duration in ((0.17, -1, 44), (offset, -1, 40), (offset, 1, 13), (0.11, 1, 27)):
             for _ in range(duration):
                 dp = np.clip((xyz + [0, 0, z] - obs["robot0_eef_pos"]) * 8, -0.6, 0.6)
-                obs, _, end, _ = env.step([*dp, 0.0, 0.0, 0.0, grip])
+                obs, _, end, _ = env.step([*dp, 0.0, 0.0, turn if t < 8 else 0.0, grip])
                 t += 1
                 if end:
                     break
@@ -74,6 +74,8 @@ def capture(i, k, j):
                         labels.append(label)
             if end:
                 break
+        if details:
+            return frames, labels, start, source.TRAIN_IDS.index(ids[j])
         return frames, labels, start
     finally:
         env.close()
