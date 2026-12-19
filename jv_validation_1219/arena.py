@@ -79,7 +79,7 @@ class Grasp:
 
 
 @contextmanager
-def scene(case, *, render=True, prefix=None, index_fixture=False):
+def scene(case, *, render=True, prefix=None, index_fixture=False, initial_edit=None):
     task, states = task_data(case["task"])
     np.random.seed(case["reset_seed"])
     if render:
@@ -96,7 +96,11 @@ def scene(case, *, render=True, prefix=None, index_fixture=False):
     try:
         np.random.seed(case["reset_seed"])
         env.reset()
-        obs = env.set_init_state(states[case["init"]].copy())
+        initial = states[case["init"]].copy()
+        if initial_edit is not None:
+            require(prefix is None, "cannot combine placement and layout fixtures")
+            initial = initial_edit(env, initial)
+        obs = env.set_init_state(initial)
         for _ in range(common.NUM_STEPS_WAIT):
             obs, _, done, _ = env.step(common.DUMMY_ACTION)
             require(not done, "scene already completed")

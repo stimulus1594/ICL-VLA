@@ -34,10 +34,10 @@ def target(order, ordinal):
     return OBJECTS["AB".index(order[ordinal - 1])]
 
 
-def probe(case, name):
+def probe(case, name, *, initial_edit=None):
     import arena
 
-    with arena.scene(case, render=False) as (env, obs, judge):
+    with arena.scene(case, render=False, initial_edit=initial_edit) as (env, obs, judge):
         inner = env.env
         require(name in inner.objects_dict, "absent object")
         scene_sha = array_hash(env.get_sim_state())
@@ -59,8 +59,8 @@ def probe(case, name):
         return scene_sha, bool(run >= 3 and lift > 0.02 and not env.check_success())
 
 
-def certify(case):
-    a, b = [probe(case, x) for x in OBJECTS]
+def certify(case, *, initial_edit=None):
+    a, b = [probe(case, x, initial_edit=initial_edit) for x in OBJECTS]
     require(a[0] == b[0], "mismatched feasibility reset")
     return {"state": a[0], "a": a[1], "b": b[1]}
 
@@ -115,7 +115,9 @@ def shared_start(path, case, state_hash, top, wrist, state, noise):
     return a, b, x, e
 
 
-def run_one(policy, case, video, request, mode, fixture, private):
+def run_one(
+    policy, case, video, request, mode, fixture, private, *, initial_edit=None, score_bypassed_head=False
+):
     import actor
     import arena
     import jax
@@ -123,9 +125,10 @@ def run_one(policy, case, video, request, mode, fixture, private):
     from libero_icl import common
     from trials import store
 
-    require(mode in MODES and request in (1, 2), "trial")
-    policy.enabled = mode == "learned"
-    with arena.scene(case) as (env, obs, judge):
+    auto = mode == "auto"
+    require((mode in MODES and request in (1, 2)) or (auto and request is None), "trial")
+    policy.enabled = mode == "learned" or (mode == "free" and score_bypassed_head)
+    with arena.scene(case, initial_edit=initial_edit) as (env, obs, judge):
         require(array_hash(env.get_sim_state()) == fixture["state"], "feasibility state drift")
         start, raw_view = arena.initial_digest(env, obs)
         sensor = Contacts(env, judge)
@@ -157,15 +160,18 @@ def run_one(policy, case, video, request, mode, fixture, private):
             if slot is None:
                 noise = jax.device_put(e0)
                 noise_sha = array_hash(noise)
-                _, info = policy.query(top, wrist, state[-1], hist, -1, noise)
+                preview, info = policy.query(top, wrist, state[-1], hist, -1, noise)
                 predicted = int(info["count"][0])
                 verbs = [runtime.NAMES[int(v.argmax())] for v in info["verb_logits"][0, :predicted]]
                 slot = actor.resolve(request, info)
                 proposal = None
-                if slot < 0:
+                if slot < 0 and not auto:
                     first = status = "INVALID"
                     break
-            chunk, info = policy.query(top, wrist, state[-1], hist, slot, noise)
+            if auto and not probs:
+                chunk = preview
+            else:
+                chunk, info = policy.query(top, wrist, state[-1], hist, slot, noise)
             raw, streak = actor.gate(slot, info, streak)
             status = raw
             if mode == "free" and raw != "INVALID":
@@ -178,7 +184,7 @@ def run_one(policy, case, video, request, mode, fixture, private):
             if status == "CHECK":
                 require(streak == 1, "repeat gate")
                 continue
-            if status != "EXECUTE":
+            if status not in ("EXECUTE", "AUTO"):
                 break
             for command in chunk:
                 obs, _, done, _ = env.step(command.tolist())
