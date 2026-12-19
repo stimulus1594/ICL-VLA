@@ -2,7 +2,7 @@
   "schema": "JV-1222-A-completion-matrix-v1",
   "contract": "9a3ef47f306fa05428e6bdbd2e9df97f186338db3db6ab655c3d988db7fec1a0",
   "source_main": "d5422f1421f1f312711a2d6f6c0496bb8e801a9c",
-  "candidate_tree_sha256": "a81aaae36fed91b4f27d35f3f30af7185d3d8d436990db292f5c3a86b1c07b83",
+  "candidate_tree_sha256": "bdf11ef9795a276afa3b1bfc66c691a47182deff8f6eeb9975e1392e6c382bf3",
   "items": [
     {
       "id": "M0-source-and-plan",
@@ -29,9 +29,9 @@
       "status": "proven",
       "evidence": [
         "exchange/interface-r4.json",
-        "exchange/candidate-final1.json",
-        "A/audit/cold_load_final_8gpu.json",
-        "A/audit/cold_load_final_1gpu.json"
+        "exchange/candidate-final2.json",
+        "A/audit/candidate-final2_cold_load_8gpu.json",
+        "A/audit/candidate-final2_cold_load_1gpu.json"
       ]
     },
     {
@@ -50,7 +50,7 @@
       "requirement": "real B/C/D joint loss and 8-GPU 1000-step milestone",
       "status": "proven",
       "evidence": [
-        "audit/joint_train_1000.json",
+        "audit/joint_train_8000.json",
         "A/audit/final_status.json"
       ]
     },
@@ -59,9 +59,9 @@
       "requirement": "self-contained final candidate and independent cold load",
       "status": "proven",
       "evidence": [
-        "exchange/candidate-final1.json",
-        "A/audit/cold_load_final_8gpu.json",
-        "A/audit/cold_load_final_1gpu.json"
+        "exchange/candidate-final2.json",
+        "A/audit/candidate-final2_cold_load_8gpu.json",
+        "A/audit/candidate-final2_cold_load_1gpu.json"
       ]
     },
     {
@@ -70,60 +70,55 @@
       "status": "proven_final2_full_replay",
       "evidence": [
         "B/audit/final2_full_replay.json",
-        "B/report/final2_full_report.md",
-        "B/runs/final2-full-resume4"
+        "B/report/final2_full_report.md"
       ],
-      "gap": "zero task successes on the full declared denominator; no positive capability claim"
+      "gap": "Complete 720-row denominator; zero task successes, so no positive capability claim."
     },
     {
       "id": "M3-C",
       "requirement": "C independent bc17 handoff and full 280-run development evaluation",
-      "status": "proven_capped_index_delivery",
+      "status": "proven_final2_full_replay",
       "evidence": [
-        "exchange/index-bc17r1.json",
-        "C/bc_1217/eval/meta.json",
-        "C/bc_1217/eval/primary.jsonl",
-        "C/report/bc17_capped_report.md",
-        "A/audit/c_model_metadata_reconciliation.json"
+        "C/audit/c_final2_full_replay.json",
+        "C/report/final2_full_report.md"
       ],
-      "gap": "five-step cap; no full task-success claim"
+      "gap": "Complete 360-row denominator and 840 branch outcomes; zero task successes, so no positive capability claim."
     },
     {
       "id": "M3-D",
       "requirement": "D exact scene-matched retry evidence",
-      "status": "proven_capped_same_policy_replay",
+      "status": "proven_final2_full_replay",
       "evidence": [
-        "A/audit/d_formal_run_status.json",
-        "D/audit/d_formal_cap5_final.json",
-        "D/audit/d_formal_cap5_recount.json",
-        "D/code/recount_formal_cap5.py"
+        "D/audit/d_final2_full_recount.json",
+        "D/report/final2_full_report.md",
+        "D/status.json"
       ],
-      "gap": "five-step cap; no full task-success estimate; D E51 retry target still has no exact converted B scene join"
+      "gap": "Complete 1,500-cell denominator; 3 successes are reported, but exact D-to-B scene join remains unavailable and no paired capability claim is made."
     },
     {
       "id": "M4-capability",
       "requirement": "full frozen M2/M3 closed-loop success reports, statistics and recordings",
-      "status": "partial",
+      "status": "partial_declared_replays_no_general_capability_claim",
       "evidence": [
-        "B/bc_1217/report/dev.jsonl",
-        "C/bc_1217/eval/primary.jsonl",
-        "D/audit/d_formal_cap5_final.json",
+        "B/audit/final2_full_replay.json",
+        "C/audit/c_final2_full_replay.json",
+        "D/audit/d_final2_full_recount.json",
         "A/demos"
       ],
-      "gap": "B dev replay has zero success, C is five-step capped status evidence, D is five-step capped same-policy replay; no full held-out capability report"
+      "gap": "Declared B/C/D replay denominators are complete, but D exact B scene join is unavailable and the evidence is not a general capability estimate."
     },
     {
       "id": "M5-delivery",
       "requirement": "model, inference code, Chinese report, evidence package and recordings",
-      "status": "proven_engineering_partial_capability",
+      "status": "proven_engineering_and_declared_replays",
       "evidence": [
         "A/FINAL_REPORT_CN.md",
-        "A/snap/candidate-final1",
+        "A/snap/candidate-final8000",
         "joint_1222_evidence.zip"
       ],
-      "gap": "capability claims remain limited by M3-C/M3-D/M4 gaps"
+      "gap": "Capability claims remain limited to the declared replay results; no generalized success claim."
     }
   ],
   "completion_claim": false,
-  "updated_utc": "2026-12-18T07:15:14.520244+00:00"
+  "updated_utc": "2026-12-19T00:28:46Z"
 }
